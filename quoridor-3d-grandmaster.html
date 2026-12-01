@@ -1,0 +1,5049 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>3B Büyükusta Quoridor Platinum v2.0 — En Kısa Yol &amp; Kaos Labirenti</title>
+<style>
+  :root {
+    --accent: #eab308;
+    --accent-soft: rgba(234, 179, 8, 0.24);
+    --bg-deep: #080a11;
+    --glass: rgba(14, 19, 30, 0.80);
+    --glass-strong: rgba(10, 14, 24, 0.94);
+    --border: rgba(255, 255, 255, 0.12);
+    --text: #f8fafc;
+    --muted: #94a3b8;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  html, body {
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    background: var(--bg-deep);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, system-ui, sans-serif;
+    touch-action: manipulation;
+  }
+
+  .app-shell {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  /* 1. TOP HEADER BAR */
+  .top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 5px;
+    height: 44px;
+    padding: 0 9px;
+    background: var(--glass-strong);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--border);
+    flex-shrink: 0;
+    z-index: 20;
+  }
+  .brand-wrap { display: flex; align-items: center; gap: 6px; min-width: 0; flex: 1; }
+  .labyrinth-mark {
+    width: 25px;
+    height: 25px;
+    border-radius: 7px;
+    background:
+      linear-gradient(90deg, transparent 44%, var(--accent) 44% 56%, transparent 56%),
+      linear-gradient(0deg, transparent 44%, var(--accent) 44% 56%, transparent 56%),
+      #131926;
+    border: 1.5px solid var(--accent);
+    flex-shrink: 0;
+  }
+  .opening-pill {
+    font-size: 12px;
+    font-weight: 700;
+    color: #f1f5f9;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .top-actions { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+  .icon-btn {
+    height: 29px;
+    min-width: 29px;
+    padding: 0 7px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--text);
+    font-size: 11.5px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+  .icon-btn:active { transform: scale(0.95); }
+  .icon-btn.accent-outline {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    color: #fef08a;
+  }
+  .icon-btn.gold-outline {
+    border-color: rgba(167, 139, 250, 0.55);
+    background: rgba(167, 139, 250, 0.18);
+    color: #e9d5ff;
+  }
+
+  /* 2. WIN PROBABILITY & SHORTEST-PATH RACE STRIP */
+  .eval-strip {
+    position: relative;
+    height: 20px;
+    width: 100%;
+    background: #131926;
+    border-bottom: 1px solid var(--border);
+    overflow: hidden;
+    flex-shrink: 0;
+    z-index: 19;
+  }
+  .eval-fill-g {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 58%;
+    background: linear-gradient(90deg, rgba(234, 179, 8, 0.48), rgba(16, 185, 129, 0.34));
+    border-right: 2px solid var(--accent);
+    transition: width 0.3s ease;
+  }
+  .eval-labels {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 100%;
+    padding: 0 10px;
+    font-size: 10.3px;
+    font-weight: 700;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.9);
+  }
+  .gpu-badge {
+    font-size: 9.2px;
+    font-weight: 600;
+    padding: 1px 6px;
+    border-radius: 99px;
+    background: rgba(16, 185, 129, 0.18);
+    color: #6ee7b7;
+    border: 1px solid rgba(16, 185, 129, 0.35);
+  }
+  .gpu-badge.active-fps {
+    background: rgba(234, 179, 8, 0.22);
+    color: #fde047;
+    border-color: rgba(234, 179, 8, 0.42);
+  }
+
+  /* 3. 3D WEBGL LABYRINTH ARENA */
+  .stage-wrap {
+    position: relative;
+    flex: 1 1 auto;
+    min-height: 0;
+    width: 100%;
+    overflow: hidden;
+  }
+  #glCanvas { width: 100%; height: 100%; display: block; touch-action: none; }
+
+  .score-hud {
+    position: absolute;
+    top: 7px;
+    left: 8px;
+    right: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    pointer-events: none;
+    z-index: 10;
+  }
+  .p-card {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 4px 9px;
+    border-radius: 10px;
+    background: var(--glass);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--border);
+    max-width: 49%;
+  }
+  .turn-dot { width: 7px; height: 7px; border-radius: 50%; background: #475569; flex-shrink: 0; }
+  .turn-dot.on { background: #22c55e; box-shadow: 0 0 8px #22c55e; }
+  .p-info { display: flex; flex-direction: column; min-width: 0; }
+  .p-name { font-size: 11px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .p-sub { font-size: 9.6px; color: #cbd5e1; white-space: nowrap; }
+  .clock-pill {
+    display: none;
+    padding: 2px 6px;
+    border-radius: 6px;
+    background: rgba(0, 0, 0, 0.45);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11px;
+    font-weight: 800;
+    color: #fef08a;
+  }
+
+  .cam-bar {
+    position: absolute;
+    top: 47px;
+    left: 8px;
+    right: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    pointer-events: none;
+    z-index: 11;
+  }
+  .pill-group { display: inline-flex; gap: 4px; pointer-events: auto; }
+  .hud-pill {
+    height: 26px;
+    padding: 0 7px;
+    border-radius: 99px;
+    border: 1px solid var(--border);
+    background: rgba(11, 15, 26, 0.80);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: #e2e8f0;
+    font-size: 10.2px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .hud-pill.active-pill {
+    background: rgba(16, 185, 129, 0.28);
+    border-color: #34d399;
+    color: #d1fae5;
+  }
+
+  .ghost-pill {
+    position: absolute;
+    top: 80px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 4px 12px;
+    border-radius: 99px;
+    background: rgba(6, 78, 59, 0.92);
+    border: 1px solid #34d399;
+    color: #d1fae5;
+    font-size: 10.8px;
+    font-weight: 800;
+    display: none;
+    align-items: center;
+    z-index: 15;
+    pointer-events: none;
+    max-width: 92vw;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .ghost-pill.err {
+    background: rgba(127, 29, 29, 0.94);
+    border-color: #f87171;
+    color: #fee2e2;
+  }
+
+  .ai-pill {
+    position: absolute;
+    top: 80px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 4px 12px;
+    border-radius: 99px;
+    background: rgba(12, 18, 30, 0.92);
+    border: 1px solid var(--accent);
+    color: #fef08a;
+    font-size: 11px;
+    font-weight: 700;
+    display: none;
+    align-items: center;
+    gap: 6px;
+    z-index: 15;
+    pointer-events: none;
+  }
+
+  /* STAGE BOTTOM WALL PLACEMENT + GROOVE D-PAD CONTROLS */
+  .stage-controls {
+    position: absolute;
+    bottom: 9px;
+    left: 6px;
+    right: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 5px;
+    pointer-events: none;
+    z-index: 14;
+  }
+  .wall-ori-btn {
+    pointer-events: auto;
+    height: 31px;
+    padding: 0 11px;
+    border-radius: 99px;
+    border: 1px solid rgba(234, 179, 8, 0.45);
+    background: rgba(14, 19, 32, 0.90);
+    color: #fef08a;
+    font-size: 11px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    cursor: pointer;
+  }
+  .nudge-group {
+    pointer-events: auto;
+    display: none;
+    align-items: center;
+    gap: 3px;
+    padding: 2px 4px;
+    border-radius: 99px;
+    background: rgba(12, 17, 29, 0.90);
+    border: 1px solid var(--border);
+  }
+  .nudge-btn {
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(255,255,255,0.08);
+    color: #f8fafc;
+    font-size: 10px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .wall-confirm-btn {
+    pointer-events: auto;
+    height: 32px;
+    padding: 0 12px;
+    border-radius: 99px;
+    border: 1.5px solid #10b981;
+    background: rgba(6, 78, 59, 0.94);
+    color: #d1fae5;
+    font-size: 11.5px;
+    font-weight: 800;
+    display: none;
+    align-items: center;
+    cursor: pointer;
+  }
+  .wall-cancel-btn {
+    pointer-events: auto;
+    height: 30px;
+    padding: 0 9px;
+    border-radius: 99px;
+    border: 1px solid rgba(248, 113, 113, 0.45);
+    background: rgba(69, 10, 10, 0.88);
+    color: #fecaca;
+    font-size: 11px;
+    font-weight: 700;
+    display: none;
+    align-items: center;
+    cursor: pointer;
+  }
+
+  /* 4. BOTTOM XAI ARCHITECT COACH, QGN & MOMENTUM DOCK */
+  .bottom-dock {
+    height: 160px;
+    background: var(--glass-strong);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    z-index: 20;
+  }
+  .dock-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 34px;
+    padding: 0 8px;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+    gap: 4px;
+  }
+  .nav-group { display: flex; align-items: center; gap: 3px; min-width: 0; flex: 1; overflow: hidden; }
+  .mini-btn {
+    height: 24px;
+    min-width: 24px;
+    padding: 0 5px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: rgba(255,255,255,0.05);
+    color: #e2e8f0;
+    font-size: 10.5px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  .tab-group {
+    display: flex;
+    gap: 2px;
+    background: rgba(255,255,255,0.04);
+    padding: 2px;
+    border-radius: 8px;
+    flex-shrink: 0;
+  }
+  .tab-btn {
+    height: 22px;
+    padding: 0 7px;
+    border-radius: 6px;
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-size: 10.5px;
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .tab-btn.active { background: var(--accent-soft); color: #fef08a; }
+
+  .dock-pane {
+    flex: 1;
+    min-height: 0;
+    padding: 6px 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .xai-title-row { display: flex; align-items: center; gap: 6px; }
+  .quality-badge {
+    padding: 1px 6px;
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: 800;
+    background: var(--accent-soft);
+    color: #fde68a;
+  }
+  .xai-headline { font-size: 12px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .xai-body {
+    font-size: 11.3px;
+    line-height: 1.36;
+    color: #cbd5e1;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .xai-body strong { color: #fef08a; }
+
+  .factor-row { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+  .factor-row::-webkit-scrollbar { display: none; }
+  .factor-chip {
+    font-size: 9.8px;
+    font-weight: 600;
+    padding: 2px 6px;
+    border-radius: 5px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    color: #cbd5e1;
+    white-space: nowrap;
+  }
+
+  .momentum-box {
+    width: 100%;
+    height: 62px;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.09);
+    cursor: pointer;
+  }
+  #momentumCanvas { width: 100%; height: 100%; display: block; }
+
+  .move-strip {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    height: 34px;
+    overflow-x: auto;
+    white-space: nowrap;
+    scrollbar-width: none;
+  }
+  .move-strip::-webkit-scrollbar { display: none; }
+  .move-empty { font-size: 11px; color: var(--muted); }
+  .mv-pill {
+    padding: 2px 7px;
+    border-radius: 6px;
+    border: 1px solid rgba(255,255,255,0.09);
+    background: rgba(255,255,255,0.04);
+    color: #e2e8f0;
+    font-size: 10.5px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .mv-pill.active { border-color: var(--accent); background: var(--accent-soft); color: #fef08a; }
+  .mv-pill.brill { border-color: rgba(34,211,238,0.5); color: #67e8f9; }
+  .mv-pill.blunder { border-color: rgba(248,113,113,0.55); color: #fca5a5; }
+
+  /* MODALS & ACADEMY LIST */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(3, 6, 14, 0.78);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+    z-index: 100;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-card {
+    width: 100%;
+    max-width: 425px;
+    max-height: 88dvh;
+    overflow-y: auto;
+    background: rgba(14, 19, 32, 0.96);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 16px;
+    padding: 16px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.65);
+  }
+  .modal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+  .modal-title { font-size: 15px; font-weight: 800; }
+  .close-x {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: rgba(255,255,255,0.06);
+    color: #cbd5e1;
+    cursor: pointer;
+  }
+  .field-label { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; margin: 10px 0 5px; }
+  .opt-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+  .opt-btn {
+    padding: 8px 6px;
+    border-radius: 9px;
+    border: 1px solid var(--border);
+    background: rgba(255,255,255,0.04);
+    color: #e2e8f0;
+    font-size: 11.2px;
+    font-weight: 600;
+    text-align: center;
+    cursor: pointer;
+  }
+  .opt-btn.sel { border-color: var(--accent); background: var(--accent-soft); color: #fef08a; }
+
+  .acad-list { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+  .acad-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 9px 10px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: rgba(255,255,255,0.03);
+    color: var(--text);
+    text-align: left;
+    cursor: pointer;
+  }
+  .acad-item.solved {
+    border-color: rgba(16, 185, 129, 0.45);
+    background: rgba(16, 185, 129, 0.12);
+  }
+  .acad-left { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
+  .acad-title { font-size: 12px; font-weight: 800; color: #f8fafc; }
+  .acad-sub { font-size: 10.3px; color: #cbd5e1; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .acad-diff {
+    font-size: 9.8px;
+    font-weight: 800;
+    padding: 3px 7px;
+    border-radius: 6px;
+    background: rgba(234, 179, 8, 0.16);
+    color: #fef08a;
+    flex-shrink: 0;
+  }
+
+  .primary-btn {
+    width: 100%;
+    padding: 11px 14px;
+    margin-top: 14px;
+    border-radius: 10px;
+    border: 1px solid var(--accent);
+    background: linear-gradient(135deg, var(--accent-soft), rgba(234,179,8,0.14));
+    color: #fef9c3;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .secondary-btn {
+    width: 100%;
+    padding: 10px 12px;
+    margin-top: 8px;
+    border-radius: 10px;
+    border: 1px solid rgba(56, 189, 248, 0.45);
+    background: rgba(56, 189, 248, 0.14);
+    color: #bae6fd;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .btn-row { display: flex; gap: 6px; margin-top: 8px; }
+  .btn-row > button { flex: 1; margin-top: 0; padding: 9px; font-size: 11.5px; }
+
+  .report-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+  .rep-box { padding: 10px; border-radius: 11px; background: rgba(255,255,255,0.04); border: 1px solid var(--border); }
+  .rep-side { font-size: 12px; font-weight: 800; margin-bottom: 6px; color: #fde047; }
+  .rep-metric { display: flex; justify-content: space-between; font-size: 11px; margin: 4px 0; color: #cbd5e1; }
+  .rep-metric strong { color: #f8fafc; }
+  .rep-badges { font-size: 10px; color: #94a3b8; margin-top: 6px; padding-top: 5px; border-top: 1px solid rgba(255,255,255,0.07); }
+
+  .code-input {
+    width: 100%;
+    min-height: 76px;
+    margin-top: 6px;
+    padding: 8px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: rgba(0,0,0,0.4);
+    color: #f1f5f9;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11px;
+    user-select: text;
+    -webkit-user-select: text;
+  }
+  .guide-steps {
+    margin-top: 12px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    font-size: 11.5px;
+    line-height: 1.48;
+    color: #cbd5e1;
+  }
+  .guide-steps ol { padding-left: 17px; margin-top: 5px; }
+  .guide-steps li { margin-bottom: 5px; }
+  .guide-steps strong { color: #fef08a; }
+
+  .toast {
+    position: fixed;
+    top: 56px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-10px);
+    padding: 7px 14px;
+    border-radius: 99px;
+    background: rgba(15, 23, 42, 0.96);
+    border: 1px solid var(--accent);
+    color: #fef9c3;
+    font-size: 11.5px;
+    font-weight: 700;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s, transform 0.2s;
+    z-index: 200;
+    white-space: nowrap;
+    max-width: 92vw;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .toast.visible { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  #webglFallbackMsg {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #080c14;
+    color: #f8fafc;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 24px;
+    z-index: 300;
+  }
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <!-- 1. TOP BAR -->
+  <header class="top-bar">
+    <div class="brand-wrap">
+      <div class="labyrinth-mark"></div>
+      <div id="openingBadge" class="opening-pill">Başlangıç · Merkez Koridoru</div>
+    </div>
+    <div class="top-actions">
+      <button id="btnOpenAcademy" class="icon-btn gold-outline" type="button" title="Büyükusta Labirent Akademisi">🎯</button>
+      <button id="btnThemeCycle" class="icon-btn" type="button" title="Mimari Labirent Teması">🎨</button>
+      <button id="btnMute" class="icon-btn" type="button" title="3B Tapınak Reverb &amp; Akustik">🔊</button>
+      <button id="btnOpenReport" class="icon-btn" type="button" title="Rota &amp; Duvar Karnesi">📊</button>
+      <button id="btnOpenSettings" class="icon-btn" type="button" title="Mod (2K/4K), Saat ve Zorluk">⚙️</button>
+      <button id="btnOpenInstall" class="icon-btn accent-outline" type="button">? Kurulum</button>
+    </div>
+  </header>
+
+  <!-- 2. WIN PROBABILITY & BFS SHORTEST-PATH RACE STRIP -->
+  <div class="eval-strip">
+    <div id="evalFillG" class="eval-fill-g"></div>
+    <div class="eval-labels">
+      <span id="winProbTxt">Altın %60.6</span>
+      <span id="gpuBadge" class="gpu-badge">GPU %0 Uyku</span>
+      <span id="pathLeadTxt">Rota: 8 vs 8 Adım</span>
+    </div>
+  </div>
+
+  <!-- 3. 3D WEBGL GROOVED LABYRINTH ARENA -->
+  <main class="stage-wrap">
+    <canvas id="glCanvas"></canvas>
+
+    <!-- Player & Wall Reserve / Shortest-Path HUD -->
+    <div class="score-hud">
+      <div class="p-card">
+        <span id="gDot" class="turn-dot on"></span>
+        <div class="p-info">
+          <span id="gName" class="p-name">Siz (Altın)</span>
+          <span id="gSub" class="p-sub">🧱 10 Duvar · Yol: 8</span>
+        </div>
+        <span id="gClock" class="clock-pill">3:00</span>
+      </div>
+      <div class="p-card">
+        <span id="oClock" class="clock-pill">3:00</span>
+        <div class="p-info" style="text-align:right;">
+          <span id="oName" class="p-name">Usta Mimar</span>
+          <span id="oSub" class="p-sub">🧱 10 Duvar · Yol: 8</span>
+        </div>
+        <span id="oDot" class="turn-dot"></span>
+      </div>
+    </div>
+
+    <!-- Camera Presets, X-Ray Shortest-Path Lasers & Architect AI Hint -->
+    <div class="cam-bar">
+      <div class="pill-group">
+        <button id="camClub" class="hud-pill" type="button">45° Mimar</button>
+        <button id="camLow" class="hud-pill" type="button">Alçak</button>
+        <button id="camTop" class="hud-pill" type="button">90° Plan</button>
+      </div>
+      <div class="pill-group">
+        <button id="btnXray" class="hud-pill" type="button">🔥 X-Ray Rota</button>
+        <button id="btnHint" class="hud-pill" type="button">💡 Mimar İpucu</button>
+      </div>
+    </div>
+
+    <!-- Live Ghost Wall Path-Delta Pill & AI Thinking Pill -->
+    <div id="ghostInfoPill" class="ghost-pill"></div>
+    <div id="aiThinkPill" class="ai-pill">
+      <span>🏛️</span>
+      <span id="aiThinkTxt">Mimar labirenti hesaplıyor</span>
+    </div>
+
+    <!-- Wall Orientation, Groove D-Pad Nudge & Confirm / Cancel Controls -->
+    <div class="stage-controls">
+      <button id="btnRotateWall" class="wall-ori-btn" type="button">↻ Yatay Duvar</button>
+      <div id="wallNudgeGroup" class="nudge-group">
+        <button id="btnWLeft" class="nudge-btn" type="button" title="Oluğu Sola Kaydır">◀</button>
+        <button id="btnWUp" class="nudge-btn" type="button" title="Oluğu Yukarı Kaydır">▲</button>
+        <button id="btnWDown" class="nudge-btn" type="button" title="Oluğu Aşağı Kaydır">▼</button>
+        <button id="btnWRight" class="nudge-btn" type="button" title="Oluğu Sağa Kaydır">▶</button>
+      </div>
+      <button id="btnConfirmWall" class="wall-confirm-btn" type="button">✓ Duvarı Koy</button>
+      <button id="btnCancelWall" class="wall-cancel-btn" type="button">✕</button>
+    </div>
+  </main>
+
+  <!-- 4. BOTTOM XAI LABYRINTH COACH, QGN & MOMENTUM DOCK -->
+  <section class="bottom-dock">
+    <div class="dock-toolbar">
+      <div class="nav-group">
+        <button id="navFirst" class="mini-btn" type="button">⏮</button>
+        <button id="navPrev" class="mini-btn" type="button">◀</button>
+        <button id="navNext" class="mini-btn" type="button">▶</button>
+        <button id="navLast" class="mini-btn" type="button">⏭</button>
+        <button id="btnUndo" class="mini-btn" type="button">↩ Geri</button>
+        <button id="btnQgn" class="mini-btn" type="button">QGN</button>
+      </div>
+      <div class="tab-group">
+        <button id="tabCoach" class="tab-btn active" type="button">🧠 XAI Koç</button>
+        <button id="tabGraph" class="tab-btn" type="button">📈 Grafik</button>
+      </div>
+    </div>
+
+    <div id="paneCoach" class="dock-pane">
+      <div class="xai-title-row">
+        <span id="xaiBadge" class="quality-badge">★</span>
+        <span id="xaiHeadline" class="xai-headline">Quoridor Platinum v2.0 Labirenti Hazır</span>
+      </div>
+      <p id="xaiBody" class="xai-body"></p>
+      <div id="xaiChips" class="factor-row"></div>
+    </div>
+
+    <div id="paneGraph" class="dock-pane" style="display:none;">
+      <div class="momentum-box">
+        <canvas id="momentumCanvas"></canvas>
+      </div>
+      <div id="moveStrip" class="move-strip"></div>
+    </div>
+  </section>
+</div>
+
+<!-- MODAL 0: 10-STAGE GRANDMASTER LABYRINTH ACADEMY -->
+<div id="modalAcademy" class="modal-backdrop">
+  <div class="modal-card">
+    <div class="modal-header">
+      <span class="modal-title">🎯 Büyükusta Labirent Akademisi</span>
+      <button class="close-x" type="button" data-close-modal>✕</button>
+    </div>
+    <p id="academyProgTxt" style="font-size:11.5px; color:#fef08a; font-weight:700;"></p>
+    <div id="academyList" class="acad-list"></div>
+    <button id="btnExitAcademyMatch" class="secondary-btn" type="button">🏛️ Normal Labirent Maç Moduna Dön</button>
+  </div>
+</div>
+
+<!-- MODAL 1: GAME MODE (2P & 4P CHAOS), CLOCK, ARCHITECT AI LEVEL & THEME SETTINGS -->
+<div id="modalSettings" class="modal-backdrop">
+  <div class="modal-card">
+    <div class="modal-header">
+      <span class="modal-title">⚙️ Quoridor Platinum v2.0 Ayarları</span>
+      <button class="close-x" type="button" data-close-modal>✕</button>
+    </div>
+
+    <div class="field-label">Oyun Modu &amp; Oyuncu Sayısı</div>
+    <div id="optOpponent" class="opt-grid">
+      <button class="opt-btn sel" type="button" data-val="ai">🤖 2 Kişilik · Mimar AI</button>
+      <button class="opt-btn" type="button" data-val="2p">👥 2 Kişilik · Masa</button>
+      <button class="opt-btn" type="button" data-val="4ai">🔥 4 Kişilik Kaos (3 AI)</button>
+      <button class="opt-btn" type="button" data-val="4p">🎉 4 Kişilik Masa Kaos</button>
+    </div>
+
+    <div class="field-label">Başlangıç Tarafı (2K AI Modu)</div>
+    <div id="optSide" class="opt-grid">
+      <button class="opt-btn sel" type="button" data-val="0">🟡 Altın Piyon (İlk Hamle)</button>
+      <button class="opt-btn" type="button" data-val="1">⚫ Oniks Piyon (İkinci)</button>
+    </div>
+
+    <div class="field-label">Yapay Zeka Seviyesi</div>
+    <div id="optLevel" class="opt-grid">
+      <button class="opt-btn" type="button" data-val="1">Çırak</button>
+      <button class="opt-btn" type="button" data-val="2">Kulüp Oyuncusu</button>
+      <button class="opt-btn sel" type="button" data-val="3">Usta Mimar</button>
+      <button class="opt-btn" type="button" data-val="4">Büyükusta Mimar</button>
+    </div>
+
+    <div class="field-label">Fischer Satranç Saati</div>
+    <div id="optClock" class="opt-grid">
+      <button class="opt-btn sel" type="button" data-val="none">∞ Süresiz Analiz</button>
+      <button class="opt-btn" type="button" data-val="1+0">⚡ 1+0 Bullet</button>
+      <button class="opt-btn" type="button" data-val="3+2">🔥 3+2 Blitz</button>
+      <button class="opt-btn" type="button" data-val="5+0">⏱️ 5+0 Rapid</button>
+    </div>
+
+    <div class="field-label">3B Mimari Malzeme &amp; Yansıma Teması</div>
+    <div id="optTheme" class="opt-grid">
+      <button class="opt-btn sel" type="button" data-val="0">Oniks &amp; Altın Labirent</button>
+      <button class="opt-btn" type="button" data-val="1">Ceviz &amp; Akçaağaç Klasik</button>
+      <button class="opt-btn" type="button" data-val="2">Antik Mermer Tapınak</button>
+      <button class="opt-btn" type="button" data-val="3">Zümrüt Siber Kristal</button>
+    </div>
+
+    <button id="btnStartMatch" class="primary-btn" type="button">🏛️ Yeni Labirent Maçını Başlat</button>
+  </div>
+</div>
+
+<!-- MODAL 2: SCIENTIFIC SHORTEST-PATH & WALL ECONOMY REPORT CARD -->
+<div id="modalReport" class="modal-backdrop">
+  <div class="modal-card">
+    <div class="modal-header">
+      <span id="repTitle" class="modal-title">📊 Bilimsel Rota &amp; Duvar Ekonomisi Karnesi</span>
+      <button class="close-x" type="button" data-close-modal>✕</button>
+    </div>
+
+    <div class="report-cols">
+      <div class="rep-box">
+        <div class="rep-side">🟡 Altın Piyon</div>
+        <div class="rep-metric"><span>Rota Doğruluğu</span><strong id="gAcc">%100</strong></div>
+        <div class="rep-metric"><span>Duvar Verimi</span><strong id="gWallEff">+0.0 Adım</strong></div>
+        <div class="rep-metric"><span>Tahmini ELO</span><strong id="gElo">2600</strong></div>
+        <div id="gBadges" class="rep-badges">!! 0 · ! 0 · ?! 0 · ?? 0</div>
+      </div>
+      <div class="rep-box">
+        <div class="rep-side" style="color:#7dd3fc;">⚫ Oniks Piyon</div>
+        <div class="rep-metric"><span>Rota Doğruluğu</span><strong id="oAcc">%100</strong></div>
+        <div class="rep-metric"><span>Duvar Verimi</span><strong id="oWallEff">+0.0 Adım</strong></div>
+        <div class="rep-metric"><span>Tahmini ELO</span><strong id="oElo">2600</strong></div>
+        <div id="oBadges" class="rep-badges">!! 0 · ! 0 · ?! 0 · ?? 0</div>
+      </div>
+    </div>
+
+    <div class="field-label">Kazanma Olasılığı &amp; Tempo Momentum Grafiği</div>
+    <div class="momentum-box" style="height:84px;">
+      <canvas id="reportMomentumCanvas"></canvas>
+    </div>
+
+    <button id="btnReportRematch" class="primary-btn" type="button">🏛️ Rövanş Labirenti Başlat</button>
+  </div>
+</div>
+
+<!-- MODAL 3: QGN (QUORIDOR GAME NOTATION) COPY & LOAD LAB -->
+<div id="modalQgn" class="modal-backdrop">
+  <div class="modal-card">
+    <div class="modal-header">
+      <span class="modal-title">📋 QGN (Quoridor Notasyon) Araçları</span>
+      <button class="close-x" type="button" data-close-modal>✕</button>
+    </div>
+    <div class="field-label">QGN Maç Dizisi (Örn: 1. e2 e8 2. e3 e7 3. d7h e6)</div>
+    <textarea id="qgnInput" class="code-input" spellcheck="false"></textarea>
+    <div class="btn-row">
+      <button id="btnCopyQgn" class="secondary-btn" type="button">QGN Kopyala</button>
+      <button id="btnLoadQgn" class="primary-btn" type="button">QGN Yükle &amp; İncele</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL 4: OFFLINE INSTALL & iOS SHORTCUTS BASE64 GENERATOR -->
+<div id="modalInstall" class="modal-backdrop">
+  <div class="modal-card">
+    <div class="modal-header">
+      <span class="modal-title">📲 %100 Çevrimdışı Kurulum &amp; iOS</span>
+      <button class="close-x" type="button" data-close-modal>✕</button>
+    </div>
+
+    <p style="font-size:12px; color:#cbd5e1; line-height:1.45;">
+      Quoridor Platinum v2.0 <strong>sıfır dış kütüphane</strong> ile 3B koordinat kakmalarını, PCF duvar gölgelerini, düzlemsel yansımaları, 4 kişilik Kaos modunu ve 10 görevlik Akademiyi tek bir HTML5 dosyasında barındırır.
+    </p>
+    <p id="engineModeInfo" style="font-size:11px; color:#6ee7b7; margin-top:6px; font-weight:700;"></p>
+
+    <button id="btnDownloadHtml" class="primary-btn" type="button">⬇ .html Olarak İndir (quoridor-3d-grandmaster.html)</button>
+    <button id="btnCopyIosBase64" class="secondary-btn" type="button">📋 iOS Kestirme Kodunu (Base64 URL) Kopyala</button>
+    <textarea id="iosBase64Preview" class="code-input" readonly style="display:none;"></textarea>
+
+    <div class="guide-steps">
+      <strong>iPhone / iPad Kestirmeler (Shortcuts) 3 Adımda Kurulum:</strong>
+      <ol>
+        <li>Yukarıdaki <strong>"📋 iOS Kestirme Kodunu Kopyala"</strong> butonuna dokunun.</li>
+        <li>iPhone'da <strong>Kestirmeler</strong> uygulamasını açıp <strong>+</strong> ile yeni kestirme oluşturun; <strong>"URL"</strong> eylemi ekleyip kopyaladığınız <code>data:text/html;base64,</code> kodunu yapıştırın.</li>
+        <li>Altına <strong>"Web Görünümünü Göster" (Show Web View)</strong> eylemini ekleyip <strong>Ana Ekrana Ekle</strong> deyin!</li>
+      </ol>
+    </div>
+  </div>
+</div>
+
+<div id="toastMsg" class="toast"></div>
+<div id="webglFallbackMsg">Cihazınızda WebGL grafik hızlandırma kapalı görünüyor. Lütfen tarayıcı ayarlarından WebGL'i etkinleştirin.</div>
+
+<script>
+(function () {
+  'use strict';
+  const CLEAN_INITIAL_HTML = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+
+// 3D Grandmaster Quoridor Platinum v2.0 Engine: 2P & 4P Chaos Graph BFS, Diagonal Bifurcation Jumps, 10-Stage Labyrinth Academy & Alpha-Beta AI
+function createQuoridorEngineModule() {
+  const N = 9;
+  const WN = 8;
+
+  const P_GOLD = 0;   // South (e1 -> row 9 / r=0)
+  const P_ONYX = 1;   // North (e9 -> row 1 / r=8)
+  const P_RUBY = 2;   // West  (a5 -> col i / c=8)
+  const P_SAPPH = 3;  // East  (i5 -> col a / c=0)
+
+  const PLAYER_NAMES_TR = ['Altın Piyon', 'Oniks Piyon', 'Yakut Piyon', 'Safir Piyon'];
+
+  const ORI_H = 0;
+  const ORI_V = 1;
+
+  const DIR_UP = 1;
+  const DIR_RIGHT = 2;
+  const DIR_DOWN = 4;
+  const DIR_LEFT = 8;
+
+  // Deterministic 32-bit Zobrist tables supporting up to 4 players
+  const zobPawn = [new Int32Array(81 * 2), new Int32Array(81 * 2), new Int32Array(81 * 2), new Int32Array(81 * 2)];
+  const zobWallH = new Int32Array(64 * 2);
+  const zobWallV = new Int32Array(64 * 2);
+  const zobWallsLeft = [new Int32Array(12 * 2), new Int32Array(12 * 2), new Int32Array(12 * 2), new Int32Array(12 * 2)];
+  const zobTurn = new Int32Array(4 * 2);
+
+  (function initZobrist() {
+    let s = 0x517cc1b7;
+    function rnd() {
+      s ^= s << 13; s ^= s >>> 17; s ^= s << 5;
+      return s | 0;
+    }
+    for (let p = 0; p < 4; p++) {
+      for (let sq = 0; sq < 81 * 2; sq++) zobPawn[p][sq] = rnd();
+      for (let w = 0; w < 12 * 2; w++) zobWallsLeft[p][w] = rnd();
+      zobTurn[p * 2] = rnd();
+      zobTurn[p * 2 + 1] = rnd();
+    }
+    for (let i = 0; i < 64 * 2; i++) {
+      zobWallH[i] = rnd();
+      zobWallV[i] = rnd();
+    }
+  })();
+
+  function createInitialState(numPlayers) {
+    const np = numPlayers === 4 ? 4 : 2;
+    const blocked = new Uint8Array(81);
+    for (let i = 0; i < N; i++) {
+      blocked[0 * N + i] |= DIR_UP;
+      blocked[8 * N + i] |= DIR_DOWN;
+      blocked[i * N + 0] |= DIR_LEFT;
+      blocked[i * N + 8] |= DIR_RIGHT;
+    }
+    const pawns = np === 4
+      ? [8 * N + 4, 0 * N + 4, 4 * N + 0, 4 * N + 8]
+      : [8 * N + 4, 0 * N + 4];
+    const wallsLeft = np === 4 ? [5, 5, 5, 5] : [10, 10];
+    return {
+      numPlayers: np,
+      pawns,
+      wallsLeft,
+      wallGrid: new Uint8Array(64),
+      blocked,
+      placedWalls: [],
+      turn: P_GOLD,
+      ply: 0
+    };
+  }
+
+  function cloneState(st) {
+    return {
+      numPlayers: st.numPlayers || 2,
+      pawns: st.pawns.slice(),
+      wallsLeft: st.wallsLeft.slice(),
+      wallGrid: new Uint8Array(st.wallGrid),
+      blocked: new Uint8Array(st.blocked),
+      placedWalls: st.placedWalls.map(w => ({ wr: w.wr, wc: w.wc, ori: w.ori, owner: w.owner })),
+      turn: st.turn,
+      ply: st.ply
+    };
+  }
+
+  function computeHash(st) {
+    let hi = zobTurn[st.turn * 2], lo = zobTurn[st.turn * 2 + 1];
+    const np = st.numPlayers || 2;
+    for (let p = 0; p < np; p++) {
+      const ps = st.pawns[p] * 2;
+      hi ^= zobPawn[p][ps]; lo ^= zobPawn[p][ps + 1];
+      const wl = st.wallsLeft[p] * 2;
+      hi ^= zobWallsLeft[p][wl]; lo ^= zobWallsLeft[p][wl + 1];
+    }
+    for (let i = 0; i < 64; i++) {
+      const wg = st.wallGrid[i];
+      if (wg === 1) { hi ^= zobWallH[i * 2]; lo ^= zobWallH[i * 2 + 1]; }
+      else if (wg === 2) { hi ^= zobWallV[i * 2]; lo ^= zobWallV[i * 2 + 1]; }
+    }
+    return (hi >>> 0).toString(36) + '_' + (lo >>> 0).toString(36);
+  }
+
+  function sqToRC(sq) { return [(sq / N) | 0, sq % N]; }
+  function rcToSq(r, c) { return r * N + c; }
+
+  function sqToNotation(sq) {
+    const r = (sq / N) | 0, c = sq % N;
+    return 'abcdefghi'[c] + String(9 - r);
+  }
+
+  function wallToNotation(wr, wc, ori) {
+    return 'abcdefgh'[wc] + String(8 - wr) + (ori === ORI_H ? 'h' : 'v');
+  }
+
+  function moveToNotation(mv) {
+    if (mv.type === 'pawn') return sqToNotation(mv.to);
+    return wallToNotation(mv.wr, mv.wc, mv.ori);
+  }
+
+  function parseNotationMove(token) {
+    const s = (token || '').trim().toLowerCase();
+    if (s.length === 2) {
+      const c = 'abcdefghi'.indexOf(s[0]);
+      const rowNum = parseInt(s[1], 10);
+      if (c >= 0 && rowNum >= 1 && rowNum <= 9) {
+        return { type: 'pawn', to: (9 - rowNum) * N + c };
+      }
+    } else if (s.length === 3) {
+      const wc = 'abcdefgh'.indexOf(s[0]);
+      const rowNum = parseInt(s[1], 10);
+      const oriChar = s[2];
+      if (wc >= 0 && rowNum >= 1 && rowNum <= 8 && (oriChar === 'h' || oriChar === 'v')) {
+        return { type: 'wall', wr: 8 - rowNum, wc, ori: oriChar === 'h' ? ORI_H : ORI_V };
+      }
+    }
+    return null;
+  }
+
+  function toggleWallEdges(blocked, wr, wc, ori, add) {
+    if (ori === ORI_H) {
+      const topA = wr * N + wc, botA = (wr + 1) * N + wc;
+      const topB = wr * N + (wc + 1), botB = (wr + 1) * N + (wc + 1);
+      if (add) {
+        blocked[topA] |= DIR_DOWN; blocked[botA] |= DIR_UP;
+        blocked[topB] |= DIR_DOWN; blocked[botB] |= DIR_UP;
+      } else {
+        blocked[topA] &= ~DIR_DOWN; blocked[botA] &= ~DIR_UP;
+        blocked[topB] &= ~DIR_DOWN; blocked[botB] &= ~DIR_UP;
+      }
+    } else {
+      const leftA = wr * N + wc, rightA = wr * N + (wc + 1);
+      const leftB = (wr + 1) * N + wc, rightB = (wr + 1) * N + (wc + 1);
+      if (add) {
+        blocked[leftA] |= DIR_RIGHT; blocked[rightA] |= DIR_LEFT;
+        blocked[leftB] |= DIR_RIGHT; blocked[rightB] |= DIR_LEFT;
+      } else {
+        blocked[leftA] &= ~DIR_RIGHT; blocked[rightA] &= ~DIR_LEFT;
+        blocked[leftB] &= ~DIR_RIGHT; blocked[rightB] &= ~DIR_LEFT;
+      }
+    }
+  }
+
+  function isWallSlotGeometricallyFree(st, wr, wc, ori) {
+    if (wr < 0 || wr >= WN || wc < 0 || wc >= WN) return false;
+    const idx = wr * WN + wc;
+    if (st.wallGrid[idx] !== 0) return false;
+    if (ori === ORI_H) {
+      if (wc > 0 && st.wallGrid[wr * WN + (wc - 1)] === 1) return false;
+      if (wc < WN - 1 && st.wallGrid[wr * WN + (wc + 1)] === 1) return false;
+    } else {
+      if (wr > 0 && st.wallGrid[(wr - 1) * WN + wc] === 2) return false;
+      if (wr < WN - 1 && st.wallGrid[(wr + 1) * WN + wc] === 2) return false;
+    }
+    return true;
+  }
+
+  function isGoalSquareForPlayer(sq, player) {
+    if (player === P_GOLD) return ((sq / N) | 0) === 0;
+    if (player === P_ONYX) return ((sq / N) | 0) === 8;
+    if (player === P_RUBY) return (sq % N) === 8;
+    return (sq % N) === 0;
+  }
+
+  // ===================== ZERO-GC MULTI-PLAYER BFS SHORTEST PATH ENGINE =====================
+  const bfsQueue = new Int32Array(81);
+  const bfsVisited = new Uint16Array(81);
+  let bfsStamp = 1;
+
+  function bfsPlayerDistance(blocked, startSq, player) {
+    if (isGoalSquareForPlayer(startSq, player)) return 0;
+
+    bfsStamp = (bfsStamp + 1) & 0xffff;
+    if (bfsStamp === 0) { bfsVisited.fill(0); bfsStamp = 1; }
+    const stamp = bfsStamp;
+
+    let head = 0, tail = 0;
+    bfsQueue[tail++] = startSq | (0 << 8);
+    bfsVisited[startSq] = stamp;
+
+    while (head < tail) {
+      const item = bfsQueue[head++];
+      const sq = item & 0xff;
+      const dist = item >> 8;
+      const blk = blocked[sq];
+      const nextShift = (dist + 1) << 8;
+
+      if ((blk & DIR_UP) === 0) {
+        const nsq = sq - 9;
+        if (bfsVisited[nsq] !== stamp) {
+          if (isGoalSquareForPlayer(nsq, player)) return dist + 1;
+          bfsVisited[nsq] = stamp;
+          bfsQueue[tail++] = nsq | nextShift;
+        }
+      }
+      if ((blk & DIR_DOWN) === 0) {
+        const nsq = sq + 9;
+        if (bfsVisited[nsq] !== stamp) {
+          if (isGoalSquareForPlayer(nsq, player)) return dist + 1;
+          bfsVisited[nsq] = stamp;
+          bfsQueue[tail++] = nsq | nextShift;
+        }
+      }
+      if ((blk & DIR_LEFT) === 0) {
+        const nsq = sq - 1;
+        if (bfsVisited[nsq] !== stamp) {
+          if (isGoalSquareForPlayer(nsq, player)) return dist + 1;
+          bfsVisited[nsq] = stamp;
+          bfsQueue[tail++] = nsq | nextShift;
+        }
+      }
+      if ((blk & DIR_RIGHT) === 0) {
+        const nsq = sq + 1;
+        if (bfsVisited[nsq] !== stamp) {
+          if (isGoalSquareForPlayer(nsq, player)) return dist + 1;
+          bfsVisited[nsq] = stamp;
+          bfsQueue[tail++] = nsq | nextShift;
+        }
+      }
+    }
+    return -1;
+  }
+
+  function computePlayerDistanceField(blocked, player) {
+    const dist = new Int16Array(81);
+    dist.fill(999);
+    let head = 0, tail = 0;
+    for (let i = 0; i < N; i++) {
+      let gSq;
+      if (player === P_GOLD) gSq = 0 * N + i;
+      else if (player === P_ONYX) gSq = 8 * N + i;
+      else if (player === P_RUBY) gSq = i * N + 8;
+      else gSq = i * N + 0;
+      dist[gSq] = 0;
+      bfsQueue[tail++] = gSq;
+    }
+    while (head < tail) {
+      const sq = bfsQueue[head++];
+      const d1 = dist[sq] + 1;
+      const blk = blocked[sq];
+      if ((blk & DIR_UP) === 0 && dist[sq - 9] > d1) { dist[sq - 9] = d1; bfsQueue[tail++] = sq - 9; }
+      if ((blk & DIR_DOWN) === 0 && dist[sq + 9] > d1) { dist[sq + 9] = d1; bfsQueue[tail++] = sq + 9; }
+      if ((blk & DIR_LEFT) === 0 && dist[sq - 1] > d1) { dist[sq - 1] = d1; bfsQueue[tail++] = sq - 1; }
+      if ((blk & DIR_RIGHT) === 0 && dist[sq + 1] > d1) { dist[sq + 1] = d1; bfsQueue[tail++] = sq + 1; }
+    }
+    return dist;
+  }
+
+  function traceShortestPath(blocked, startSq, distField) {
+    if (distField[startSq] >= 999) return [];
+    const path = [startSq];
+    let cur = startSq;
+    let guard = 0;
+    while (distField[cur] > 0 && guard++ < 85) {
+      const targetD = distField[cur] - 1;
+      const blk = blocked[cur];
+      let bestNext = -1;
+      let bestCenterBias = 99;
+      const dirs = [
+        [DIR_UP, cur - 9],
+        [DIR_DOWN, cur + 9],
+        [DIR_LEFT, cur - 1],
+        [DIR_RIGHT, cur + 1]
+      ];
+      for (let i = 0; i < 4; i++) {
+        if ((blk & dirs[i][0]) === 0) {
+          const nsq = dirs[i][1];
+          if (distField[nsq] === targetD) {
+            const cBias = Math.abs((nsq % N) - 4) + Math.abs(((nsq / N) | 0) - 4) * 0.2;
+            if (cBias < bestCenterBias) {
+              bestCenterBias = cBias;
+              bestNext = nsq;
+            }
+          }
+        }
+      }
+      if (bestNext < 0) break;
+      cur = bestNext;
+      path.push(cur);
+    }
+    return path;
+  }
+
+  // Validate Wall Placement for BOTH 2-Player and 4-Player modes!
+  function checkWallPlacement(st, wr, wc, ori, player) {
+    const p = player !== undefined ? player : st.turn;
+    const np = st.numPlayers || 2;
+    if (st.wallsLeft[p] <= 0) {
+      return { legal: false, reasonTr: 'Kullanılabilir duvar hakkınız kalmadı!' };
+    }
+    if (wr < 0 || wr >= WN || wc < 0 || wc >= WN) {
+      return { legal: false, reasonTr: 'Duvar tahta sınırları dışında.' };
+    }
+    const idx = wr * WN + wc;
+    if (st.wallGrid[idx] !== 0) {
+      return { legal: false, reasonTr: 'Bu kavşakta zaten bir duvar veya kesişen duvar var!' };
+    }
+    if (ori === ORI_H) {
+      if ((wc > 0 && st.wallGrid[wr * WN + (wc - 1)] === 1) ||
+          (wc < WN - 1 && st.wallGrid[wr * WN + (wc + 1)] === 1)) {
+        return { legal: false, reasonTr: 'Yatay duvar komşu duvarla üst üste biniyor!' };
+      }
+    } else {
+      if ((wr > 0 && st.wallGrid[(wr - 1) * WN + wc] === 2) ||
+          (wr < WN - 1 && st.wallGrid[(wr + 1) * WN + wc] === 2)) {
+        return { legal: false, reasonTr: 'Dikey duvar komşu duvarla üst üste biniyor!' };
+      }
+    }
+
+    const oldDists = new Array(np);
+    for (let k = 0; k < np; k++) oldDists[k] = bfsPlayerDistance(st.blocked, st.pawns[k], k);
+
+    toggleWallEdges(st.blocked, wr, wc, ori, true);
+    const newDists = new Array(np);
+    let anyTrapped = false;
+    for (let k = 0; k < np; k++) {
+      newDists[k] = bfsPlayerDistance(st.blocked, st.pawns[k], k);
+      if (newDists[k] < 0) anyTrapped = true;
+    }
+    toggleWallEdges(st.blocked, wr, wc, ori, false);
+
+    if (anyTrapped) {
+      return {
+        legal: false,
+        reasonTr: 'Kural İhlali: Hiçbir piyonun hedefe giden tüm yolları tamamen kapatılamaz (Fair-Play Kuralı)!'
+      };
+    }
+
+    // Compute self delta vs closest opponent delta
+    const selfDelta = newDists[p] - oldDists[p];
+    let bestOppIdx = (p + 1) % np;
+    let minOppOld = 999;
+    for (let k = 0; k < np; k++) {
+      if (k !== p && oldDists[k] < minOppOld) {
+        minOppOld = oldDists[k];
+        bestOppIdx = k;
+      }
+    }
+    const oppDelta = newDists[bestOppIdx] - oldDists[bestOppIdx];
+
+    return {
+      legal: true,
+      oldD0: oldDists[0], oldD1: oldDists[1],
+      newD0: newDists[0], newD1: newDists[1],
+      delta0: newDists[0] - oldDists[0],
+      delta1: newDists[1] - oldDists[1],
+      selfDelta,
+      oppDelta
+    };
+  }
+
+  // ===================== EXACT 2P & 4P PAWN MOVES (STRAIGHT JUMP + MULTI-PAWN/WALL DIAGONAL JUMP!) =====================
+  const ORTHO_DIRS = [
+    { mask: DIR_UP,    delta: -9, perp: [{ mask: DIR_LEFT, delta: -1 }, { mask: DIR_RIGHT, delta: +1 }] },
+    { mask: DIR_DOWN,  delta: +9, perp: [{ mask: DIR_LEFT, delta: -1 }, { mask: DIR_RIGHT, delta: +1 }] },
+    { mask: DIR_LEFT,  delta: -1, perp: [{ mask: DIR_UP,   delta: -9 }, { mask: DIR_DOWN,  delta: +9 }] },
+    { mask: DIR_RIGHT, delta: +1, perp: [{ mask: DIR_UP,   delta: -9 }, { mask: DIR_DOWN,  delta: +9 }] }
+  ];
+
+  function isSquareOccupiedByOther(st, sq, selfPlayer) {
+    const np = st.numPlayers || 2;
+    for (let k = 0; k < np; k++) {
+      if (k !== selfPlayer && st.pawns[k] === sq) return true;
+    }
+    return false;
+  }
+
+  function generatePawnMoves(st, player) {
+    const p = player !== undefined ? player : st.turn;
+    const mySq = st.pawns[p];
+    const myBlk = st.blocked[mySq];
+    const moves = [];
+
+    for (let d = 0; d < 4; d++) {
+      const dir = ORTHO_DIRS[d];
+      if ((myBlk & dir.mask) !== 0) continue;
+
+      const adjSq = mySq + dir.delta;
+      if (!isSquareOccupiedByOther(st, adjSq, p)) {
+        moves.push({ type: 'pawn', from: mySq, to: adjSq, isJump: false, isDiagJump: false });
+      } else {
+        const oppBlk = st.blocked[adjSq];
+        const straightSq = adjSq + dir.delta;
+        // Official Gigamic Rule: Straight jump allowed iff no wall behind adjacent pawn AND straightSq is NOT occupied by a 3rd pawn!
+        if ((oppBlk & dir.mask) === 0 && !isSquareOccupiedByOther(st, straightSq, p)) {
+          moves.push({ type: 'pawn', from: mySq, to: straightSq, isJump: true, isDiagJump: false });
+        } else {
+          // Diagonal L-Jump to open unoccupied sides of `adjSq`!
+          for (let k = 0; k < 2; k++) {
+            const pDir = dir.perp[k];
+            if ((oppBlk & pDir.mask) === 0) {
+              const diagSq = adjSq + pDir.delta;
+              if (diagSq !== mySq && !isSquareOccupiedByOther(st, diagSq, p)) {
+                moves.push({ type: 'pawn', from: mySq, to: diagSq, isJump: true, isDiagJump: true });
+              }
+            }
+          }
+        }
+      }
+    }
+    return moves;
+  }
+
+  function applyMove(st, mv) {
+    const next = cloneState(st);
+    const p = next.turn;
+    const np = next.numPlayers || 2;
+    if (mv.type === 'pawn') {
+      next.pawns[p] = mv.to;
+    } else {
+      next.wallGrid[mv.wr * WN + mv.wc] = mv.ori === ORI_H ? 1 : 2;
+      toggleWallEdges(next.blocked, mv.wr, mv.wc, mv.ori, true);
+      next.wallsLeft[p]--;
+      next.placedWalls.push({ wr: mv.wr, wc: mv.wc, ori: mv.ori, owner: p });
+    }
+    next.turn = (p + 1) % np;
+    next.ply++;
+    return next;
+  }
+
+  function getWinner(st) {
+    const np = st.numPlayers || 2;
+    for (let p = 0; p < np; p++) {
+      if (isGoalSquareForPlayer(st.pawns[p], p)) return p;
+    }
+    return -1;
+  }
+
+  // ===================== TELEMETRY, X-RAY CHOKEPOINT & 10-STAGE LABYRINTH ACADEMY =====================
+  function computeTelemetry(st) {
+    const np = st.numPlayers || 2;
+    const fields = new Array(np);
+    const dists = new Array(np);
+    const paths = new Array(np);
+
+    for (let p = 0; p < np; p++) {
+      fields[p] = computePlayerDistanceField(st.blocked, p);
+      dists[p] = fields[p][st.pawns[p]];
+      paths[p] = traceShortestPath(st.blocked, st.pawns[p], fields[p]);
+    }
+
+    const winner = getWinner(st);
+    let minOppDist = 999;
+    let minOppWalls = 0;
+    for (let p = 1; p < np; p++) {
+      if (dists[p] < minOppDist) {
+        minOppDist = dists[p];
+        minOppWalls = st.wallsLeft[p];
+      }
+    }
+
+    if (winner === P_GOLD) {
+      return { d0: 0, d1: minOppDist, dists, fields, paths, dist0: fields[0], dist1: fields[1], path0: paths[0], path1: paths[1], winProbGold: 1.0, stepLeadGold: minOppDist };
+    }
+    if (winner > 0) {
+      return { d0: dists[0], d1: 0, dists, fields, paths, dist0: fields[0], dist1: fields[1], path0: paths[0], path1: paths[1], winProbGold: 0.0, stepLeadGold: -dists[0] };
+    }
+
+    const tempo = st.turn === P_GOLD ? 0.5 : -0.35;
+    const stepLeadGold = (minOppDist - dists[0]) + tempo;
+    const wallScale = Math.min(1.0, Math.min(dists[0], minOppDist) / 5.0);
+    const wallAdv = (st.wallsLeft[0] - minOppWalls) * 0.36 * wallScale;
+    const logit = stepLeadGold * 0.86 + wallAdv;
+    const winProbGold = 1.0 / (1.0 + Math.exp(-logit));
+
+    return {
+      d0: dists[0],
+      d1: minOppDist,
+      dists,
+      fields,
+      paths,
+      dist0: fields[0],
+      dist1: fields[1],
+      path0: paths[0],
+      path1: paths[1],
+      winProbGold,
+      stepLeadGold
+    };
+  }
+
+  function findChokepointWall(st, player) {
+    const p = player !== undefined ? player : st.turn;
+    const np = st.numPlayers || 2;
+    if (st.wallsLeft[p] <= 0) return null;
+
+    // Target the closest dangerous opponent!
+    let targetOpp = (p + 1) % np;
+    let minOppD = 999;
+    for (let k = 0; k < np; k++) {
+      if (k === p) continue;
+      const dk = bfsPlayerDistance(st.blocked, st.pawns[k], k);
+      if (dk < minOppD) { minOppD = dk; targetOpp = k; }
+    }
+    const baseSelf = bfsPlayerDistance(st.blocked, st.pawns[p], p);
+
+    let best = null;
+    let bestGain = 0;
+
+    for (let wr = 0; wr < WN; wr++) {
+      for (let wc = 0; wc < WN; wc++) {
+        for (let ori = 0; ori <= 1; ori++) {
+          if (!isWallSlotGeometricallyFree(st, wr, wc, ori)) continue;
+          toggleWallEdges(st.blocked, wr, wc, ori, true);
+          let valid = true;
+          for (let k = 0; k < np; k++) {
+            if (bfsPlayerDistance(st.blocked, st.pawns[k], k) < 0) { valid = false; break; }
+          }
+          if (valid) {
+            const nOpp = bfsPlayerDistance(st.blocked, st.pawns[targetOpp], targetOpp);
+            const nSelf = bfsPlayerDistance(st.blocked, st.pawns[p], p);
+            const netGain = (nOpp - minOppD) - (nSelf - baseSelf);
+            if (netGain > bestGain) {
+              bestGain = netGain;
+              best = { wr, wc, ori, netGain, oppDelta: nOpp - minOppD, selfDelta: nSelf - baseSelf };
+            }
+          }
+          toggleWallEdges(st.blocked, wr, wc, ori, false);
+        }
+      }
+    }
+    return best;
+  }
+
+  function classifyOpeningOrPhaseTr(st) {
+    if ((st.numPlayers || 2) === 4) {
+      if (st.ply <= 4) return '4 Kişilik Kaos · Merkez Kavşağı';
+      return '4 Kişilik Labirent · Çoklu Koridor Savaşı';
+    }
+    if (st.ply === 0) return 'Başlangıç · Merkez Koridoru';
+    if (st.ply <= 6 && st.placedWalls.length === 0) return 'Merkez Koşusu (Simetrik Açılış)';
+    if (st.ply <= 4 && st.placedWalls.length >= 1) {
+      const w0 = st.placedWalls[0];
+      if (w0.ori === ORI_V && (w0.wc === 3 || w0.wc === 4) && (w0.wr === 7 || w0.wr === 0)) {
+        return 'Shiller Savunması (Yan Kanat Duvarı)';
+      }
+      if (w0.ori === ORI_H && (w0.wr === 7 || w0.wr === 0) && (w0.wc === 3 || w0.wc === 4)) {
+        return 'Alaattin Kapısı (Arka Emniyet Duvarı)';
+      }
+      if (w0.ori === ORI_H && (w0.wr >= 2 && w0.wr <= 5)) {
+        return 'Erken Merkez Barikatı (Rush Kesme)';
+      }
+    }
+    const dr = Math.abs(((st.pawns[0] / N) | 0) - ((st.pawns[1] / N) | 0));
+    const dc = Math.abs((st.pawns[0] % N) - (st.pawns[1] % N));
+    if (dr + dc === 1) return 'Yüz Yüze Atlama Gerilimi!';
+    if (st.wallsLeft[0] === 0 && st.wallsLeft[1] === 0) return 'Saf Labirent Koşusu (Duvarsız Oyunsonu)';
+    if (st.wallsLeft[0] + st.wallsLeft[1] <= 6) return 'Darboğaz & Duvar Ekonomisi Oyunsonu';
+    if (st.placedWalls.length >= 6) return 'Çok Katmanlı Koridor Labirenti';
+    return 'Orta Oyun · Rota & Duvar Mücadelesi';
+  }
+
+  // Helper to construct a puzzle board from wall notations & pawn squares
+  function buildCustomBoard(goldNotation, onyxNotation, wallsNotationList, goldWallsLeft, onyxWallsLeft) {
+    let st = createInitialState(2);
+    const gP = parseNotationMove(goldNotation);
+    const oP = parseNotationMove(onyxNotation);
+    st.pawns[0] = gP.to;
+    st.pawns[1] = oP.to;
+    for (let i = 0; i < wallsNotationList.length; i++) {
+      const wm = parseNotationMove(wallsNotationList[i]);
+      st.wallGrid[wm.wr * WN + wm.wc] = wm.ori === ORI_H ? 1 : 2;
+      toggleWallEdges(st.blocked, wm.wr, wm.wc, wm.ori, true);
+      st.placedWalls.push({ wr: wm.wr, wc: wm.wc, ori: wm.ori, owner: i % 2 });
+    }
+    st.wallsLeft[0] = goldWallsLeft;
+    st.wallsLeft[1] = onyxWallsLeft;
+    st.turn = P_GOLD;
+    return st;
+  }
+
+  // 10-Stage Grandmaster Labyrinth Tactical Academy!
+  const QUORIDOR_ACADEMY = [
+    {
+      id: 'q_puz_1',
+      title: '1. Çapraz L-Sıçrama Zaferi',
+      diff: 'Çırak',
+      desc: 'Rakip piyonun hemen arkasında yatay duvar var! Doğrudan atlamak yerine **çapraz L-sıçrayışla** tek hamlede 9. sıraya ulaşıp kazanın!',
+      setup() {
+        return buildCustomBoard('e8', 'e9', ['c7h', 'f7h'], 4, 4);
+      },
+      check(beforeSt, afterSt, mv) {
+        if (getWinner(afterSt) === P_GOLD) {
+          return { ok: true, msg: 'Muhteşem Çapraz Sıçrayış! Tahta kenarını kullanarak d9/f9 karesinden yarışı kazandınız!' };
+        }
+        return { ok: false, msg: 'İpucu: e9 karesindeki rakibin arkası tahta sınırı olduğu için d9 veya f9 karesine çapraz sıçrayabilirsiniz!' };
+      }
+    },
+    {
+      id: 'q_puz_2',
+      title: '2. Tek Duvarla +4 Adım Kapan',
+      diff: 'Kulüp',
+      desc: 'Rakip `e3` karesinden hedefe 2 adımda inmek üzere; **tek bir yatay duvarla** rakibin en kısa yolunu **+4 adım** uzatın!',
+      setup() {
+        return buildCustomBoard('b5', 'e3', ['a2h', 'c2h', 'g2h'], 3, 2);
+      },
+      check(beforeSt, afterSt, mv, telB, telA) {
+        const gain = (telA.d1 - telB.d1) - (telA.d0 - telB.d0);
+        if (mv.type === 'wall' && gain >= 3) {
+          return { ok: true, msg: `Kusursuz Darboğaz! ${moveToNotation(mv)} duvarıyla rakibin yolunu net +${gain} adım uzattınız!` };
+        }
+        return { ok: false, msg: 'c2h ve g2h arasındaki e2h kapısını mühürleyerek rakibi i-sütununa dolaştırın!' };
+      }
+    },
+    {
+      id: 'q_puz_3',
+      title: '3. Kanat Koridoru Mühürleme',
+      diff: 'Kulüp',
+      desc: 'Rakip sağ kanattan (`g3`) sızmak üzere! Yatay tek bir duvarla son kaçış kapısını kapatıp net **+4 tempo** kazanın!',
+      setup() {
+        return buildCustomBoard('b6', 'g3', ['a2h', 'c2h', 'e2h'], 4, 3);
+      },
+      check(beforeSt, afterSt, mv, telB, telA) {
+        const gain = (telA.d1 - telB.d1) - (telA.d0 - telB.d0);
+        if (mv.type === 'wall' && gain >= 2) {
+          return { ok: true, msg: `Harika Mühürleme! ${moveToNotation(mv)} ile sağ kanat koridorunu kilitlediniz (+${gain} net adım)!` };
+        }
+        return { ok: false, msg: 'g3 karesindeki rakibin inmesini g2h koridorunda engelleyin!' };
+      }
+    },
+    {
+      id: 'q_puz_4',
+      title: '4. Kendi Yolunu Kapatmadan Blokaj',
+      diff: 'Usta',
+      desc: 'Kendi `a6` sol kanat rotanızı **0 adım** etkileyip `f4` karesindeki rakibi **+3 adım** geciktiren duvarı bulun!',
+      setup() {
+        return buildCustomBoard('a6', 'f4', ['b3h', 'd3h', 'h3h'], 4, 4);
+      },
+      check(beforeSt, afterSt, mv, telB, telA) {
+        const selfD = telA.d0 - telB.d0;
+        const oppD = telA.d1 - telB.d1;
+        if (mv.type === 'wall' && selfD === 0 && oppD >= 2) {
+          return { ok: true, msg: `Cerrahi Hassasiyet! Kendi sol koridorunuza dokunmadan rakibi +${oppD} adım geciktirdiniz!` };
+        }
+        return { ok: false, msg: 'Kendi a-sütunu rotanızı açık bırakarak f3h kapısını kapatın!' };
+      }
+    },
+    {
+      id: 'q_puz_5',
+      title: '5. Sıçrama Tuzağından Kaçınma',
+      diff: 'Usta',
+      desc: 'Son duvarınızı kullanarak `e4` karesindeki rakibin önündeki son merkez geçidini kapatıp **+3 adım** kazanın!',
+      setup() {
+        return buildCustomBoard('b5', 'e4', ['a3h', 'c3h', 'g3h'], 1, 0);
+      },
+      check(beforeSt, afterSt, mv, telB, telA) {
+        if (mv.type === 'wall' && (telA.d1 - telB.d1) >= 3) {
+          return { ok: true, msg: 'Usta Vizyonu! Son duvarınızla e3h geçidini kapatıp yarışı kopardınız!' };
+        }
+        return { ok: false, msg: 'Son 1 duvarınızı c3h ile g3h arasındaki e3h geçidine yerleştirin!' };
+      }
+    },
+    {
+      id: 'q_puz_6',
+      title: '6. Labirent Geri Çevirme (+6 Adım!)',
+      diff: 'Usta',
+      desc: 'Rakip `b3` karesinde ancak `a2h` duvarı koyarsanız **tüm yatay duvar hattını boydan boya** dolaşmak zorunda kalacak!',
+      setup() {
+        return buildCustomBoard('h6', 'b3', ['c2h', 'e2h', 'g2h'], 2, 2);
+      },
+      check(beforeSt, afterSt, mv, telB, telA) {
+        const oppD = telA.d1 - telB.d1;
+        if (mv.type === 'wall' && oppD >= 5) {
+          return { ok: true, msg: `Efsanevi Labirent Kapanı! ${moveToNotation(mv)} hamlesiyle rakibin yolunu tam +${oppD} adım uzattınız!` };
+        }
+        return { ok: false, msg: 'b3 karesindeki rakibin sol kanattan inmesini a2h ile kapatıp i-sütununa kadar dolaştırın!' };
+      }
+    },
+    {
+      id: 'q_puz_7',
+      title: '7. Fair-Play Sınırında Cerrahi Kesim',
+      diff: 'Büyükusta',
+      desc: 'Rakip `c3` karesinden sol kanada sızmak üzere! Fair-Play kuralını ihlal etmeden en yüksek geciktirmeli duvarı bulun!',
+      setup() {
+        return buildCustomBoard('h6', 'c3', ['d2h', 'f2h', 'h2h'], 3, 2);
+      },
+      check(beforeSt, afterSt, mv, telB, telA) {
+        const gain = (telA.d1 - telB.d1) - (telA.d0 - telB.d0);
+        if (mv.type === 'wall' && gain >= 2) {
+          return { ok: true, msg: `Büyükusta Mimarlığı! Fair-Play sınırını ihlal etmeden net +${gain} adım kazandınız!` };
+        }
+        return { ok: false, msg: 'c3 karesindeki rakibin sol kanattan inmesini b2h ile daraltın!' };
+      }
+    },
+    {
+      id: 'q_puz_8',
+      title: '8. Doğrudan Yüz Yüze Sıçrama Bitirişi',
+      diff: 'Çırak',
+      desc: 'Rakip piyon `h8` karesinde tam önünüzde duruyor ve arkası açık! Üzerinden **doğrudan sıçrayarak** tek hamlede 9. sıraya inin!',
+      setup() {
+        return buildCustomBoard('h7', 'h8', ['a7h', 'c7h', 'e7h'], 2, 3);
+      },
+      check(beforeSt, afterSt, mv) {
+        if (getWinner(afterSt) === P_GOLD) {
+          return { ok: true, msg: 'Mükemmel Sıçrayış! h7 karesinden rakibin üzerinden h9 karesine uçarak maçı kazandınız!' };
+        }
+        return { ok: false, msg: 'h8 karesindeki rakibin arkası açık — doğrudan h9 karesine sıçrayın!' };
+      }
+    },
+    {
+      id: 'q_puz_9',
+      title: '9. İkili Duvar Zinciri Kurulumu',
+      diff: 'Büyükusta',
+      desc: 'Mevcut duvar hattındaki boşluğu kapatarak rakibi **+4 adım** geri dolaşmaya zorlayan kilit duvarı yerleştirin!',
+      setup() {
+        return buildCustomBoard('a7', 'e4', ['a3h', 'c3h', 'g3h'], 2, 1);
+      },
+      check(beforeSt, afterSt, mv, telB, telA) {
+        const gain = (telA.d1 - telB.d1) - (telA.d0 - telB.d0);
+        if (mv.type === 'wall' && gain >= 3) {
+          return { ok: true, msg: `Zincir Tamamlandı! ${moveToNotation(mv)} ile duvar ağını birleştirip +${gain} net tempo aldınız!` };
+        }
+        return { ok: false, msg: 'c3h ve g3h arasındaki e3h boşluğunu kapatarak rakibi i-sütununa dolaştırın!' };
+      }
+    },
+    {
+      id: 'q_puz_10',
+      title: '10. Büyükusta Finali · Son Duvar Düellosu',
+      diff: 'Büyükusta',
+      desc: 'Rakip `e2` karesinde (kazanmasına **1 adım** kaldı!), sizin ise 2 adımınız ve **son 1 duvarınız** var. Son anda 1. yatayı mühürleyin!',
+      setup() {
+        return buildCustomBoard('a7', 'e2', ['a1h', 'c1h', 'g1h'], 1, 0);
+      },
+      check(beforeSt, afterSt, mv, telB, telA) {
+        if (mv.type === 'wall' && telA.d1 > telA.d0) {
+          return { ok: true, msg: `🏆 BÜYÜKUSTA MİMAR! ${moveToNotation(mv)} ile son anda 1. yatayı mühürleyip yarışı ${telA.d0} vs ${telA.d1} lehine çevirdiniz!` };
+        }
+        return { ok: false, msg: 'Rakip e1 karesine inmek üzere! c1h ile g1h arasındaki e1h boşluğunu kapatarak onu geri çevirin!' };
+      }
+    }
+  ];
+
+  // ===================== MULTI-PLAYER & 2P ALPHA-BETA AI =====================
+  function evaluatePosition(st, perspectivePlayer) {
+    const w = getWinner(st);
+    if (w >= 0) return w === perspectivePlayer ? 90000 - st.ply * 20 : -90000 + st.ply * 20;
+
+    const np = st.numPlayers || 2;
+    const dSelf = bfsPlayerDistance(st.blocked, st.pawns[perspectivePlayer], perspectivePlayer);
+    let minOppD = 999;
+    let leadOppWalls = 0;
+    for (let k = 0; k < np; k++) {
+      if (k === perspectivePlayer) continue;
+      const dk = bfsPlayerDistance(st.blocked, st.pawns[k], k);
+      if (dk < minOppD) {
+        minOppD = dk;
+        leadOppWalls = st.wallsLeft[k];
+      }
+    }
+
+    const tempo = st.turn === perspectivePlayer ? 0.48 : -0.48;
+    const pathTerm = (minOppD - dSelf + tempo) * 100.0;
+    const urgencyScale = Math.min(1.15, minOppD / 5.5);
+    const wallTerm = (st.wallsLeft[perspectivePlayer] - leadOppWalls) * 44.0 * urgencyScale;
+
+    let mobSelf = 0;
+    const bS = st.blocked[st.pawns[perspectivePlayer]];
+    if ((bS & DIR_UP) === 0) mobSelf++;
+    if ((bS & DIR_DOWN) === 0) mobSelf++;
+    if ((bS & DIR_LEFT) === 0) mobSelf++;
+    if ((bS & DIR_RIGHT) === 0) mobSelf++;
+
+    return pathTerm + wallTerm + mobSelf * 7.5;
+  }
+
+  function generateOrderedSearchMoves(st, maxWallCandidates) {
+    const p = st.turn;
+    const np = st.numPlayers || 2;
+    const distSelfField = computePlayerDistanceField(st.blocked, p);
+    const baseSelf = distSelfField[st.pawns[p]];
+
+    let leadOpp = (p + 1) % np;
+    let minOppBase = 999;
+    let distOppField = null;
+    for (let k = 0; k < np; k++) {
+      if (k === p) continue;
+      const f = computePlayerDistanceField(st.blocked, k);
+      const dk = f[st.pawns[k]];
+      if (dk < minOppBase) {
+        minOppBase = dk;
+        leadOpp = k;
+        distOppField = f;
+      }
+    }
+
+    const pawnMoves = generatePawnMoves(st, p);
+    pawnMoves.sort((a, b) => distSelfField[a.to] - distSelfField[b.to]);
+
+    if (pawnMoves.length > 0 && distSelfField[pawnMoves[0].to] === 0) {
+      return [pawnMoves[0]];
+    }
+    if (st.wallsLeft[p] <= 0 || maxWallCandidates <= 0) {
+      return pawnMoves;
+    }
+
+    const oppPath = traceShortestPath(st.blocked, st.pawns[leadOpp], distOppField);
+    const hotWallMask = new Uint8Array(64);
+    for (let i = 0; i < oppPath.length; i++) {
+      const sq = oppPath[i];
+      const r = (sq / N) | 0, c = sq % N;
+      for (let dr = -1; dr <= 0; dr++) {
+        for (let dc = -1; dc <= 0; dc++) {
+          const wr = r + dr, wc = c + dc;
+          if (wr >= 0 && wr < WN && wc >= 0 && wc < WN) hotWallMask[wr * WN + wc] = 2;
+        }
+      }
+    }
+    for (let i = 0; i < st.placedWalls.length; i++) {
+      const w = st.placedWalls[i];
+      for (let dr = -2; dr <= 2; dr++) {
+        for (let dc = -2; dc <= 2; dc++) {
+          const wr = w.wr + dr, wc = w.wc + dc;
+          if (wr >= 0 && wr < WN && wc >= 0 && wc < WN && hotWallMask[wr * WN + wc] === 0) {
+            hotWallMask[wr * WN + wc] = 1;
+          }
+        }
+      }
+    }
+
+    const wallCands = [];
+    for (let wr = 0; wr < WN; wr++) {
+      for (let wc = 0; wc < WN; wc++) {
+        const relevance = hotWallMask[wr * WN + wc];
+        if (relevance === 0) continue;
+        for (let ori = 0; ori <= 1; ori++) {
+          if (!isWallSlotGeometricallyFree(st, wr, wc, ori)) continue;
+
+          toggleWallEdges(st.blocked, wr, wc, ori, true);
+          let legalAll = true;
+          for (let k = 0; k < np; k++) {
+            if (bfsPlayerDistance(st.blocked, st.pawns[k], k) < 0) { legalAll = false; break; }
+          }
+          let nOpp = -1, nSelf = -1;
+          if (legalAll) {
+            nOpp = bfsPlayerDistance(st.blocked, st.pawns[leadOpp], leadOpp);
+            nSelf = bfsPlayerDistance(st.blocked, st.pawns[p], p);
+          }
+          toggleWallEdges(st.blocked, wr, wc, ori, false);
+
+          if (!legalAll) continue;
+          const netDetour = (nOpp - minOppBase) - (nSelf - baseSelf);
+          if (netDetour < 0) continue;
+          if (netDetour === 0 && relevance < 2 && wallCands.length > 8) continue;
+
+          const priority = netDetour * 100 + (nOpp - minOppBase) * 18 + relevance * 6;
+          wallCands.push({ type: 'wall', wr, wc, ori, netDetour, oppDelta: nOpp - minOppBase, selfDelta: nSelf - baseSelf, priority });
+        }
+      }
+    }
+
+    wallCands.sort((a, b) => b.priority - a.priority);
+    const keptWalls = wallCands.slice(0, maxWallCandidates);
+
+    const ordered = [];
+    let wIdx = 0;
+    while (wIdx < keptWalls.length && keptWalls[wIdx].netDetour >= 2) {
+      ordered.push(keptWalls[wIdx++]);
+    }
+    for (let i = 0; i < pawnMoves.length; i++) ordered.push(pawnMoves[i]);
+    while (wIdx < keptWalls.length) ordered.push(keptWalls[wIdx++]);
+
+    return ordered;
+  }
+
+  function searchBestMoveSync(rawState, level, maxTimeMs) {
+    const st = cloneState(rawState);
+    const np = st.numPlayers || 2;
+    const rootPlayer = st.turn;
+    const lvl = level || 3;
+
+    // For 4-Player Chaos mode, use 2-ply Paranoid/MaxN evaluation; for 2-Player Tournament mode, full Iterative Deepening Alpha-Beta!
+    if (np === 4) {
+      const cands = generateOrderedSearchMoves(st, lvl >= 3 ? 16 : 10);
+      let bestMv = cands[0];
+      let bestScore = -999999;
+      for (let i = 0; i < cands.length; i++) {
+        const s1 = applyMove(st, cands[i]);
+        let v = evaluatePosition(s1, rootPlayer);
+        if (lvl >= 3 && getWinner(s1) < 0) {
+          const nextReplies = generateOrderedSearchMoves(s1, 6);
+          let worst = 999999;
+          for (let r = 0; r < nextReplies.length; r++) {
+            const s2 = applyMove(s1, nextReplies[r]);
+            const sv = evaluatePosition(s2, rootPlayer);
+            if (sv < worst) worst = sv;
+          }
+          v = worst;
+        }
+        if (v > bestScore) { bestScore = v; bestMv = cands[i]; }
+      }
+      return {
+        move: bestMv,
+        score: bestScore,
+        depth: 2,
+        nodes: cands.length * 7,
+        pv: [moveToNotation(bestMv)],
+        topMoves: [{ move: bestMv, notation: moveToNotation(bestMv), score: bestScore }]
+      };
+    }
+
+    const maxDepth = lvl === 1 ? 1 : (lvl === 2 ? 2 : (lvl === 3 ? 3 : 4));
+    const wallCap = lvl === 1 ? 8 : (lvl === 2 ? 12 : (lvl === 3 ? 16 : 20));
+    const budgetMs = maxTimeMs || (lvl === 1 ? 45 : (lvl === 2 ? 95 : (lvl === 3 ? 180 : 340)));
+    const deadline = performance.now() + budgetMs;
+
+    const tt = new Map();
+    let nodes = 0;
+    let timedOut = false;
+
+    function alphaBeta(depth, alpha, beta, plyFromRoot) {
+      nodes++;
+      if ((nodes & 63) === 0 && performance.now() >= deadline && plyFromRoot > 0) {
+        timedOut = true;
+        return 0;
+      }
+
+      const win = getWinner(st);
+      if (win >= 0 || depth <= 0) {
+        return evaluatePosition(st, st.turn);
+      }
+
+      const hash = computeHash(st);
+      const hit = tt.get(hash);
+      if (hit && hit.depth >= depth) {
+        if (hit.flag === 0) return hit.score;
+        if (hit.flag === 1 && hit.score >= beta) return hit.score;
+        if (hit.flag === 2 && hit.score <= alpha) return hit.score;
+      }
+
+      const moves = generateOrderedSearchMoves(st, depth >= 2 ? wallCap : 10);
+      if (moves.length === 0) return evaluatePosition(st, st.turn);
+
+      let bestScore = -999999;
+      let bestMove = moves[0];
+      const origAlpha = alpha;
+      const curTurn = st.turn;
+
+      for (let i = 0; i < moves.length; i++) {
+        const mv = moves[i];
+        const prevPawn = st.pawns[curTurn];
+        if (mv.type === 'pawn') {
+          st.pawns[curTurn] = mv.to;
+        } else {
+          st.wallGrid[mv.wr * WN + mv.wc] = mv.ori === ORI_H ? 1 : 2;
+          toggleWallEdges(st.blocked, mv.wr, mv.wc, mv.ori, true);
+          st.wallsLeft[curTurn]--;
+          st.placedWalls.push({ wr: mv.wr, wc: mv.wc, ori: mv.ori, owner: curTurn });
+        }
+        st.turn = 1 - curTurn;
+        st.ply++;
+
+        const val = -alphaBeta(depth - 1, -beta, -alpha, plyFromRoot + 1);
+
+        st.ply--;
+        st.turn = curTurn;
+        if (mv.type === 'pawn') {
+          st.pawns[curTurn] = prevPawn;
+        } else {
+          st.placedWalls.pop();
+          st.wallsLeft[curTurn]++;
+          toggleWallEdges(st.blocked, mv.wr, mv.wc, mv.ori, false);
+          st.wallGrid[mv.wr * WN + mv.wc] = 0;
+        }
+
+        if (timedOut) return 0;
+
+        if (val > bestScore) { bestScore = val; bestMove = mv; }
+        if (val > alpha) alpha = val;
+        if (alpha >= beta) break;
+      }
+
+      if (tt.size < 25000) {
+        const flag = bestScore <= origAlpha ? 2 : (bestScore >= beta ? 1 : 0);
+        tt.set(hash, { depth, score: bestScore, flag, bestMove });
+      }
+      return bestScore;
+    }
+
+    const rootMoves = generateOrderedSearchMoves(st, wallCap + 4);
+    let chosenMove = rootMoves[0];
+    let chosenScore = 0;
+    let completedDepth = 1;
+
+    for (let d = 1; d <= maxDepth; d++) {
+      timedOut = false;
+      let bestM = rootMoves[0];
+      let bestS = -999999;
+      let alpha = -999999;
+      const beta = 999999;
+
+      for (let i = 0; i < rootMoves.length; i++) {
+        const mv = rootMoves[i];
+        const prevPawn = st.pawns[rootPlayer];
+        if (mv.type === 'pawn') {
+          st.pawns[rootPlayer] = mv.to;
+        } else {
+          st.wallGrid[mv.wr * WN + mv.wc] = mv.ori === ORI_H ? 1 : 2;
+          toggleWallEdges(st.blocked, mv.wr, mv.wc, mv.ori, true);
+          st.wallsLeft[rootPlayer]--;
+          st.placedWalls.push({ wr: mv.wr, wc: mv.wc, ori: mv.ori, owner: rootPlayer });
+        }
+        st.turn = 1 - rootPlayer;
+        st.ply++;
+
+        const val = -alphaBeta(d - 1, -beta, -alpha, 1);
+
+        st.ply--;
+        st.turn = rootPlayer;
+        if (mv.type === 'pawn') {
+          st.pawns[rootPlayer] = prevPawn;
+        } else {
+          st.placedWalls.pop();
+          st.wallsLeft[rootPlayer]++;
+          toggleWallEdges(st.blocked, mv.wr, mv.wc, mv.ori, false);
+          st.wallGrid[mv.wr * WN + mv.wc] = 0;
+        }
+
+        if (timedOut) break;
+        mv._lastScore = val;
+        if (val > bestS) { bestS = val; bestM = mv; }
+        if (val > alpha) alpha = val;
+      }
+
+      if (!timedOut) {
+        chosenMove = bestM;
+        chosenScore = bestS;
+        completedDepth = d;
+        rootMoves.sort((a, b) => (b._lastScore || -99999) - (a._lastScore || -99999));
+      } else break;
+      if (performance.now() >= deadline) break;
+    }
+
+    if (lvl === 1 && rootMoves.length > 2 && Math.random() < 0.35) {
+      chosenMove = rootMoves[1];
+    }
+
+    const pv = [moveToNotation(chosenMove)];
+    let pvState = applyMove(rawState, chosenMove);
+    for (let k = 0; k < 2; k++) {
+      if (getWinner(pvState) >= 0) break;
+      const entry = tt.get(computeHash(pvState));
+      if (entry && entry.bestMove) {
+        pv.push(moveToNotation(entry.bestMove));
+        pvState = applyMove(pvState, entry.bestMove);
+      } else {
+        const pm = generateOrderedSearchMoves(pvState, 6);
+        if (pm.length > 0) {
+          pv.push(moveToNotation(pm[0]));
+          pvState = applyMove(pvState, pm[0]);
+        } else break;
+      }
+    }
+
+    return {
+      move: chosenMove,
+      score: chosenScore,
+      depth: completedDepth,
+      nodes,
+      pv,
+      topMoves: rootMoves.slice(0, 3).map(m => ({ move: m, notation: moveToNotation(m), score: m._lastScore || 0 }))
+    };
+  }
+
+  function searchBestMoveChunked(rawState, level, maxTimeMs, onDone) {
+    const st = cloneState(rawState);
+    const rootPlayer = st.turn;
+    const lvl = level || 3;
+    const wallCap = lvl === 1 ? 8 : (lvl === 2 ? 12 : 16);
+    const rootMoves = generateOrderedSearchMoves(st, wallCap);
+
+    let idx = 0;
+    let bestMove = rootMoves[0];
+    let bestVal = -999999;
+    let cancelled = false;
+
+    function stepSlice() {
+      if (cancelled) return;
+      const t0 = performance.now();
+      while (idx < rootMoves.length) {
+        const mv = rootMoves[idx];
+        const nextSt = applyMove(st, mv);
+        let replyWorst = 999999;
+        if (getWinner(nextSt) >= 0) {
+          replyWorst = evaluatePosition(nextSt, rootPlayer);
+        } else {
+          const replies = generateOrderedSearchMoves(nextSt, lvl >= 3 ? 9 : 5);
+          for (let r = 0; r < replies.length; r++) {
+            const afterReply = applyMove(nextSt, replies[r]);
+            const v = evaluatePosition(afterReply, rootPlayer);
+            if (v < replyWorst) replyWorst = v;
+          }
+        }
+        mv._lastScore = replyWorst;
+        if (replyWorst > bestVal) { bestVal = replyWorst; bestMove = mv; }
+        idx++;
+        if (performance.now() - t0 >= 9) {
+          setTimeout(stepSlice, 0);
+          return;
+        }
+      }
+
+      rootMoves.sort((a, b) => (b._lastScore || -99999) - (a._lastScore || -99999));
+      onDone({
+        move: bestMove,
+        score: bestVal,
+        depth: 2,
+        nodes: rootMoves.length * 8,
+        pv: [moveToNotation(bestMove)],
+        topMoves: rootMoves.slice(0, 3).map(m => ({ move: m, notation: moveToNotation(m), score: m._lastScore || 0 }))
+      });
+    }
+
+    setTimeout(stepSlice, 0);
+    return () => { cancelled = true; };
+  }
+
+  function generateTurkishQuoridorXai(beforeSt, afterSt, mv, telBefore, telAfter, pvList, isHint) {
+    const mover = beforeSt.turn;
+    const moverName = PLAYER_NAMES_TR[mover] || 'Piyon';
+    const notation = moveToNotation(mv);
+
+    const dSelfBefore = telBefore.dists ? telBefore.dists[mover] : telBefore.d0;
+    const dSelfAfter = telAfter.dists ? telAfter.dists[mover] : telAfter.d0;
+    const np = beforeSt.numPlayers || 2;
+    let oppIdx = (mover + 1) % np;
+    const dOppBefore = telBefore.dists ? telBefore.dists[oppIdx] : telBefore.d1;
+    const dOppAfter = telAfter.dists ? telAfter.dists[oppIdx] : telAfter.d1;
+
+    const selfDelta = dSelfAfter - dSelfBefore;
+    const oppDelta = dOppAfter - dOppBefore;
+    const netPathGain = oppDelta - selfDelta;
+
+    const wpBefore = mover === P_GOLD ? telBefore.winProbGold : (1 - telBefore.winProbGold);
+    const wpAfter = mover === P_GOLD ? telAfter.winProbGold : (1 - telAfter.winProbGold);
+    const wpDrop = Math.max(0, wpBefore - wpAfter);
+
+    let badge = '!';
+    let labelTr = 'İyi Hamle';
+    if (isHint) {
+      badge = '💡';
+      labelTr = 'Büyükusta Mimar Önerisi';
+    } else if ((mv.type === 'wall' && netPathGain >= 2) || (mv.type === 'pawn' && mv.isJump && selfDelta <= -2)) {
+      badge = '!!';
+      labelTr = 'Muhteşem Labirent Hamlesi';
+    } else if (wpDrop > 0.17) {
+      badge = '??';
+      labelTr = 'Kritik Rota Hatası';
+    } else if (wpDrop > 0.08) {
+      badge = '?!';
+      labelTr = 'İsabetsiz Tercih';
+    }
+
+    let body = '';
+    if (mv.type === 'pawn') {
+      if (dSelfAfter === 0) {
+        body = `**${moverName}** **${notation}** karesine ulaşarak hedef çizgisini geçti ve yarışı kazandı!`;
+      } else if (mv.isJump) {
+        body = `**${moverName}** rakip piyonun üzerinden **${mv.isDiagJump ? 'çapraz L-sıçrayışla' : 'doğrudan sıçrayarak'}** **${notation}** karesine indi! Hedefe kalan en kısa mesafe **${dSelfAfter} adıma** düştü.`;
+      } else {
+        body = `**${moverName}** **${notation}** karesine ilerleyerek duvar hakkını korudu (**${afterSt.wallsLeft[mover]} duvar**). Hedefe en kısa rota **${dSelfAfter} adım**, en yakın rakip **${dOppAfter} adım**.`;
+      }
+    } else {
+      const oriTr = mv.ori === ORI_H ? 'yatay barikat' : 'dikey koridor duvarı';
+      if (oppDelta > 0) {
+        body = `**${notation}** noktasına konulan **${oriTr}**, rakibin en kısa rotasını **+${oppDelta} adım uzattı** (${dOppBefore} → **${dOppAfter} adım**)${selfDelta > 0 ? `, kendi yolunu ise +${selfDelta} etkiledi` : ' ve kendi koridorunu hiç yavaşlatmadı'} (**Net +${netPathGain} adım tempo kazancı**)!`;
+      } else {
+        body = `**${notation}** noktasına yerleştirilen **${oriTr}** yan kaçış koridorunu mühürleyerek bir sonraki hamlede **çoklu darboğaz (chokepoint) tuzağı** hazırlıyor.`;
+      }
+    }
+
+    if (pvList && pvList.length > 1) {
+      body += ` Ana Varyasyon (PV): **${pvList.join(' → ')}**.`;
+    }
+
+    const chips = [
+      `Yolunuz: ${dSelfAfter} Adım`,
+      `Rakip: ${dOppAfter} Adım`,
+      `Kalan Duvar: ${afterSt.wallsLeft[mover]}`
+    ];
+    if (mv.type === 'wall' && netPathGain !== 0) {
+      chips.unshift(`Net Tempo: ${netPathGain > 0 ? '+' : ''}${netPathGain}`);
+    }
+
+    return {
+      badge,
+      headline: `${isHint ? 'Öneri' : moverName}: ${notation} · ${labelTr}`,
+      body,
+      chips,
+      wpLoss: wpDrop,
+      netPathGain
+    };
+  }
+
+  return {
+    N, WN, P_GOLD, P_ONYX, P_RUBY, P_SAPPH, PLAYER_NAMES_TR, ORI_H, ORI_V,
+    DIR_UP, DIR_RIGHT, DIR_DOWN, DIR_LEFT, QUORIDOR_ACADEMY,
+    createInitialState, cloneState, computeHash,
+    sqToRC, rcToSq, sqToNotation, wallToNotation, moveToNotation, parseNotationMove,
+    toggleWallEdges, isWallSlotGeometricallyFree,
+    bfsPlayerDistance, computePlayerDistanceField, traceShortestPath,
+    checkWallPlacement, generatePawnMoves, applyMove, getWinner,
+    computeTelemetry, findChokepointWall, classifyOpeningOrPhaseTr,
+    evaluatePosition, generateOrderedSearchMoves,
+    searchBestMoveSync, searchBestMoveChunked, generateTurkishQuoridorXai
+  };
+}
+
+function createQuoridorAiRunner(factoryFn, localEngine) {
+  let worker = null;
+  let blobUrl = null;
+  let alive = false;
+  let fallback = false;
+  let seq = 1;
+  let cancelFn = null;
+  const pending = new Map();
+
+  function toFallback() {
+    if (fallback) return;
+    fallback = true; alive = false;
+    try { if (worker) worker.terminate(); } catch (e) {}
+    try { if (blobUrl) URL.revokeObjectURL(blobUrl); } catch (e) {}
+    worker = null; blobUrl = null;
+    const items = Array.from(pending.values());
+    pending.clear();
+    for (let i = 0; i < items.length; i++) {
+      runChunked(items[i].st, items[i].level, items[i].maxTimeMs, items[i].resolve);
+    }
+  }
+
+  function runChunked(st, level, maxTimeMs, resolve) {
+    if (cancelFn) { try { cancelFn(); } catch (e) {} cancelFn = null; }
+    cancelFn = localEngine.searchBestMoveChunked(st, level, maxTimeMs, (res) => {
+      cancelFn = null;
+      res.mode = 'chunked-async';
+      resolve(res);
+    });
+  }
+
+  try {
+    if (typeof Worker !== 'undefined' && typeof Blob !== 'undefined' && typeof URL !== 'undefined' && URL.createObjectURL) {
+      const src = `'use strict';
+const createQuoridorEngineModule = ${factoryFn.toString()};
+const eng = createQuoridorEngineModule();
+self.onmessage = function(ev) {
+  const d = ev.data || {};
+  if (d.type === 'ping') { self.postMessage({ type: 'pong' }); return; }
+  if (d.type === 'search') {
+    const res = eng.searchBestMoveSync(d.st, d.level, d.maxTimeMs);
+    res.mode = 'web-worker';
+    self.postMessage({ type: 'result', id: d.id, res: res });
+  }
+};`;
+      blobUrl = URL.createObjectURL(new Blob([src], { type: 'application/javascript' }));
+      worker = new Worker(blobUrl);
+      const t = setTimeout(() => { if (!alive) toFallback(); }, 220);
+      worker.onmessage = function (ev) {
+        const d = ev.data || {};
+        if (d.type === 'pong') { alive = true; clearTimeout(t); return; }
+        if (d.type === 'result') {
+          const it = pending.get(d.id);
+          if (it) { pending.delete(d.id); it.resolve(d.res); }
+        }
+      };
+      worker.onerror = function (err) {
+        if (err && err.preventDefault) err.preventDefault();
+        clearTimeout(t);
+        toFallback();
+      };
+      worker.postMessage({ type: 'ping' });
+    } else {
+      fallback = true;
+    }
+  } catch (e) {
+    toFallback();
+  }
+
+  return {
+    get modeLabel() {
+      return (!fallback && alive) ? 'Web Worker (Paralel Graf & Alpha-Beta Çekirdeği)' : 'Asenkron Zaman Dilimli (Çevrimdışı Güvenli)';
+    },
+    cancel() {
+      if (cancelFn) { try { cancelFn(); } catch (e) {} cancelFn = null; }
+      pending.clear();
+    },
+    search(st, level, maxTimeMs) {
+      return new Promise((resolve) => {
+        if (fallback || !worker) {
+          runChunked(st, level, maxTimeMs, resolve);
+          return;
+        }
+        const id = ++seq;
+        const plainSt = {
+          numPlayers: st.numPlayers || 2,
+          pawns: st.pawns.slice(),
+          wallsLeft: st.wallsLeft.slice(),
+          wallGrid: Array.from(st.wallGrid),
+          blocked: Array.from(st.blocked),
+          placedWalls: st.placedWalls,
+          turn: st.turn,
+          ply: st.ply
+        };
+        pending.set(id, { st, level, maxTimeMs, resolve });
+        try {
+          worker.postMessage({ type: 'search', id, st: plainSt, level, maxTimeMs });
+        } catch (e) {
+          pending.delete(id);
+          toFallback();
+          runChunked(st, level, maxTimeMs, resolve);
+        }
+      });
+    }
+  };
+}
+
+// Pure WebGL Platinum v2.0 Quoridor Renderer: 3D Coordinate Frame Inlays (a-i / 1-9), 1024x1024 PCF Wall Shadow Map, Planar Reflections, 4-Player Pawns & Self-Healing Context
+function createQuoridorWebGLModule(canvas, eng) {
+  let gl = canvas.getContext('webgl2', { antialias: true, alpha: false, depth: true, stencil: false, powerPreference: 'high-performance' })
+        || canvas.getContext('webgl', { antialias: true, alpha: false, depth: true, stencil: false })
+        || canvas.getContext('experimental-webgl', { antialias: true, alpha: false, depth: true });
+
+  if (!gl) return { supported: false };
+
+  const TILE_TOP_Y = 0.07;
+  const SHADOW_SIZE = 1024;
+
+  // ===================== 4x4 MATRIX & RAY MATH =====================
+  function mat4Identity(out) {
+    const m = out || new Float32Array(16);
+    m.fill(0);
+    m[0] = 1; m[5] = 1; m[10] = 1; m[15] = 1;
+    return m;
+  }
+
+  function mat4Multiply(out, a, b) {
+    const a00=a[0],a01=a[1],a02=a[2],a03=a[3], a10=a[4],a11=a[5],a12=a[6],a13=a[7];
+    const a20=a[8],a21=a[9],a22=a[10],a23=a[11], a30=a[12],a31=a[13],a32=a[14],a33=a[15];
+    for (let c = 0; c < 4; c++) {
+      const i = c * 4;
+      const b0=b[i], b1=b[i+1], b2=b[i+2], b3=b[i+3];
+      out[i]   = b0*a00 + b1*a10 + b2*a20 + b3*a30;
+      out[i+1] = b0*a01 + b1*a11 + b2*a21 + b3*a31;
+      out[i+2] = b0*a02 + b1*a12 + b2*a22 + b3*a32;
+      out[i+3] = b0*a03 + b1*a13 + b2*a23 + b3*a33;
+    }
+    return out;
+  }
+
+  function mat4Perspective(out, fovy, aspect, near, far) {
+    const f = 1.0 / Math.tan(fovy * 0.5);
+    out.fill(0);
+    out[0] = f / aspect;
+    out[5] = f;
+    out[10] = (far + near) / (near - far);
+    out[11] = -1;
+    out[14] = (2 * far * near) / (near - far);
+    return out;
+  }
+
+  function mat4Ortho(out, left, right, bottom, top, near, far) {
+    out.fill(0);
+    out[0] = 2 / (right - left);
+    out[5] = 2 / (top - bottom);
+    out[10] = -2 / (far - near);
+    out[12] = -(right + left) / (right - left);
+    out[13] = -(top + bottom) / (top - bottom);
+    out[14] = -(far - near > 0 ? (far + near) / (far - near) : 0);
+    out[15] = 1;
+    return out;
+  }
+
+  function mat4LookAt(out, eye, center, up) {
+    let z0 = eye[0] - center[0], z1 = eye[1] - center[1], z2 = eye[2] - center[2];
+    let len = Math.hypot(z0, z1, z2) || 1;
+    z0 /= len; z1 /= len; z2 /= len;
+    let x0 = up[1]*z2 - up[2]*z1, x1 = up[2]*z0 - up[0]*z2, x2 = up[0]*z1 - up[1]*z0;
+    len = Math.hypot(x0, x1, x2);
+    if (len < 1e-6) { x0 = 1; x1 = 0; x2 = 0; } else { x0 /= len; x1 /= len; x2 /= len; }
+    const y0 = z1*x2 - z2*x1, y1 = z2*x0 - z0*x2, y2 = z0*x1 - z1*x0;
+    out[0]=x0; out[1]=y0; out[2]=z0; out[3]=0;
+    out[4]=x1; out[5]=y1; out[6]=z1; out[7]=0;
+    out[8]=x2; out[9]=y2; out[10]=z2; out[11]=0;
+    out[12]=-(x0*eye[0]+x1*eye[1]+x2*eye[2]);
+    out[13]=-(y0*eye[0]+y1*eye[1]+y2*eye[2]);
+    out[14]=-(z0*eye[0]+z1*eye[1]+z2*eye[2]);
+    out[15]=1;
+    return out;
+  }
+
+  function mat4Invert(out, a) {
+    const a00=a[0],a01=a[1],a02=a[2],a03=a[3],a10=a[4],a11=a[5],a12=a[6],a13=a[7];
+    const a20=a[8],a21=a[9],a22=a[10],a23=a[11],a30=a[12],a31=a[13],a32=a[14],a33=a[15];
+    const b00=a00*a11-a01*a10, b01=a00*a12-a02*a10, b02=a00*a13-a03*a10;
+    const b03=a01*a12-a02*a11, b04=a01*a13-a03*a11, b05=a02*a13-a03*a12;
+    const b06=a20*a31-a21*a30, b07=a20*a32-a22*a30, b08=a20*a33-a23*a30;
+    const b09=a21*a32-a22*a31, b10=a21*a33-a23*a31, b11=a22*a33-a23*a32;
+    let det = b00*b11-b01*b10+b02*b09+b03*b08-b04*b07+b05*b06;
+    if (!det) return null;
+    det = 1.0 / det;
+    out[0]=(a11*b11-a12*b10+a13*b09)*det; out[1]=(a02*b10-a01*b11-a03*b09)*det;
+    out[2]=(a31*b05-a32*b04+a33*b03)*det; out[3]=(a22*b04-a21*b05-a23*b03)*det;
+    out[4]=(a12*b08-a10*b11-a13*b07)*det; out[5]=(a00*b11-a02*b08+a03*b07)*det;
+    out[6]=(a32*b02-a30*b05-a33*b01)*det; out[7]=(a20*b05-a22*b02+a23*b01)*det;
+    out[8]=(a10*b10-a11*b08+a13*b06)*det; out[9]=(a01*b08-a00*b10-a03*b06)*det;
+    out[10]=(a30*b04-a31*b02+a33*b00)*det; out[11]=(a21*b02-a20*b04-a23*b00)*det;
+    out[12]=(a11*b07-a10*b09-a12*b06)*det; out[13]=(a00*b09-a01*b07+a02*b06)*det;
+    out[14]=(a31*b01-a30*b03-a32*b00)*det; out[15]=(a20*b03-a21*b01+a22*b00)*det;
+    return out;
+  }
+
+  function mat4ComposeYRot(out, tx, ty, tz, ry, sx, sy, sz) {
+    const c = Math.cos(ry), s = Math.sin(ry);
+    out.fill(0);
+    out[0] =  c * sx; out[2] = -s * sx;
+    out[5] =  sy;
+    out[8] =  s * sz; out[10]=  c * sz;
+    out[12]= tx; out[13]= ty; out[14]= tz; out[15]= 1;
+    return out;
+  }
+
+  function sqToWorldXZ(sq) {
+    const r = (sq / 9) | 0, c = sq % 9;
+    return [(c - 4.0), (r - 4.0)];
+  }
+
+  function wallToWorldXZ(wr, wc) {
+    return [(wc - 3.5), (wr - 3.5)];
+  }
+
+  function computeNormals(pos, idx) {
+    const norms = new Float32Array(pos.length);
+    for (let i = 0; i < idx.length; i += 3) {
+      const i0 = idx[i]*3, i1 = idx[i+1]*3, i2 = idx[i+2]*3;
+      const ax = pos[i1]-pos[i0], ay = pos[i1+1]-pos[i0+1], az = pos[i1+2]-pos[i0+2];
+      const bx = pos[i2]-pos[i0], by = pos[i2+1]-pos[i0+1], bz = pos[i2+2]-pos[i0+2];
+      const nx = ay*bz - az*by, ny = az*bx - ax*bz, nz = ax*by - ay*bx;
+      norms[i0]+=nx; norms[i0+1]+=ny; norms[i0+2]+=nz;
+      norms[i1]+=nx; norms[i1+1]+=ny; norms[i1+2]+=nz;
+      norms[i2]+=nx; norms[i2+1]+=ny; norms[i2+2]+=nz;
+    }
+    for (let i = 0; i < norms.length; i += 3) {
+      const l = Math.hypot(norms[i], norms[i+1], norms[i+2]) || 1;
+      norms[i]/=l; norms[i+1]/=l; norms[i+2]/=l;
+    }
+    return norms;
+  }
+
+  function appendBox(pos, uv, idx, x0, x1, y0, y1, z0, z1, uTag) {
+    const ut = uTag !== undefined ? uTag : 0.5;
+    const faces = [
+      [[x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1]],
+      [[x1,y0,z0],[x0,y0,z0],[x0,y1,z0],[x1,y1,z0]],
+      [[x1,y0,z1],[x1,y0,z0],[x1,y1,z0],[x1,y1,z1]],
+      [[x0,y0,z0],[x0,y0,z1],[x0,y1,z1],[x0,y1,z0]],
+      [[x0,y1,z1],[x1,y1,z1],[x1,y1,z0],[x0,y1,z0]],
+      [[x0,y0,z0],[x1,y0,z0],[x1,y0,z1],[x0,y0,z1]]
+    ];
+    for (let f = 0; f < 6; f++) {
+      const b = pos.length / 3;
+      const fv = faces[f];
+      for (let k = 0; k < 4; k++) {
+        pos.push(fv[k][0], fv[k][1], fv[k][2]);
+        uv.push(ut, k >= 2 ? 1 : 0);
+      }
+      idx.push(b, b + 1, b + 2, b, b + 2, b + 3);
+    }
+  }
+
+  // ===================== SHADER SOURCES =====================
+  const SHADOW_VS = `
+    attribute vec3 aPos;
+    uniform mat4 uLightVP;
+    uniform mat4 uModel;
+    void main() {
+      gl_Position = uLightVP * (uModel * vec4(aPos, 1.0));
+    }
+  `;
+
+  const SHADOW_FS = `
+    precision highp float;
+    vec4 packDepth(float depth) {
+      const vec4 bitShift = vec4(256.0*256.0*256.0, 256.0*256.0, 256.0, 1.0);
+      const vec4 bitMask  = vec4(0.0, 1.0/256.0, 1.0/256.0, 1.0/256.0);
+      vec4 res = fract(depth * bitShift);
+      res -= res.xxyz * bitMask;
+      return res;
+    }
+    void main() {
+      gl_FragColor = packDepth(gl_FragCoord.z);
+    }
+  `;
+
+  const MAIN_VS = `
+    attribute vec3 aPos;
+    attribute vec3 aNorm;
+    attribute vec2 aUv;
+    uniform mat4 uVP;
+    uniform mat4 uLightVP;
+    uniform mat4 uModel;
+    uniform float uFlipNormY;
+    varying vec3 vWorldPos;
+    varying vec3 vLocalPos;
+    varying vec3 vWorldNorm;
+    varying vec2 vUv;
+    varying vec4 vShadowCoord;
+    void main() {
+      vec4 wp = uModel * vec4(aPos, 1.0);
+      vWorldPos = wp.xyz;
+      vLocalPos = aPos;
+      vec3 wn = mat3(uModel[0].xyz, uModel[1].xyz, uModel[2].xyz) * aNorm;
+      wn.y *= uFlipNormY;
+      vWorldNorm = normalize(wn);
+      vUv = aUv;
+      vShadowCoord = uLightVP * wp;
+      gl_Position = uVP * wp;
+    }
+  `;
+
+  const MAIN_FS = `
+    precision highp float;
+    varying vec3 vWorldPos;
+    varying vec3 vLocalPos;
+    varying vec3 vWorldNorm;
+    varying vec2 vUv;
+    varying vec4 vShadowCoord;
+
+    uniform vec3 uCamPos;
+    uniform int uTheme;
+    // uRole: 0:Board, 1:GoldPawn, 2:OnyxPawn, 3:WallGold, 4:WallOnyx, 5:RubyPawn, 6:SapphPawn, 7:ParticleSpark
+    uniform int uRole;
+    uniform float uAlpha;
+    uniform sampler2D uShadowTex;
+
+    float unpackDepth(vec4 rgba) {
+      const vec4 bitShifts = vec4(1.0/(256.0*256.0*256.0), 1.0/(256.0*256.0), 1.0/256.0, 1.0);
+      return dot(rgba, bitShifts);
+    }
+
+    float sampleShadowPCF(vec4 sc) {
+      vec3 proj = sc.xyz / max(0.0001, sc.w);
+      proj = proj * 0.5 + 0.5;
+      if (proj.x < 0.01 || proj.x > 0.99 || proj.y < 0.01 || proj.y > 0.99 || proj.z > 0.995) return 1.0;
+      float cur = proj.z - 0.0038;
+      float sum = 0.0;
+      float texel = 1.0 / 1024.0;
+      for (int dx = -1; dx <= 1; dx++) {
+        for (int dy = -1; dy <= 1; dy++) {
+          float d = unpackDepth(texture2D(uShadowTex, proj.xy + vec2(float(dx), float(dy)) * texel));
+          sum += (cur <= d) ? 1.0 : 0.36;
+        }
+      }
+      return sum / 9.0;
+    }
+
+    float hash2(vec2 p) {
+      return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
+    }
+    float noise2(vec2 p) {
+      vec2 i = floor(p), f = fract(p);
+      f = f * f * (3.0 - 2.0 * f);
+      return mix(mix(hash2(i), hash2(i + vec2(1.0, 0.0)), f.x),
+                 mix(hash2(i + vec2(0.0, 1.0)), hash2(i + vec2(1.0, 1.0)), f.x), f.y);
+    }
+
+    vec3 acesFilm(vec3 x) {
+      return clamp((x * (2.51 * x + 0.03)) / (x * (2.43 * x + 0.59) + 0.14), 0.0, 1.0);
+    }
+
+    void main() {
+      if (uRole == 7) {
+        gl_FragColor = vec4(1.0, 0.86, 0.36, uAlpha);
+        return;
+      }
+
+      vec3 N = normalize(vWorldNorm);
+      vec3 V = normalize(uCamPos - vWorldPos);
+      vec3 L1 = normalize(vec3(0.42, 0.84, 0.34));
+      vec3 L2 = normalize(vec3(-0.42, 0.72, -0.35));
+      vec3 H1 = normalize(L1 + V);
+      vec3 R = reflect(-V, N);
+      float softbox = smoothstep(0.32, 0.90, R.y) * 0.16;
+
+      float grain = noise2(vWorldPos.xz * 3.5 + vec2(noise2(vWorldPos.xz * 9.0) * 1.4));
+      vec3 albedo = vec3(0.2);
+      float shininess = 64.0;
+      float specStr = 0.50;
+
+      if (uRole == 0) {
+        bool isGroove = vUv.x < 0.25;
+        bool isRim = vUv.x > 0.80 && vUv.x < 0.90;
+        bool isGoalFar = vUv.x > 0.91 && vUv.x < 0.96;
+        bool isGoalNear = vUv.x > 0.96;
+        bool altTile = vUv.x > 0.50 && vUv.x < 0.60;
+
+        if (uTheme == 0) {
+          vec3 tileA = vec3(0.11, 0.13, 0.19) + grain * 0.03;
+          vec3 tileB = vec3(0.14, 0.17, 0.24) + grain * 0.03;
+          albedo = isGroove ? vec3(0.035, 0.045, 0.068) : (isRim ? vec3(0.72, 0.55, 0.18) : (altTile ? tileA : tileB));
+          if (isGoalFar) albedo = mix(albedo, vec3(0.88, 0.68, 0.18), 0.30);
+          if (isGoalNear) albedo = mix(albedo, vec3(0.22, 0.70, 0.90), 0.26);
+          shininess = 90.0; specStr = 0.58;
+        } else if (uTheme == 1) {
+          float wg = sin(vWorldPos.x * 9.0 + grain * 5.0) * 0.5 + 0.5;
+          vec3 tileA = mix(vec3(0.30, 0.17, 0.09), vec3(0.43, 0.26, 0.13), wg);
+          vec3 tileB = mix(vec3(0.36, 0.21, 0.11), vec3(0.48, 0.30, 0.15), wg);
+          albedo = isGroove ? vec3(0.11, 0.06, 0.035) : (isRim ? vec3(0.24, 0.13, 0.07) : (altTile ? tileA : tileB));
+          if (isGoalFar) albedo = mix(albedo, vec3(0.88, 0.68, 0.30), 0.26);
+          if (isGoalNear) albedo = mix(albedo, vec3(0.75, 0.45, 0.25), 0.22);
+          shininess = 42.0; specStr = 0.32;
+        } else if (uTheme == 2) {
+          float vein = pow(abs(sin(vWorldPos.x * 2.4 + vWorldPos.z * 1.9 + grain * 4.2)), 6.0);
+          vec3 marbleA = mix(vec3(0.85, 0.86, 0.88), vec3(0.54, 0.56, 0.60), vein);
+          vec3 marbleB = mix(vec3(0.77, 0.79, 0.83), vec3(0.48, 0.50, 0.55), vein);
+          albedo = isGroove ? vec3(0.24, 0.26, 0.30) : (isRim ? vec3(0.68, 0.56, 0.35) : (altTile ? marbleA : marbleB));
+          if (isGoalFar) albedo = mix(albedo, vec3(0.88, 0.68, 0.20), 0.30);
+          if (isGoalNear) albedo = mix(albedo, vec3(0.22, 0.30, 0.44), 0.30);
+          shininess = 98.0; specStr = 0.66;
+        } else {
+          vec3 tileA = vec3(0.05, 0.11, 0.15) + grain * 0.04;
+          vec3 tileB = vec3(0.07, 0.15, 0.20) + grain * 0.04;
+          albedo = isGroove ? vec3(0.02, 0.05, 0.07) : (isRim ? vec3(0.10, 0.78, 0.60) : (altTile ? tileA : tileB));
+          if (isGoalFar) albedo = mix(albedo, vec3(0.12, 0.92, 0.64), 0.30);
+          if (isGoalNear) albedo = mix(albedo, vec3(0.20, 0.66, 0.98), 0.30);
+          shininess = 112.0; specStr = 0.76;
+        }
+
+        float sh = sampleShadowPCF(vShadowCoord);
+        float diffB = (max(dot(N, L1), 0.0) * 0.72 * sh) + max(dot(N, L2), 0.0) * 0.24 + 0.28;
+        float specB = pow(max(dot(N, H1), 0.0), shininess) * specStr * sh;
+        vec3 colB = acesFilm((albedo * diffB + vec3(specB + softbox * 0.5)) * 1.06);
+        gl_FragColor = vec4(colB, 1.0);
+        return;
+      }
+
+      if (uRole == 1) {
+        if (uTheme == 0) albedo = vec3(0.95, 0.78, 0.24);
+        else if (uTheme == 1) albedo = vec3(0.90, 0.76, 0.54);
+        else if (uTheme == 2) albedo = vec3(0.95, 0.92, 0.84);
+        else albedo = vec3(0.16, 0.94, 0.68);
+        shininess = 96.0; specStr = 0.78;
+      } else if (uRole == 2) {
+        if (uTheme == 0) albedo = vec3(0.18, 0.24, 0.35);
+        else if (uTheme == 1) albedo = vec3(0.28, 0.11, 0.07);
+        else if (uTheme == 2) albedo = vec3(0.24, 0.27, 0.33);
+        else albedo = vec3(0.18, 0.56, 0.98);
+        shininess = 90.0; specStr = 0.72;
+      } else if (uRole == 5) {
+        // Player 2 (Ruby Crimson Pawn in 4P Mode!)
+        albedo = vec3(0.88, 0.16, 0.24);
+        shininess = 94.0; specStr = 0.76;
+      } else if (uRole == 6) {
+        // Player 3 (Royal Violet/Sapphire Pawn in 4P Mode!)
+        albedo = vec3(0.46, 0.32, 0.95);
+        shininess = 94.0; specStr = 0.76;
+      } else {
+        bool isCrest = vUv.x > 0.65;
+        if (uTheme == 0) {
+          albedo = isCrest ? vec3(0.97, 0.82, 0.34) : (uRole == 3 ? vec3(0.76, 0.55, 0.16) : vec3(0.36, 0.44, 0.56));
+        } else if (uTheme == 1) {
+          albedo = isCrest ? vec3(0.87, 0.69, 0.42) : vec3(0.68, 0.46, 0.24);
+        } else if (uTheme == 2) {
+          albedo = isCrest ? vec3(0.89, 0.73, 0.38) : vec3(0.62, 0.54, 0.42);
+        } else {
+          albedo = isCrest ? vec3(0.65, 0.98, 0.88) : (uRole == 3 ? vec3(0.08, 0.74, 0.54) : vec3(0.14, 0.52, 0.88));
+        }
+        shininess = 80.0; specStr = 0.64;
+      }
+
+      float shObj = (uAlpha > 0.95) ? sampleShadowPCF(vShadowCoord) : 1.0;
+      float diff = max(dot(N, L1), 0.0) * 0.72 * shObj + max(dot(N, L2), 0.0) * 0.24 + 0.30;
+      float spec = pow(max(dot(N, H1), 0.0), shininess) * specStr * shObj;
+      float rim = pow(1.0 - max(dot(N, V), 0.0), 3.0) * 0.20;
+      vec3 col = acesFilm((albedo * diff + vec3(spec + rim + softbox)) * 1.05);
+      gl_FragColor = vec4(col, uAlpha);
+    }
+  `;
+
+  const OV_VS = `
+    attribute vec3 aPos;
+    attribute vec2 aUv;
+    uniform mat4 uVP;
+    uniform mat4 uModel;
+    varying vec2 vUv;
+    void main() {
+      vUv = aUv;
+      gl_Position = uVP * (uModel * vec4(aPos, 1.0));
+    }
+  `;
+
+  const OV_FS = `
+    precision highp float;
+    varying vec2 vUv;
+    uniform int uMode; // 0:LaserRibbon, 1:ShadowDisk, 2:LegalRing, 3:HeatTile, 4:GhostWallBox, 5:CoordTex
+    uniform vec4 uColor;
+    uniform sampler2D uCoordTex;
+    void main() {
+      float r = length(vUv - vec2(0.5)) * 2.0;
+      if (uMode == 0) {
+        float core = exp(-pow((vUv.x - 0.5) * 3.5, 2.0));
+        gl_FragColor = vec4(mix(uColor.rgb, vec3(1.0), core * 0.55), uColor.a * (0.45 + 0.55 * core));
+      } else if (uMode == 1) {
+        gl_FragColor = vec4(0.0, 0.0, 0.0, pow(max(0.0, 1.0 - r), 2.0) * uColor.a);
+      } else if (uMode == 2) {
+        if (r > 1.0 || r < 0.60) discard;
+        gl_FragColor = uColor;
+      } else if (uMode == 3) {
+        float edge = smoothstep(1.05, 0.72, max(abs(vUv.x - 0.5), abs(vUv.y - 0.5)) * 2.0);
+        gl_FragColor = vec4(uColor.rgb, uColor.a * edge);
+      } else if (uMode == 5) {
+        vec4 tx = texture2D(uCoordTex, vUv);
+        if (tx.a < 0.04) discard;
+        gl_FragColor = vec4(tx.rgb * uColor.rgb, tx.a * uColor.a);
+      } else {
+        gl_FragColor = uColor;
+      }
+    }
+  `;
+
+  // ===================== SELF-HEALING GPU RESOURCE BUILDERS =====================
+  let contextLost = false;
+  let shadowProg = null, mainProg = null, ovProg = null;
+  let shadowLoc = null, mainLoc = null, ovLoc = null;
+  let meshes = null;
+  let shadowFbo = null, shadowTex = null, coordTex = null;
+  let dynPos = null, dynUv = null, dynIdx = null;
+
+  function compileProg(vsSrc, fsSrc) {
+    const vs = gl.createShader(gl.VERTEX_SHADER);
+    gl.shaderSource(vs, vsSrc); gl.compileShader(vs);
+    if (!gl.getShaderParameter(vs, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(vs));
+    const fs = gl.createShader(gl.FRAGMENT_SHADER);
+    gl.shaderSource(fs, fsSrc); gl.compileShader(fs);
+    if (!gl.getShaderParameter(fs, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(fs));
+    const p = gl.createProgram();
+    gl.attachShader(p, vs); gl.attachShader(p, fs); gl.linkProgram(p);
+    if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
+    return p;
+  }
+
+  function uploadMesh(posArr, normArr, uvArr, idxArr) {
+    const pos = posArr instanceof Float32Array ? posArr : new Float32Array(posArr);
+    const idx = idxArr instanceof Uint16Array ? idxArr : new Uint16Array(idxArr);
+    const norm = normArr ? (normArr instanceof Float32Array ? normArr : new Float32Array(normArr)) : computeNormals(pos, idx);
+    const uv = uvArr ? (uvArr instanceof Float32Array ? uvArr : new Float32Array(uvArr)) : new Float32Array((pos.length / 3) * 2);
+
+    const vboPos = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, vboPos); gl.bufferData(gl.ARRAY_BUFFER, pos, gl.STATIC_DRAW);
+    const vboNorm = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, vboNorm); gl.bufferData(gl.ARRAY_BUFFER, norm, gl.STATIC_DRAW);
+    const vboUv = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, vboUv); gl.bufferData(gl.ARRAY_BUFFER, uv, gl.STATIC_DRAW);
+    const ibo = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ibo); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, idx, gl.STATIC_DRAW);
+    return { vboPos, vboNorm, vboUv, ibo, count: idx.length };
+  }
+
+  // Procedural High-DPI 3D Board Coordinate Inlay Atlas (`a..i` in top half, `9..1` in bottom half!)
+  function buildCoordinateAtlasTexture() {
+    const c2d = document.createElement('canvas');
+    c2d.width = 1024;
+    c2d.height = 256;
+    const ctx = c2d.getContext('2d');
+    ctx.clearRect(0, 0, 1024, 256);
+
+    ctx.fillStyle = '#ffffff';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.font = '900 58px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+
+    const cellW = 1024 / 9;
+    // Row 0 (v = 0..0.5): Columns a b c d e f g h i
+    const cols = 'abcdefghi';
+    for (let i = 0; i < 9; i++) {
+      ctx.fillText(cols[i].toUpperCase(), (i + 0.5) * cellW, 64);
+    }
+    // Row 1 (v = 0.5..1.0): Rows 9 8 7 6 5 4 3 2 1 (matching r = 0..8!)
+    for (let r = 0; r < 9; r++) {
+      ctx.fillText(String(9 - r), (r + 0.5) * cellW, 192);
+    }
+
+    const tex = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c2d);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    return tex;
+  }
+
+  function initGpuResources() {
+    shadowProg = compileProg(SHADOW_VS, SHADOW_FS);
+    mainProg = compileProg(MAIN_VS, MAIN_FS);
+    ovProg = compileProg(OV_VS, OV_FS);
+
+    shadowLoc = {
+      aPos: gl.getAttribLocation(shadowProg, 'aPos'),
+      uLightVP: gl.getUniformLocation(shadowProg, 'uLightVP'),
+      uModel: gl.getUniformLocation(shadowProg, 'uModel')
+    };
+
+    mainLoc = {
+      aPos: gl.getAttribLocation(mainProg, 'aPos'),
+      aNorm: gl.getAttribLocation(mainProg, 'aNorm'),
+      aUv: gl.getAttribLocation(mainProg, 'aUv'),
+      uVP: gl.getUniformLocation(mainProg, 'uVP'),
+      uLightVP: gl.getUniformLocation(mainProg, 'uLightVP'),
+      uModel: gl.getUniformLocation(mainProg, 'uModel'),
+      uFlipNormY: gl.getUniformLocation(mainProg, 'uFlipNormY'),
+      uCamPos: gl.getUniformLocation(mainProg, 'uCamPos'),
+      uTheme: gl.getUniformLocation(mainProg, 'uTheme'),
+      uRole: gl.getUniformLocation(mainProg, 'uRole'),
+      uAlpha: gl.getUniformLocation(mainProg, 'uAlpha'),
+      uShadowTex: gl.getUniformLocation(mainProg, 'uShadowTex')
+    };
+
+    ovLoc = {
+      aPos: gl.getAttribLocation(ovProg, 'aPos'),
+      aUv: gl.getAttribLocation(ovProg, 'aUv'),
+      uVP: gl.getUniformLocation(ovProg, 'uVP'),
+      uModel: gl.getUniformLocation(ovProg, 'uModel'),
+      uMode: gl.getUniformLocation(ovProg, 'uMode'),
+      uColor: gl.getUniformLocation(ovProg, 'uColor'),
+      uCoordTex: gl.getUniformLocation(ovProg, 'uCoordTex')
+    };
+
+    // 1. Build 3D Grooved Board + End Rack Dividers
+    const bPos = [], bUv = [], bIdx = [];
+    appendBox(bPos, bUv, bIdx, -4.92, 4.92, -0.38, 0.00, -5.86, 5.86, 0.15);
+    appendBox(bPos, bUv, bIdx, -4.92, -4.50, 0.00, 0.11, -5.86, 5.86, 0.85);
+    appendBox(bPos, bUv, bIdx,  4.50,  4.92, 0.00, 0.11, -5.86, 5.86, 0.85);
+    appendBox(bPos, bUv, bIdx, -4.50,  4.50, 0.00, 0.11, -5.86, -5.58, 0.85);
+    appendBox(bPos, bUv, bIdx, -4.50,  4.50, 0.00, 0.11,  5.58,  5.86, 0.85);
+
+    // Wide Coordinate Bevel Dividers (`z = ±4.58`, width 0.24 so `A..I` coordinates sit prominently!)
+    appendBox(bPos, bUv, bIdx, -4.50, 4.50, 0.00, 0.085, -4.70, -4.46, 0.85);
+    appendBox(bPos, bUv, bIdx, -4.50, 4.50, 0.00, 0.085,  4.46,  4.70, 0.85);
+
+    for (let i = 0; i <= 10; i++) {
+      const sx = -4.50 + i * 0.90;
+      appendBox(bPos, bUv, bIdx, sx - 0.09, sx + 0.09, 0.00, 0.065,  4.70,  5.58, 0.45);
+      appendBox(bPos, bUv, bIdx, sx - 0.09, sx + 0.09, 0.00, 0.065, -5.58, -4.70, 0.45);
+    }
+
+    for (let r = 0; r < 9; r++) {
+      for (let c = 0; c < 9; c++) {
+        const cx = c - 4.0, cz = r - 4.0;
+        const tag = r === 0 ? 0.94 : (r === 8 ? 0.98 : (((r + c) & 1) ? 0.55 : 0.65));
+        appendBox(bPos, bUv, bIdx, cx - 0.41, cx + 0.41, 0.00, TILE_TOP_Y, cz - 0.41, cz + 0.41, tag);
+      }
+    }
+    const boardMesh = uploadMesh(bPos, null, bUv, bIdx);
+
+    // 2. 3D Engraved Coordinate Strips Mesh (4 border strips: Near A-I, Far A-I, Left 9-1, Right 9-1!)
+    const cPos = [], cUv = [], cIdx = [];
+    // Near A-I (`x = -4.5..+4.5`, `z = 4.46..4.70`, `y = 0.088`)
+    cPos.push(-4.5, 0.089, 4.70,  4.5, 0.089, 4.70,  4.5, 0.089, 4.46, -4.5, 0.089, 4.46);
+    cUv.push(0, 0.5,  1, 0.5,  1, 0.0,  0, 0.0);
+    cIdx.push(0, 1, 2, 0, 2, 3);
+    // Far A-I (`z = -4.70..-4.46`)
+    cPos.push(-4.5, 0.089, -4.46,  4.5, 0.089, -4.46,  4.5, 0.089, -4.70, -4.5, 0.089, -4.70);
+    cUv.push(0, 0.5,  1, 0.5,  1, 0.0,  0, 0.0);
+    cIdx.push(4, 5, 6, 4, 6, 7);
+    // Left 9-1 (`x = -4.88..-4.54`, `z = -4.5..+4.5`, `y = 0.114`)
+    cPos.push(-4.88, 0.114, -4.5, -4.54, 0.114, -4.5, -4.54, 0.114, 4.5, -4.88, 0.114, 4.5);
+    cUv.push(0, 0.5,  0, 1.0,  1, 1.0,  1, 0.5); // wait: map z from -4.5..+4.5 along u = 0..1!
+    // Let's make each of the 9 row digits an individual crisp upright quad on Left & Right rails so numbers aren't rotated sideways!
+    cPos.length = 8 * 3; cUv.length = 8 * 2; cIdx.length = 12; // Keep Near & Far A-I strips, add 9 upright quads on Left & Right!
+    for (let r = 0; r < 9; r++) {
+      const cz = r - 4.0;
+      const u0 = r / 9, u1 = (r + 1) / 9;
+      const sides = [-4.71, 4.71];
+      for (let s = 0; s < 2; s++) {
+        const cx = sides[s];
+        const base = cPos.length / 3;
+        cPos.push(cx - 0.16, 0.114, cz + 0.16, cx + 0.16, 0.114, cz + 0.16, cx + 0.16, 0.114, cz - 0.16, cx - 0.16, 0.114, cz - 0.16);
+        cUv.push(u0 + 0.015, 1.0, u1 - 0.015, 1.0, u1 - 0.015, 0.5, u0 + 0.015, 0.5);
+        cIdx.push(base, base + 1, base + 2, base, base + 2, base + 3);
+      }
+    }
+    const coordStripMesh = uploadMesh(cPos, null, cUv, cIdx);
+
+    // 3. 360° Lathe Pawn
+    const prof = [
+      [0.00,0.00],[0.32,0.00],[0.33,0.06],[0.27,0.11],[0.24,0.24],[0.19,0.48],
+      [0.16,0.62],[0.24,0.66],[0.24,0.70],[0.17,0.73],[0.21,0.83],[0.15,0.91],[0.06,0.95],[0.00,0.96]
+    ];
+    const segs = 32, cols = segs + 1;
+    const pPos = [], pUv = [], pIdx = [];
+    for (let j = 0; j < prof.length; j++) {
+      const [rad, py] = prof[j];
+      for (let i = 0; i <= segs; i++) {
+        const th = (i / segs) * Math.PI * 2;
+        pPos.push(Math.cos(th) * rad, py, Math.sin(th) * rad);
+        pUv.push(i / segs, py);
+      }
+    }
+    for (let j = 0; j < prof.length - 1; j++) {
+      for (let i = 0; i < segs; i++) {
+        const a = j * cols + i, b = a + 1, c = (j + 1) * cols + i, d = c + 1;
+        pIdx.push(a, c, b, b, c, d);
+      }
+    }
+    const pawnMesh = uploadMesh(pPos, null, pUv, pIdx);
+
+    // 4. Beveled 2-Square Wall & Rack Wall & Spark Shard
+    const wPos = [], wUv = [], wIdx = [];
+    appendBox(wPos, wUv, wIdx, -0.91, 0.91, 0.00, 0.56, -0.070, 0.070, 0.35);
+    appendBox(wPos, wUv, wIdx, -0.88, 0.88, 0.56, 0.63, -0.052, 0.052, 0.85);
+    const wallMesh = uploadMesh(wPos, null, wUv, wIdx);
+
+    const rPos = [], rUv = [], rIdx = [];
+    appendBox(rPos, rUv, rIdx, -0.065, 0.065, 0.00, 0.46, -0.42, 0.42, 0.35);
+    appendBox(rPos, rUv, rIdx, -0.048, 0.048, 0.46, 0.52, -0.39, 0.39, 0.85);
+    const rackWallMesh = uploadMesh(rPos, null, rUv, rIdx);
+
+    const spPos = [], spUv = [], spIdx = [];
+    appendBox(spPos, spUv, spIdx, -0.025, 0.025, -0.025, 0.025, -0.025, 0.025, 0.5);
+    const sparkMesh = uploadMesh(spPos, null, spUv, spIdx);
+
+    const tileQuadMesh = uploadMesh(
+      [-0.40,0,0.40, 0.40,0,0.40, 0.40,0,-0.40, -0.40,0,-0.40],
+      [0,1,0, 0,1,0, 0,1,0, 0,1,0],
+      [0,0, 1,0, 1,1, 0,1],
+      [0,1,2, 0,2,3]
+    );
+
+    const dPos = [0,0,0], dNorm = [0,1,0], dUv = [0.5,0.5], dIdx = [];
+    for (let i = 0; i <= 28; i++) {
+      const a = (i / 28) * Math.PI * 2;
+      dPos.push(Math.cos(a), 0, Math.sin(a));
+      dNorm.push(0, 1, 0);
+      dUv.push(0.5 + 0.5 * Math.cos(a), 0.5 + 0.5 * Math.sin(a));
+      if (i > 0) dIdx.push(0, i + 1, i);
+    }
+    const diskMesh = uploadMesh(dPos, dNorm, dUv, dIdx);
+
+    meshes = { boardMesh, coordStripMesh, pawnMesh, wallMesh, rackWallMesh, sparkMesh, tileQuadMesh, diskMesh };
+    coordTex = buildCoordinateAtlasTexture();
+
+    // 1024x1024 RGBA8 Shadow Map FBO
+    shadowTex = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, shadowTex);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, SHADOW_SIZE, SHADOW_SIZE, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+
+    const rb = gl.createRenderbuffer();
+    gl.bindRenderbuffer(gl.RENDERBUFFER, rb);
+    gl.renderbufferStorage(gl.RENDERBUFFER, gl.DEPTH_COMPONENT16, SHADOW_SIZE, SHADOW_SIZE);
+
+    shadowFbo = gl.createFramebuffer();
+    gl.bindFramebuffer(gl.FRAMEBUFFER, shadowFbo);
+    gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, shadowTex, 0);
+    gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.RENDERBUFFER, rb);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+
+    dynPos = gl.createBuffer();
+    dynUv = gl.createBuffer();
+    dynIdx = gl.createBuffer();
+  }
+
+  initGpuResources();
+
+  canvas.addEventListener('webglcontextlost', (ev) => {
+    ev.preventDefault();
+    contextLost = true;
+    if (rafId !== null) { cancelAnimationFrame(rafId); rafId = null; }
+  });
+  canvas.addEventListener('webglcontextrestored', () => {
+    contextLost = false;
+    initGpuResources();
+    requestRender();
+  });
+
+  // ===================== CAMERA, ANIMATION, PARTICLES & 0% GPU LOOP =====================
+  const cam = {
+    theta: 0.0,
+    phi: 0.78,
+    radius: 13.8,
+    target: [0, 0, 0.20],
+    eye: [0, 9.75, 9.90],
+    velTheta: 0,
+    velPhi: 0,
+    animActive: false,
+    t0: 0, dur: 440,
+    fromTheta: 0, fromPhi: 0.78, fromRadius: 13.8,
+    toTheta: 0, toPhi: 0.78, toRadius: 13.8
+  };
+
+  let themeIdx = 0;
+  const THEME_BG = [
+    [0.035, 0.045, 0.070],
+    [0.055, 0.040, 0.032],
+    [0.045, 0.052, 0.068],
+    [0.020, 0.042, 0.058]
+  ];
+
+  const scene = {
+    state: eng.createInitialState(2),
+    legalPawnMoves: [],
+    ghostWall: null,
+    hintMove: null,
+    xrayEnabled: false,
+    telemetry: null,
+    chokepointWall: null,
+    pawnAnim: null,
+    wallAnim: null,
+    particles: []
+  };
+
+  function spawnParticles(wx, wz, count) {
+    const n = count || 16;
+    for (let i = 0; i < n; i++) {
+      const a = Math.random() * Math.PI * 2;
+      const spd = 0.5 + Math.random() * 1.8;
+      scene.particles.push({
+        x: wx + (Math.random() - 0.5) * 0.25,
+        y: 0.14 + Math.random() * 0.18,
+        z: wz + (Math.random() - 0.5) * 0.25,
+        vx: Math.cos(a) * spd,
+        vy: 1.2 + Math.random() * 2.2,
+        vz: Math.sin(a) * spd,
+        life: 0,
+        maxLife: 0.42 + Math.random() * 0.30
+      });
+    }
+    requestRender();
+  }
+
+  const mProj = mat4Identity(), mView = mat4Identity(), mVP = mat4Identity(), mInvVP = mat4Identity(), mModel = mat4Identity();
+  const mLightProj = mat4Identity(), mLightView = mat4Identity(), mLightVP = mat4Identity();
+  mat4Ortho(mLightProj, -6.2, 6.2, -6.6, 6.6, 0.5, 28.0);
+  mat4LookAt(mLightView, [5.4, 10.8, 4.4], [0, 0, 0], [0, 1, 0]);
+  mat4Multiply(mLightVP, mLightProj, mLightView);
+
+  let rafId = null;
+  let needsRender = true;
+  let lastTime = 0;
+  let activeFps = false;
+  let onFpsChange = null;
+
+  function requestRender() {
+    if (contextLost) return;
+    needsRender = true;
+    if (rafId === null) {
+      lastTime = performance.now();
+      rafId = requestAnimationFrame(frameLoop);
+      if (!activeFps) {
+        activeFps = true;
+        if (onFpsChange) onFpsChange(true);
+      }
+    }
+  }
+
+  function resizeViewport() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const rect = canvas.getBoundingClientRect();
+    const w = Math.max(1, Math.round(rect.width * dpr));
+    const h = Math.max(1, Math.round(rect.height * dpr));
+    if (canvas.width !== w || canvas.height !== h) {
+      canvas.width = w;
+      canvas.height = h;
+      requestRender();
+    }
+  }
+
+  function bindShadow(m) {
+    gl.bindBuffer(gl.ARRAY_BUFFER, m.vboPos);
+    gl.enableVertexAttribArray(shadowLoc.aPos);
+    gl.vertexAttribPointer(shadowLoc.aPos, 3, gl.FLOAT, false, 0, 0);
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, m.ibo);
+  }
+
+  function bindMain(m) {
+    gl.bindBuffer(gl.ARRAY_BUFFER, m.vboPos);
+    gl.enableVertexAttribArray(mainLoc.aPos);
+    gl.vertexAttribPointer(mainLoc.aPos, 3, gl.FLOAT, false, 0, 0);
+    gl.bindBuffer(gl.ARRAY_BUFFER, m.vboNorm);
+    gl.enableVertexAttribArray(mainLoc.aNorm);
+    gl.vertexAttribPointer(mainLoc.aNorm, 3, gl.FLOAT, false, 0, 0);
+    gl.bindBuffer(gl.ARRAY_BUFFER, m.vboUv);
+    gl.enableVertexAttribArray(mainLoc.aUv);
+    gl.vertexAttribPointer(mainLoc.aUv, 2, gl.FLOAT, false, 0, 0);
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, m.ibo);
+  }
+
+  function bindOv(m) {
+    gl.bindBuffer(gl.ARRAY_BUFFER, m.vboPos);
+    gl.enableVertexAttribArray(ovLoc.aPos);
+    gl.vertexAttribPointer(ovLoc.aPos, 3, gl.FLOAT, false, 0, 0);
+    gl.bindBuffer(gl.ARRAY_BUFFER, m.vboUv);
+    gl.enableVertexAttribArray(ovLoc.aUv);
+    gl.vertexAttribPointer(ovLoc.aUv, 2, gl.FLOAT, false, 0, 0);
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, m.ibo);
+  }
+
+  function drawPathRibbon(sqList, yOff, hw, r, g, b, a) {
+    if (!sqList || sqList.length < 2) return;
+    const pos = [], uv = [], idx = [];
+    for (let i = 0; i < sqList.length - 1; i++) {
+      const [x0, z0] = sqToWorldXZ(sqList[i]);
+      const [x1, z1] = sqToWorldXZ(sqList[i + 1]);
+      const dx = x1 - x0, dz = z1 - z0;
+      const l = Math.hypot(dx, dz) || 1;
+      const px = (-dz / l) * hw, pz = (dx / l) * hw;
+      const base = pos.length / 3;
+      pos.push(x0 - px, yOff, z0 - pz, x0 + px, yOff, z0 + pz, x1 + px, yOff, z1 + pz, x1 - px, yOff, z1 - pz);
+      uv.push(0,0, 1,0, 1,1, 0,1);
+      idx.push(base, base+1, base+2, base, base+2, base+3);
+    }
+    if (idx.length === 0) return;
+
+    gl.bindBuffer(gl.ARRAY_BUFFER, dynPos);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(pos), gl.DYNAMIC_DRAW);
+    gl.enableVertexAttribArray(ovLoc.aPos);
+    gl.vertexAttribPointer(ovLoc.aPos, 3, gl.FLOAT, false, 0, 0);
+
+    gl.bindBuffer(gl.ARRAY_BUFFER, dynUv);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(uv), gl.DYNAMIC_DRAW);
+    gl.enableVertexAttribArray(ovLoc.aUv);
+    gl.vertexAttribPointer(ovLoc.aUv, 2, gl.FLOAT, false, 0, 0);
+
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, dynIdx);
+    gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(idx), gl.DYNAMIC_DRAW);
+
+    mat4Identity(mModel);
+    gl.uniformMatrix4fv(ovLoc.uModel, false, mModel);
+    gl.uniform1i(ovLoc.uMode, 0);
+    gl.uniform4f(ovLoc.uColor, r, g, b, a);
+    gl.drawElements(gl.TRIANGLES, idx.length, gl.UNSIGNED_SHORT, 0);
+  }
+
+  function pawnRoleForPlayer(p) {
+    if (p === 0) return 1;
+    if (p === 1) return 2;
+    if (p === 2) return 5;
+    return 6;
+  }
+
+  function renderScene(now) {
+    if (contextLost) return;
+    const st = scene.state;
+    const np = st.numPlayers || 2;
+
+    // Compute current animated pawn positions
+    const pPositions = new Array(np);
+    for (let p = 0; p < np; p++) {
+      let [px, pz] = sqToWorldXZ(st.pawns[p]);
+      let py = TILE_TOP_Y;
+      if (scene.pawnAnim && scene.pawnAnim.player === p) {
+        const u = Math.min(1, (now - scene.pawnAnim.t0) / scene.pawnAnim.dur);
+        const e = 1 - Math.pow(1 - u, 3);
+        px = scene.pawnAnim.fromXZ[0] + (scene.pawnAnim.toXZ[0] - scene.pawnAnim.fromXZ[0]) * e;
+        pz = scene.pawnAnim.fromXZ[1] + (scene.pawnAnim.toXZ[1] - scene.pawnAnim.fromXZ[1]) * e;
+        const arcH = scene.pawnAnim.isJump ? 0.85 : 0.25;
+        py = TILE_TOP_Y + Math.sin(u * Math.PI) * arcH;
+      }
+      pPositions[p] = [px, py, pz];
+    }
+
+    // PASS 1: 1024x1024 DIRECTIONAL 3D WALL & PAWN SHADOW MAP!
+    gl.bindFramebuffer(gl.FRAMEBUFFER, shadowFbo);
+    gl.viewport(0, 0, SHADOW_SIZE, SHADOW_SIZE);
+    gl.clearColor(1, 1, 1, 1);
+    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    gl.enable(gl.DEPTH_TEST);
+    gl.depthFunc(gl.LEQUAL);
+    gl.disable(gl.BLEND);
+
+    gl.useProgram(shadowProg);
+    gl.uniformMatrix4fv(shadowLoc.uLightVP, false, mLightVP);
+
+    // Shadow: Placed Walls
+    bindShadow(meshes.wallMesh);
+    for (let i = 0; i < st.placedWalls.length; i++) {
+      const pw = st.placedWalls[i];
+      const [wx, wz] = wallToWorldXZ(pw.wr, pw.wc);
+      let wy = 0.00;
+      if (scene.wallAnim && scene.wallAnim.index === i) {
+        const u = Math.min(1, (now - scene.wallAnim.t0) / scene.wallAnim.dur);
+        wy = Math.pow(1 - u, 3) * 0.95;
+      }
+      mat4ComposeYRot(mModel, wx, wy, wz, pw.ori === eng.ORI_H ? 0 : (Math.PI * 0.5), 1, 1, 1);
+      gl.uniformMatrix4fv(shadowLoc.uModel, false, mModel);
+      gl.drawElements(gl.TRIANGLES, meshes.wallMesh.count, gl.UNSIGNED_SHORT, 0);
+    }
+
+    // Shadow: Reserve Rack Walls
+    bindShadow(meshes.rackWallMesh);
+    const nearCount = np === 4 ? (st.wallsLeft[0] + st.wallsLeft[2]) : st.wallsLeft[0];
+    const farCount = np === 4 ? (st.wallsLeft[1] + st.wallsLeft[3]) : st.wallsLeft[1];
+    for (let i = 0; i < Math.min(10, nearCount); i++) {
+      mat4ComposeYRot(mModel, -4.05 + i * 0.90, 0.01, 5.14, 0, 1, 1, 1);
+      gl.uniformMatrix4fv(shadowLoc.uModel, false, mModel);
+      gl.drawElements(gl.TRIANGLES, meshes.rackWallMesh.count, gl.UNSIGNED_SHORT, 0);
+    }
+    for (let i = 0; i < Math.min(10, farCount); i++) {
+      mat4ComposeYRot(mModel, -4.05 + i * 0.90, 0.01, -5.14, 0, 1, 1, 1);
+      gl.uniformMatrix4fv(shadowLoc.uModel, false, mModel);
+      gl.drawElements(gl.TRIANGLES, meshes.rackWallMesh.count, gl.UNSIGNED_SHORT, 0);
+    }
+
+    // Shadow: All Pawns
+    bindShadow(meshes.pawnMesh);
+    for (let p = 0; p < np; p++) {
+      const [px, py, pz] = pPositions[p];
+      mat4ComposeYRot(mModel, px, py, pz, 0, 1, 1, 1);
+      gl.uniformMatrix4fv(shadowLoc.uModel, false, mModel);
+      gl.drawElements(gl.TRIANGLES, meshes.pawnMesh.count, gl.UNSIGNED_SHORT, 0);
+    }
+
+    // PASS 2: MAIN VIEWPORT
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    const w = canvas.width, h = canvas.height;
+    gl.viewport(0, 0, w, h);
+    const bg = THEME_BG[themeIdx] || THEME_BG[0];
+    gl.clearColor(bg[0], bg[1], bg[2], 1.0);
+    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+
+    const aspect = w / Math.max(1, h);
+    const fovy = aspect < 1.0 ? (2.0 * Math.atan(Math.tan(0.41) / Math.max(0.46, aspect))) : 0.72;
+    mat4Perspective(mProj, fovy, aspect, 0.25, 65.0);
+    mat4LookAt(mView, cam.eye, cam.target, [0, 1, 0]);
+    mat4Multiply(mVP, mProj, mView);
+    mat4Invert(mInvVP, mVP);
+
+    // 2a. 3D Grooved Board with Real-Time PCF Wall Shadows
+    gl.useProgram(mainProg);
+    gl.uniformMatrix4fv(mainLoc.uVP, false, mVP);
+    gl.uniformMatrix4fv(mainLoc.uLightVP, false, mLightVP);
+    gl.uniform3fv(mainLoc.uCamPos, cam.eye);
+    gl.uniform1i(mainLoc.uTheme, themeIdx);
+    gl.uniform1f(mainLoc.uFlipNormY, 1.0);
+    gl.uniform1f(mainLoc.uAlpha, 1.0);
+
+    gl.activeTexture(gl.TEXTURE0);
+    gl.bindTexture(gl.TEXTURE_2D, shadowTex);
+    gl.uniform1i(mainLoc.uShadowTex, 0);
+
+    mat4Identity(mModel);
+    gl.uniformMatrix4fv(mainLoc.uModel, false, mModel);
+    bindMain(meshes.boardMesh);
+    gl.uniform1i(mainLoc.uRole, 0);
+    gl.drawElements(gl.TRIANGLES, meshes.boardMesh.count, gl.UNSIGNED_SHORT, 0);
+
+    // 2b. Planar Floor Reflections on Glossy Themes (Onyx, Marble, Cyber Crystal)
+    if (themeIdx !== 1) {
+      gl.enable(gl.BLEND);
+      gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+      gl.depthMask(false);
+      gl.depthFunc(gl.ALWAYS);
+      gl.uniform1f(mainLoc.uFlipNormY, -1.0);
+      gl.uniform1f(mainLoc.uAlpha, themeIdx === 3 ? 0.22 : 0.16);
+
+      bindMain(meshes.pawnMesh);
+      for (let p = 0; p < np; p++) {
+        const [px, py, pz] = pPositions[p];
+        gl.uniform1i(mainLoc.uRole, pawnRoleForPlayer(p));
+        mat4ComposeYRot(mModel, px, TILE_TOP_Y * 2 - py, pz, 0, 1, -1, 1);
+        gl.uniformMatrix4fv(mainLoc.uModel, false, mModel);
+        gl.drawElements(gl.TRIANGLES, meshes.pawnMesh.count, gl.UNSIGNED_SHORT, 0);
+      }
+
+      bindMain(meshes.wallMesh);
+      for (let i = 0; i < st.placedWalls.length; i++) {
+        const pw = st.placedWalls[i];
+        const [wx, wz] = wallToWorldXZ(pw.wr, pw.wc);
+        gl.uniform1i(mainLoc.uRole, (pw.owner % 2 === 0) ? 3 : 4);
+        mat4ComposeYRot(mModel, wx, TILE_TOP_Y * 2, wz, pw.ori === eng.ORI_H ? 0 : (Math.PI * 0.5), 1, -1, 1);
+        gl.uniformMatrix4fv(mainLoc.uModel, false, mModel);
+        gl.drawElements(gl.TRIANGLES, meshes.wallMesh.count, gl.UNSIGNED_SHORT, 0);
+      }
+
+      gl.uniform1f(mainLoc.uFlipNormY, 1.0);
+      gl.uniform1f(mainLoc.uAlpha, 1.0);
+      gl.depthFunc(gl.LEQUAL);
+      gl.depthMask(true);
+      gl.disable(gl.BLEND);
+    }
+
+    // 2c. Reserve Rack Walls & Placed 3D Labyrinth Walls
+    bindMain(meshes.rackWallMesh);
+    gl.uniform1i(mainLoc.uRole, 3);
+    for (let i = 0; i < Math.min(10, nearCount); i++) {
+      mat4ComposeYRot(mModel, -4.05 + i * 0.90, 0.01, 5.14, 0, 1, 1, 1);
+      gl.uniformMatrix4fv(mainLoc.uModel, false, mModel);
+      gl.drawElements(gl.TRIANGLES, meshes.rackWallMesh.count, gl.UNSIGNED_SHORT, 0);
+    }
+    gl.uniform1i(mainLoc.uRole, 4);
+    for (let i = 0; i < Math.min(10, farCount); i++) {
+      mat4ComposeYRot(mModel, -4.05 + i * 0.90, 0.01, -5.14, 0, 1, 1, 1);
+      gl.uniformMatrix4fv(mainLoc.uModel, false, mModel);
+      gl.drawElements(gl.TRIANGLES, meshes.rackWallMesh.count, gl.UNSIGNED_SHORT, 0);
+    }
+
+    bindMain(meshes.wallMesh);
+    for (let i = 0; i < st.placedWalls.length; i++) {
+      const pw = st.placedWalls[i];
+      const [wx, wz] = wallToWorldXZ(pw.wr, pw.wc);
+      let wy = 0.00;
+      if (scene.wallAnim && scene.wallAnim.index === i) {
+        const u = Math.min(1, (now - scene.wallAnim.t0) / scene.wallAnim.dur);
+        wy = Math.pow(1 - u, 3) * 0.95;
+      }
+      gl.uniform1i(mainLoc.uRole, (pw.owner % 2 === 0) ? 3 : 4);
+      mat4ComposeYRot(mModel, wx, wy, wz, pw.ori === eng.ORI_H ? 0 : (Math.PI * 0.5), 1, 1, 1);
+      gl.uniformMatrix4fv(mainLoc.uModel, false, mModel);
+      gl.drawElements(gl.TRIANGLES, meshes.wallMesh.count, gl.UNSIGNED_SHORT, 0);
+    }
+
+    // 2d. OVERLAYS: 3D ENGRAVED COORDINATES (A-I / 9-1), X-RAY LASERS, VORONOI HEATMAP & LEGAL RINGS
+    gl.useProgram(ovProg);
+    gl.uniformMatrix4fv(ovLoc.uVP, false, mVP);
+    gl.enable(gl.BLEND);
+    gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+    gl.depthMask(false);
+
+    // Draw 3D Engraved Coordinate Inlays (`A-I` & `9-1`) on Board Bevels!
+    gl.activeTexture(gl.TEXTURE1);
+    gl.bindTexture(gl.TEXTURE_2D, coordTex);
+    gl.uniform1i(ovLoc.uCoordTex, 1);
+    bindOv(meshes.coordStripMesh);
+    gl.uniform1i(ovLoc.uMode, 5);
+    if (themeIdx === 2) gl.uniform4f(ovLoc.uColor, 0.16, 0.18, 0.24, 0.92);
+    else if (themeIdx === 3) gl.uniform4f(ovLoc.uColor, 0.65, 1.00, 0.90, 0.95);
+    else gl.uniform4f(ovLoc.uColor, 1.00, 0.93, 0.72, 0.92);
+    mat4Identity(mModel);
+    gl.uniformMatrix4fv(ovLoc.uModel, false, mModel);
+    gl.drawElements(gl.TRIANGLES, meshes.coordStripMesh.count, gl.UNSIGNED_SHORT, 0);
+
+    // X-Ray Voronoi Heatmap & Multi-Player Shortest-Path Laser Ribbons
+    if (scene.xrayEnabled && scene.telemetry) {
+      bindOv(meshes.tileQuadMesh);
+      gl.uniform1i(ovLoc.uMode, 3);
+      const d0F = scene.telemetry.dist0, d1F = scene.telemetry.dist1;
+      for (let sq = 0; sq < 81; sq++) {
+        if (d0F[sq] >= 900 || d1F[sq] >= 900) continue;
+        const diff = d1F[sq] - d0F[sq];
+        if (diff === 0) continue;
+        const [tx, tz] = sqToWorldXZ(sq);
+        const alpha = Math.min(0.40, Math.abs(diff) * 0.062);
+        if (diff > 0) gl.uniform4f(ovLoc.uColor, 0.96, 0.78, 0.18, alpha);
+        else gl.uniform4f(ovLoc.uColor, 0.24, 0.62, 0.98, alpha);
+        mat4ComposeYRot(mModel, tx, TILE_TOP_Y + 0.004, tz, 0, 1, 1, 1);
+        gl.uniformMatrix4fv(ovLoc.uModel, false, mModel);
+        gl.drawElements(gl.TRIANGLES, meshes.tileQuadMesh.count, gl.UNSIGNED_SHORT, 0);
+      }
+
+      let activePaths = scene.telemetry.paths || [scene.telemetry.path0, scene.telemetry.path1];
+      if (scene.ghostWall && scene.ghostWall.legal) {
+        const tmpSt = eng.applyMove(st, scene.ghostWall);
+        const tmpTel = eng.computeTelemetry(tmpSt);
+        activePaths = tmpTel.paths;
+      }
+      const laserCols = [
+        [0.98, 0.80, 0.16], // P0 Gold
+        [0.22, 0.78, 1.00], // P1 Cyan-Onyx
+        [0.98, 0.28, 0.38], // P2 Ruby
+        [0.68, 0.48, 1.00]  // P3 Violet-Sapphire
+      ];
+      for (let p = 0; p < activePaths.length; p++) {
+        const lc = laserCols[p] || laserCols[0];
+        drawPathRibbon(activePaths[p], TILE_TOP_Y + 0.014 + p * 0.005, 0.070, lc[0], lc[1], lc[2], 0.88);
+      }
+    }
+
+    // Legal Pawn Move Rings
+    bindOv(meshes.diskMesh);
+    gl.uniform1i(ovLoc.uMode, 2);
+    for (let i = 0; i < scene.legalPawnMoves.length; i++) {
+      const lm = scene.legalPawnMoves[i];
+      const [lx, lz] = sqToWorldXZ(lm.to);
+      if (lm.isJump) gl.uniform4f(ovLoc.uColor, 0.22, 0.94, 0.98, 0.94);
+      else gl.uniform4f(ovLoc.uColor, 0.16, 0.92, 0.58, 0.85);
+      mat4ComposeYRot(mModel, lx, TILE_TOP_Y + 0.009, lz, 0, 0.30, 1, 0.30);
+      gl.uniformMatrix4fv(ovLoc.uModel, false, mModel);
+      gl.drawElements(gl.TRIANGLES, meshes.diskMesh.count, gl.UNSIGNED_SHORT, 0);
+    }
+
+    if (scene.hintMove && scene.hintMove.type === 'pawn') {
+      const [hx, hz] = sqToWorldXZ(scene.hintMove.to);
+      gl.uniform4f(ovLoc.uColor, 1.0, 0.84, 0.16, 0.96);
+      mat4ComposeYRot(mModel, hx, TILE_TOP_Y + 0.014, hz, 0, 0.37, 1, 0.37);
+      gl.uniformMatrix4fv(ovLoc.uModel, false, mModel);
+      gl.drawElements(gl.TRIANGLES, meshes.diskMesh.count, gl.UNSIGNED_SHORT, 0);
+    }
+
+    // Tight Contact AO beneath Pawns
+    gl.uniform1i(ovLoc.uMode, 1);
+    gl.uniform4f(ovLoc.uColor, 0, 0, 0, 0.44);
+    for (let p = 0; p < np; p++) {
+      const [px, , pz] = pPositions[p];
+      mat4ComposeYRot(mModel, px, TILE_TOP_Y + 0.004, pz, 0, 0.35, 1, 0.35);
+      gl.uniformMatrix4fv(ovLoc.uModel, false, mModel);
+      gl.drawElements(gl.TRIANGLES, meshes.diskMesh.count, gl.UNSIGNED_SHORT, 0);
+    }
+
+    // 2e. OPAQUE 3D LATHE PAWNS (2 or 4 Players!) + 3D SPARK PARTICLES + GHOST WALL
+    gl.depthMask(true);
+    gl.disable(gl.BLEND);
+    gl.useProgram(mainProg);
+    gl.uniform1f(mainLoc.uAlpha, 1.0);
+    gl.activeTexture(gl.TEXTURE0);
+    gl.bindTexture(gl.TEXTURE_2D, shadowTex);
+
+    bindMain(meshes.pawnMesh);
+    for (let p = 0; p < np; p++) {
+      const [px, py, pz] = pPositions[p];
+      gl.uniform1i(mainLoc.uRole, pawnRoleForPlayer(p));
+      mat4ComposeYRot(mModel, px, py, pz, 0, 1, 1, 1);
+      gl.uniformMatrix4fv(mainLoc.uModel, false, mModel);
+      gl.drawElements(gl.TRIANGLES, meshes.pawnMesh.count, gl.UNSIGNED_SHORT, 0);
+    }
+
+    if (scene.particles.length > 0) {
+      gl.enable(gl.BLEND);
+      gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+      bindMain(meshes.sparkMesh);
+      gl.uniform1i(mainLoc.uRole, 7);
+      for (let i = 0; i < scene.particles.length; i++) {
+        const pt = scene.particles[i];
+        gl.uniform1f(mainLoc.uAlpha, Math.max(0, 1 - pt.life / pt.maxLife));
+        mat4ComposeYRot(mModel, pt.x, pt.y, pt.z, pt.life * 9.0, 1, 1, 1);
+        gl.uniformMatrix4fv(mainLoc.uModel, false, mModel);
+        gl.drawElements(gl.TRIANGLES, meshes.sparkMesh.count, gl.UNSIGNED_SHORT, 0);
+      }
+      gl.disable(gl.BLEND);
+    }
+
+    const previewWall = scene.ghostWall
+      || (scene.hintMove && scene.hintMove.type === 'wall' ? { wr: scene.hintMove.wr, wc: scene.hintMove.wc, ori: scene.hintMove.ori, legal: true, isHint: true } : null)
+      || (scene.xrayEnabled && scene.chokepointWall ? { wr: scene.chokepointWall.wr, wc: scene.chokepointWall.wc, ori: scene.chokepointWall.ori, legal: true, isChoke: true } : null);
+
+    if (previewWall) {
+      gl.enable(gl.BLEND);
+      gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+      gl.useProgram(ovProg);
+      bindOv(meshes.wallMesh);
+      gl.uniform1i(ovLoc.uMode, 4);
+
+      if (!previewWall.legal) gl.uniform4f(ovLoc.uColor, 0.98, 0.22, 0.26, 0.74);
+      else if (previewWall.isHint) gl.uniform4f(ovLoc.uColor, 1.00, 0.82, 0.16, 0.74);
+      else if (previewWall.isChoke) gl.uniform4f(ovLoc.uColor, 0.98, 0.48, 0.14, 0.46);
+      else gl.uniform4f(ovLoc.uColor, 0.16, 0.96, 0.62, 0.74);
+
+      const [wx, wz] = wallToWorldXZ(previewWall.wr, previewWall.wc);
+      mat4ComposeYRot(mModel, wx, 0.02, wz, previewWall.ori === eng.ORI_H ? 0 : (Math.PI * 0.5), 1.01, 1.02, 1.05);
+      gl.uniformMatrix4fv(ovLoc.uModel, false, mModel);
+      gl.drawElements(gl.TRIANGLES, meshes.wallMesh.count, gl.UNSIGNED_SHORT, 0);
+      gl.disable(gl.BLEND);
+    }
+  }
+
+  function frameLoop(now) {
+    rafId = null;
+    if (contextLost) return;
+    const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) * 0.001));
+    lastTime = now;
+    let keepAlive = false;
+
+    if (scene.pawnAnim) {
+      if (now - scene.pawnAnim.t0 >= scene.pawnAnim.dur) scene.pawnAnim = null;
+      else keepAlive = true;
+    }
+    if (scene.wallAnim) {
+      if (now - scene.wallAnim.t0 >= scene.wallAnim.dur) scene.wallAnim = null;
+      else keepAlive = true;
+    }
+
+    if (scene.particles.length > 0) {
+      for (let i = scene.particles.length - 1; i >= 0; i--) {
+        const p = scene.particles[i];
+        p.life += dt;
+        if (p.life >= p.maxLife) { scene.particles.splice(i, 1); continue; }
+        p.vy -= 8.4 * dt;
+        p.x += p.vx * dt; p.y += p.vy * dt; p.z += p.vz * dt;
+        if (p.y < TILE_TOP_Y + 0.01) { p.y = TILE_TOP_Y + 0.01; p.vy = Math.abs(p.vy) * 0.35; }
+      }
+      if (scene.particles.length > 0) keepAlive = true;
+    }
+
+    if (cam.animActive) {
+      const t = Math.min(1, (now - cam.t0) / cam.dur);
+      const e = 1 - Math.pow(1 - t, 4);
+      cam.theta = cam.fromTheta + (cam.toTheta - cam.fromTheta) * e;
+      cam.phi = cam.fromPhi + (cam.toPhi - cam.fromPhi) * e;
+      cam.radius = cam.fromRadius + (cam.toRadius - cam.fromRadius) * e;
+      if (t >= 1) cam.animActive = false;
+      else keepAlive = true;
+    } else if (Math.abs(cam.velTheta) > 0.0002 || Math.abs(cam.velPhi) > 0.0002) {
+      cam.theta += cam.velTheta;
+      cam.phi = Math.max(0.02, Math.min(1.24, cam.phi + cam.velPhi));
+      const damp = Math.pow(0.88, dt * 60);
+      cam.velTheta *= damp;
+      cam.velPhi *= damp;
+      keepAlive = true;
+    } else {
+      cam.velTheta = 0; cam.velPhi = 0;
+    }
+
+    const sp = Math.sin(cam.phi), cp = Math.cos(cam.phi);
+    cam.eye[0] = cam.target[0] + cam.radius * sp * Math.sin(cam.theta);
+    cam.eye[1] = cam.target[1] + cam.radius * cp;
+    cam.eye[2] = cam.target[2] + cam.radius * sp * Math.cos(cam.theta);
+
+    if (needsRender || keepAlive) {
+      needsRender = false;
+      renderScene(now);
+    }
+
+    if (keepAlive || needsRender) {
+      rafId = requestAnimationFrame(frameLoop);
+    } else if (activeFps) {
+      activeFps = false;
+      if (onFpsChange) onFpsChange(false);
+    }
+  }
+
+  function screenToBoardXZ(clientX, clientY) {
+    const rect = canvas.getBoundingClientRect();
+    const nx = ((clientX - rect.left) / Math.max(1, rect.width)) * 2 - 1;
+    const ny = 1 - ((clientY - rect.top) / Math.max(1, rect.height)) * 2;
+    function unp(zNdc) {
+      const x = mInvVP[0]*nx + mInvVP[4]*ny + mInvVP[8]*zNdc + mInvVP[12];
+      const y = mInvVP[1]*nx + mInvVP[5]*ny + mInvVP[9]*zNdc + mInvVP[13];
+      const z = mInvVP[2]*nx + mInvVP[6]*ny + mInvVP[10]*zNdc + mInvVP[14];
+      const w = mInvVP[3]*nx + mInvVP[7]*ny + mInvVP[11]*zNdc + mInvVP[15] || 1e-6;
+      return [x / w, y / w, z / w];
+    }
+    const p0 = unp(-1), p1 = unp(1);
+    const dy = p1[1] - p0[1];
+    if (Math.abs(dy) < 1e-5) return null;
+    const t = (TILE_TOP_Y - p0[1]) / dy;
+    if (t < 0) return null;
+    return [p0[0] + (p1[0] - p0[0]) * t, p0[2] + (p1[2] - p0[2]) * t];
+  }
+
+  function setCameraPreset(preset, targetTheta, snapImmediate) {
+    cam.velTheta = 0; cam.velPhi = 0;
+    cam.fromTheta = cam.theta; cam.fromPhi = cam.phi; cam.fromRadius = cam.radius;
+    const baseTh = targetTheta !== undefined ? targetTheta : cam.theta;
+    let dTh = baseTh - cam.theta;
+    while (dTh > Math.PI) dTh -= Math.PI * 2;
+    while (dTh < -Math.PI) dTh += Math.PI * 2;
+    cam.toTheta = cam.theta + dTh;
+
+    if (preset === 'club') {
+      cam.toPhi = 0.78;
+      cam.toRadius = 13.8;
+    } else if (preset === 'low') {
+      cam.toPhi = 1.06;
+      cam.toRadius = 12.6;
+    } else {
+      cam.toPhi = 0.02;
+      cam.toRadius = 13.5;
+    }
+    if (snapImmediate) {
+      cam.theta = cam.toTheta;
+      cam.phi = cam.toPhi;
+      cam.radius = cam.toRadius;
+      cam.animActive = false;
+    } else {
+      cam.t0 = performance.now();
+      cam.dur = 440;
+      cam.animActive = true;
+    }
+    requestRender();
+  }
+
+  function triggerPawnAnimation(player, fromSq, toSq, isJump) {
+    const toXZ = sqToWorldXZ(toSq);
+    scene.pawnAnim = {
+      player,
+      fromXZ: sqToWorldXZ(fromSq),
+      toXZ,
+      isJump: !!isJump,
+      t0: performance.now(),
+      dur: isJump ? 360 : 230
+    };
+    if (isJump) spawnParticles(toXZ[0], toXZ[1], 14);
+    requestRender();
+  }
+
+  function triggerWallAnimation(index, wr, wc) {
+    scene.wallAnim = { index, t0: performance.now(), dur: 250 };
+    if (wr !== undefined && wc !== undefined) {
+      const [wx, wz] = wallToWorldXZ(wr, wc);
+      spawnParticles(wx, wz, 16);
+    }
+    requestRender();
+  }
+
+  return {
+    supported: true,
+    cam,
+    scene,
+    sqToWorldXZ,
+    wallToWorldXZ,
+    spawnParticles,
+    setTheme(idx) { themeIdx = idx; requestRender(); },
+    setOnFpsChange(fn) { onFpsChange = fn; },
+    requestRender,
+    resizeViewport,
+    screenToBoardXZ,
+    setCameraPreset,
+    triggerPawnAnimation,
+    triggerWallAnimation
+  };
+}
+
+// 3D Spatial Labyrinth Acoustics v2.0 (Procedural Temple/Hall Convolver Reverb) & Platinum Quoridor UI Controller (2P, 4P Chaos & 10-Stage Academy)
+function createQuoridorAudioModule() {
+  let ctx = null;
+  let muted = false;
+  let matIdx = 0;
+  let masterDry = null;
+  let reverbSend = null;
+
+  function buildArchitecturalImpulse(ac) {
+    const dur = 1.15;
+    const len = Math.floor(ac.sampleRate * dur);
+    const ir = ac.createBuffer(2, len, ac.sampleRate);
+    for (let ch = 0; ch < 2; ch++) {
+      const d = ir.getChannelData(ch);
+      for (let i = 0; i < len; i++) {
+        const t = i / ac.sampleRate;
+        let env = Math.exp(-t * 3.8) * 0.42;
+        if (Math.abs(t - 0.028) < 0.002) env += 0.32;
+        if (Math.abs(t - 0.064) < 0.002) env += 0.20;
+        d[i] = (Math.random() * 2 - 1) * env;
+      }
+    }
+    return ir;
+  }
+
+  function ensureAc() {
+    if (muted) return null;
+    try {
+      if (!ctx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        ctx = new AC();
+        masterDry = ctx.createGain();
+        masterDry.gain.value = 0.88;
+        masterDry.connect(ctx.destination);
+
+        const conv = ctx.createConvolver();
+        conv.buffer = buildArchitecturalImpulse(ctx);
+        reverbSend = ctx.createGain();
+        reverbSend.gain.value = 0.26;
+        reverbSend.connect(conv);
+        conv.connect(ctx.destination);
+      }
+      if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+      return ctx;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function vibrate(pat) {
+    try {
+      if (!muted && typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
+        navigator.vibrate(pat);
+      }
+    } catch (e) {}
+  }
+
+  function makePanner(ac, wx, wz, cam) {
+    const pan = ac.createPanner();
+    try { pan.panningModel = 'HRTF'; } catch (e) { pan.panningModel = 'equalpower'; }
+    pan.distanceModel = 'inverse';
+    pan.refDistance = 5.0;
+    pan.maxDistance = 30.0;
+    pan.rolloffFactor = 0.85;
+    let lx = wx, lz = wz - 5.0;
+    if (cam) {
+      const c = Math.cos(-cam.theta), s = Math.sin(-cam.theta);
+      lx = (wx * c + wz * s) * 0.9;
+      lz = (-wx * s + wz * c) - 5.5;
+    }
+    try {
+      if (pan.positionX) {
+        pan.positionX.setValueAtTime(lx, ac.currentTime);
+        pan.positionY.setValueAtTime(-0.2, ac.currentTime);
+        pan.positionZ.setValueAtTime(lz, ac.currentTime);
+      } else if (pan.setPosition) {
+        pan.setPosition(lx, -0.2, lz);
+      }
+    } catch (e) {}
+    pan.connect(masterDry);
+    if (reverbSend) pan.connect(reverbSend);
+    return pan;
+  }
+
+  function materialBaseFreqs() {
+    if (matIdx === 1) return [215, 640];
+    if (matIdx === 2) return [840, 2380];
+    if (matIdx === 3) return [1060, 2980];
+    return [460, 1680];
+  }
+
+  return {
+    get muted() { return muted; },
+    setMuted(m) { muted = !!m; },
+    setMaterial(idx) {
+      matIdx = idx;
+      if (reverbSend) {
+        reverbSend.gain.value = (idx === 2 || idx === 3) ? 0.34 : (idx === 1 ? 0.16 : 0.26);
+      }
+    },
+    unlock: ensureAc,
+
+    playPawnMove(wx, wz, isJump, cam) {
+      vibrate(isJump ? [14, 24, 18] : 11);
+      const ac = ensureAc();
+      if (!ac) return;
+      const pan = makePanner(ac, wx, wz, cam);
+      const now = ac.currentTime;
+      const [f0, f1] = materialBaseFreqs();
+
+      if (isJump) {
+        const whoosh = ac.createOscillator();
+        const wg = ac.createGain();
+        whoosh.type = 'sine';
+        whoosh.frequency.setValueAtTime(320, now);
+        whoosh.frequency.exponentialRampToValueAtTime(780, now + 0.14);
+        wg.gain.setValueAtTime(0.14, now);
+        wg.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+        whoosh.connect(wg); wg.connect(pan);
+        whoosh.start(now); whoosh.stop(now + 0.17);
+      }
+
+      const t = now + (isJump ? 0.14 : 0.0);
+      const o1 = ac.createOscillator(), o2 = ac.createOscillator();
+      const g1 = ac.createGain(), g2 = ac.createGain();
+      o1.type = 'triangle'; o2.type = 'sine';
+      o1.frequency.setValueAtTime(f0, t);
+      o1.frequency.exponentialRampToValueAtTime(f0 * 0.45, t + 0.09);
+      o2.frequency.setValueAtTime(f1, t);
+      g1.gain.setValueAtTime(0.32, t);
+      g1.gain.exponentialRampToValueAtTime(0.001, t + 0.10);
+      g2.gain.setValueAtTime(0.14, t);
+      g2.gain.exponentialRampToValueAtTime(0.001, t + 0.06);
+      o1.connect(g1); g1.connect(pan);
+      o2.connect(g2); g2.connect(pan);
+      o1.start(t); o1.stop(t + 0.11);
+      o2.start(t); o2.stop(t + 0.07);
+    },
+
+    playWallSlotLock(wx, wz, cam) {
+      vibrate([16, 18, 24]);
+      const ac = ensureAc();
+      if (!ac) return;
+      const pan = makePanner(ac, wx, wz, cam);
+      const now = ac.currentTime;
+      const [f0, f1] = materialBaseFreqs();
+
+      const hits = [0.0, 0.055];
+      for (let i = 0; i < 2; i++) {
+        const t = now + hits[i];
+        const osc = ac.createOscillator();
+        const g = ac.createGain();
+        osc.type = i === 0 ? 'triangle' : 'sine';
+        osc.frequency.setValueAtTime((i === 0 ? f0 * 0.85 : f1 * 0.92), t);
+        osc.frequency.exponentialRampToValueAtTime(f0 * 0.4, t + 0.085);
+        g.gain.setValueAtTime(i === 0 ? 0.24 : 0.34, t);
+        g.gain.exponentialRampToValueAtTime(0.001, t + 0.09);
+        osc.connect(g); g.connect(pan);
+        osc.start(t); osc.stop(t + 0.10);
+      }
+    },
+
+    playIllegalBuzz() {
+      vibrate([32, 30, 32]);
+      const ac = ensureAc();
+      if (!ac) return;
+      const now = ac.currentTime;
+      const osc = ac.createOscillator();
+      const g = ac.createGain();
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(145, now);
+      osc.frequency.linearRampToValueAtTime(112, now + 0.16);
+      g.gain.setValueAtTime(0.14, now);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.17);
+      osc.connect(g); g.connect(masterDry);
+      osc.start(now); osc.stop(now + 0.18);
+    },
+
+    playClockTick() {
+      const ac = ensureAc();
+      if (!ac) return;
+      const now = ac.currentTime;
+      const osc = ac.createOscillator();
+      const g = ac.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(1180, now);
+      g.gain.setValueAtTime(0.06, now);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.035);
+      osc.connect(g); g.connect(masterDry);
+      osc.start(now); osc.stop(now + 0.04);
+    },
+
+    playVictoryFanfare() {
+      vibrate([30, 40, 75]);
+      const ac = ensureAc();
+      if (!ac) return;
+      const now = ac.currentTime;
+      const notes = [440.0, 554.37, 659.25, 880.0];
+      for (let i = 0; i < notes.length; i++) {
+        const t = now + i * 0.08;
+        const osc = ac.createOscillator();
+        const g = ac.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(notes[i], t);
+        g.gain.setValueAtTime(0.13, t);
+        g.gain.exponentialRampToValueAtTime(0.0008, t + 0.45);
+        osc.connect(g);
+        g.connect(masterDry);
+        if (reverbSend) g.connect(reverbSend);
+        osc.start(t); osc.stop(t + 0.48);
+      }
+    }
+  };
+}
+
+// Platinum v2.0 Quoridor Application Controller
+function initQuoridorGrandmasterApp(CLEAN_INITIAL_HTML) {
+  function safeGet(k, def) {
+    try { if (window.localStorage) { const v = window.localStorage.getItem(k); return v !== null ? v : def; } } catch (e) {}
+    return def;
+  }
+  function safeSet(k, v) {
+    try { if (window.localStorage) window.localStorage.setItem(k, String(v)); } catch (e) {}
+  }
+
+  // Unified Grandmaster Career Passport Bridge (`gm_career_v2` + `postMessage`!)
+  function syncCareerTelemetry(eloUpdate, accUpdate, wonMatch, solvedPuzzleId, badgeName) {
+    try {
+      const raw = safeGet('gm_career_v2', '');
+      const doc = raw ? JSON.parse(raw) : {};
+      const rec = doc.quoridor || { elo: 1500, matches: 0, wins: 0, bestAcc: 0, puzzlesSolved: [], badges: [] };
+      if (eloUpdate !== null && eloUpdate !== undefined) {
+        rec.elo = Math.round(rec.elo * 0.65 + eloUpdate * 0.35);
+        rec.matches = (rec.matches || 0) + 1;
+        if (wonMatch) rec.wins = (rec.wins || 0) + 1;
+      }
+      if (accUpdate !== null && accUpdate !== undefined && accUpdate > (rec.bestAcc || 0)) {
+        rec.bestAcc = accUpdate;
+      }
+      if (solvedPuzzleId && rec.puzzlesSolved.indexOf(solvedPuzzleId) < 0) {
+        rec.puzzlesSolved.push(solvedPuzzleId);
+      }
+      if (badgeName && rec.badges.indexOf(badgeName) < 0) {
+        rec.badges.push(badgeName);
+      }
+      doc.quoridor = rec;
+      safeSet('gm_career_v2', JSON.stringify(doc));
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage({ type: 'gm_telemetry', game: 'quoridor', career: rec }, '*');
+      }
+    } catch (e) {}
+  }
+
+  function getSolvedPuzzlesList() {
+    try {
+      const raw = safeGet('gm_career_v2', '');
+      if (!raw) return [];
+      const doc = JSON.parse(raw);
+      return (doc.quoridor && Array.isArray(doc.quoridor.puzzlesSolved)) ? doc.quoridor.puzzlesSolved : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  const eng = createQuoridorEngineModule();
+  const aiRunner = createQuoridorAiRunner(createQuoridorEngineModule, eng);
+  const audio = createQuoridorAudioModule();
+  const canvas = document.getElementById('glCanvas');
+  const renderer = createQuoridorWebGLModule(canvas, eng);
+
+  if (!renderer.supported) {
+    document.getElementById('webglFallbackMsg').style.display = 'flex';
+    return;
+  }
+
+  const THEMES = [
+    { name: 'Oniks & Altın Labirent', accent: '#eab308', soft: 'rgba(234,179,8,0.24)' },
+    { name: 'Ceviz & Akçaağaç Klasik', accent: '#d97706', soft: 'rgba(217,119,6,0.25)' },
+    { name: 'Antik Mermer Tapınak', accent: '#cbd5e1', soft: 'rgba(203,213,225,0.24)' },
+    { name: 'Zümrüt Siber Kristal', accent: '#10b981', soft: 'rgba(16,185,129,0.24)' }
+  ];
+
+  const LEVEL_NAMES = ['', 'Çırak', 'Kulüp', 'Usta Mimar', 'Büyükusta Mimar'];
+  const CLOCK_PRESETS = {
+    none: { baseMs: 0, incMs: 0, label: 'Süresiz' },
+    '1+0': { baseMs: 60000, incMs: 0, label: '1+0 Bullet' },
+    '3+2': { baseMs: 180000, incMs: 2000, label: '3+2 Blitz' },
+    '5+0': { baseMs: 300000, incMs: 0, label: '5+0 Rapid' }
+  };
+
+  // opponent: 'ai' (2P vs AI) | '2p' (2P Local) | '4ai' (4P: Human + 3 AIs!) | '4p' (4P Local)
+  const prefs = {
+    opponent: safeGet('qu_opp', 'ai'),
+    humanSide: parseInt(safeGet('qu_side', '0'), 10) || 0,
+    level: parseInt(safeGet('qu_lvl', '3'), 10) || 3,
+    clockKey: safeGet('qu_clk', 'none'),
+    theme: parseInt(safeGet('qu_thm', '0'), 10) || 0,
+    muted: safeGet('qu_mute', '0') === '1'
+  };
+  audio.setMuted(prefs.muted);
+
+  const game = {
+    opponent: 'ai',
+    humanSide: 0,
+    level: 3,
+    clockKey: 'none',
+    clocksMs: [0, 0, 0, 0],
+    tabHidden: false,
+    lastTickAt: 0,
+    lastWarnSec: -1,
+    activePuzzle: null,
+    states: [],
+    records: [],
+    viewIdx: 0,
+    preferredOri: eng.ORI_H,
+    over: false,
+    overReason: ''
+  };
+
+  window.addEventListener('message', (ev) => {
+    if (ev.data && ev.data.type === 'gm_visibility') {
+      game.tabHidden = !!ev.data.hidden;
+      game.lastTickAt = performance.now();
+    }
+  });
+
+  // DOM References
+  const el = {
+    openingBadge: document.getElementById('openingBadge'),
+    gpuBadge: document.getElementById('gpuBadge'),
+    winProbTxt: document.getElementById('winProbTxt'),
+    pathLeadTxt: document.getElementById('pathLeadTxt'),
+    evalFillG: document.getElementById('evalFillG'),
+    gDot: document.getElementById('gDot'),
+    gName: document.getElementById('gName'),
+    gSub: document.getElementById('gSub'),
+    gClock: document.getElementById('gClock'),
+    oDot: document.getElementById('oDot'),
+    oName: document.getElementById('oName'),
+    oSub: document.getElementById('oSub'),
+    oClock: document.getElementById('oClock'),
+    btnXray: document.getElementById('btnXray'),
+    btnHint: document.getElementById('btnHint'),
+    btnMute: document.getElementById('btnMute'),
+    ghostInfoPill: document.getElementById('ghostInfoPill'),
+    aiThinkPill: document.getElementById('aiThinkPill'),
+    aiThinkTxt: document.getElementById('aiThinkTxt'),
+    btnRotateWall: document.getElementById('btnRotateWall'),
+    wallNudgeGroup: document.getElementById('wallNudgeGroup'),
+    btnConfirmWall: document.getElementById('btnConfirmWall'),
+    btnCancelWall: document.getElementById('btnCancelWall'),
+    xaiBadge: document.getElementById('xaiBadge'),
+    xaiHeadline: document.getElementById('xaiHeadline'),
+    xaiBody: document.getElementById('xaiBody'),
+    xaiChips: document.getElementById('xaiChips'),
+    momentumCanvas: document.getElementById('momentumCanvas'),
+    moveStrip: document.getElementById('moveStrip'),
+    toast: document.getElementById('toastMsg'),
+    modalAcademy: document.getElementById('modalAcademy'),
+    academyList: document.getElementById('academyList'),
+    academyProgTxt: document.getElementById('academyProgTxt'),
+    modalSettings: document.getElementById('modalSettings'),
+    modalReport: document.getElementById('modalReport'),
+    modalQgn: document.getElementById('modalQgn'),
+    modalInstall: document.getElementById('modalInstall'),
+    engineModeInfo: document.getElementById('engineModeInfo')
+  };
+
+  let toastTimer = null;
+  function showToast(msg) {
+    el.toast.textContent = msg;
+    el.toast.classList.add('visible');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.toast.classList.remove('visible'), 2600);
+  }
+
+  function setRichText(node, raw) {
+    node.textContent = '';
+    const parts = (raw || '').split('**');
+    for (let i = 0; i < parts.length; i++) {
+      if (i % 2 === 1) {
+        const st = document.createElement('strong');
+        st.textContent = parts[i];
+        node.appendChild(st);
+      } else if (parts[i]) {
+        node.appendChild(document.createTextNode(parts[i]));
+      }
+    }
+  }
+
+  function applyTheme(idx) {
+    prefs.theme = ((idx % 4) + 4) % 4;
+    safeSet('qu_thm', prefs.theme);
+    const t = THEMES[prefs.theme];
+    document.documentElement.style.setProperty('--accent', t.accent);
+    document.documentElement.style.setProperty('--accent-soft', t.soft);
+    audio.setMaterial(prefs.theme);
+    renderer.setTheme(prefs.theme);
+    syncOpt('optTheme', String(prefs.theme));
+  }
+
+  renderer.setOnFpsChange((active) => {
+    el.gpuBadge.textContent = active ? '60 FPS Aktif' : 'GPU %0 Uyku';
+    el.gpuBadge.classList.toggle('active-fps', active);
+  });
+
+  function currentLiveState() { return game.states[game.states.length - 1]; }
+  function viewedState() { return game.states[game.viewIdx]; }
+  function isViewingLive() { return game.viewIdx === game.states.length - 1; }
+
+  function isPlayerHumanControlled(p) {
+    if (game.activePuzzle) return p === eng.P_GOLD;
+    if (game.opponent === '2p' || game.opponent === '4p') return true;
+    if (game.opponent === '4ai') return p === eng.P_GOLD;
+    return p === game.humanSide;
+  }
+
+  function isHumanTurn() {
+    if (game.over || !isViewingLive()) return false;
+    const st = currentLiveState();
+    return isPlayerHumanControlled(st.turn);
+  }
+
+  function formatClock(ms) {
+    const tot = Math.max(0, Math.ceil(ms / 1000));
+    const m = Math.floor(tot / 60);
+    const s = tot % 60;
+    return m + ':' + (s < 10 ? '0' : '') + s;
+  }
+
+  let clockInterval = null;
+  function startClockTicker() {
+    if (clockInterval) clearInterval(clockInterval);
+    if (game.clockKey === 'none' || game.activePuzzle) {
+      el.gClock.style.display = 'none';
+      el.oClock.style.display = 'none';
+      return;
+    }
+    el.gClock.style.display = 'inline-block';
+    el.oClock.style.display = 'inline-block';
+    game.lastTickAt = performance.now();
+    clockInterval = setInterval(() => {
+      if (game.over || !isViewingLive() || game.tabHidden) {
+        game.lastTickAt = performance.now();
+        return;
+      }
+      const now = performance.now();
+      const dt = now - game.lastTickAt;
+      game.lastTickAt = now;
+      const st = currentLiveState();
+      if (st.ply === 0) return;
+
+      const t = st.turn;
+      game.clocksMs[t] = Math.max(0, game.clocksMs[t] - dt);
+      el.gClock.textContent = formatClock(game.clocksMs[0]);
+      el.oClock.textContent = formatClock(game.clocksMs[1]);
+
+      if (game.clocksMs[t] > 0 && game.clocksMs[t] <= 20000) {
+        const sec = Math.ceil(game.clocksMs[t] / 1000);
+        if (sec !== game.lastWarnSec) {
+          game.lastWarnSec = sec;
+          audio.playClockTick();
+        }
+      }
+
+      if (game.clocksMs[t] <= 0) {
+        const winner = (t + 1) % (st.numPlayers || 2);
+        finishMatch(winner, eng.PLAYER_NAMES_TR[winner] + ' Süreyle Kazandı!');
+      }
+    }, 200);
+  }
+
+  function syncBoardAndTelemetryUI() {
+    const st = viewedState();
+    const np = st.numPlayers || 2;
+    renderer.scene.state = st;
+    const tel = eng.computeTelemetry(st);
+    renderer.scene.telemetry = tel;
+    renderer.scene.chokepointWall = renderer.scene.xrayEnabled ? eng.findChokepointWall(st, st.turn) : null;
+
+    if (isHumanTurn()) {
+      renderer.scene.legalPawnMoves = eng.generatePawnMoves(st, st.turn);
+    } else {
+      renderer.scene.legalPawnMoves = [];
+      renderer.scene.ghostWall = null;
+    }
+
+    el.openingBadge.textContent = game.activePuzzle ? ('🎯 ' + game.activePuzzle.title) : eng.classifyOpeningOrPhaseTr(st);
+
+    const pctGold = Math.round(tel.winProbGold * 1000) / 10;
+    el.evalFillG.style.width = Math.max(4, Math.min(96, pctGold)) + '%';
+    el.winProbTxt.textContent = `Altın %${pctGold.toFixed(1)}`;
+
+    if (np === 4 && tel.dists) {
+      el.pathLeadTxt.textContent = `Yol: 🟡${tel.dists[0]} ⚫${tel.dists[1]} 🔴${tel.dists[2]} 🔵${tel.dists[3]}`;
+      el.gName.textContent = game.opponent === '4p' ? '🟡 Altın · 🔴 Yakut' : 'Siz (Altın 🟡)';
+      el.oName.textContent = game.opponent === '4p' ? '⚫ Oniks · 🔵 Safir' : `3× ${LEVEL_NAMES[game.level]}`;
+      el.gSub.textContent = `🧱 🟡${st.wallsLeft[0]} 🔴${st.wallsLeft[2]} · Sıra: ${eng.PLAYER_NAMES_TR[st.turn].split(' ')[0]}`;
+      el.oSub.textContent = `🧱 ⚫${st.wallsLeft[1]} 🔵${st.wallsLeft[3]}`;
+      el.gDot.classList.toggle('on', !game.over && (st.turn === 0 || st.turn === 2));
+      el.oDot.classList.toggle('on', !game.over && (st.turn === 1 || st.turn === 3));
+    } else {
+      el.pathLeadTxt.textContent = `Rota: ${tel.d0} vs ${tel.d1} Adım`;
+      const goldHuman = isPlayerHumanControlled(eng.P_GOLD);
+      const onyxHuman = isPlayerHumanControlled(eng.P_ONYX);
+      el.gName.textContent = game.activePuzzle ? 'Siz (Altın)' : (game.opponent === '2p' ? 'Altın Piyon' : (goldHuman ? 'Siz (Altın)' : LEVEL_NAMES[game.level]));
+      el.oName.textContent = game.activePuzzle ? `Görev: ${game.activePuzzle.diff}` : (game.opponent === '2p' ? 'Oniks Piyon' : (onyxHuman ? 'Siz (Oniks)' : LEVEL_NAMES[game.level]));
+      el.gSub.textContent = `🧱 ${st.wallsLeft[0]} Duvar · Yol: ${tel.d0}`;
+      el.oSub.textContent = `🧱 ${st.wallsLeft[1]} Duvar · Yol: ${tel.d1}`;
+      el.gDot.classList.toggle('on', !game.over && st.turn === eng.P_GOLD);
+      el.oDot.classList.toggle('on', !game.over && st.turn === eng.P_ONYX);
+    }
+
+    if (game.clockKey !== 'none' && !game.activePuzzle) {
+      el.gClock.textContent = formatClock(game.clocksMs[0]);
+      el.oClock.textContent = formatClock(game.clocksMs[1]);
+    }
+
+    syncGhostWallHud();
+    renderer.requestRender();
+  }
+
+  function syncGhostWallHud() {
+    const gw = renderer.scene.ghostWall;
+    const human = isHumanTurn();
+    el.btnRotateWall.textContent = game.preferredOri === eng.ORI_H ? '↻ Yatay Duvar' : '↻ Dikey Duvar';
+    el.btnRotateWall.style.display = human ? 'inline-flex' : 'none';
+
+    if (!gw || !human) {
+      el.wallNudgeGroup.style.display = 'none';
+      el.btnConfirmWall.style.display = 'none';
+      el.btnCancelWall.style.display = 'none';
+      el.ghostInfoPill.style.display = 'none';
+      return;
+    }
+
+    el.wallNudgeGroup.style.display = 'inline-flex';
+    el.btnCancelWall.style.display = 'inline-flex';
+    el.ghostInfoPill.style.display = 'inline-flex';
+    const nota = eng.wallToNotation(gw.wr, gw.wc, gw.ori);
+
+    if (gw.legal) {
+      el.btnConfirmWall.style.display = 'inline-flex';
+      el.btnConfirmWall.textContent = `✓ ${nota} Koy`;
+      el.ghostInfoPill.classList.remove('err');
+      el.ghostInfoPill.textContent = `🧱 ${nota} · Rakip ${gw.oppDelta >= 0 ? '+' : ''}${gw.oppDelta} · Siz ${gw.selfDelta >= 0 ? '+' : ''}${gw.selfDelta} Adım`;
+    } else {
+      el.btnConfirmWall.style.display = 'none';
+      el.ghostInfoPill.classList.add('err');
+      el.ghostInfoPill.textContent = `⛔ ${gw.reasonTr}`;
+    }
+  }
+
+  function setGhostWallAt(wr, wc, ori) {
+    if (!isHumanTurn()) return;
+    const st = currentLiveState();
+    const chk = eng.checkWallPlacement(st, wr, wc, ori, st.turn);
+    renderer.scene.ghostWall = {
+      type: 'wall',
+      wr, wc, ori,
+      legal: chk.legal,
+      reasonTr: chk.reasonTr || '',
+      delta0: chk.delta0 || 0,
+      delta1: chk.delta1 || 0,
+      selfDelta: chk.selfDelta || 0,
+      oppDelta: chk.oppDelta || 0
+    };
+    renderer.scene.hintMove = null;
+    if (!chk.legal) audio.playIllegalBuzz();
+    syncGhostWallHud();
+    renderer.requestRender();
+  }
+
+  function commitMove(mv, pvFromSearch) {
+    if (game.over) return;
+    const beforeSt = currentLiveState();
+    const mover = beforeSt.turn;
+    const telBefore = eng.computeTelemetry(beforeSt);
+    const nextSt = eng.applyMove(beforeSt, mv);
+    const telAfter = eng.computeTelemetry(nextSt);
+
+    const preset = CLOCK_PRESETS[game.clockKey];
+    if (preset && preset.incMs > 0 && beforeSt.ply >= 1 && !game.activePuzzle) {
+      game.clocksMs[mover] += preset.incMs;
+    }
+    game.lastTickAt = performance.now();
+
+    const xai = eng.generateTurkishQuoridorXai(beforeSt, nextSt, mv, telBefore, telAfter, pvFromSearch, false);
+
+    game.states.push(nextSt);
+    game.viewIdx = game.states.length - 1;
+    game.records.push({
+      ply: nextSt.ply,
+      mover,
+      move: mv,
+      notation: eng.moveToNotation(mv),
+      winProbGold: telAfter.winProbGold,
+      wpLoss: xai.wpLoss,
+      netPathGain: xai.netPathGain,
+      badge: xai.badge,
+      headline: xai.headline,
+      body: xai.body,
+      chips: xai.chips
+    });
+
+    renderer.scene.ghostWall = null;
+    renderer.scene.hintMove = null;
+
+    if (mv.type === 'pawn') {
+      const [wx, wz] = renderer.sqToWorldXZ(mv.to);
+      renderer.triggerPawnAnimation(mover, beforeSt.pawns[mover], mv.to, mv.isJump);
+      audio.playPawnMove(wx, wz, mv.isJump, renderer.cam);
+    } else {
+      const [wx, wz] = renderer.wallToWorldXZ(mv.wr, mv.wc);
+      renderer.triggerWallAnimation(nextSt.placedWalls.length - 1, mv.wr, mv.wc);
+      audio.playWallSlotLock(wx, wz, renderer.cam);
+    }
+
+    // Evaluate Labyrinth Academy Challenge if active!
+    if (game.activePuzzle) {
+      const puz = game.activePuzzle;
+      const res = puz.check(beforeSt, nextSt, mv, telBefore, telAfter);
+      game.over = true;
+      renderMoveStripUI();
+      drawMomentumGraph();
+      syncBoardAndTelemetryUI();
+
+      if (res.ok) {
+        audio.playVictoryFanfare();
+        const [gx, gz] = renderer.sqToWorldXZ(nextSt.pawns[0]);
+        renderer.spawnParticles(gx, gz, 26);
+        syncCareerTelemetry(null, null, false, puz.id, getSolvedPuzzlesList().length + 1 >= 10 ? 'Labirent Büyükustası' : null);
+        updateXaiPanel({
+          badge: '🏆',
+          headline: `Görev Başarıldı! · ${puz.title}`,
+          body: `**${res.msg}** Sonraki labirent görevine geçmek için üstteki **🎯 Akademi** penceresini açabilirsiniz!`,
+          chips: ['Görev Tamam', eng.moveToNotation(mv), puz.diff]
+        });
+        showToast('🏆 Görev Başarıldı: ' + puz.title);
+      } else {
+        updateXaiPanel({
+          badge: '?!',
+          headline: `Tekrar Deneyin · ${puz.title}`,
+          body: `**${res.msg}** Alt bardaki **↩ Geri** butonuna basarak görevi anında yeniden deneyebilirsiniz.`,
+          chips: ['↩ Geri ile Dene', puz.diff]
+        });
+        showToast('Hedef tutmadı — ↩ Geri ile tekrar deneyin!');
+      }
+      return;
+    }
+
+    updateXaiPanel(game.records[game.records.length - 1]);
+    renderMoveStripUI();
+    drawMomentumGraph();
+    syncBoardAndTelemetryUI();
+
+    const winner = eng.getWinner(nextSt);
+    if (winner >= 0) {
+      const [wx, wz] = renderer.sqToWorldXZ(nextSt.pawns[winner]);
+      renderer.spawnParticles(wx, wz, 28);
+      finishMatch(winner, `🏆 ${eng.PLAYER_NAMES_TR[winner]} Hedefe Ulaştı!`);
+      return;
+    }
+
+    if (!isPlayerHumanControlled(nextSt.turn)) {
+      scheduleAiMove();
+    }
+  }
+
+  function finishMatch(winner, titleTr) {
+    game.over = true;
+    game.overReason = titleTr;
+    aiRunner.cancel();
+    el.aiThinkPill.style.display = 'none';
+    audio.playVictoryFanfare();
+    showToast(titleTr);
+    syncBoardAndTelemetryUI();
+    setTimeout(() => openReportModal(titleTr, true, winner), 950);
+  }
+
+  function scheduleAiMove() {
+    if (game.over || game.activePuzzle) return;
+    const st = currentLiveState();
+    el.aiThinkPill.style.display = 'inline-flex';
+    el.aiThinkTxt.textContent = `${eng.PLAYER_NAMES_TR[st.turn]} (${LEVEL_NAMES[game.level]}) hesaplıyor`;
+
+    aiRunner.search(st, game.level).then((res) => {
+      el.aiThinkPill.style.display = 'none';
+      if (game.over || game.activePuzzle || currentLiveState() !== st) return;
+      if (res && res.move) {
+        setTimeout(() => {
+          if (!game.over && !game.activePuzzle && currentLiveState() === st) {
+            commitMove(res.move, res.pv);
+          }
+        }, 180);
+      }
+    });
+  }
+
+  function startNewMatch() {
+    aiRunner.cancel();
+    game.activePuzzle = null;
+    game.opponent = prefs.opponent;
+    game.humanSide = prefs.humanSide;
+    game.level = prefs.level;
+    game.clockKey = prefs.clockKey;
+    const cp = CLOCK_PRESETS[game.clockKey] || CLOCK_PRESETS.none;
+    game.clocksMs = [cp.baseMs, cp.baseMs, cp.baseMs, cp.baseMs];
+    game.lastWarnSec = -1;
+
+    const numP = (game.opponent === '4ai' || game.opponent === '4p') ? 4 : 2;
+    const initSt = eng.createInitialState(numP);
+    game.states = [initSt];
+    game.records = [];
+    game.viewIdx = 0;
+    game.over = false;
+    game.overReason = '';
+    renderer.scene.ghostWall = null;
+    renderer.scene.hintMove = null;
+    renderer.scene.particles = [];
+    el.aiThinkPill.style.display = 'none';
+
+    const homeTheta = (game.opponent === 'ai' && game.humanSide === eng.P_ONYX) ? Math.PI : 0;
+    renderer.setCameraPreset('club', homeTheta, true);
+
+    const headTxt = numP === 4
+      ? '4 Kişilik Kaos Labirenti Hazır (5\'er Duvar)'
+      : 'Quoridor Platinum v2.0 Labirenti Hazır';
+
+    updateXaiPanel({
+      badge: '★',
+      headline: headTxt,
+      body: '3B çerçevedeki **A–I / 1–9 koordinat kakmalarını** takip ederek piyonunuzu ilerletin veya oluklara **3B Hayalet Duvar** koyup **◀ ▲ ▼ ▶** ile milimetrik kaydırın! **🎯 Akademi** ile 10 seçkin bulmacayı çözebilirsiniz.',
+      chips: ['3B Koordinat Kakma', 'PCF Duvar Gölgesi', numP === 4 ? '4 Kişilik Kaos' : 'Çift Yönlü BFS']
+    });
+    renderMoveStripUI();
+    drawMomentumGraph();
+    startClockTicker();
+    syncBoardAndTelemetryUI();
+
+    if (!isPlayerHumanControlled(initSt.turn)) {
+      setTimeout(() => { if (!game.over && !game.activePuzzle && game.states.length === 1) scheduleAiMove(); }, 450);
+    }
+  }
+
+  function loadAcademyPuzzle(puz) {
+    aiRunner.cancel();
+    game.activePuzzle = puz;
+    game.over = false;
+    const st = puz.setup();
+    game.states = [st];
+    game.records = [];
+    game.viewIdx = 0;
+    renderer.scene.ghostWall = null;
+    renderer.scene.hintMove = null;
+    renderer.scene.particles = [];
+    el.aiThinkPill.style.display = 'none';
+
+    renderer.setCameraPreset('club', 0, true);
+    updateXaiPanel({
+      badge: '🎯',
+      headline: `${puz.title} (${puz.diff})`,
+      body: puz.desc,
+      chips: ['Labirent Akademisi', puz.diff, 'Tek Hamle Görevi']
+    });
+    renderMoveStripUI();
+    drawMomentumGraph();
+    startClockTicker();
+    syncBoardAndTelemetryUI();
+  }
+
+  // ===================== TOUCH RAYCASTING + GROOVE D-PAD NUDGE =====================
+  const pointers = new Map();
+  let gestureMode = 'idle';
+  let lastX = 0, lastY = 0, movedDist = 0;
+  let pinchD0 = 1, pinchR0 = 13.8;
+
+  function classifyBoardHit(wx, wz) {
+    if (Math.abs(wx) > 4.55 || Math.abs(wz) > 4.55) return null;
+
+    const c = Math.max(0, Math.min(8, Math.round(wx + 4)));
+    const r = Math.max(0, Math.min(8, Math.round(wz + 4)));
+    const sq = r * 9 + c;
+    const dxSq = Math.abs(wx - (c - 4));
+    const dzSq = Math.abs(wz - (r - 4));
+
+    const legalPawn = renderer.scene.legalPawnMoves.find(m => m.to === sq);
+    if (legalPawn && dxSq < 0.36 && dzSq < 0.36) {
+      return { kind: 'pawn', move: legalPawn };
+    }
+
+    const wc = Math.max(0, Math.min(7, Math.round(wx + 3.5)));
+    const wr = Math.max(0, Math.min(7, Math.round(wz + 3.5)));
+    const ix = wc - 3.5, iz = wr - 3.5;
+    const distGrooveH = Math.abs(wz - iz);
+    const distGrooveV = Math.abs(wx - ix);
+
+    let autoOri = game.preferredOri;
+    if (distGrooveH < 0.22 && distGrooveV > 0.24) autoOri = eng.ORI_H;
+    else if (distGrooveV < 0.22 && distGrooveH > 0.24) autoOri = eng.ORI_V;
+
+    return { kind: 'wall', wr, wc, ori: autoOri };
+  }
+
+  canvas.addEventListener('pointerdown', (ev) => {
+    audio.unlock();
+    pointers.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
+    try { canvas.setPointerCapture(ev.pointerId); } catch (e) {}
+    renderer.cam.animActive = false;
+
+    if (pointers.size >= 2) {
+      gestureMode = 'pinch';
+      const arr = Array.from(pointers.values());
+      pinchD0 = Math.hypot(arr[1].x - arr[0].x, arr[1].y - arr[0].y) || 1;
+      pinchR0 = renderer.cam.radius;
+      return;
+    }
+
+    lastX = ev.clientX;
+    lastY = ev.clientY;
+    movedDist = 0;
+
+    if (isHumanTurn() && renderer.scene.ghostWall) {
+      const xz = renderer.screenToBoardXZ(ev.clientX, ev.clientY);
+      if (xz) {
+        const [gx, gz] = renderer.wallToWorldXZ(renderer.scene.ghostWall.wr, renderer.scene.ghostWall.wc);
+        if (Math.hypot(xz[0] - gx, xz[1] - gz) < 0.95) {
+          gestureMode = 'drag-wall';
+          return;
+        }
+      }
+    }
+    gestureMode = 'tap-or-orbit';
+  });
+
+  canvas.addEventListener('pointermove', (ev) => {
+    if (!pointers.has(ev.pointerId)) return;
+    pointers.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
+
+    if (gestureMode === 'pinch' && pointers.size >= 2) {
+      const arr = Array.from(pointers.values());
+      const dist = Math.hypot(arr[1].x - arr[0].x, arr[1].y - arr[0].y) || 1;
+      renderer.cam.radius = Math.max(8.0, Math.min(20.0, pinchR0 * (pinchD0 / dist)));
+      renderer.requestRender();
+      return;
+    }
+
+    const dx = ev.clientX - lastX, dy = ev.clientY - lastY;
+    lastX = ev.clientX; lastY = ev.clientY;
+    movedDist += Math.hypot(dx, dy);
+
+    if (gestureMode === 'drag-wall' && isHumanTurn()) {
+      const xz = renderer.screenToBoardXZ(ev.clientX, ev.clientY);
+      if (xz && Math.abs(xz[0]) <= 4.4 && Math.abs(xz[1]) <= 4.4) {
+        const wc = Math.max(0, Math.min(7, Math.round(xz[0] + 3.5)));
+        const wr = Math.max(0, Math.min(7, Math.round(xz[1] + 3.5)));
+        const gw = renderer.scene.ghostWall;
+        if (!gw || gw.wr !== wr || gw.wc !== wc) {
+          setGhostWallAt(wr, wc, game.preferredOri);
+        }
+      }
+      return;
+    }
+
+    if (movedDist > 7) {
+      renderer.cam.theta -= dx * 0.0068;
+      renderer.cam.phi = Math.max(0.02, Math.min(1.22, renderer.cam.phi - dy * 0.0055));
+      renderer.cam.velTheta = -dx * 0.003;
+      renderer.cam.velPhi = -dy * 0.0025;
+      renderer.requestRender();
+    }
+  });
+
+  function finishPointer(ev) {
+    if (!pointers.has(ev.pointerId)) return;
+    pointers.delete(ev.pointerId);
+
+    if (gestureMode === 'tap-or-orbit' && movedDist <= 9 && isHumanTurn()) {
+      const xz = renderer.screenToBoardXZ(ev.clientX, ev.clientY);
+      if (xz) {
+        const hit = classifyBoardHit(xz[0], xz[1]);
+        if (hit) {
+          if (hit.kind === 'pawn') {
+            commitMove(hit.move);
+          } else if (hit.kind === 'wall') {
+            const gw = renderer.scene.ghostWall;
+            if (gw && gw.wr === hit.wr && gw.wc === hit.wc && gw.ori === hit.ori && gw.legal) {
+              commitMove({ type: 'wall', wr: gw.wr, wc: gw.wc, ori: gw.ori });
+            } else {
+              game.preferredOri = hit.ori;
+              setGhostWallAt(hit.wr, hit.wc, hit.ori);
+            }
+          }
+        }
+      }
+    }
+    if (pointers.size === 0) gestureMode = 'idle';
+  }
+
+  canvas.addEventListener('pointerup', finishPointer);
+  canvas.addEventListener('pointercancel', finishPointer);
+  canvas.addEventListener('contextmenu', (ev) => ev.preventDefault());
+  canvas.addEventListener('wheel', (ev) => {
+    ev.preventDefault();
+    renderer.cam.radius = Math.max(8.0, Math.min(20.0, renderer.cam.radius + ev.deltaY * 0.009));
+    renderer.requestRender();
+  }, { passive: false });
+
+  // Precision Ghost Wall Groove Nudge (`◀ ▲ ▼ ▶`) & Orientation / Confirm Controls
+  function nudgeGhostWall(dWr, dWc) {
+    const gw = renderer.scene.ghostWall;
+    if (!gw || !isHumanTurn()) return;
+    const nwr = Math.max(0, Math.min(7, gw.wr + dWr));
+    const nwc = Math.max(0, Math.min(7, gw.wc + dWc));
+    setGhostWallAt(nwr, nwc, gw.ori);
+  }
+  document.getElementById('btnWLeft').addEventListener('click', () => nudgeGhostWall(0, -1));
+  document.getElementById('btnWRight').addEventListener('click', () => nudgeGhostWall(0, 1));
+  document.getElementById('btnWUp').addEventListener('click', () => nudgeGhostWall(-1, 0));
+  document.getElementById('btnWDown').addEventListener('click', () => nudgeGhostWall(1, 0));
+
+  el.btnRotateWall.addEventListener('click', () => {
+    game.preferredOri = game.preferredOri === eng.ORI_H ? eng.ORI_V : eng.ORI_H;
+    if (renderer.scene.ghostWall) {
+      setGhostWallAt(renderer.scene.ghostWall.wr, renderer.scene.ghostWall.wc, game.preferredOri);
+    } else if (isHumanTurn()) {
+      const st = currentLiveState();
+      const oppSq = st.pawns[(st.turn + 1) % (st.numPlayers || 2)];
+      const oppR = (oppSq / 9) | 0, oppC = oppSq % 9;
+      const wr = Math.max(0, Math.min(7, st.turn === eng.P_GOLD ? oppR : oppR - 1));
+      const wc = Math.max(0, Math.min(7, oppC));
+      setGhostWallAt(wr, wc, game.preferredOri);
+    }
+    syncGhostWallHud();
+  });
+
+  el.btnConfirmWall.addEventListener('click', () => {
+    const gw = renderer.scene.ghostWall;
+    if (gw && gw.legal && isHumanTurn()) {
+      commitMove({ type: 'wall', wr: gw.wr, wc: gw.wc, ori: gw.ori });
+    }
+  });
+
+  el.btnCancelWall.addEventListener('click', () => {
+    renderer.scene.ghostWall = null;
+    syncGhostWallHud();
+    renderer.requestRender();
+  });
+
+  function homeCamTheta() {
+    return (game.opponent === 'ai' && game.humanSide === eng.P_ONYX) ? Math.PI : 0;
+  }
+  document.getElementById('camClub').addEventListener('click', () => renderer.setCameraPreset('club', homeCamTheta(), false));
+  document.getElementById('camLow').addEventListener('click', () => renderer.setCameraPreset('low', homeCamTheta(), false));
+  document.getElementById('camTop').addEventListener('click', () => renderer.setCameraPreset('top', homeCamTheta(), false));
+
+  el.btnXray.addEventListener('click', () => {
+    renderer.scene.xrayEnabled = !renderer.scene.xrayEnabled;
+    el.btnXray.classList.toggle('active-pill', renderer.scene.xrayEnabled);
+    syncBoardAndTelemetryUI();
+    showToast(renderer.scene.xrayEnabled ? 'X-Ray En Kısa Yol & Darboğaz Haritası Açık' : 'X-Ray Kapatıldı');
+  });
+
+  el.btnHint.addEventListener('click', () => {
+    if (!isHumanTurn()) {
+      showToast('Mimar ipucu kendi hamle sıranızda kullanılabilir.');
+      return;
+    }
+    const st = currentLiveState();
+    el.btnHint.disabled = true;
+    aiRunner.search(st, 4, 260).then((res) => {
+      el.btnHint.disabled = false;
+      if (!res || !res.move) return;
+      const mv = res.move;
+      if (mv.type === 'wall') {
+        game.preferredOri = mv.ori;
+        setGhostWallAt(mv.wr, mv.wc, mv.ori);
+      } else {
+        renderer.scene.ghostWall = null;
+        renderer.scene.hintMove = mv;
+        syncGhostWallHud();
+        renderer.requestRender();
+      }
+      const telB = eng.computeTelemetry(st);
+      const nextSt = eng.applyMove(st, mv);
+      const telA = eng.computeTelemetry(nextSt);
+      const xai = eng.generateTurkishQuoridorXai(st, nextSt, mv, telB, telA, res.pv, true);
+      updateXaiPanel(xai);
+      showToast('En Güçlü Hamle Önerisi: ' + eng.moveToNotation(mv));
+    });
+  });
+
+  // Move Navigator & Undo
+  function jumpToViewIdx(idx) {
+    game.viewIdx = Math.max(0, Math.min(game.states.length - 1, idx));
+    renderer.scene.ghostWall = null;
+    renderer.scene.hintMove = null;
+    if (game.viewIdx > 0 && game.records[game.viewIdx - 1]) {
+      updateXaiPanel(game.records[game.viewIdx - 1]);
+    }
+    renderMoveStripUI();
+    drawMomentumGraph();
+    syncBoardAndTelemetryUI();
+  }
+
+  document.getElementById('navFirst').addEventListener('click', () => jumpToViewIdx(0));
+  document.getElementById('navPrev').addEventListener('click', () => jumpToViewIdx(game.viewIdx - 1));
+  document.getElementById('navNext').addEventListener('click', () => jumpToViewIdx(game.viewIdx + 1));
+  document.getElementById('navLast').addEventListener('click', () => jumpToViewIdx(game.states.length - 1));
+
+  document.getElementById('btnUndo').addEventListener('click', () => {
+    if (game.states.length <= 1) return;
+    aiRunner.cancel();
+    el.aiThinkPill.style.display = 'none';
+    game.over = false;
+
+    if (game.activePuzzle) {
+      loadAcademyPuzzle(game.activePuzzle);
+      showToast('↩ Görev Başa Alındı');
+      return;
+    }
+
+    const np = currentLiveState().numPlayers || 2;
+    let stepsBack = 1;
+    if (game.opponent === 'ai' && game.states.length >= 3 && currentLiveState().turn === game.humanSide) stepsBack = 2;
+    else if (game.opponent === '4ai' && game.states.length >= 5 && currentLiveState().turn === eng.P_GOLD) stepsBack = 4;
+
+    for (let i = 0; i < stepsBack && game.states.length > 1; i++) {
+      game.states.pop();
+      game.records.pop();
+    }
+    game.viewIdx = game.states.length - 1;
+    renderer.scene.ghostWall = null;
+    renderer.scene.hintMove = null;
+    if (game.records.length > 0) updateXaiPanel(game.records[game.records.length - 1]);
+    renderMoveStripUI();
+    drawMomentumGraph();
+    syncBoardAndTelemetryUI();
+    showToast('Hamle Geri Alındı');
+  });
+
+  // QGN Export & Load Modal
+  function exportQgnString() {
+    const out = [];
+    for (let i = 0; i < game.records.length; i += 2) {
+      const mNum = Math.floor(i / 2) + 1;
+      const w = game.records[i].notation;
+      const b = game.records[i + 1] ? (' ' + game.records[i + 1].notation) : '';
+      out.push(mNum + '. ' + w + b);
+    }
+    return out.join(' ');
+  }
+
+  function loadQgnString(raw) {
+    const tokens = (raw || '').replace(/\d+\./g, ' ').trim().split(/\s+/).filter(Boolean);
+    if (tokens.length === 0) {
+      showToast('Geçerli bir QGN hamle dizisi girin (örn: e2 e8 e3 d7h).');
+      return false;
+    }
+    let st = eng.createInitialState(2);
+    const newStates = [st];
+    const newRecs = [];
+
+    for (let i = 0; i < tokens.length; i++) {
+      const parsed = eng.parseNotationMove(tokens[i]);
+      if (!parsed) {
+        showToast('Tanınmayan hamle notasyonu: ' + tokens[i]);
+        return false;
+      }
+      let legalMv = null;
+      if (parsed.type === 'pawn') {
+        const pms = eng.generatePawnMoves(st, st.turn);
+        legalMv = pms.find(m => m.to === parsed.to) || null;
+      } else {
+        const chk = eng.checkWallPlacement(st, parsed.wr, parsed.wc, parsed.ori, st.turn);
+        if (chk.legal) legalMv = parsed;
+      }
+      if (!legalMv) {
+        showToast('Kural dışı hamle tespit edildi: ' + tokens[i]);
+        return false;
+      }
+      const telB = eng.computeTelemetry(st);
+      const nextSt = eng.applyMove(st, legalMv);
+      const telA = eng.computeTelemetry(nextSt);
+      const xai = eng.generateTurkishQuoridorXai(st, nextSt, legalMv, telB, telA, null, false);
+      newStates.push(nextSt);
+      newRecs.push({
+        ply: nextSt.ply,
+        mover: st.turn,
+        move: legalMv,
+        notation: eng.moveToNotation(legalMv),
+        winProbGold: telA.winProbGold,
+        wpLoss: xai.wpLoss,
+        netPathGain: xai.netPathGain,
+        badge: xai.badge,
+        headline: xai.headline,
+        body: xai.body,
+        chips: xai.chips
+      });
+      st = nextSt;
+      if (eng.getWinner(st) >= 0) break;
+    }
+
+    aiRunner.cancel();
+    game.activePuzzle = null;
+    game.states = newStates;
+    game.records = newRecs;
+    game.viewIdx = game.states.length - 1;
+    game.over = eng.getWinner(st) >= 0;
+    if (game.records.length > 0) updateXaiPanel(game.records[game.records.length - 1]);
+    renderMoveStripUI();
+    drawMomentumGraph();
+    syncBoardAndTelemetryUI();
+    return true;
+  }
+
+  document.getElementById('btnQgn').addEventListener('click', () => {
+    document.getElementById('qgnInput').value = exportQgnString();
+    openModal(el.modalQgn);
+  });
+  document.getElementById('btnCopyQgn').addEventListener('click', () => {
+    safeCopy(document.getElementById('qgnInput').value, 'QGN maç kaydı panoya kopyalandı!');
+  });
+  document.getElementById('btnLoadQgn').addEventListener('click', () => {
+    if (loadQgnString(document.getElementById('qgnInput').value)) {
+      closeModal(el.modalQgn);
+      showToast('QGN Labirent Pozisyonu Yüklendi!');
+    }
+  });
+
+  function updateXaiPanel(rec) {
+    el.xaiBadge.textContent = rec.badge || '!';
+    el.xaiHeadline.textContent = rec.headline || '';
+    setRichText(el.xaiBody, rec.body || '');
+    el.xaiChips.textContent = '';
+    const chips = rec.chips || [];
+    for (let i = 0; i < chips.length; i++) {
+      const sp = document.createElement('span');
+      sp.className = 'factor-chip';
+      sp.textContent = chips[i];
+      el.xaiChips.appendChild(sp);
+    }
+  }
+
+  function renderMoveStripUI() {
+    el.moveStrip.textContent = '';
+    if (game.records.length === 0) {
+      const emp = document.createElement('span');
+      emp.className = 'move-empty';
+      emp.textContent = 'Henüz hamle oynanmadı.';
+      el.moveStrip.appendChild(emp);
+      return;
+    }
+    for (let i = 0; i < game.records.length; i++) {
+      const r = game.records[i];
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      const activeCls = (game.viewIdx === i + 1) ? ' active' : '';
+      const qCls = r.badge === '!!' ? ' brill' : (r.badge === '??' ? ' blunder' : '');
+      btn.className = 'mv-pill' + activeCls + qCls;
+      btn.textContent = `${i + 1}.${r.notation}${r.badge}`;
+      btn.addEventListener('click', () => jumpToViewIdx(i + 1));
+      el.moveStrip.appendChild(btn);
+    }
+    el.moveStrip.scrollLeft = el.moveStrip.scrollWidth;
+  }
+
+  function drawMomentumGraph(targetCanvas) {
+    const c = targetCanvas || el.momentumCanvas;
+    if (!c) return;
+    const rect = c.getBoundingClientRect();
+    if (rect.width < 10 || rect.height < 10) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    c.width = Math.round(rect.width * dpr);
+    c.height = Math.round(rect.height * dpr);
+    const ctx = c.getContext('2d');
+    const w = c.width, h = c.height;
+    ctx.clearRect(0, 0, w, h);
+
+    ctx.fillStyle = 'rgba(15, 23, 42, 0.58)';
+    ctx.fillRect(0, 0, w, h);
+    ctx.strokeStyle = 'rgba(255,255,255,0.16)';
+    ctx.setLineDash([4 * dpr, 4 * dpr]);
+    ctx.beginPath(); ctx.moveTo(0, h * 0.5); ctx.lineTo(w, h * 0.5); ctx.stroke();
+    ctx.setLineDash([]);
+
+    const pts = [0.58];
+    for (let i = 0; i < game.records.length; i++) pts.push(game.records[i].winProbGold);
+    const padX = 10 * dpr, padY = 6 * dpr;
+    const uw = Math.max(1, w - padX * 2), uh = Math.max(1, h - padY * 2);
+    const denom = Math.max(1, pts.length - 1);
+
+    ctx.beginPath();
+    for (let i = 0; i < pts.length; i++) {
+      const x = padX + (i / denom) * uw;
+      const y = padY + (1 - pts[i]) * uh;
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.strokeStyle = THEMES[prefs.theme].accent;
+    ctx.lineWidth = 2.2 * dpr;
+    ctx.stroke();
+
+    if (c === el.momentumCanvas && game.viewIdx >= 0 && game.viewIdx < pts.length) {
+      const cx = padX + (game.viewIdx / denom) * uw;
+      const cy = padY + (1 - pts[game.viewIdx]) * uh;
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath(); ctx.arc(cx, cy, 3.5 * dpr, 0, Math.PI * 2); ctx.fill();
+    }
+  }
+
+  el.momentumCanvas.addEventListener('click', (ev) => {
+    if (game.records.length === 0) return;
+    const rect = el.momentumCanvas.getBoundingClientRect();
+    const ratio = Math.max(0, Math.min(1, (ev.clientX - rect.left) / Math.max(1, rect.width)));
+    jumpToViewIdx(Math.round(ratio * (game.states.length - 1)));
+  });
+
+  // Dock Tabs
+  const tabCoach = document.getElementById('tabCoach');
+  const tabGraph = document.getElementById('tabGraph');
+  const paneCoach = document.getElementById('paneCoach');
+  const paneGraph = document.getElementById('paneGraph');
+  tabCoach.addEventListener('click', () => {
+    tabCoach.classList.add('active'); tabGraph.classList.remove('active');
+    paneCoach.style.display = 'flex'; paneGraph.style.display = 'none';
+  });
+  tabGraph.addEventListener('click', () => {
+    tabGraph.classList.add('active'); tabCoach.classList.remove('active');
+    paneGraph.style.display = 'flex'; paneCoach.style.display = 'none';
+    drawMomentumGraph();
+  });
+
+  // Modals & 10-Stage Labyrinth Academy
+  function openModal(m) { m.classList.add('open'); }
+  function closeModal(m) { m.classList.remove('open'); }
+  document.querySelectorAll('[data-close-modal]').forEach(b => b.addEventListener('click', () => closeModal(b.closest('.modal-backdrop'))));
+  document.querySelectorAll('.modal-backdrop').forEach(bd => bd.addEventListener('click', (ev) => { if (ev.target === bd) closeModal(bd); }));
+
+  function renderAcademyModal() {
+    const solved = getSolvedPuzzlesList();
+    el.academyProgTxt.textContent = `Tamamlanan Labirent Mimarlığı Görevleri: ${solved.length} / ${eng.QUORIDOR_ACADEMY.length}`;
+    el.academyList.textContent = '';
+
+    for (let i = 0; i < eng.QUORIDOR_ACADEMY.length; i++) {
+      const puz = eng.QUORIDOR_ACADEMY[i];
+      const isDone = solved.indexOf(puz.id) >= 0;
+      const row = document.createElement('button');
+      row.type = 'button';
+      row.className = 'acad-item' + (isDone ? ' solved' : '');
+
+      const left = document.createElement('div');
+      left.className = 'acad-left';
+      const t = document.createElement('span');
+      t.className = 'acad-title';
+      t.textContent = (isDone ? '✓ ' : '🎯 ') + puz.title;
+      const s = document.createElement('span');
+      s.className = 'acad-sub';
+      s.textContent = puz.desc.replace(/\*\*/g, '');
+      left.appendChild(t);
+      left.appendChild(s);
+
+      const tag = document.createElement('span');
+      tag.className = 'acad-diff';
+      tag.textContent = puz.diff;
+
+      row.appendChild(left);
+      row.appendChild(tag);
+      row.addEventListener('click', () => {
+        closeModal(el.modalAcademy);
+        loadAcademyPuzzle(puz);
+      });
+      el.academyList.appendChild(row);
+    }
+  }
+
+  document.getElementById('btnOpenAcademy').addEventListener('click', () => {
+    renderAcademyModal();
+    openModal(el.modalAcademy);
+  });
+  document.getElementById('btnExitAcademyMatch').addEventListener('click', () => {
+    closeModal(el.modalAcademy);
+    startNewMatch();
+    showToast('Normal Labirent Maç Moduna Dönüldü');
+  });
+
+  document.getElementById('btnThemeCycle').addEventListener('click', () => {
+    applyTheme(prefs.theme + 1);
+    showToast('Tema: ' + THEMES[prefs.theme].name);
+  });
+
+  function syncMuteBtn() { el.btnMute.textContent = audio.muted ? '🔇' : '🔊'; }
+  syncMuteBtn();
+  el.btnMute.addEventListener('click', () => {
+    audio.setMuted(!audio.muted);
+    prefs.muted = audio.muted;
+    safeSet('qu_mute', prefs.muted ? '1' : '0');
+    syncMuteBtn();
+    showToast(audio.muted ? '3B Salon Akustiği Kapatıldı' : '3B Tapınak Reverb & Akustik Açık');
+  });
+
+  function syncOpt(id, val) {
+    const g = document.getElementById(id);
+    if (!g) return;
+    g.querySelectorAll('[data-val]').forEach(b => b.classList.toggle('sel', b.getAttribute('data-val') === val));
+  }
+  function bindOpt(id, fn) {
+    const g = document.getElementById(id);
+    if (!g) return;
+    g.querySelectorAll('[data-val]').forEach((b) => {
+      b.addEventListener('click', () => {
+        const v = b.getAttribute('data-val');
+        syncOpt(id, v);
+        fn(v);
+      });
+    });
+  }
+
+  bindOpt('optOpponent', v => { prefs.opponent = v; safeSet('qu_opp', v); });
+  bindOpt('optSide', v => { prefs.humanSide = parseInt(v, 10); safeSet('qu_side', v); });
+  bindOpt('optLevel', v => { prefs.level = parseInt(v, 10); safeSet('qu_lvl', v); });
+  bindOpt('optClock', v => { prefs.clockKey = v; safeSet('qu_clk', v); });
+  bindOpt('optTheme', v => applyTheme(parseInt(v, 10)));
+
+  syncOpt('optOpponent', prefs.opponent);
+  syncOpt('optSide', String(prefs.humanSide));
+  syncOpt('optLevel', String(prefs.level));
+  syncOpt('optClock', prefs.clockKey);
+
+  document.getElementById('btnOpenSettings').addEventListener('click', () => openModal(el.modalSettings));
+  document.getElementById('btnStartMatch').addEventListener('click', () => {
+    closeModal(el.modalSettings);
+    startNewMatch();
+  });
+
+  // Scientific Quoridor Labyrinth Report Card + Career Sync
+  function openReportModal(customTitle, recordCareerEnd, winner) {
+    function statsFor(p) {
+      const recs = game.records.filter(r => r.mover === p);
+      const wallRecs = recs.filter(r => r.move.type === 'wall');
+      const avgLoss = recs.length ? (recs.reduce((s, r) => s + r.wpLoss, 0) / recs.length) : 0;
+      const accVal = Math.max(42, Math.min(100, Math.round(100 * Math.exp(-avgLoss * 4.2))));
+      const wallEff = wallRecs.length ? (wallRecs.reduce((s, r) => s + r.netPathGain, 0) / wallRecs.length) : 0;
+      const eloVal = Math.max(900, Math.min(2650, Math.round((950 + accVal * 16.5) / 10) * 10));
+      const cBrill = recs.filter(r => r.badge === '!!').length;
+      const cGood = recs.filter(r => r.badge === '!').length;
+      const cInacc = recs.filter(r => r.badge === '?!').length;
+      const cBlun = recs.filter(r => r.badge === '??').length;
+      return {
+        accVal,
+        eloVal,
+        acc: '%' + accVal,
+        wallEff: (wallEff >= 0 ? '+' : '') + wallEff.toFixed(1) + ' Adım',
+        elo: String(eloVal),
+        badges: `!! ${cBrill} · ! ${cGood} · ?! ${cInacc} · ?? ${cBlun}`
+      };
+    }
+
+    const gS = statsFor(eng.P_GOLD), oS = statsFor(eng.P_ONYX);
+    if (recordCareerEnd && !game.activePuzzle) {
+      const mySide = game.opponent === 'ai' ? game.humanSide : eng.P_GOLD;
+      const myStats = mySide === eng.P_GOLD ? gS : oS;
+      const won = winner === mySide;
+      const badge = (won && game.level >= 4) ? 'Büyükusta Mimar' : (won && game.opponent === '4ai' ? '4 Kişilik Kaos Fatihi' : null);
+      syncCareerTelemetry(myStats.eloVal, myStats.accVal, won, null, badge);
+    }
+
+    document.getElementById('repTitle').textContent = customTitle || '📊 Bilimsel Rota & Duvar Ekonomisi Karnesi';
+    document.getElementById('gAcc').textContent = gS.acc;
+    document.getElementById('gWallEff').textContent = gS.wallEff;
+    document.getElementById('gElo').textContent = gS.elo;
+    document.getElementById('gBadges').textContent = gS.badges;
+
+    document.getElementById('oAcc').textContent = oS.acc;
+    document.getElementById('oWallEff').textContent = oS.wallEff;
+    document.getElementById('oElo').textContent = oS.elo;
+    document.getElementById('oBadges').textContent = oS.badges;
+
+    openModal(el.modalReport);
+    setTimeout(() => drawMomentumGraph(document.getElementById('reportMomentumCanvas')), 30);
+  }
+  document.getElementById('btnOpenReport').addEventListener('click', () => openReportModal(null, false, -1));
+  document.getElementById('btnReportRematch').addEventListener('click', () => {
+    closeModal(el.modalReport);
+    startNewMatch();
+  });
+
+  function utf8ToB64(str) {
+    const bytes = new TextEncoder().encode(str);
+    let bin = '';
+    const step = 0x8000;
+    for (let i = 0; i < bytes.length; i += step) {
+      bin += String.fromCharCode.apply(null, bytes.subarray(i, i + step));
+    }
+    return btoa(bin);
+  }
+
+  function safeCopy(txt, okMsg) {
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(() => showToast(okMsg)).catch(() => fallbackCopy(txt, okMsg));
+        return;
+      }
+    } catch (e) {}
+    fallbackCopy(txt, okMsg);
+  }
+  function fallbackCopy(txt, okMsg) {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.focus(); ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast(okMsg);
+    } catch (e) {
+      showToast('Metin kutusundan seçip kopyalayabilirsiniz.');
+    }
+  }
+
+  document.getElementById('btnOpenInstall').addEventListener('click', () => {
+    el.engineModeInfo.textContent = 'Motor Modu: ' + aiRunner.modeLabel;
+    openModal(el.modalInstall);
+  });
+
+  document.getElementById('btnDownloadHtml').addEventListener('click', () => {
+    try {
+      const a = document.createElement('a');
+      a.download = 'quoridor-3d-grandmaster.html';
+      try {
+        const blob = new Blob([CLEAN_INITIAL_HTML], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        a.href = url; document.body.appendChild(a); a.click(); document.body.removeChild(a);
+        setTimeout(() => { try { URL.revokeObjectURL(url); } catch (e) {} }, 3000);
+      } catch (e2) {
+        a.href = 'data:text/html;charset=utf-8;base64,' + utf8ToB64(CLEAN_INITIAL_HTML);
+        document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      }
+      showToast('quoridor-3d-grandmaster.html indiriliyor!');
+    } catch (e) {
+      showToast('İndirme engellendi — Base64 URL kopyalayabilirsiniz.');
+    }
+  });
+
+  document.getElementById('btnCopyIosBase64').addEventListener('click', () => {
+    const b64 = 'data:text/html;charset=utf-8;base64,' + utf8ToB64(CLEAN_INITIAL_HTML);
+    const box = document.getElementById('iosBase64Preview');
+    box.style.display = 'block';
+    box.value = b64;
+    safeCopy(b64, 'iOS Kestirme Base64 URL panoya kopyalandı!');
+  });
+
+  window.addEventListener('resize', () => {
+    renderer.resizeViewport();
+    drawMomentumGraph();
+  });
+
+  applyTheme(prefs.theme);
+  renderer.resizeViewport();
+  startNewMatch();
+}
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () { initQuoridorGrandmasterApp(CLEAN_INITIAL_HTML); });
+  } else {
+    initQuoridorGrandmasterApp(CLEAN_INITIAL_HTML);
+  }
+})();
+</script>
+</body>
+</html>
