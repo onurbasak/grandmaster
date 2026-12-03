@@ -30,11 +30,31 @@ self.addEventListener('activate', event => {
     await self.clients.claim();
   })());
 });
+async function openPage(request, offlineUrl) {
+  let response;
+  try {
+    response = await fetch(request, {cache:'no-store'});
+  } catch (error) {
+    const cached = await (await caches.open(cacheName)).match(offlineUrl);
+    if (cached) return cached;
+    throw error;
+  }
+  if (response.status >= 500) {
+    const cached = await (await caches.open(cacheName)).match(offlineUrl);
+    if (cached) return cached;
+  }
+  return response;
+}
+
 self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET') return;
   const url = new URL(event.request.url);
   url.search = '';
   if (url.href === self.registration.scope) url.pathname += 'index.html';
   if (!Object.keys(HASHES).some(file => urlFor(file) === url.href)) return;
+  if (event.request.mode === 'navigate' && url.pathname.endsWith('.html')) {
+    event.respondWith(openPage(event.request, url.href));
+    return;
+  }
   event.respondWith(caches.open(cacheName).then(cache => cache.match(url.href)));
 });
