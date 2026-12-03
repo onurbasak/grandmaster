@@ -2,7 +2,6 @@
 const fs = require('fs');
 const path = require('path');
 const assert = require('assert');
-const { spawn } = require('child_process');
 const http = require('http');
 
 const workspaceDir = process.env.GM_SOURCE || path.resolve(__dirname, '..');
@@ -62,26 +61,15 @@ async function runAll7Live() {
   const profileDir = fs.mkdtempSync(path.join(require('os').tmpdir(), 'grandmaster-'));
 
 
-  const proc = spawn(chromeBin, [
-    '--headless=new',
-    '--remote-debugging-port=0',
-    '--user-data-dir=' + profileDir,
-    '--window-size=390,844',
-    '--enable-webgl',
-    '--ignore-gpu-blocklist',
-    '--use-gl=angle',
-    '--no-first-run',
-    'about:blank'
-  ], { stdio: 'ignore' });
-
-  let launchError;
-  proc.on('error', error => { launchError = error; });
+  // Use the same Playwright-managed Chromium launch as the viewport tests in CI.
+  const browserContext = await require('playwright').chromium.launchPersistentContext(profileDir,{
+    executablePath:chromeBin, headless:true,
+    args:['--remote-debugging-port=0','--window-size=390,844','--enable-webgl','--ignore-gpu-blocklist','--use-gl=angle']
+  });
   const wait = (ms) => new Promise(r => setTimeout(r, ms));
 
   async function getWsUrl() {
     for (let i = 0; i < 30; i++) {
-      if (launchError) throw launchError;
-      if (proc.exitCode !== null || proc.signalCode) throw Error('Chrome exited: ' + (proc.signalCode || proc.exitCode));
       try {
         dbgPort = Number(fs.readFileSync(path.join(profileDir,'DevToolsActivePort'),'utf8').split('\n')[0]);
         const list = await new Promise((resolve, reject) => {
@@ -346,9 +334,7 @@ async function runAll7Live() {
     ws.close();
     assert(metrics.every(row => row.status === 'passed'), 'See '+report);
   } finally {
-    if (proc.exitCode === null && !proc.signalCode && proc.pid) {
-      const done = new Promise(resolve => proc.once('exit',resolve));proc.kill();await done;
-    }
+    await browserContext.close();
     server.close();
     fs.rmSync(profileDir, { recursive: true, force: true });
   }

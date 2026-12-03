@@ -88,11 +88,12 @@ async function main() {
           if(current[metric]>1.1*old[metric]) regressions.push({file:old.file,width:old.width,metric,before:old[metric],after:current[metric]});
         }
       }
+      for(const regression of regressions) console.log('p95 regression',JSON.stringify(regression));
       performance[engine]={regressions};
       report.checks.push({name:engine+' same-device p95',status:regressions.length?'failed':'passed'});
     }
     report.performance=performance;
-    if (engines.includes('chromium')) await run('Chromium HTTP, offline and recovery','browser.js',{GM_QUICK:quick?'1':'0',GM_SOURCE:root,GM_REFERENCE:reference,REPORT_DIR:path.join(destination,'http')});
+    if (engines.includes('chromium') && (!process.env.GM_WIDTH || process.env.GM_WIDTH==='390')) await run('Chromium HTTP, offline and recovery','browser.js',{GM_QUICK:quick?'1':'0',GM_SOURCE:root,GM_REFERENCE:reference,REPORT_DIR:path.join(destination,'http')});
   } finally {
     fs.rmSync(baseline,{recursive:true,force:true});
     fs.writeFileSync(path.join(destination,'verification.json'),JSON.stringify(report,null,2)+'\n');

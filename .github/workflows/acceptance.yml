@@ -15,7 +15,9 @@ jobs:
       fail-fast: false
       matrix:
         browser: [chromium, webkit]
+        width: ${{ fromJSON((github.ref == 'refs/heads/codex/grandmaster-acceptance' || startsWith(github.ref, 'refs/tags/') || github.event_name == 'workflow_dispatch') && '[390,360,844,820,1024,1440]' || '[390]') }}
     env:
+      GM_WIDTH: ${{ matrix.width }}
       GM_BROWSER: ${{ matrix.browser }}
       GM_DEPLOYED_REFERENCE: ${{ github.workspace }}/reference-pages
       REPORT_DIR: ${{ github.workspace }}/evidence
@@ -43,9 +45,9 @@ jobs:
       - if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: evidence-${{ matrix.browser }}
+          name: evidence-${{ matrix.browser }}-${{ matrix.width }}
           path: evidence/
-      - if: matrix.browser == 'chromium'
+      - if: matrix.browser == 'chromium' && matrix.width == 390
         uses: actions/upload-artifact@v4
         with:
           name: pages-candidate

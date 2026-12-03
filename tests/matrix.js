@@ -94,6 +94,7 @@ async function playFirstLesson(page,game) {
       }
     } else {
       const option = game==='quoridor' ? 'd9' : /d8/;
+      await select.locator('option').first().waitFor({state:'attached'});
       const choices=await select.locator('option').allTextContents();
       const label=choices.find(text=>typeof option==='string'?text===option:option.test(text));
       assert(label,'Lesson move missing: '+choices.join(', '));
@@ -231,30 +232,30 @@ async function trial(browser,file,width,height,iteration) {
         if(lessonOpening) await page.waitForFunction(text=>document.querySelector('#xaiHeadline').textContent===text,lessonOpening);
         assert.deepEqual(errors,[]);
         if(game==='satranc' && width===390 && process.env.GM_RELEASE==='candidate'){
-          // Reload on the first checkpoint written during real asynchronous analysis.
+          // Interrupt after the trusted move handler. Pagehide must flush the pending analysis.
           await page.reload();
           await page.getByRole('button',{name:'Yeni maç',exact:true}).click();
-          await page.evaluate(()=>{
-            const write=Storage.prototype.setItem;
-            Storage.prototype.setItem=function(key,value){
-              write.call(this,key,value);
-              if(key!=='gm_session_satranc')return;
-              const move=JSON.parse(value).state.moves.at(-1);
-              if(move?.analysisComplete===false){
-                write.call(sessionStorage,'interruptedMove',move.uci);
-                Storage.prototype.setItem=write;
-                location.reload();
-              }
-            };
-          });
           const picker=page.locator('#keyboardMove');
           if(!await picker.evaluate(el=>el.open)) await picker.locator('summary').click();
-          await picker.locator('button').click();
-          await page.getByRole('button',{name:'Maça devam et'}).click();
-          await page.waitForFunction(()=>{
-            const moves=JSON.parse(localStorage.getItem('gm_session_satranc')).state.moves;
-            return moves.length===1 && moves[0].uci===sessionStorage.getItem('interruptedMove') && moves[0].analysisComplete;
+          await picker.locator('option').first().waitFor({state:'attached'});
+          await picker.locator('button').evaluate(button=>{
+            button.addEventListener('click',()=>location.reload(),{once:true});
           });
+          await Promise.all([
+            page.waitForNavigation({waitUntil:'domcontentloaded'}),
+            picker.locator('button').click()
+          ]);
+          const interrupted=await page.evaluate(()=>{
+            const moves=JSON.parse(localStorage.getItem('gm_session_satranc')).state.moves;
+            return moves.map(move=>({uci:move.uci,complete:move.analysisComplete}));
+          });
+          assert.equal(interrupted.length,1,'Lost interrupted move');
+          assert.equal(interrupted[0].complete,false,'Expected a pending coach analysis');
+          await page.getByRole('button',{name:'Maça devam et'}).click();
+          await page.waitForFunction(uci=>{
+            const moves=JSON.parse(localStorage.getItem('gm_session_satranc')).state.moves;
+            return moves.length===1 && moves[0].uci===uci && moves[0].analysisComplete;
+          },interrupted[0].uci);
         }
         const audio=width===390 ? await impactPeak(page,file,game) : null;
         if(audio){
@@ -298,11 +299,13 @@ async function main() {
         console.log('Rendered',effects.length,'audio effects');
       } finally {await page.close();}
     }
-    for(const file of files) for(const [width,height] of sizes){
+    const selectedSizes=process.env.GM_WIDTH ? sizes.filter(([width])=>width===Number(process.env.GM_WIDTH)) : sizes;
+    assert(selectedSizes.length,'Unknown matrix viewport');
+    for(const file of files) for(const [width,height] of selectedSizes){
       const row={file,width,height,runs:[]};
       try {
         for(let i=0;i<repetitions;i++){
-          console.log(`[${metrics.length+1}/${files.length*sizes.length}] ${file} ${width}×${height} · ${i+1}/${repetitions}`);
+          console.log(`[${metrics.length+1}/${files.length*selectedSizes.length}] ${file} ${width}×${height} · ${i+1}/${repetitions}`);
           row.runs.push(await trial(browser,file,width,height,i));
         }
         const frames=row.runs.flatMap(r=>r.frames),latencies=row.runs.map(r=>r.input);
