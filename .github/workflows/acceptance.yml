@@ -17,6 +17,7 @@ jobs:
         browser: [chromium, webkit]
         width: ${{ fromJSON((github.ref == 'refs/heads/codex/grandmaster-acceptance' || startsWith(github.ref, 'refs/tags/') || github.event_name == 'workflow_dispatch') && '[390,360,844,820,1024,1440]' || '[390]') }}
     env:
+      GM_MATRIX_ONLY: 1
       GM_WIDTH: ${{ matrix.width }}
       GM_BROWSER: ${{ matrix.browser }}
       GM_DEPLOYED_REFERENCE: ${{ github.workspace }}/reference-pages
@@ -52,3 +53,32 @@ jobs:
         with:
           name: pages-candidate
           path: release/
+
+  http:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        width: ${{ fromJSON((github.ref == 'refs/heads/codex/grandmaster-acceptance' || startsWith(github.ref, 'refs/tags/') || github.event_name == 'workflow_dispatch') && '[390,360,844,820,1024,1440]' || '[390]') }}
+    env:
+      GM_WIDTH: ${{ matrix.width }}
+      GM_REFERENCE: ${{ github.workspace }}/reference-pages
+      REPORT_DIR: ${{ github.workspace }}/evidence/http
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: 95bb930365c59c7fae59d6d66c45adb673baac4e
+          path: reference-pages
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --package-lock=false playwright@1.57.0
+      - run: npx playwright install --with-deps chromium
+      - run: CHROME_BIN="$(node -p "require('playwright').chromium.executablePath()")" node tests/browser.js
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: http-${{ matrix.width }}
+          path: evidence/

@@ -114,7 +114,7 @@ async function main() {
       report.checks.push({name:engine+' repeated same-device p95',status:confirmed.length?'failed':'passed'});
     }
     report.performance=performance;
-    if (engines.includes('chromium') && (!process.env.GM_WIDTH || process.env.GM_WIDTH==='390')) await run('Chromium HTTP, offline and recovery','browser.js',{GM_QUICK:quick?'1':'0',GM_SOURCE:root,GM_REFERENCE:reference,REPORT_DIR:path.join(destination,'http')});
+    if (!process.env.GM_MATRIX_ONLY && engines.includes('chromium')) await run('Chromium HTTP, offline and recovery','browser.js',{GM_QUICK:quick?'1':'0',GM_SOURCE:root,GM_REFERENCE:reference,REPORT_DIR:path.join(destination,'http')});
   } finally {
     fs.rmSync(baseline,{recursive:true,force:true});
     fs.writeFileSync(path.join(destination,'verification.json'),JSON.stringify(report,null,2)+'\n');

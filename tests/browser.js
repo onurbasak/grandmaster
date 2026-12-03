@@ -57,70 +57,26 @@ async function runAll7Live() {
   const port = server.address().port;
 
   const chromeBin = process.env.CHROME_BIN || (process.platform === 'darwin' ? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' : 'chromium');
-  let dbgPort;
   const profileDir = fs.mkdtempSync(path.join(require('os').tmpdir(), 'grandmaster-'));
 
 
   // Use the same Playwright-managed Chromium launch as the viewport tests in CI.
   const browserContext = await require('playwright').chromium.launchPersistentContext(profileDir,{
-    executablePath:chromeBin, headless:true,
-    args:['--remote-debugging-port=0','--window-size=390,844','--enable-webgl','--ignore-gpu-blocklist','--use-gl=angle']
+    executablePath:chromeBin, headless:true, hasTouch:true,
+    args:['--window-size=390,844','--enable-webgl','--ignore-gpu-blocklist','--use-gl=angle']
   });
   const wait = (ms) => new Promise(r => setTimeout(r, ms));
 
-  async function getWsUrl() {
-    for (let i = 0; i < 30; i++) {
-      try {
-        dbgPort = Number(fs.readFileSync(path.join(profileDir,'DevToolsActivePort'),'utf8').split('\n')[0]);
-        const list = await new Promise((resolve, reject) => {
-          http.get(`http://127.0.0.1:${dbgPort}/json/list`, (res) => {
-            let b = ''; res.on('data', d => b += d); res.on('end', () => resolve(JSON.parse(b)));
-          }).on('error', reject);
-        });
-        const page = list.find(p => p.type === 'page');
-        if (page && page.webSocketDebuggerUrl) return page.webSocketDebuggerUrl;
-      } catch (e) {}
-      await wait(150);
-    }
-    throw new Error('DevTools connect timeout');
-  }
-
   try {
-    const ws = new WebSocket(await getWsUrl());
-    await new Promise((res, rej) => { ws.onopen = res; ws.onerror = rej; });
-
+    const page = browserContext.pages()[0];
+    page.setDefaultTimeout(20000);
+    const cdp = await browserContext.newCDPSession(page);
+    const send = (method,params) => cdp.send(method,params);
+    const evalJs = expression => page.evaluate(expression);
     const metrics = [];
-    let seq = 1;
-    const pending = new Map();
-    let exceptions = [];
-    let consoleErrors = [];
-
-    ws.onmessage = (ev) => {
-      const m = JSON.parse(ev.data);
-      if (m.id && pending.has(m.id)) {
-        const p = pending.get(m.id); pending.delete(m.id);
-        if (m.error) p.reject(new Error(JSON.stringify(m.error))); else p.resolve(m.result);
-      } else if (m.method === 'Runtime.exceptionThrown') {
-        exceptions.push(m.params.exceptionDetails);
-      } else if (m.method === 'Runtime.consoleAPICalled' && m.params.type === 'error') {
-        consoleErrors.push(m.params.args);
-      }
-    };
-
-    function send(method, params = {}) {
-      const id = seq++;
-      ws.send(JSON.stringify({ id, method, params }));
-      return new Promise((resolve, reject) => {
-        const timer = setTimeout(() => {pending.delete(id); reject(Error('Timeout '+method));}, 12000);
-        pending.set(id,{resolve:value=>{clearTimeout(timer);resolve(value);},reject:error=>{clearTimeout(timer);reject(error);}});
-      });
-    }
-
-    async function evalJs(expr) {
-      const r = await send('Runtime.evaluate', { expression: expr, returnByValue: true, awaitPromise: true });
-      if (r.exceptionDetails) throw new Error('Eval error: ' + JSON.stringify(r.exceptionDetails));
-      return r.result.value;
-    }
+    let exceptions = [], consoleErrors = [];
+    page.on('pageerror', error => exceptions.push(error.message));
+    page.on('console', message => { if(message.type()==='error') consoleErrors.push(message.text()); });
 
     async function setViewport(width, height, mobile, scale = 2) {
       await send('Emulation.setTouchEmulationEnabled', { enabled: mobile });
@@ -140,8 +96,10 @@ async function runAll7Live() {
     await send('Runtime.enable');
 
     const browser = (await send('Browser.getVersion')).product;
-    const sizes = process.env.GM_QUICK === '1' ? [[390,844]] : [[360,640],[390,844],[844,390],[820,1180],[1024,768],[1440,900]];
-    if (!baseline) sizes.push([820,1180]);
+    const viewports = process.env.GM_QUICK === '1' ? [[390,844]] : [[360,640],[390,844],[844,390],[820,1180],[1024,768],[1440,900]];
+
+    const sizes=process.env.GM_WIDTH ? viewports.filter(([w])=>w===Number(process.env.GM_WIDTH)):viewports;
+    const recoveryScope=!process.env.GM_WIDTH || process.env.GM_WIDTH==='390';
     await send('Page.addScriptToEvaluateOnNewDocument', {source:`
       let seed = ${seed >>> 0};
       Math.random = () => ((seed = (Math.imul(1664525,seed)+1013904223)>>>0) / 4294967296);
@@ -154,17 +112,9 @@ async function runAll7Live() {
       }
     `});
     async function activate(selector,touch) {
-      const point = await evalJs(`(() => {const el=document.querySelector(${JSON.stringify(selector)});
-        if (!el || el.disabled) return null;
-        el.scrollIntoView({block:'nearest'});const r=el.getBoundingClientRect();
-        return r.width && r.height ? {x:r.x+r.width/2,y:r.y+r.height/2} : null;})()`);
-      assert(point,'Unavailable control '+selector);
-      if(touch){
-        await send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[point]});
-        await send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
-      } else {
-        for(const type of ['mousePressed','mouseReleased']) await send('Input.dispatchMouseEvent',{type,...point,button:'left',clickCount:1});
-      }
+      const target=page.locator(selector);
+      if(touch) await target.tap();
+      else await target.click();
     }
     async function gameAction(m,touch,standalone=false) {
       if (m.isLobby) {
@@ -183,12 +133,15 @@ async function runAll7Live() {
           assert(await evalJs(`!document.querySelector('${selector}').disabled`),'Move feedback unavailable');
           return;
         }
-        const state=await stored();
-        assert(m.prefix==='satranc'?state.moves.length:m.prefix==='quoridor'?state.records.length:state.game.playedSteps.length || state.game.turnHistory.length,'Move was not recorded');
+        await page.waitForFunction(game=>{
+          const state=JSON.parse(localStorage.getItem('gm_session_'+game))?.state;
+          return game==='satranc'?state?.moves.length:game==='quoridor'?state?.records.length:
+            state?.game.playedSteps.length || state?.game.turnHistory.length;
+        },m.prefix);
       } else if(m.prefix==='go') {
         await activate('#btnPass',touch);await wait(100);
         if (standalone) assert(await evalJs("!document.querySelector('#navPrev').disabled"));
-        else assert.equal((await stored()).moves.at(-1).idx,-1);
+        else await page.waitForFunction(()=>JSON.parse(localStorage.getItem('gm_session_go'))?.state?.moves.at(-1)?.idx===-1);
       } else {
         await evalJs('document.activeElement.blur()');
         await send('Input.dispatchKeyEvent',{type:'keyDown',key:' ',code:'Space',windowsVirtualKeyCode:32});
@@ -231,8 +184,9 @@ async function runAll7Live() {
         try {
           const touch=width<1000;
           await setViewport(width,height,touch,touch?2:1);
-          await send('Page.navigate',{url}); await wait(1200);
-          await evalJs("document.querySelector('.gm-resume button:last-child')?.click()");
+          await page.goto(url); await page.waitForFunction(()=>window.__draws>0);
+          const fresh=page.locator('.gm-resume button:last-child');
+          if(await fresh.count()) await fresh.click();
           await wait(350);
           const state=await assertScene(m);
           result.position=state.position;
@@ -266,14 +220,14 @@ async function runAll7Live() {
         record(result);
         console.log(result.status,m.file,width,height,result.error||'');
       }
-      if (!baseline) {
+      if (!baseline && recoveryScope) {
         exceptions=[];consoleErrors=[];
         const check={file:m.file,flow:'recovery'};
         try {
           const lost=await evalJs(`(() => {const c=document.getElementById('${m.canvasId}');const gl=c.getContext('webgl2')||c.getContext('webgl'); const ext=gl.getExtension('WEBGL_lose_context');if(!ext)return false;window.__draws=0;ext.loseContext();setTimeout(()=>ext.restoreContext(),120);return true;})()`);
           assert(lost,'Context loss extension unavailable');await wait(800);await assertScene(m);
           await evalJs("navigator.serviceWorker.ready.then(()=>true)");
-          await send('Network.emulateNetworkConditions',{offline:true,latency:0,downloadThroughput:0,uploadThroughput:0});
+          await browserContext.setOffline(true);
           await send('Page.reload',{ignoreCache:false});await wait(900);
           // Read the snapshot flushed by pagehide, before accepting the resume dialog.
           const stateBefore = m.isLobby ? null : await evalJs(`JSON.parse(localStorage.getItem('gm_session_${m.prefix}')).state`);
@@ -289,20 +243,21 @@ async function runAll7Live() {
               }
             } else assert.deepEqual(turns(resumed),turns(stateBefore),'Offline match history');
           }
-          await send('Network.emulateNetworkConditions',{offline:false,latency:0,downloadThroughput:-1,uploadThroughput:-1});
+          await browserContext.setOffline(false);
           for(const standalone of [require('url').pathToFileURL(path.join(workspaceDir,m.file)).href,'data:text/html;base64,'+fs.readFileSync(path.join(workspaceDir,m.file)).toString('base64')]){
-            await send('Page.navigate',{url:standalone});await wait(1000);await chooseResume();await assertScene(m);await gameAction(m,false,true);
+            await page.goto(standalone);await page.waitForFunction(()=>window.__draws>0);await chooseResume();await assertScene(m);await gameAction(m,false,true);
           }
           assert.equal(exceptions.length,0,JSON.stringify(exceptions));assert.equal(consoleErrors.length,0,JSON.stringify(consoleErrors));
           check.status='passed';
         } catch(error){check.status='failed';check.error=String(error);}
-        finally {await send('Network.emulateNetworkConditions',{offline:false,latency:0,downloadThroughput:-1,uploadThroughput:-1});}
-        record(check);
+        finally {await browserContext.setOffline(false);}
+        record(check);console.log(check.status,m.file,'offline, file and data URL recovery',check.error || '');
       }
     }
-    if (process.env.GM_REFERENCE) {
-      const url=`http://127.0.0.1:${port}/upgrade/index.html`;
-      await send('Page.navigate',{url});await wait(900);
+    if (process.env.GM_REFERENCE && recoveryScope) {
+      const url=`http://localhost:${port}/upgrade/index.html`;
+      await page.goto(url);
+      await page.waitForFunction(()=>navigator.serviceWorker.controller?.state==='activated');
       const activeCache=()=>evalJs("navigator.serviceWorker.ready.then(async r=>(await caches.keys()).find(k=>k.startsWith('grandmaster:'+r.scope+':')))");
       const oldCache=await activeCache();assert(oldCache);
       const registrationScope=await evalJs("navigator.serviceWorker.ready.then(r=>r.scope)");
@@ -322,8 +277,11 @@ async function runAll7Live() {
           },{once:true});
         });
       })()`);
-      const newCache=await activeCache();assert(newCache && newCache!==oldCache);
-      await send('Network.emulateNetworkConditions',{offline:true,latency:0,downloadThroughput:0,uploadThroughput:0});
+      await page.waitForFunction(async previous=>{
+        const keys=await caches.keys();
+        return !keys.includes(previous) && keys.some(k=>k.startsWith('grandmaster:'+new URL('.',location.href).href+':'));
+      },oldCache);
+      await browserContext.setOffline(true);
       await send('Page.reload',{ignoreCache:false});await wait(900);
       const deployedHash = require('node:crypto').createHash('sha256').update(fs.readFileSync(path.join(workspaceDir,'index.html'))).digest('hex');
       const offlineHash = await evalJs(`fetch(location.href).then(r=>r.arrayBuffer()).then(b=>crypto.subtle.digest('SHA-256',b)).then(b=>Array.from(new Uint8Array(b),n=>n.toString(16).padStart(2,'0')).join(''))`);
@@ -331,7 +289,7 @@ async function runAll7Live() {
       assert.equal(await evalJs("localStorage.getItem('gm_upgrade_fixture')"),'saved');
       record({flow:'reference to candidate offline cache upgrade',status:'passed'});
     }
-    ws.close();
+    await cdp.detach();
     assert(metrics.every(row => row.status === 'passed'), 'See '+report);
   } finally {
     await browserContext.close();
