@@ -1,0 +1,52 @@
+name: Grandmaster acceptance
+on:
+  push:
+    tags: ['**']
+    branches: ['**']
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  games:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+    env:
+      GM_BROWSER: ${{ matrix.browser }}
+      GM_DEPLOYED_REFERENCE: ${{ github.workspace }}/reference-pages
+      REPORT_DIR: ${{ github.workspace }}/evidence
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: 95bb930365c59c7fae59d6d66c45adb673baac4e
+          path: reference-pages
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --package-lock=false playwright@1.57.0
+      - run: npx playwright install --with-deps "$GM_BROWSER"
+      - if: matrix.browser == 'chromium'
+        run: echo "CHROME_BIN=$(node -p "require('playwright').chromium.executablePath()")" >> "$GITHUB_ENV"
+      - run: node scripts/package-pages.js
+      - name: Test candidate
+        run: |
+          if [[ "$GITHUB_REF" == refs/heads/codex/grandmaster-acceptance || "$GITHUB_REF" == refs/tags/* || "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then
+            node tests/verify_all.js
+          else
+            node tests/verify_all.js --quick
+          fi
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: evidence-${{ matrix.browser }}
+          path: evidence/
+      - if: matrix.browser == 'chromium'
+        uses: actions/upload-artifact@v4
+        with:
+          name: pages-candidate
+          path: release/

@@ -1355,6 +1355,19 @@
 // BEGIN OFFLINE RUNTIME
 // Inlined in each HTML document so downloads and data URLs remain self-contained.
 const gmRuntime = (() => {
+  function connectAudioOutput(ctx, source) {
+    // Preserve quiet transients and leave at least 1 dBFS of sample headroom at the output.
+    const guard = ctx.createWaveShaper();
+    const curve = new Float32Array(2049);
+    for (let i = 0; i < curve.length; i++) {
+      const x = 2 * i / (curve.length - 1) - 1;
+      const level = Math.abs(x);
+      curve[i] = level <= .72 ? x : Math.sign(x) * (.72 + .16 * Math.tanh((level - .72) / .16));
+    }
+    guard.curve = curve;
+    source.connect(guard);
+    guard.connect(ctx.destination);
+  }
   function preference(key, fallback) {
     try { return localStorage.getItem(key) || fallback; } catch { return fallback; }
   }
@@ -1580,7 +1593,7 @@ const gmRuntime = (() => {
       record.badges = Array.from(new Set(record.badges.concat(after.badges)));
     }, notice);
   }
-  return {eco, haptics, session, movePicker, newMatchId, careerLock, updateCareer, saveCareerChange};
+  return {eco, haptics, connectAudioOutput, session, movePicker, newMatchId, careerLock, updateCareer, saveCareerChange};
 })();
 // END OFFLINE RUNTIME
 
@@ -2772,6 +2785,18 @@ function createQuoridorEngineModule() {
       }
     }
 
+    if (isHint && dSelfAfter > 0) {
+      const alternatives = generateOrderedSearchMoves(beforeSt, 6);
+      const other = alternatives.find(candidate => candidate.type !== mv.type);
+      if (other) {
+        const position = applyMove(beforeSt, other);
+        const own = bfsPlayerDistance(position.blocked, position.pawns[mover], mover);
+        const opponent = bfsPlayerDistance(position.blocked, position.pawns[oppIdx], oppIdx);
+        body += ' Alternatif **' + moveToNotation(other) + '** ile yolunuz ' + own +
+          ', ' + PLAYER_NAMES_TR[oppIdx] + ' oyuncusunun yolu ' + opponent +
+          ' adım olur. Elinizde ' + position.wallsLeft[mover] + ' duvar kalır.';
+      }
+    }
     if (pvList && pvList.length > 1) {
       body += ` Ana Varyasyon (PV): **${pvList.join(' → ')}**.`;
     }
@@ -4277,7 +4302,7 @@ function createQuoridorAudioModule() {
         outputBus.ratio.value = 8;
         outputBus.attack.value = 0.003;
         outputBus.release.value = 0.10;
-        outputBus.connect(ctx.destination);
+        gmRuntime.connectAudioOutput(ctx, outputBus);
         masterDry = ctx.createGain();
         masterDry.gain.value = 0.88;
         masterDry.connect(outputBus);

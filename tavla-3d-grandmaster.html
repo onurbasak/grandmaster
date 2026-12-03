@@ -991,6 +991,7 @@
       <p id="xaiBody" class="xai-body"></p>
       <details class="coach-details">
         <summary>Ayrıntılı analiz</summary>
+        <p id="riskRolls" class="xai-body" hidden></p>
         <div id="xaiChips" class="factor-row"></div>
       </details>
     </div>
@@ -1156,6 +1157,19 @@
 // BEGIN OFFLINE RUNTIME
 // Inlined in each HTML document so downloads and data URLs remain self-contained.
 const gmRuntime = (() => {
+  function connectAudioOutput(ctx, source) {
+    // Preserve quiet transients and leave at least 1 dBFS of sample headroom at the output.
+    const guard = ctx.createWaveShaper();
+    const curve = new Float32Array(2049);
+    for (let i = 0; i < curve.length; i++) {
+      const x = 2 * i / (curve.length - 1) - 1;
+      const level = Math.abs(x);
+      curve[i] = level <= .72 ? x : Math.sign(x) * (.72 + .16 * Math.tanh((level - .72) / .16));
+    }
+    guard.curve = curve;
+    source.connect(guard);
+    guard.connect(ctx.destination);
+  }
   function preference(key, fallback) {
     try { return localStorage.getItem(key) || fallback; } catch { return fallback; }
   }
@@ -1381,7 +1395,7 @@ const gmRuntime = (() => {
       record.badges = Array.from(new Set(record.badges.concat(after.badges)));
     }, notice);
   }
-  return {eco, haptics, session, movePicker, newMatchId, careerLock, updateCareer, saveCareerChange};
+  return {eco, haptics, connectAudioOutput, session, movePicker, newMatchId, careerLock, updateCareer, saveCareerChange};
 })();
 // END OFFLINE RUNTIME
 
@@ -3083,7 +3097,7 @@ function createBgWebGLModule(canvas, engineRef) {
         shininess = 104.0; specAmt = 0.82;
       }
 
-      if (uRole == 4 || uRole == 5) albedo *= 0.78 + 0.22 * smoothstep(-0.1, 0.7, N.y);
+      if (uRole == 4 || uRole == 5) albedo *= 0.69 + 0.31 * smoothstep(-0.1, 0.7, N.y);
       albedo += vec3(0.35, 0.85, 0.65) * uHighlight * 0.38;
 
       float diff = max(dot(N, L1), 0.0) * 0.78 * sh + max(dot(N, L2), 0.0) * 0.25 + 0.28;
@@ -4024,7 +4038,7 @@ function createBgAudioModule() {
         const masterLevel = ctx.createGain();
         masterLevel.gain.value = 0.70;
         outputBus.connect(masterLevel);
-        masterLevel.connect(ctx.destination);
+        gmRuntime.connectAudioOutput(ctx, masterLevel);
       }
       if (ctx.state === 'suspended') ctx.resume().catch(() => {});
       if (!noiseBuf && ctx) {
@@ -5514,7 +5528,8 @@ function initBgGrandmasterApp(CLEAN_INITIAL_HTML) {
       updateXaiCoachUI({
         badge: '💡',
         headline: coach.headline,
-        body: describe(best) + (alternative ? '. Alternatif: ' + describe(alternative) : ''),
+        body: coach.body,
+        riskRolls: describe(best) + (alternative ? '. Alternatif: ' + describe(alternative) : ''),
         deltas: coach.deltas
       });
     });
@@ -5524,6 +5539,9 @@ function initBgGrandmasterApp(CLEAN_INITIAL_HTML) {
     el.xaiBadge.textContent = rec.badge || '!';
     el.xaiHeadline.textContent = rec.headline || '';
     setRichText(el.xaiBody, rec.body || '');
+    const rolls = document.getElementById('riskRolls');
+    rolls.textContent = rec.riskRolls || '';
+    rolls.hidden = !rec.riskRolls;
     el.xaiChips.textContent = '';
     const d = rec.deltas || {};
     const items = [

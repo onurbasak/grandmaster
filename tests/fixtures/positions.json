@@ -1,0 +1,2606 @@
+{
+  "satranc": [
+    {
+      "fen": "7k/8/5K2/8/8/8/6Q1/8 w - - 0 1",
+      "target": "mate",
+      "id": "satranc-1",
+      "split": "development"
+    },
+    {
+      "fen": "k7/8/2K5/8/8/8/1Q6/8 w - - 0 1",
+      "target": "mate",
+      "id": "satranc-2",
+      "split": "development"
+    },
+    {
+      "fen": "8/6Q1/8/8/8/5K2/8/7k w - - 0 1",
+      "target": "mate",
+      "id": "satranc-3",
+      "split": "development"
+    },
+    {
+      "fen": "8/1Q6/8/8/8/2K5/8/k7 w - - 0 1",
+      "target": "mate",
+      "id": "satranc-4",
+      "split": "development"
+    },
+    {
+      "fen": "7k/8/5K2/8/6Q1/8/8/8 w - - 0 1",
+      "target": "mate",
+      "id": "satranc-5",
+      "split": "development"
+    },
+    {
+      "fen": "k7/8/2K5/8/1Q6/8/8/8 w - - 0 1",
+      "target": "mate",
+      "id": "satranc-6",
+      "split": "development"
+    },
+    {
+      "fen": "8/8/8/6Q1/8/5K2/8/7k w - - 0 1",
+      "target": "mate",
+      "id": "satranc-7",
+      "split": "development"
+    },
+    {
+      "fen": "8/8/8/1Q6/8/2K5/8/k7 w - - 0 1",
+      "target": "mate",
+      "id": "satranc-8",
+      "split": "development"
+    },
+    {
+      "fen": "7k/2Q5/5K2/8/8/8/8/8 w - - 0 1",
+      "target": "mate",
+      "id": "satranc-9",
+      "split": "development"
+    },
+    {
+      "fen": "k7/5Q2/2K5/8/8/8/8/8 w - - 0 1",
+      "target": "mate",
+      "id": "satranc-10",
+      "split": "development"
+    },
+    {
+      "fen": "8/8/8/8/8/5K2/2Q5/7k w - - 0 1",
+      "target": "mate",
+      "id": "satranc-11",
+      "split": "development"
+    },
+    {
+      "fen": "8/8/8/8/8/2K5/5Q2/k7 w - - 0 1",
+      "target": "mate",
+      "id": "satranc-12",
+      "split": "development"
+    },
+    {
+      "fen": "7k/4Q3/5K2/8/8/8/8/8 w - - 0 1",
+      "target": "mate",
+      "id": "satranc-13",
+      "split": "acceptance"
+    },
+    {
+      "fen": "k7/3Q4/2K5/8/8/8/8/8 w - - 0 1",
+      "target": "mate",
+      "id": "satranc-14",
+      "split": "acceptance"
+    },
+    {
+      "fen": "8/8/8/8/8/5K2/4Q3/7k w - - 0 1",
+      "target": "mate",
+      "id": "satranc-15",
+      "split": "acceptance"
+    },
+    {
+      "fen": "8/8/8/8/8/2K5/3Q4/k7 w - - 0 1",
+      "target": "mate",
+      "id": "satranc-16",
+      "split": "acceptance"
+    },
+    {
+      "fen": "7k/8/5K2/6Q1/8/8/8/8 w - - 0 1",
+      "target": "mate",
+      "id": "satranc-17",
+      "split": "acceptance"
+    },
+    {
+      "fen": "k7/8/2K5/1Q6/8/8/8/8 w - - 0 1",
+      "target": "mate",
+      "id": "satranc-18",
+      "split": "acceptance"
+    },
+    {
+      "fen": "8/8/8/8/6Q1/5K2/8/7k w - - 0 1",
+      "target": "mate",
+      "id": "satranc-19",
+      "split": "acceptance"
+    },
+    {
+      "fen": "8/8/8/8/1Q6/2K5/8/k7 w - - 0 1",
+      "target": "mate",
+      "id": "satranc-20",
+      "split": "acceptance"
+    },
+    {
+      "fen": "7k/3Q4/5K2/8/8/8/8/8 w - - 0 1",
+      "target": "mate",
+      "id": "satranc-21",
+      "split": "acceptance"
+    },
+    {
+      "fen": "k7/4Q3/2K5/8/8/8/8/8 w - - 0 1",
+      "target": "mate",
+      "id": "satranc-22",
+      "split": "acceptance"
+    },
+    {
+      "fen": "8/8/8/8/8/5K2/3Q4/7k w - - 0 1",
+      "target": "mate",
+      "id": "satranc-23",
+      "split": "acceptance"
+    },
+    {
+      "fen": "8/8/8/8/8/2K5/4Q3/k7 w - - 0 1",
+      "target": "mate",
+      "id": "satranc-24",
+      "split": "acceptance"
+    }
+  ],
+  "go": [
+    {
+      "size": 9,
+      "black": [
+        19,
+        11,
+        29
+      ],
+      "white": [
+        20
+      ],
+      "goal": 21,
+      "id": "go-1",
+      "split": "development"
+    },
+    {
+      "size": 13,
+      "black": [
+        47
+      ],
+      "white": [
+        46,
+        34,
+        60
+      ],
+      "goal": 48,
+      "id": "go-2",
+      "split": "development"
+    },
+    {
+      "size": 19,
+      "black": [
+        173,
+        155,
+        193,
+        177,
+        195,
+        157
+      ],
+      "white": [
+        174,
+        176
+      ],
+      "goal": 175,
+      "id": "go-3",
+      "split": "development"
+    },
+    {
+      "size": 9,
+      "black": [
+        39,
+        48,
+        31,
+        58,
+        50
+      ],
+      "white": [
+        40,
+        49
+      ],
+      "goal": 41,
+      "id": "go-4",
+      "split": "development"
+    },
+    {
+      "size": 13,
+      "black": [
+        84,
+        72,
+        98
+      ],
+      "white": [
+        85
+      ],
+      "goal": 86,
+      "id": "go-5",
+      "split": "development"
+    },
+    {
+      "size": 19,
+      "black": [
+        193
+      ],
+      "white": [
+        192,
+        174,
+        212
+      ],
+      "goal": 194,
+      "id": "go-6",
+      "split": "development"
+    },
+    {
+      "size": 9,
+      "black": [
+        30,
+        22,
+        40,
+        34,
+        42,
+        24
+      ],
+      "white": [
+        31,
+        33
+      ],
+      "goal": 32,
+      "id": "go-7",
+      "split": "development"
+    },
+    {
+      "size": 13,
+      "black": [
+        66,
+        79,
+        54,
+        93,
+        81
+      ],
+      "white": [
+        67,
+        80
+      ],
+      "goal": 68,
+      "id": "go-8",
+      "split": "development"
+    },
+    {
+      "size": 19,
+      "black": [
+        254,
+        236,
+        274
+      ],
+      "white": [
+        255
+      ],
+      "goal": 256,
+      "id": "go-9",
+      "split": "development"
+    },
+    {
+      "size": 9,
+      "black": [
+        29
+      ],
+      "white": [
+        28,
+        20,
+        38
+      ],
+      "goal": 30,
+      "id": "go-10",
+      "split": "development"
+    },
+    {
+      "size": 13,
+      "black": [
+        44,
+        32,
+        58,
+        48,
+        60,
+        34
+      ],
+      "white": [
+        45,
+        47
+      ],
+      "goal": 46,
+      "id": "go-11",
+      "split": "development"
+    },
+    {
+      "size": 19,
+      "black": [
+        134,
+        153,
+        116,
+        173,
+        155
+      ],
+      "white": [
+        135,
+        154
+      ],
+      "goal": 136,
+      "id": "go-12",
+      "split": "development"
+    },
+    {
+      "size": 9,
+      "black": [
+        30,
+        22,
+        40
+      ],
+      "white": [
+        31
+      ],
+      "goal": 32,
+      "id": "go-13",
+      "split": "acceptance"
+    },
+    {
+      "size": 13,
+      "black": [
+        29
+      ],
+      "white": [
+        28,
+        16,
+        42
+      ],
+      "goal": 30,
+      "id": "go-14",
+      "split": "acceptance"
+    },
+    {
+      "size": 19,
+      "black": [
+        107,
+        89,
+        127,
+        111,
+        129,
+        91
+      ],
+      "white": [
+        108,
+        110
+      ],
+      "goal": 109,
+      "id": "go-15",
+      "split": "acceptance"
+    },
+    {
+      "size": 9,
+      "black": [
+        22,
+        31,
+        14,
+        41,
+        33
+      ],
+      "white": [
+        23,
+        32
+      ],
+      "goal": 24,
+      "id": "go-16",
+      "split": "acceptance"
+    },
+    {
+      "size": 13,
+      "black": [
+        60,
+        48,
+        74
+      ],
+      "white": [
+        61
+      ],
+      "goal": 62,
+      "id": "go-17",
+      "split": "acceptance"
+    },
+    {
+      "size": 19,
+      "black": [
+        89
+      ],
+      "white": [
+        88,
+        70,
+        108
+      ],
+      "goal": 90,
+      "id": "go-18",
+      "split": "acceptance"
+    },
+    {
+      "size": 9,
+      "black": [
+        19,
+        11,
+        29,
+        23,
+        31,
+        13
+      ],
+      "white": [
+        20,
+        22
+      ],
+      "goal": 21,
+      "id": "go-19",
+      "split": "acceptance"
+    },
+    {
+      "size": 13,
+      "black": [
+        41,
+        54,
+        29,
+        68,
+        56
+      ],
+      "white": [
+        42,
+        55
+      ],
+      "goal": 43,
+      "id": "go-20",
+      "split": "acceptance"
+    },
+    {
+      "size": 19,
+      "black": [
+        141,
+        123,
+        161
+      ],
+      "white": [
+        142
+      ],
+      "goal": 143,
+      "id": "go-21",
+      "split": "acceptance"
+    },
+    {
+      "size": 9,
+      "black": [
+        50
+      ],
+      "white": [
+        49,
+        41,
+        59
+      ],
+      "goal": 51,
+      "id": "go-22",
+      "split": "acceptance"
+    },
+    {
+      "size": 13,
+      "black": [
+        56,
+        44,
+        70,
+        60,
+        72,
+        46
+      ],
+      "white": [
+        57,
+        59
+      ],
+      "goal": 58,
+      "id": "go-23",
+      "split": "acceptance"
+    },
+    {
+      "size": 19,
+      "black": [
+        40,
+        59,
+        22,
+        79,
+        61
+      ],
+      "white": [
+        41,
+        60
+      ],
+      "goal": 42,
+      "id": "go-24",
+      "split": "acceptance"
+    },
+    {
+      "id": "fork-0",
+      "split": "development",
+      "size": 9,
+      "black": [
+        19,
+        11,
+        30,
+        40,
+        32,
+        23,
+        12
+      ],
+      "white": [
+        20,
+        22,
+        31
+      ],
+      "goal": 21
+    },
+    {
+      "id": "fork-1",
+      "split": "acceptance",
+      "size": 13,
+      "black": [
+        28,
+        16,
+        43,
+        57,
+        45,
+        32,
+        17
+      ],
+      "white": [
+        29,
+        31,
+        44
+      ],
+      "goal": 30
+    },
+    {
+      "id": "fork-2",
+      "split": "development",
+      "size": 19,
+      "black": [
+        41,
+        23,
+        62,
+        82,
+        64,
+        45,
+        24
+      ],
+      "white": [
+        42,
+        44,
+        63
+      ],
+      "goal": 43
+    },
+    {
+      "id": "fork-3",
+      "split": "acceptance",
+      "size": 9,
+      "black": [
+        28,
+        20,
+        39,
+        49,
+        41,
+        32,
+        21
+      ],
+      "white": [
+        29,
+        31,
+        40
+      ],
+      "goal": 30
+    },
+    {
+      "id": "fork-4",
+      "split": "development",
+      "size": 13,
+      "black": [
+        41,
+        29,
+        56,
+        70,
+        58,
+        45,
+        30
+      ],
+      "white": [
+        42,
+        44,
+        57
+      ],
+      "goal": 43
+    },
+    {
+      "id": "fork-5",
+      "split": "acceptance",
+      "size": 19,
+      "black": [
+        60,
+        42,
+        81,
+        101,
+        83,
+        64,
+        43
+      ],
+      "white": [
+        61,
+        63,
+        82
+      ],
+      "goal": 62
+    },
+    {
+      "id": "fork-6",
+      "split": "development",
+      "size": 9,
+      "black": [
+        37,
+        29,
+        48,
+        58,
+        50,
+        41,
+        30
+      ],
+      "white": [
+        38,
+        40,
+        49
+      ],
+      "goal": 39
+    },
+    {
+      "id": "fork-7",
+      "split": "acceptance",
+      "size": 13,
+      "black": [
+        54,
+        42,
+        69,
+        83,
+        71,
+        58,
+        43
+      ],
+      "white": [
+        55,
+        57,
+        70
+      ],
+      "goal": 56
+    },
+    {
+      "id": "fork-8",
+      "split": "development",
+      "size": 19,
+      "black": [
+        79,
+        61,
+        100,
+        120,
+        102,
+        83,
+        62
+      ],
+      "white": [
+        80,
+        82,
+        101
+      ],
+      "goal": 81
+    },
+    {
+      "id": "fork-9",
+      "split": "acceptance",
+      "size": 9,
+      "black": [
+        46,
+        38,
+        57,
+        67,
+        59,
+        50,
+        39
+      ],
+      "white": [
+        47,
+        49,
+        58
+      ],
+      "goal": 48
+    },
+    {
+      "id": "fork-10",
+      "split": "development",
+      "size": 13,
+      "black": [
+        67,
+        55,
+        82,
+        96,
+        84,
+        71,
+        56
+      ],
+      "white": [
+        68,
+        70,
+        83
+      ],
+      "goal": 69
+    },
+    {
+      "id": "fork-11",
+      "split": "acceptance",
+      "size": 19,
+      "black": [
+        98,
+        80,
+        119,
+        139,
+        121,
+        102,
+        81
+      ],
+      "white": [
+        99,
+        101,
+        120
+      ],
+      "goal": 100
+    },
+    {
+      "size": 9,
+      "black": [
+        19,
+        20,
+        21,
+        41,
+        33,
+        23
+      ],
+      "white": [
+        18,
+        28,
+        29,
+        30,
+        10,
+        11,
+        12,
+        32
+      ],
+      "goal": 22,
+      "id": "rescue-0",
+      "split": "development"
+    },
+    {
+      "size": 13,
+      "black": [
+        28,
+        29,
+        30,
+        58,
+        46,
+        32
+      ],
+      "white": [
+        27,
+        41,
+        42,
+        43,
+        15,
+        16,
+        17,
+        45
+      ],
+      "goal": 31,
+      "id": "rescue-1",
+      "split": "acceptance"
+    },
+    {
+      "size": 19,
+      "black": [
+        39,
+        40,
+        41,
+        81,
+        63,
+        43
+      ],
+      "white": [
+        38,
+        58,
+        59,
+        60,
+        20,
+        21,
+        22,
+        62
+      ],
+      "goal": 42,
+      "id": "rescue-2",
+      "split": "development"
+    },
+    {
+      "size": 9,
+      "black": [
+        29,
+        30,
+        31,
+        51,
+        43,
+        33
+      ],
+      "white": [
+        28,
+        38,
+        39,
+        40,
+        20,
+        21,
+        22,
+        42
+      ],
+      "goal": 32,
+      "id": "rescue-3",
+      "split": "acceptance"
+    },
+    {
+      "size": 13,
+      "black": [
+        40,
+        41,
+        42,
+        70,
+        58,
+        44
+      ],
+      "white": [
+        39,
+        53,
+        54,
+        55,
+        27,
+        28,
+        29,
+        57
+      ],
+      "goal": 43,
+      "id": "rescue-4",
+      "split": "development"
+    },
+    {
+      "size": 19,
+      "black": [
+        59,
+        60,
+        61,
+        101,
+        83,
+        63
+      ],
+      "white": [
+        58,
+        78,
+        79,
+        80,
+        40,
+        41,
+        42,
+        82
+      ],
+      "goal": 62,
+      "id": "rescue-5",
+      "split": "acceptance"
+    },
+    {
+      "size": 9,
+      "black": [
+        37,
+        38,
+        39,
+        59,
+        51,
+        41
+      ],
+      "white": [
+        36,
+        46,
+        47,
+        48,
+        28,
+        29,
+        30,
+        50
+      ],
+      "goal": 40,
+      "id": "rescue-6",
+      "split": "development"
+    },
+    {
+      "size": 13,
+      "black": [
+        54,
+        55,
+        56,
+        84,
+        72,
+        58
+      ],
+      "white": [
+        53,
+        67,
+        68,
+        69,
+        41,
+        42,
+        43,
+        71
+      ],
+      "goal": 57,
+      "id": "rescue-7",
+      "split": "acceptance"
+    },
+    {
+      "size": 19,
+      "black": [
+        77,
+        78,
+        79,
+        119,
+        101,
+        81
+      ],
+      "white": [
+        76,
+        96,
+        97,
+        98,
+        58,
+        59,
+        60,
+        100
+      ],
+      "goal": 80,
+      "id": "rescue-8",
+      "split": "development"
+    },
+    {
+      "size": 9,
+      "black": [
+        47,
+        48,
+        49,
+        69,
+        61,
+        51
+      ],
+      "white": [
+        46,
+        56,
+        57,
+        58,
+        38,
+        39,
+        40,
+        60
+      ],
+      "goal": 50,
+      "id": "rescue-9",
+      "split": "acceptance"
+    },
+    {
+      "size": 13,
+      "black": [
+        66,
+        67,
+        68,
+        96,
+        84,
+        70
+      ],
+      "white": [
+        65,
+        79,
+        80,
+        81,
+        53,
+        54,
+        55,
+        83
+      ],
+      "goal": 69,
+      "id": "rescue-10",
+      "split": "development"
+    },
+    {
+      "size": 19,
+      "black": [
+        97,
+        98,
+        99,
+        139,
+        121,
+        101
+      ],
+      "white": [
+        96,
+        116,
+        117,
+        118,
+        78,
+        79,
+        80,
+        120
+      ],
+      "goal": 100,
+      "id": "rescue-11",
+      "split": "acceptance"
+    }
+  ],
+  "tavla": [
+    {
+      "pts": {
+        "1": 2,
+        "24": -15
+      },
+      "dice": [
+        1,
+        1
+      ],
+      "offW": 13,
+      "target": 15,
+      "id": "tavla-1",
+      "split": "development"
+    },
+    {
+      "pts": {
+        "2": 2,
+        "24": -15
+      },
+      "dice": [
+        2,
+        2
+      ],
+      "offW": 13,
+      "target": 15,
+      "id": "tavla-2",
+      "split": "development"
+    },
+    {
+      "pts": {
+        "3": 2,
+        "24": -15
+      },
+      "dice": [
+        3,
+        3
+      ],
+      "offW": 13,
+      "target": 15,
+      "id": "tavla-3",
+      "split": "development"
+    },
+    {
+      "pts": {
+        "4": 2,
+        "24": -15
+      },
+      "dice": [
+        4,
+        4
+      ],
+      "offW": 13,
+      "target": 15,
+      "id": "tavla-4",
+      "split": "development"
+    },
+    {
+      "pts": {
+        "5": 2,
+        "24": -15
+      },
+      "dice": [
+        5,
+        5
+      ],
+      "offW": 13,
+      "target": 15,
+      "id": "tavla-5",
+      "split": "development"
+    },
+    {
+      "pts": {
+        "6": 2,
+        "24": -15
+      },
+      "dice": [
+        6,
+        6
+      ],
+      "offW": 13,
+      "target": 15,
+      "id": "tavla-6",
+      "split": "development"
+    },
+    {
+      "pts": {
+        "1": 1,
+        "2": 1,
+        "24": -15
+      },
+      "dice": [
+        1,
+        2
+      ],
+      "offW": 13,
+      "target": 15,
+      "id": "tavla-7",
+      "split": "development"
+    },
+    {
+      "pts": {
+        "2": 1,
+        "3": 1,
+        "24": -15
+      },
+      "dice": [
+        2,
+        3
+      ],
+      "offW": 13,
+      "target": 15,
+      "id": "tavla-8",
+      "split": "development"
+    },
+    {
+      "pts": {
+        "3": 1,
+        "4": 1,
+        "24": -15
+      },
+      "dice": [
+        3,
+        4
+      ],
+      "offW": 13,
+      "target": 15,
+      "id": "tavla-9",
+      "split": "development"
+    },
+    {
+      "pts": {
+        "4": 1,
+        "5": 1,
+        "24": -15
+      },
+      "dice": [
+        4,
+        5
+      ],
+      "offW": 13,
+      "target": 15,
+      "id": "tavla-10",
+      "split": "development"
+    },
+    {
+      "pts": {
+        "5": 1,
+        "6": 1,
+        "24": -15
+      },
+      "dice": [
+        5,
+        6
+      ],
+      "offW": 13,
+      "target": 15,
+      "id": "tavla-11",
+      "split": "development"
+    },
+    {
+      "pts": {
+        "6": 1,
+        "1": 1,
+        "24": -15
+      },
+      "dice": [
+        6,
+        1
+      ],
+      "offW": 13,
+      "target": 15,
+      "id": "tavla-12",
+      "split": "development"
+    },
+    {
+      "pts": {
+        "1": 1,
+        "3": 1,
+        "24": -15
+      },
+      "dice": [
+        1,
+        3
+      ],
+      "offW": 13,
+      "target": 15,
+      "id": "tavla-13",
+      "split": "acceptance"
+    },
+    {
+      "pts": {
+        "2": 1,
+        "4": 1,
+        "24": -15
+      },
+      "dice": [
+        2,
+        4
+      ],
+      "offW": 13,
+      "target": 15,
+      "id": "tavla-14",
+      "split": "acceptance"
+    },
+    {
+      "pts": {
+        "3": 1,
+        "5": 1,
+        "24": -15
+      },
+      "dice": [
+        3,
+        5
+      ],
+      "offW": 13,
+      "target": 15,
+      "id": "tavla-15",
+      "split": "acceptance"
+    },
+    {
+      "pts": {
+        "4": 1,
+        "6": 1,
+        "24": -15
+      },
+      "dice": [
+        4,
+        6
+      ],
+      "offW": 13,
+      "target": 15,
+      "id": "tavla-16",
+      "split": "acceptance"
+    },
+    {
+      "pts": {
+        "5": 1,
+        "1": 1,
+        "24": -15
+      },
+      "dice": [
+        5,
+        1
+      ],
+      "offW": 13,
+      "target": 15,
+      "id": "tavla-17",
+      "split": "acceptance"
+    },
+    {
+      "pts": {
+        "6": 1,
+        "2": 1,
+        "24": -15
+      },
+      "dice": [
+        6,
+        2
+      ],
+      "offW": 13,
+      "target": 15,
+      "id": "tavla-18",
+      "split": "acceptance"
+    },
+    {
+      "pts": {
+        "1": 1,
+        "4": 1,
+        "24": -15
+      },
+      "dice": [
+        1,
+        4
+      ],
+      "offW": 13,
+      "target": 15,
+      "id": "tavla-19",
+      "split": "acceptance"
+    },
+    {
+      "pts": {
+        "2": 1,
+        "5": 1,
+        "24": -15
+      },
+      "dice": [
+        2,
+        5
+      ],
+      "offW": 13,
+      "target": 15,
+      "id": "tavla-20",
+      "split": "acceptance"
+    },
+    {
+      "pts": {
+        "3": 1,
+        "6": 1,
+        "24": -15
+      },
+      "dice": [
+        3,
+        6
+      ],
+      "offW": 13,
+      "target": 15,
+      "id": "tavla-21",
+      "split": "acceptance"
+    },
+    {
+      "pts": {
+        "4": 1,
+        "1": 1,
+        "24": -15
+      },
+      "dice": [
+        4,
+        1
+      ],
+      "offW": 13,
+      "target": 15,
+      "id": "tavla-22",
+      "split": "acceptance"
+    },
+    {
+      "pts": {
+        "5": 1,
+        "2": 1,
+        "24": -15
+      },
+      "dice": [
+        5,
+        2
+      ],
+      "offW": 13,
+      "target": 15,
+      "id": "tavla-23",
+      "split": "acceptance"
+    },
+    {
+      "pts": {
+        "6": 1,
+        "3": 1,
+        "24": -15
+      },
+      "dice": [
+        6,
+        3
+      ],
+      "offW": 13,
+      "target": 15,
+      "id": "tavla-24",
+      "split": "acceptance"
+    }
+  ],
+  "quoridor": [
+    {
+      "pawns": [
+        9,
+        0
+      ],
+      "targetRow": 0,
+      "walls": 0,
+      "id": "quoridor-1",
+      "split": "development"
+    },
+    {
+      "pawns": [
+        10,
+        28,
+        36,
+        44
+      ],
+      "targetRow": 0,
+      "walls": 0,
+      "id": "quoridor-2",
+      "split": "development"
+    },
+    {
+      "pawns": [
+        11,
+        29
+      ],
+      "targetRow": 0,
+      "walls": 0,
+      "id": "quoridor-3",
+      "split": "development"
+    },
+    {
+      "pawns": [
+        12,
+        3,
+        36,
+        44
+      ],
+      "targetRow": 0,
+      "walls": 0,
+      "id": "quoridor-4",
+      "split": "development"
+    },
+    {
+      "pawns": [
+        13,
+        31
+      ],
+      "targetRow": 0,
+      "walls": 0,
+      "id": "quoridor-5",
+      "split": "development"
+    },
+    {
+      "pawns": [
+        14,
+        32,
+        36,
+        44
+      ],
+      "targetRow": 0,
+      "walls": 0,
+      "id": "quoridor-6",
+      "split": "development"
+    },
+    {
+      "pawns": [
+        15,
+        6
+      ],
+      "targetRow": 0,
+      "walls": 0,
+      "id": "quoridor-7",
+      "split": "development"
+    },
+    {
+      "pawns": [
+        16,
+        34,
+        36,
+        44
+      ],
+      "targetRow": 0,
+      "walls": 0,
+      "id": "quoridor-8",
+      "split": "development"
+    },
+    {
+      "pawns": [
+        9,
+        28
+      ],
+      "targetRow": 0,
+      "walls": 1,
+      "id": "quoridor-9",
+      "split": "development"
+    },
+    {
+      "pawns": [
+        10,
+        1,
+        37,
+        43
+      ],
+      "targetRow": 0,
+      "walls": 1,
+      "id": "quoridor-10",
+      "split": "development"
+    },
+    {
+      "pawns": [
+        11,
+        30
+      ],
+      "targetRow": 0,
+      "walls": 1,
+      "id": "quoridor-11",
+      "split": "development"
+    },
+    {
+      "pawns": [
+        12,
+        31,
+        37,
+        43
+      ],
+      "targetRow": 0,
+      "walls": 1,
+      "id": "quoridor-12",
+      "split": "development"
+    },
+    {
+      "pawns": [
+        13,
+        4
+      ],
+      "targetRow": 0,
+      "walls": 1,
+      "id": "quoridor-13",
+      "split": "acceptance"
+    },
+    {
+      "pawns": [
+        14,
+        33,
+        37,
+        43
+      ],
+      "targetRow": 0,
+      "walls": 1,
+      "id": "quoridor-14",
+      "split": "acceptance"
+    },
+    {
+      "pawns": [
+        15,
+        34
+      ],
+      "targetRow": 0,
+      "walls": 1,
+      "id": "quoridor-15",
+      "split": "acceptance"
+    },
+    {
+      "pawns": [
+        16,
+        7,
+        37,
+        43
+      ],
+      "targetRow": 0,
+      "walls": 1,
+      "id": "quoridor-16",
+      "split": "acceptance"
+    },
+    {
+      "pawns": [
+        9,
+        29
+      ],
+      "targetRow": 0,
+      "walls": 2,
+      "id": "quoridor-17",
+      "split": "acceptance"
+    },
+    {
+      "pawns": [
+        10,
+        30,
+        38,
+        42
+      ],
+      "targetRow": 0,
+      "walls": 2,
+      "id": "quoridor-18",
+      "split": "acceptance"
+    },
+    {
+      "pawns": [
+        11,
+        2
+      ],
+      "targetRow": 0,
+      "walls": 2,
+      "id": "quoridor-19",
+      "split": "acceptance"
+    },
+    {
+      "pawns": [
+        12,
+        32,
+        38,
+        42
+      ],
+      "targetRow": 0,
+      "walls": 2,
+      "id": "quoridor-20",
+      "split": "acceptance"
+    },
+    {
+      "pawns": [
+        13,
+        33
+      ],
+      "targetRow": 0,
+      "walls": 2,
+      "id": "quoridor-21",
+      "split": "acceptance"
+    },
+    {
+      "pawns": [
+        14,
+        5,
+        38,
+        42
+      ],
+      "targetRow": 0,
+      "walls": 2,
+      "id": "quoridor-22",
+      "split": "acceptance"
+    },
+    {
+      "pawns": [
+        15,
+        35
+      ],
+      "targetRow": 0,
+      "walls": 2,
+      "id": "quoridor-23",
+      "split": "acceptance"
+    },
+    {
+      "pawns": [
+        16,
+        27,
+        38,
+        42
+      ],
+      "targetRow": 0,
+      "walls": 2,
+      "id": "quoridor-24",
+      "split": "acceptance"
+    }
+  ],
+  "bilardo": [
+    {
+      "balls": [
+        [
+          0,
+          0.403,
+          -0.578
+        ],
+        [
+          1,
+          3.452,
+          -0.496
+        ],
+        [
+          8,
+          -3,
+          0.9
+        ]
+      ],
+      "target": 1,
+      "id": "bilardo-1",
+      "split": "development"
+    },
+    {
+      "balls": [
+        [
+          0,
+          -2.379,
+          -0.307
+        ],
+        [
+          1,
+          2.139,
+          -0.487
+        ],
+        [
+          8,
+          -3,
+          0.9
+        ]
+      ],
+      "target": 1,
+      "id": "bilardo-2",
+      "split": "development"
+    },
+    {
+      "balls": [
+        [
+          0,
+          -0.568,
+          0.288
+        ],
+        [
+          1,
+          2.437,
+          1.579
+        ],
+        [
+          8,
+          -3,
+          0.9
+        ]
+      ],
+      "target": 1,
+      "id": "bilardo-3",
+      "split": "development"
+    },
+    {
+      "balls": [
+        [
+          0,
+          -1.924,
+          -0.223
+        ],
+        [
+          1,
+          2.673,
+          1.389
+        ],
+        [
+          8,
+          -3,
+          0.9
+        ]
+      ],
+      "target": 1,
+      "id": "bilardo-4",
+      "split": "development"
+    },
+    {
+      "balls": [
+        [
+          0,
+          -1.877,
+          -0.423
+        ],
+        [
+          1,
+          1.792,
+          0.332
+        ],
+        [
+          8,
+          -3,
+          0.9
+        ]
+      ],
+      "target": 1,
+      "id": "bilardo-5",
+      "split": "development"
+    },
+    {
+      "balls": [
+        [
+          0,
+          -0.942,
+          -0.22
+        ],
+        [
+          1,
+          2.622,
+          0.712
+        ],
+        [
+          8,
+          -3,
+          0.9
+        ]
+      ],
+      "target": 1,
+      "id": "bilardo-6",
+      "split": "development"
+    },
+    {
+      "balls": [
+        [
+          0,
+          -1.278,
+          -1.077
+        ],
+        [
+          1,
+          2.992,
+          -0.662
+        ],
+        [
+          8,
+          -3,
+          0.9
+        ]
+      ],
+      "target": 1,
+      "id": "bilardo-7",
+      "split": "development"
+    },
+    {
+      "balls": [
+        [
+          0,
+          0.176,
+          -0.109
+        ],
+        [
+          1,
+          3.395,
+          -1.406
+        ],
+        [
+          8,
+          -3,
+          0.9
+        ]
+      ],
+      "target": 1,
+      "id": "bilardo-8",
+      "split": "development"
+    },
+    {
+      "balls": [
+        [
+          0,
+          -1.608,
+          -0.887
+        ],
+        [
+          1,
+          1.972,
+          0.353
+        ],
+        [
+          8,
+          -3,
+          0.9
+        ]
+      ],
+      "target": 1,
+      "id": "bilardo-9",
+      "split": "development"
+    },
+    {
+      "balls": [
+        [
+          0,
+          1.361,
+          0.578
+        ],
+        [
+          1,
+          3.05,
+          -0.004
+        ],
+        [
+          8,
+          -3,
+          0.9
+        ]
+      ],
+      "target": 1,
+      "id": "bilardo-10",
+      "split": "development"
+    },
+    {
+      "balls": [
+        [
+          0,
+          -0.56,
+          0.97
+        ],
+        [
+          1,
+          2.749,
+          -1.508
+        ],
+        [
+          8,
+          -3,
+          0.9
+        ]
+      ],
+      "target": 1,
+      "id": "bilardo-11",
+      "split": "development"
+    },
+    {
+      "balls": [
+        [
+          0,
+          -0.203,
+          0.385
+        ],
+        [
+          1,
+          2.027,
+          -0.186
+        ],
+        [
+          8,
+          -3,
+          0.9
+        ]
+      ],
+      "target": 1,
+      "id": "bilardo-12",
+      "split": "development"
+    },
+    {
+      "balls": [
+        [
+          0,
+          -2.132,
+          -0.772
+        ],
+        [
+          1,
+          2.373,
+          -1.329
+        ],
+        [
+          8,
+          -3,
+          0.9
+        ]
+      ],
+      "target": 1,
+      "id": "bilardo-13",
+      "split": "acceptance"
+    },
+    {
+      "balls": [
+        [
+          0,
+          0.565,
+          -0.289
+        ],
+        [
+          1,
+          3.516,
+          1.008
+        ],
+        [
+          8,
+          -3,
+          0.9
+        ]
+      ],
+      "target": 1,
+      "id": "bilardo-14",
+      "split": "acceptance"
+    },
+    {
+      "balls": [
+        [
+          0,
+          1.201,
+          -0.986
+        ],
+        [
+          1,
+          3.041,
+          -1.533
+        ],
+        [
+          8,
+          -3,
+          0.9
+        ]
+      ],
+      "target": 1,
+      "id": "bilardo-15",
+      "split": "acceptance"
+    },
+    {
+      "balls": [
+        [
+          0,
+          -2.347,
+          -0.338
+        ],
+        [
+          1,
+          2.406,
+          -0.464
+        ],
+        [
+          8,
+          -3,
+          0.9
+        ]
+      ],
+      "target": 1,
+      "id": "bilardo-16",
+      "split": "acceptance"
+    },
+    {
+      "balls": [
+        [
+          0,
+          -0.119,
+          -0.91
+        ],
+        [
+          1,
+          3.025,
+          -1.449
+        ],
+        [
+          8,
+          -3,
+          0.9
+        ]
+      ],
+      "target": 1,
+      "id": "bilardo-17",
+      "split": "acceptance"
+    },
+    {
+      "balls": [
+        [
+          0,
+          -0.139,
+          -1.135
+        ],
+        [
+          1,
+          3.158,
+          0.05
+        ],
+        [
+          8,
+          -3,
+          0.9
+        ]
+      ],
+      "target": 1,
+      "id": "bilardo-18",
+      "split": "acceptance"
+    },
+    {
+      "balls": [
+        [
+          0,
+          -1.437,
+          -0.138
+        ],
+        [
+          1,
+          3.378,
+          -0.963
+        ],
+        [
+          8,
+          -3,
+          0.9
+        ]
+      ],
+      "target": 1,
+      "id": "bilardo-19",
+      "split": "acceptance"
+    },
+    {
+      "balls": [
+        [
+          0,
+          -1.481,
+          -0.636
+        ],
+        [
+          1,
+          3.296,
+          -0.025
+        ],
+        [
+          8,
+          -3,
+          0.9
+        ]
+      ],
+      "target": 1,
+      "id": "bilardo-20",
+      "split": "acceptance"
+    },
+    {
+      "balls": [
+        [
+          0,
+          0.173,
+          1.055
+        ],
+        [
+          1,
+          2.588,
+          1.076
+        ],
+        [
+          8,
+          -3,
+          0.9
+        ]
+      ],
+      "target": 1,
+      "id": "bilardo-21",
+      "split": "acceptance"
+    },
+    {
+      "balls": [
+        [
+          0,
+          1.194,
+          0.666
+        ],
+        [
+          1,
+          2.826,
+          1.476
+        ],
+        [
+          8,
+          -3,
+          0.9
+        ]
+      ],
+      "target": 1,
+      "id": "bilardo-22",
+      "split": "acceptance"
+    },
+    {
+      "balls": [
+        [
+          0,
+          -1.828,
+          0.708
+        ],
+        [
+          1,
+          3.117,
+          -1.259
+        ],
+        [
+          8,
+          -3,
+          0.9
+        ]
+      ],
+      "target": 1,
+      "id": "bilardo-23",
+      "split": "acceptance"
+    },
+    {
+      "balls": [
+        [
+          0,
+          0.901,
+          -0.227
+        ],
+        [
+          1,
+          3.026,
+          0.092
+        ],
+        [
+          8,
+          -3,
+          0.9
+        ]
+      ],
+      "target": 1,
+      "id": "bilardo-24",
+      "split": "acceptance"
+    }
+  ],
+  "curling": [
+    {
+      "stones": [
+        [
+          0.245,
+          -4.75
+        ]
+      ],
+      "target": "score",
+      "id": "curling-1",
+      "split": "development"
+    },
+    {
+      "stones": [
+        [
+          -0.783,
+          -4.289
+        ]
+      ],
+      "target": "score",
+      "id": "curling-2",
+      "split": "development"
+    },
+    {
+      "stones": [
+        [
+          0.508,
+          -3.847
+        ]
+      ],
+      "target": "score",
+      "id": "curling-3",
+      "split": "development"
+    },
+    {
+      "stones": [
+        [
+          -0.353,
+          -4.357
+        ]
+      ],
+      "target": "score",
+      "id": "curling-4",
+      "split": "development"
+    },
+    {
+      "stones": [
+        [
+          0.646,
+          -4.181
+        ]
+      ],
+      "target": "score",
+      "id": "curling-5",
+      "split": "development"
+    },
+    {
+      "stones": [
+        [
+          0.255,
+          -4.101
+        ]
+      ],
+      "target": "score",
+      "id": "curling-6",
+      "split": "development"
+    },
+    {
+      "stones": [
+        [
+          0.763,
+          -4.302
+        ]
+      ],
+      "target": "score",
+      "id": "curling-7",
+      "split": "development"
+    },
+    {
+      "stones": [
+        [
+          -0.372,
+          -4.379
+        ]
+      ],
+      "target": "score",
+      "id": "curling-8",
+      "split": "development"
+    },
+    {
+      "stones": [
+        [
+          -0.679,
+          -4.294
+        ]
+      ],
+      "target": "score",
+      "id": "curling-9",
+      "split": "development"
+    },
+    {
+      "stones": [
+        [
+          -0.346,
+          -4.243
+        ]
+      ],
+      "target": "score",
+      "id": "curling-10",
+      "split": "development"
+    },
+    {
+      "stones": [
+        [
+          -0.129,
+          -4.391
+        ]
+      ],
+      "target": "score",
+      "id": "curling-11",
+      "split": "development"
+    },
+    {
+      "stones": [
+        [
+          -0.709,
+          -4.482
+        ]
+      ],
+      "target": "score",
+      "id": "curling-12",
+      "split": "development"
+    },
+    {
+      "stones": [
+        [
+          -0.347,
+          -4.567
+        ]
+      ],
+      "target": "score",
+      "id": "curling-13",
+      "split": "acceptance"
+    },
+    {
+      "stones": [
+        [
+          -0.234,
+          -4.108
+        ]
+      ],
+      "target": "score",
+      "id": "curling-14",
+      "split": "acceptance"
+    },
+    {
+      "stones": [
+        [
+          -0.546,
+          -4.046
+        ]
+      ],
+      "target": "score",
+      "id": "curling-15",
+      "split": "acceptance"
+    },
+    {
+      "stones": [
+        [
+          -0.201,
+          -3.763
+        ]
+      ],
+      "target": "score",
+      "id": "curling-16",
+      "split": "acceptance"
+    },
+    {
+      "stones": [
+        [
+          0.508,
+          -4.403
+        ]
+      ],
+      "target": "score",
+      "id": "curling-17",
+      "split": "acceptance"
+    },
+    {
+      "stones": [
+        [
+          -0.766,
+          -3.772
+        ]
+      ],
+      "target": "score",
+      "id": "curling-18",
+      "split": "acceptance"
+    },
+    {
+      "stones": [
+        [
+          -0.362,
+          -4.175
+        ]
+      ],
+      "target": "score",
+      "id": "curling-19",
+      "split": "acceptance"
+    },
+    {
+      "stones": [
+        [
+          0.699,
+          -4.372
+        ]
+      ],
+      "target": "score",
+      "id": "curling-20",
+      "split": "acceptance"
+    },
+    {
+      "stones": [
+        [
+          -0.709,
+          -4.56
+        ]
+      ],
+      "target": "score",
+      "id": "curling-21",
+      "split": "acceptance"
+    },
+    {
+      "stones": [
+        [
+          0.509,
+          -3.783
+        ]
+      ],
+      "target": "score",
+      "id": "curling-22",
+      "split": "acceptance"
+    },
+    {
+      "stones": [
+        [
+          0.717,
+          -4.347
+        ]
+      ],
+      "target": "score",
+      "id": "curling-23",
+      "split": "acceptance"
+    },
+    {
+      "stones": [
+        [
+          -0.023,
+          -4.556
+        ]
+      ],
+      "target": "score",
+      "id": "curling-24",
+      "split": "acceptance"
+    },
+    {
+      "id": "takeout-0",
+      "split": "development",
+      "stones": [
+        [
+          -0.093,
+          -4.2
+        ]
+      ],
+      "target": "remove-and-score"
+    },
+    {
+      "id": "takeout-1",
+      "split": "acceptance",
+      "stones": [
+        [
+          -0.077,
+          -4.2
+        ]
+      ],
+      "target": "remove-and-score"
+    },
+    {
+      "id": "takeout-2",
+      "split": "development",
+      "stones": [
+        [
+          -0.06,
+          -4.2
+        ]
+      ],
+      "target": "remove-and-score"
+    },
+    {
+      "id": "takeout-3",
+      "split": "acceptance",
+      "stones": [
+        [
+          -0.043,
+          -4.2
+        ]
+      ],
+      "target": "remove-and-score"
+    },
+    {
+      "id": "takeout-4",
+      "split": "development",
+      "stones": [
+        [
+          -0.026,
+          -4.2
+        ]
+      ],
+      "target": "remove-and-score"
+    },
+    {
+      "id": "takeout-5",
+      "split": "acceptance",
+      "stones": [
+        [
+          -0.009,
+          -4.2
+        ]
+      ],
+      "target": "remove-and-score"
+    },
+    {
+      "id": "takeout-6",
+      "split": "development",
+      "stones": [
+        [
+          0.009,
+          -4.2
+        ]
+      ],
+      "target": "remove-and-score"
+    },
+    {
+      "id": "takeout-7",
+      "split": "acceptance",
+      "stones": [
+        [
+          0.026,
+          -4.2
+        ]
+      ],
+      "target": "remove-and-score"
+    },
+    {
+      "id": "takeout-8",
+      "split": "development",
+      "stones": [
+        [
+          0.043,
+          -4.2
+        ]
+      ],
+      "target": "remove-and-score"
+    },
+    {
+      "id": "takeout-9",
+      "split": "acceptance",
+      "stones": [
+        [
+          0.06,
+          -4.2
+        ]
+      ],
+      "target": "remove-and-score"
+    },
+    {
+      "id": "takeout-10",
+      "split": "development",
+      "stones": [
+        [
+          0.077,
+          -4.2
+        ]
+      ],
+      "target": "remove-and-score"
+    },
+    {
+      "id": "takeout-11",
+      "split": "acceptance",
+      "stones": [
+        [
+          0.093,
+          -4.2
+        ]
+      ],
+      "target": "remove-and-score"
+    }
+  ]
+}

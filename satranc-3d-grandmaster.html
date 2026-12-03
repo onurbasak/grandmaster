@@ -1580,6 +1580,19 @@
 // BEGIN OFFLINE RUNTIME
 // Inlined in each HTML document so downloads and data URLs remain self-contained.
 const gmRuntime = (() => {
+  function connectAudioOutput(ctx, source) {
+    // Preserve quiet transients and leave at least 1 dBFS of sample headroom at the output.
+    const guard = ctx.createWaveShaper();
+    const curve = new Float32Array(2049);
+    for (let i = 0; i < curve.length; i++) {
+      const x = 2 * i / (curve.length - 1) - 1;
+      const level = Math.abs(x);
+      curve[i] = level <= .72 ? x : Math.sign(x) * (.72 + .16 * Math.tanh((level - .72) / .16));
+    }
+    guard.curve = curve;
+    source.connect(guard);
+    guard.connect(ctx.destination);
+  }
   function preference(key, fallback) {
     try { return localStorage.getItem(key) || fallback; } catch { return fallback; }
   }
@@ -1805,7 +1818,7 @@ const gmRuntime = (() => {
       record.badges = Array.from(new Set(record.badges.concat(after.badges)));
     }, notice);
   }
-  return {eco, haptics, session, movePicker, newMatchId, careerLock, updateCareer, saveCareerChange};
+  return {eco, haptics, connectAudioOutput, session, movePicker, newMatchId, careerLock, updateCareer, saveCareerChange};
 })();
 // END OFFLINE RUNTIME
 
@@ -5777,7 +5790,7 @@ function createWebGLRendererModule(canvas, engineRef) {
         : 1.0;
 
       float fresnel = pow(1.0 - max(dot(N, V), 0.0), 3.2);
-      vec3 rimTerm = rimTint * fresnel * (effRole <= 1 ? 0.49 : 0.18);
+      vec3 rimTerm = rimTint * fresnel * (effRole <= 1 ? 0.58 : 0.18);
 
       vec3 baseDiffuse = albedo * (1.0 - metallic * 0.35);
       vec3 lit = baseDiffuse * (ambColor * contactAO + (diffKey * shadow * 0.82) + diffFill)
@@ -6854,7 +6867,7 @@ function createSpatialAudioModule() {
         outputBus.ratio.value = 8;
         outputBus.attack.value = 0.003;
         outputBus.release.value = 0.10;
-        outputBus.connect(ctx.destination);
+        gmRuntime.connectAudioOutput(ctx, outputBus);
       }
       if (ctx.state === 'suspended') {
         ctx.resume().catch(() => {});
@@ -8433,7 +8446,7 @@ function initGrandmasterApp(CLEAN_INITIAL_HTML) {
         syncViewToPly(wrongRec, 1.0);
         showToast('Yanlış Hamle (' + sanTr + ') — Tekrar deneyin!');
         setTimeout(() => {
-          if (match.academyStage === st && !match.academySolved && match.moves.length > 0) {
+          if (match.academyStage === st && !match.academySolved && match.moves.at(-1) === wrongRec) {
             liveBoard.unmakeMove();
             match.moves.pop();
             match.viewPly = match.moves.length;

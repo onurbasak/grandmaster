@@ -1363,7 +1363,7 @@
           <div class="spot-top">
             <div class="spot-badge-row">
               <span id="spotIcon" class="spot-ico">♟️</span>
-              <span id="spotCat" class="spot-cat">Saf Strateji · 355 KiB · 1500 ELO</span>
+              <span id="spotCat" class="spot-cat">Saf Strateji · 356 KiB · 1500 ELO</span>
             </div>
             <h2 id="spotTitle" class="spot-title">3B Satranç &amp; Analiz Laboratuvarı</h2>
             <div id="spotStatus" class="spot-status">3+2 Blitz · Usta · Oniks &amp; Altın · 🎯 0/12 Akademi</div>
@@ -1599,6 +1599,19 @@
 // BEGIN OFFLINE RUNTIME
 // Inlined in each HTML document so downloads and data URLs remain self-contained.
 const gmRuntime = (() => {
+  function connectAudioOutput(ctx, source) {
+    // Preserve quiet transients and leave at least 1 dBFS of sample headroom at the output.
+    const guard = ctx.createWaveShaper();
+    const curve = new Float32Array(2049);
+    for (let i = 0; i < curve.length; i++) {
+      const x = 2 * i / (curve.length - 1) - 1;
+      const level = Math.abs(x);
+      curve[i] = level <= .72 ? x : Math.sign(x) * (.72 + .16 * Math.tanh((level - .72) / .16));
+    }
+    guard.curve = curve;
+    source.connect(guard);
+    guard.connect(ctx.destination);
+  }
   function preference(key, fallback) {
     try { return localStorage.getItem(key) || fallback; } catch { return fallback; }
   }
@@ -1824,7 +1837,7 @@ const gmRuntime = (() => {
       record.badges = Array.from(new Set(record.badges.concat(after.badges)));
     }, notice);
   }
-  return {eco, haptics, session, movePicker, newMatchId, careerLock, updateCareer, saveCareerChange};
+  return {eco, haptics, connectAudioOutput, session, movePicker, newMatchId, careerLock, updateCareer, saveCareerChange};
 })();
 // END OFFLINE RUNTIME
 
@@ -2652,7 +2665,7 @@ function createLauncherAudio() {
         outputBus.ratio.value = 8;
         outputBus.attack.value = 0.003;
         outputBus.release.value = 0.10;
-        outputBus.connect(ctx.destination);
+        gmRuntime.connectAudioOutput(ctx, outputBus);
       }
       if (ctx.state === 'suspended') ctx.resume().catch(() => {});
       if (!reverbNode && ctx) {
@@ -2800,7 +2813,7 @@ function initGrandmasterHubApp(CLEAN_INITIAL_HTML) {
       title: '3B Satranç & Analiz Laboratuvarı',
       shortTitle: 'Satranç',
       file: 'satranc-3d-grandmaster.html',
-      sizeKb: '355 KiB',
+      sizeKb: '356 KiB',
       academyTotal: 12,
       category: 'strategy',
       catLabel: 'Saf Strateji',
@@ -2830,7 +2843,7 @@ function initGrandmasterHubApp(CLEAN_INITIAL_HTML) {
       title: '3B Bilardo & 3-Bant Karambol',
       shortTitle: 'Bilardo',
       file: 'bilardo-3d-grandmaster.html',
-      sizeKb: '242 KiB',
+      sizeKb: '243 KiB',
       academyTotal: 10,
       category: 'physics',
       catLabel: 'Fizik & Spor',
@@ -2857,7 +2870,7 @@ function initGrandmasterHubApp(CLEAN_INITIAL_HTML) {
       title: '3B Tavla & Olasılık Laboratuvarı',
       shortTitle: 'Tavla',
       file: 'tavla-3d-grandmaster.html',
-      sizeKb: '221 KiB',
+      sizeKb: '222 KiB',
       academyTotal: 10,
       category: 'prob',
       catLabel: 'Olasılık & Strateji',
@@ -2885,7 +2898,7 @@ function initGrandmasterHubApp(CLEAN_INITIAL_HTML) {
       title: '3B Go (Baduk) & Alan Laboratuvarı',
       shortTitle: 'Go (Baduk)',
       file: 'go-3d-grandmaster.html',
-      sizeKb: '226 KiB',
+      sizeKb: '228 KiB',
       academyTotal: 10,
       category: 'strategy',
       catLabel: 'Saf Strateji',
@@ -2913,7 +2926,7 @@ function initGrandmasterHubApp(CLEAN_INITIAL_HTML) {
       title: '3B Olimpik Curling & Buz Laboratuvarı',
       shortTitle: 'Curling',
       file: 'curling-3d-grandmaster.html',
-      sizeKb: '198 KiB',
+      sizeKb: '200 KiB',
       academyTotal: 10,
       category: 'physics',
       catLabel: 'Fizik & Spor',
@@ -2940,7 +2953,7 @@ function initGrandmasterHubApp(CLEAN_INITIAL_HTML) {
       title: '3B Quoridor & En Kısa Yol Labirenti',
       shortTitle: 'Quoridor',
       file: 'quoridor-3d-grandmaster.html',
-      sizeKb: '218 KiB',
+      sizeKb: '220 KiB',
       academyTotal: 10,
       category: 'strategy',
       catLabel: 'Saf Strateji',

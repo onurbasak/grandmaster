@@ -1251,6 +1251,19 @@
 // BEGIN OFFLINE RUNTIME
 // Inlined in each HTML document so downloads and data URLs remain self-contained.
 const gmRuntime = (() => {
+  function connectAudioOutput(ctx, source) {
+    // Preserve quiet transients and leave at least 1 dBFS of sample headroom at the output.
+    const guard = ctx.createWaveShaper();
+    const curve = new Float32Array(2049);
+    for (let i = 0; i < curve.length; i++) {
+      const x = 2 * i / (curve.length - 1) - 1;
+      const level = Math.abs(x);
+      curve[i] = level <= .72 ? x : Math.sign(x) * (.72 + .16 * Math.tanh((level - .72) / .16));
+    }
+    guard.curve = curve;
+    source.connect(guard);
+    guard.connect(ctx.destination);
+  }
   function preference(key, fallback) {
     try { return localStorage.getItem(key) || fallback; } catch { return fallback; }
   }
@@ -1476,7 +1489,7 @@ const gmRuntime = (() => {
       record.badges = Array.from(new Set(record.badges.concat(after.badges)));
     }, notice);
   }
-  return {eco, haptics, session, movePicker, newMatchId, careerLock, updateCareer, saveCareerChange};
+  return {eco, haptics, connectAudioOutput, session, movePicker, newMatchId, careerLock, updateCareer, saveCareerChange};
 })();
 // END OFFLINE RUNTIME
 
@@ -3529,7 +3542,7 @@ function createCurlingAudioModule() {
         const masterLevel = ctx.createGain();
         masterLevel.gain.value = 0.70;
         outputBus.connect(masterLevel);
-        masterLevel.connect(ctx.destination);
+        gmRuntime.connectAudioOutput(ctx, masterLevel);
 
         masterDry = ctx.createGain();
         masterDry.gain.value = 0.88;
@@ -4037,6 +4050,33 @@ function initCurlingGrandmasterApp(CLEAN_INITIAL_HTML) {
     aiRunner.cancel();
     el.aiThinkPill.style.display = 'none';
     match.replayRestoreStones = eng.cloneStones(renderer.scene.stones);
+    const replay = match.lastReplaySpec;
+    const trace = replay.sweepTrace;
+    const preview = document.getElementById('sweepPreview');
+    if (trace?.some(value => value > 0)) {
+      // Counterfactuals change only the recorded brush pressure in one third of the delivery.
+      function endpoint(skipThird) {
+        const stones = eng.cloneStones(replay.beforeStones);
+        const delivered = eng.makeStone(replay.deliveredId ?? 9990, replay.params.team, 0, eng.RELEASE_Z, false);
+        eng.launchStone(delivered, replay.params);
+        stones.push(delivered);
+        for (let tick = 0; tick < 12000; tick++) {
+          const skip = Math.floor(3 * tick / trace.length) === skipThird;
+          if (!eng.stepCurlingSubstep(stones, 1/200, skip ? 0 : (trace[tick] || 0), delivered.id, null)) break;
+        }
+        return delivered.inPlay ? delivered : null;
+      }
+      const actual = endpoint(-1);
+      const shifts = ['ilk', 'orta', 'son'].map((label, third) => {
+        const alternate = endpoint(third);
+        const distance = actual && alternate
+          ? Math.round(100 * Math.hypot(actual.x-alternate.x, actual.z-alternate.z)) + ' cm'
+          : actual || alternate ? 'oyunda kalma değişti' : 'iki atış da dışarıda';
+        return label + ' bölüm ' + distance;
+      });
+      preview.textContent = 'Bu bölümde süpürme yapılmasaydı duruş farkı · ' + shifts.join(' · ');
+      preview.hidden = false;
+    }
 
     renderer.scene.stones = eng.cloneStones(match.lastReplaySpec.beforeStones);
     renderer.scene.thermalTrail = [];
