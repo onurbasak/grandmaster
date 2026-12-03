@@ -2,10 +2,12 @@
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>3B Büyükusta Tavla &amp; Vido Olasılık Laboratuvarı — Platinum v2.0</title>
+<meta name="theme-color" content="#09080a">
+<title>3B Büyükusta Tavla &amp; Vido Olasılık Laboratuvarı — Mobile-First v4.0</title>
+<link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5NiA5NiI+PHJlY3Qgd2lkdGg9Ijk2IiBoZWlnaHQ9Ijk2IiByeD0iMjAiIGZpbGw9IiMzOTI3MTMiLz48cmVjdCB4PSIxNyIgeT0iMTciIHdpZHRoPSI2MiIgaGVpZ2h0PSI2MiIgcng9IjEwIiBmaWxsPSIjZmVmM2M3Ii8+PGcgZmlsbD0iIzQ0MjUwOSI+PGNpcmNsZSBjeD0iMzIiIGN5PSIzMiIgcj0iNiIvPjxjaXJjbGUgY3g9IjQ4IiBjeT0iNDgiIHI9IjYiLz48Y2lyY2xlIGN4PSI2NCIgY3k9IjY0IiByPSI2Ii8+PC9nPjwvc3ZnPg==">
 <style>
   :root {
     --accent: #d97706;
@@ -704,6 +706,163 @@
     padding: 24px;
     z-index: 300;
   }
+  .app-shell {
+    padding-inline: env(safe-area-inset-left, 0px) env(safe-area-inset-right, 0px);
+    display: grid;
+    grid-template-columns: minmax(0,1fr);
+    grid-template-rows: auto auto minmax(0,1fr) auto auto;
+    grid-template-areas: "head" "equity" "board" "analysis" "actions";
+  }
+  .top-bar { grid-area: head; height: 48px; }
+  .eval-strip { grid-area: equity; }
+  .stage-wrap {
+    grid-area: board;
+    display: grid;
+    grid-template-rows: auto minmax(0,1fr) auto;
+    grid-template-areas: "score" "canvas" "camera";
+  }
+  .score-hud, .cam-bar { position: static; padding: 3px 6px; }
+  .score-hud { grid-area: score; }
+  .cam-bar { grid-area: camera; gap: 6px; overflow-x: auto; pointer-events: auto; }
+  .pill-group { flex-shrink: 0; }
+  .board-view { grid-area: canvas; position: relative; min-width: 0; min-height: 0; overflow: hidden; }
+  .acad-banner { top: 4px; }
+  .ai-pill { top: 4px; }
+  .stage-controls {
+    position: static; grid-area: actions; min-height: 52px; padding: 4px 8px;
+    border-top: 1px solid var(--border); background: var(--glass-strong); flex-wrap: wrap;
+  }
+  .bottom-dock { grid-area: analysis; min-width: 0; height: clamp(128px, 20dvh, 164px); }
+  .dock-toolbar { order: 1; height: auto; min-height: 44px; flex-shrink: 0; padding: 0 5px; }
+  .dock-pane { overflow: auto; }
+  .dock-lbl { display: none; }
+  .icon-btn, .hud-pill, .action-cta, .secondary-cta, .opt-btn, .close-x,
+  .tool-pill, .tab-btn, .mv-pill, .acad-mini-btn, .primary-btn, .secondary-btn {
+    min-height: 44px; min-width: 44px;
+  }
+  #tabletopToggle, .live-analysis { display: none; }
+  .modal-backdrop { align-items: flex-end; padding: 0; }
+  .modal-card {
+    max-width: none; border-radius: 18px 18px 0 0; overscroll-behavior: contain;
+    padding-inline: max(14px, env(safe-area-inset-left)) max(14px, env(safe-area-inset-right));
+    padding-bottom: max(16px, env(safe-area-inset-bottom));
+  }
+  .modal-header { touch-action: none; flex-wrap: wrap; }
+  .modal-backdrop:not(#modalCube) .modal-header::before {
+    content: ""; width: 100%; height: 4px; margin-bottom: 8px;
+    background: linear-gradient(var(--muted),var(--muted)) center / 36px 4px no-repeat;
+  }
+  @media (orientation: landscape) and (max-height: 540px), (min-width: 768px) {
+    .app-shell {
+      grid-template-columns: minmax(0, 1fr) clamp(206px, 30vw, 360px);
+      grid-template-rows: auto auto minmax(0, 1fr) auto;
+      grid-template-areas: "head head" "equity equity" "board analysis" "board actions";
+    }
+    .bottom-dock { height: auto; min-height: 0; border-left: 1px solid var(--border); }
+    .dock-toolbar { overflow-x: auto; gap: 4px; }
+    .dock-tools { flex-shrink: 0; }
+    .stage-controls { border-left: 1px solid var(--border); }
+  }
+  @media (min-width: 768px) and (min-height: 541px) {
+    .bottom-dock { overflow-y: auto; }
+    .live-analysis { display: grid; gap: 8px; padding: 12px; border-bottom: 1px solid var(--border); }
+    .live-analysis h2 { color: #fde68a; font-size: 14px; }
+    .live-analysis div { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; }
+    .live-analysis dt { color: var(--muted); }
+    .live-analysis dd { text-align: end; font-variant-numeric: tabular-nums; }
+    .dock-toolbar .tab-group { display: none; }
+    #paneCoach, #paneGraph { display: flex !important; flex: 0 0 auto; gap: 8px; padding: 12px; }
+    .xai-body { display: block; } .xai-headline { white-space: normal; }
+    .move-strip { flex-wrap: wrap; height: auto; }
+    #tabletopToggle:not([hidden]) { display: inline-block; }
+    .face-to-face .stage-wrap {
+      grid-template-areas: "black" "canvas" "white" "camera";
+      grid-template-rows: auto minmax(0,1fr) auto auto;
+    }
+    .face-to-face .score-hud { display: contents; }
+    .face-to-face .p-card { justify-self: center; margin: 2px; }
+    .face-to-face .p-card:first-child { grid-area: white; }
+    .face-to-face .p-card:last-child { grid-area: black; transform: rotate(180deg); }
+    .face-to-face.black-turn .stage-controls, .opposite-seat .modal-card { transform: rotate(180deg); }
+    .modal-backdrop { align-items: center; padding: 16px; }
+    .modal-card { max-width: 460px; border-radius: 16px; }
+    .modal-header { touch-action: auto; }
+    .modal-backdrop:not(#modalCube) .modal-header::before { display: none; }
+  }
+  @media (min-width: 768px) and (orientation: portrait) {
+    .app-shell {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      grid-template-rows: auto auto minmax(0,1fr) clamp(168px, 20dvh, 252px);
+      grid-template-areas: "head head" "equity equity" "board board" "analysis actions";
+    }
+  }
+  @media (min-width: 1120px) and (min-height: 541px) and (orientation: landscape) and (hover: hover) and (pointer: fine) {
+    .app-shell {
+      grid-template-columns: clamp(218px, 20vw, 320px) minmax(0, 1fr) clamp(160px, 15vw, 220px);
+      grid-template-rows: auto auto minmax(0,1fr);
+      grid-template-areas: "head head head" "equity equity equity" "analysis board actions";
+    }
+    .stage-controls { flex-direction: column; }
+    .icon-btn:hover, .hud-pill:hover, .tool-pill:hover { border-color: var(--accent); }
+  }
+
+  /* GRANDMASTER DESIGN SYSTEM v4.0 UNIFIED TOKENS & STANDARDS */
+  .btn-txt-lbl { display: none; }
+  .desk-kbd-hint { display: none; }
+  .toast { top: calc(74px + env(safe-area-inset-top, 0px)) !important; }
+  @media (max-width: 767px), (max-height: 540px) {
+    .modal-card { border-radius: 22px 22px 0 0 !important; }
+    .modal-header::before { background: linear-gradient(rgba(255,255,255,0.28), rgba(255,255,255,0.28)) center / 42px 4.5px no-repeat; }
+  }
+  @media (min-width: 768px) and (min-height: 541px) {
+    .btn-txt-lbl { display: inline; margin-left: 5px; font-size: 11px; font-weight: 700; }
+    .top-actions .icon-btn { width: auto; min-width: 34px; padding: 0 10px; }
+    .modal-card { border-radius: 18px !important; }
+  }
+  @media (min-width: 1120px) and (min-height: 541px) and (hover: hover) and (pointer: fine) {
+    .desk-kbd-hint {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+      margin-top: auto;
+      padding: 8px 2px 2px;
+      border-top: 1px solid var(--border);
+      font-size: 10.5px;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+    .desk-kbd-hint kbd {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1px 5px;
+      border-radius: 5px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.08);
+      color: #f8fafc;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 10px;
+      font-weight: 700;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+  }
+
+  :focus-visible { outline: 3px solid #facc15; outline-offset: 2px; }
+  .gm-resume { background:#17202e; color:white; border:1px solid #8493a5; border-radius:16px; padding:24px; }
+  .gm-resume::backdrop { background:rgba(8,12,18,.76); }
+  .gm-resume button { padding:10px 16px; margin:4px; border-radius:8px; cursor:pointer; }
+  #paneCoach { overflow-y: auto; }
+  #paneCoach:has(.coach-details[open]) .xai-body { display: block; overflow: visible; }
+  .coach-details { flex: 0 0 auto; font-size: 12px; }
+  .coach-details > summary { cursor: pointer; padding: 5px 0; }
+  .coach-details[open] .factor-row { flex-wrap: wrap; overflow: visible; }
+  #retryLesson[hidden] {display:none;}
+  #keyboardMove {font-size:12px; flex:none;}
+  #keyboardMove summary {cursor:pointer;} #keyboardMove select, #keyboardMove button {padding:4px;}
+  #paneCoach:has(#keyboardMove[open]) {overflow-y:auto;}
 </style>
 </head>
 <body>
@@ -715,12 +874,12 @@
       <div id="matchBadge" class="match-pill">Tavla · 3 Puan</div>
     </div>
     <div class="top-actions">
-      <button id="btnOpenAcademy" class="icon-btn" type="button" title="Tavla &amp; Vido Akademisi">🎯</button>
+      <button id="btnOpenAcademy" class="icon-btn" type="button" title="Tavla &amp; Vido Akademisi">🎯<span class="btn-txt-lbl">Akademi</span></button>
       <button id="btnThemeCycle" class="icon-btn" type="button" title="Kasa Teması">🎨</button>
       <button id="btnMute" class="icon-btn" type="button" title="3B Salon Akustiği">🔊</button>
-      <button id="btnOpenReport" class="icon-btn" type="button" title="Bilimsel PR Karnesi">📊</button>
-      <button id="btnOpenSettings" class="icon-btn" type="button" title="Seri ve Zorluk Ayarları">⚙️</button>
-      <button id="btnOpenInstall" class="icon-btn accent-outline" type="button">? Kurulum</button>
+      <button id="btnOpenReport" class="icon-btn" type="button" title="Bilimsel PR Karnesi">📊<span class="btn-txt-lbl">Karne</span></button>
+      <button id="btnOpenSettings" class="icon-btn" type="button" title="Seri ve Zorluk Ayarları">⚙️<span class="btn-txt-lbl">Ayarlar</span></button>
+      <button id="btnOpenInstall" class="icon-btn accent-outline" type="button" title="Çevrimdışı kurulum">📲<span class="btn-txt-lbl">Kurulum</span></button>
     </div>
   </header>
 
@@ -736,8 +895,6 @@
 
   <!-- 3. 3D WEBGL HERO STAGE -->
   <main class="stage-wrap">
-    <canvas id="glCanvas"></canvas>
-
     <!-- Pip & Match Scoreboard -->
     <div class="score-hud">
       <div class="p-card">
@@ -771,39 +928,43 @@
       </div>
     </div>
 
-    <!-- Academy Stage Banner -->
-    <div id="academyBanner" class="acad-banner">
-      <span id="academyBannerTxt" style="overflow:hidden;text-overflow:ellipsis;">🎯 Görev #1</span>
-      <div style="display:flex;gap:4px;flex-shrink:0;">
-        <button id="btnAcademyReset" class="acad-mini-btn" type="button">🔄 Sıfırla</button>
-        <button id="btnAcademyNext" class="acad-mini-btn next-btn" type="button" style="display:none;">Sonraki ▶</button>
-        <button id="btnAcademyExit" class="acad-mini-btn" type="button">✕</button>
+    <div class="board-view">
+      <canvas id="glCanvas"></canvas>
+      <!-- Academy Stage Banner -->
+      <div id="academyBanner" class="acad-banner">
+        <span id="academyBannerTxt" style="overflow:hidden;text-overflow:ellipsis;">🎯 Görev #1</span>
+        <div style="display:flex;gap:4px;flex-shrink:0;">
+          <button id="btnAcademyReset" class="acad-mini-btn" type="button">🔄 Sıfırla</button>
+          <button id="btnAcademyNext" class="acad-mini-btn next-btn" type="button" style="display:none;">Sonraki ▶</button>
+          <button id="btnAcademyExit" class="acad-mini-btn" type="button">✕</button>
+        </div>
+      </div>
+
+      <!-- AI Thinking Indicator -->
+      <div id="aiThinkPill" class="ai-pill">
+        <span>🧠</span>
+        <span id="aiThinkTxt">Büyükusta olasılık ağacını tarıyor</span>
       </div>
     </div>
-
-    <!-- AI Thinking Indicator -->
-    <div id="aiThinkPill" class="ai-pill">
-      <span>🧠</span>
-      <span id="aiThinkTxt">Büyükusta olasılık ağacını tarıyor</span>
-    </div>
-
-    <!-- Bottom Stage Roll / Doubling Cube / Academy Take-Drop / Undo Controls -->
-    <div class="stage-controls">
-      <button id="btnOfferCube" class="secondary-cta" type="button">2× Vido Çek</button>
-      <button id="btnRollDice" class="action-cta" type="button" title="Çalkalamak için basılı tutun">🎲 Zar At</button>
-      <button id="btnAcadTake" class="secondary-cta" type="button">✓ Kabul Et (Take)</button>
-      <button id="btnAcadDrop" class="secondary-cta drop-cta" type="button">✕ Pas Geç (Drop)</button>
-      <span id="diceReadout" class="dice-readout">Zar: 3-1</span>
-      <button id="btnUndoStep" class="secondary-cta" type="button">↩ Geri Al</button>
-    </div>
   </main>
+
+  <!-- Bottom Stage Roll / Doubling Cube / Academy Take-Drop / Undo Controls -->
+  <div class="stage-controls" role="group" aria-label="Tur işlemleri">
+    <button id="btnOfferCube" class="secondary-cta" type="button">2× Vido Çek</button>
+    <button id="btnRollDice" class="action-cta" type="button" title="Çalkalamak için basılı tutun">🎲 Zar At</button>
+    <button id="btnAcadTake" class="secondary-cta" type="button">✓ Kabul Et (Take)</button>
+    <button id="btnAcadDrop" class="secondary-cta drop-cta" type="button">✕ Pas Geç (Drop)</button>
+    <span id="diceReadout" class="dice-readout">Zar: 3-1</span>
+    <button id="btnUndoStep" class="secondary-cta" type="button">↩ Geri Al</button>
+  </div>
+
 
   <!-- 4. BOTTOM XAI COACH, VIDO ANALYZER & EQUITY TELEMETRY DOCK -->
   <section class="bottom-dock">
     <div class="dock-toolbar">
       <div class="dock-tools">
         <button id="btnCubeAnalyze" class="tool-pill" type="button" title="Janowski Vido &amp; %21.5 Take-Point Analizi">📐 Vido Analizi</button>
-        <span class="dock-lbl">Take-Point %21.5</span>
+        <button id="tabletopToggle" class="tool-pill" type="button" aria-pressed="false" hidden>Karşılıklı masa</button>
       </div>
       <div class="tab-group">
         <button id="tabCoach" class="tab-btn active" type="button">🧠 XAI Koç</button>
@@ -811,13 +972,27 @@
       </div>
     </div>
 
+    <section class="live-analysis" aria-labelledby="analysisTitle">
+      <h2 id="analysisTitle">Vido ve seri analizi</h2>
+      <dl>
+        <div><dt>Kabul eşiği</dt><dd id="liveTakePoint"></dd></div>
+        <div><dt>Savunanın şansı</dt><dd id="liveDefense"></dd></div>
+        <div><dt>Beyaz PR</dt><dd id="livePrW"></dd></div>
+        <div><dt>Siyah PR</dt><dd id="livePrB"></dd></div>
+      </dl>
+    </section>
     <div id="paneCoach" class="dock-pane">
       <div class="xai-title-row">
         <span id="xaiBadge" class="quality-badge">★</span>
-        <span id="xaiHeadline" class="xai-headline">Ultra Platinum Tavla Laboratuvarı</span>
+        <span id="xaiHeadline" aria-live="polite" class="xai-headline">Ultra Platinum Tavla Laboratuvarı</span>
       </div>
+      <button id="retryLesson" class="mini-btn" type="button" hidden>Dersi yeniden dene</button>
+      <details id="keyboardMove"><summary>Hamle seç</summary><select aria-label="Yasal hamleler"></select> <button type="button">Oyna</button></details>
       <p id="xaiBody" class="xai-body"></p>
-      <div id="xaiChips" class="factor-row"></div>
+      <details class="coach-details">
+        <summary>Ayrıntılı analiz</summary>
+        <div id="xaiChips" class="factor-row"></div>
+      </details>
     </div>
 
     <div id="paneGraph" class="dock-pane" style="display:none;">
@@ -825,6 +1000,16 @@
         <canvas id="momentumCanvas"></canvas>
       </div>
       <div id="turnStrip" class="move-strip"></div>
+    </div>
+
+    <div class="desk-kbd-hint">
+      <span><kbd>Boşluk</kbd> Zar At</span>
+      <span><kbd>V</kbd> Vido</span>
+      <span><kbd>X</kbd> X-Ray</span>
+      <span><kbd>H</kbd> İpucu</span>
+      <span><kbd>Z</kbd> Geri</span>
+      <span><kbd>1–3</kbd> Kamera</span>
+      <span><kbd>Esc</kbd> Kapat</span>
     </div>
   </section>
 </div>
@@ -907,7 +1092,7 @@
 </div>
 
 <!-- MODAL 3: AI DOUBLING CUBE OFFER PROMPT -->
-<div id="modalCube" class="modal-backdrop">
+<div id="modalCube" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="cubePromptTxt">
   <div class="modal-card">
     <div class="modal-header">
       <span class="modal-title">⚡ Vido Teklifi (Doubling Cube)</span>
@@ -961,13 +1146,245 @@
   </div>
 </div>
 
-<div id="toastMsg" class="toast"></div>
+<div id="toastMsg" role="status" class="toast"></div>
 <div id="webglFallbackMsg">Cihazınızda WebGL donanım hızlandırması etkinleştirilemedi.</div>
 
 <script>
 (function() {
   'use strict';
   const CLEAN_INITIAL_HTML = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+// BEGIN OFFLINE RUNTIME
+// Inlined in each HTML document so downloads and data URLs remain self-contained.
+const gmRuntime = (() => {
+  function preference(key, fallback) {
+    try { return localStorage.getItem(key) || fallback; } catch { return fallback; }
+  }
+  const eco = preference('gm_quality', 'ultra') === 'eco';
+  const haptics = () => preference('gm_haptic', 'on') === 'on';
+  function registerOfflineUpdates() {
+    const workers = navigator.serviceWorker;
+    if (!workers) return;
+    let controller = workers.controller;
+    let updateShown = false;
+    workers.addEventListener('controllerchange', () => {
+      const previous = controller;
+      controller = workers.controller;
+      if (!previous || !controller || previous === controller || window.top !== window) return;
+      if (updateShown) return;
+      updateShown = true;
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = 'Yeni sürüm hazır · Yenile';
+      button.style.cssText = 'position:fixed;z-index:2147483647;right:max(1rem,env(safe-area-inset-right));bottom:max(1rem,env(safe-area-inset-bottom));padding:.75rem 1rem;border:1px solid #eab308;border-radius:.75rem;background:#121725;color:#fff;font:600 14px system-ui;cursor:pointer';
+      button.onclick = () => location.reload();
+      document.body.append(button);
+    });
+    workers.register('./sw.js', {updateViaCache:'none'}).then(registration => {
+      if (window.top !== window) return;
+      let lastCheck = -Infinity;
+      function check() {
+        if (document.hidden || navigator.onLine === false || performance.now() - lastCheck < 60000) return;
+        lastCheck = performance.now();
+        registration.update().catch(() => {});
+      }
+      // Registration already starts a first install when there is no active release.
+      if (registration.active) check();
+      document.addEventListener('visibilitychange', check);
+      window.addEventListener('online', check);
+      window.addEventListener('pageshow', check);
+      window.setInterval(check, 60 * 60 * 1000);
+    }).catch(() => {});
+  }
+  function setupControls() {
+    const panel = document.querySelector('#modalSettings .modal-card, #modalCareer .modal-card');
+    if (panel) {
+      const row = document.createElement('div');
+      row.className = 'opt-grid';
+      const quality = document.createElement('button');
+      quality.className = 'opt-btn';
+      quality.textContent = eco ? 'Eko 3B' : 'Ultra 3B';
+      quality.title = 'Çizim profilini değiştir';
+      quality.onclick = () => {
+        try { localStorage.setItem('gm_quality', eco ? 'ultra' : 'eco'); location.reload(); }
+        catch { quality.textContent = 'Tercih kaydedilemedi'; }
+      };
+      const vibration = document.createElement('button');
+      vibration.className = 'opt-btn';
+      const sync = () => vibration.textContent = 'Titreşim ' + (haptics() ? 'açık' : 'kapalı');
+      vibration.onclick = () => {
+        try { localStorage.setItem('gm_haptic', haptics() ? 'off' : 'on'); sync(); }
+        catch { vibration.textContent = 'Tercih kaydedilemedi'; }
+      };
+      sync();
+      row.append(quality, vibration);
+      panel.append(row);
+    }
+    let active = null, opener = null;
+    const modals = Array.from(document.querySelectorAll('.modal-backdrop'));
+    function buttons(modal) {
+      return Array.from(modal.querySelectorAll('button, input, textarea, select, [tabindex="0"]'))
+        .filter(el => !el.disabled && el.getClientRects().length);
+    }
+    const observer = new MutationObserver(() => {
+      const modal = modals.find(el => el.classList.contains('open'));
+      if (modal === active) return;
+      if (modal) {
+        if (!active) opener = document.activeElement;
+        buttons(modal)[0]?.focus();
+      } else if (opener) opener.focus();
+      active = modal;
+    });
+    modals.forEach(modal => {
+      modal.setAttribute('role', 'dialog');
+      modal.setAttribute('aria-modal', 'true');
+      modal.setAttribute('aria-label', modal.querySelector('.modal-title')?.textContent || 'Seçenekler');
+      observer.observe(modal, {attributes:true, attributeFilter:['class']});
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key !== 'Tab' || !active) return;
+      const items = buttons(active);
+      const end = event.shiftKey ? items[0] : items.at(-1);
+      if (end && (document.activeElement === end || !active.contains(document.activeElement))) {
+        event.preventDefault();
+        (event.shiftKey ? items.at(-1) : items[0]).focus();
+      }
+    });
+    if (location.protocol === 'https:' || (location.protocol === 'http:' && window.isSecureContext)) {
+      const manifest = document.createElement('link');
+      manifest.rel = 'manifest';
+      manifest.href = './manifest.webmanifest';
+      document.head.append(manifest);
+      registerOfflineUpdates();
+    }
+  }
+  document.addEventListener('DOMContentLoaded', setupControls);
+  function session(id, capture, restore, start, notice) {
+    const key = 'gm_session_' + id;
+    let previous = preference(key, ''), ready = false, failed = false;
+    let revision = 0;
+    function unavailable() {
+      if (!failed) notice('Maç kaydedilemedi. Depolama alanını kontrol edin.');
+      failed = true;
+    }
+    function save(event) {
+      if (!ready || failed) return;
+      try {
+        const state = capture();
+        if (!state) return;
+        const revisionToSave = ++revision;
+        const value = JSON.stringify({version:1, game:id, state}, (_, v) =>
+          ArrayBuffer.isView(v) || v instanceof Set ? Array.from(v) : v);
+        if (value === previous) return;
+        function commit() {
+          if (failed || revisionToSave !== revision) return;
+          if ((localStorage.getItem(key) || '') !== previous) {
+            failed = true;
+            notice('Başka sekme maçı kaydetti. Bu sekmede otomatik kayıt durdu.');
+            return;
+          }
+          localStorage.setItem(key, value);
+          previous = value;
+        }
+        // Flush synchronously when the document is about to be discarded.
+        if (event?.type === 'pagehide' || !navigator.locks) commit();
+        else navigator.locks.request(key, commit).catch(unavailable);
+      } catch { unavailable(); }
+    }
+    window.addEventListener('pagehide', save);
+    document.addEventListener('visibilitychange', () => { if (document.hidden) save(); });
+    function begin() { start(); ready = true; save(); }
+    let backup;
+    try { backup = JSON.parse(previous); } catch {}
+    if (!previous) begin();
+    else {
+      const dialog = document.createElement('dialog');
+      dialog.className = 'gm-resume';
+      const title = document.createElement('h2');
+      title.textContent = 'Kayıtlı maç';
+      const resume = document.createElement('button'), fresh = document.createElement('button');
+      resume.textContent = 'Maça devam et';
+      fresh.textContent = 'Yeni maç';
+      resume.disabled = backup?.version !== 1 || backup.game !== id;
+      if (resume.disabled) title.textContent = 'Kayıt okunamadı';
+      dialog.append(title, resume, fresh);
+      document.body.append(dialog);
+      dialog.addEventListener('cancel', e => e.preventDefault());
+      fresh.onclick = () => { dialog.remove(); begin(); };
+      resume.onclick = () => {
+        try { restore(backup.state); ready = true; dialog.remove(); save(); }
+        catch { title.textContent = 'Kayıt geri yüklenemedi'; resume.disabled = true; }
+      };
+      // Existing board shortcuts listen on window even when a native dialog has focus.
+      function guardShortcuts(event) {
+        if (!dialog.isConnected) { window.removeEventListener('keydown', guardShortcuts, true); return; }
+        event.stopImmediatePropagation();
+      }
+      window.addEventListener('keydown', guardShortcuts, true);
+      dialog.showModal();
+    }
+    return save;
+  }
+  function movePicker(group, choices, play) {
+    const select = group.querySelector('select');
+    const button = group.querySelector('button');
+    function refresh() {
+      if (!group.open) return;
+      const previous = select.value;
+      select.replaceChildren();
+      for (const item of choices()) select.add(new Option(item.label, item.value));
+      if (Array.from(select.options).some(option => option.value === previous)) select.value = previous;
+      button.disabled = !select.options.length;
+    }
+    group.addEventListener('toggle', refresh);
+    group.addEventListener('keydown', event => event.stopPropagation());
+    button.onclick = () => {
+      const item = choices().find(choice => String(choice.value) === select.value);
+      if (item) play(item.move);
+      refresh();
+    };
+    return refresh;
+  }
+  function newMatchId() {
+    const bytes = new Uint32Array(4);
+    crypto.getRandomValues(bytes);
+    return Array.from(bytes, n => n.toString(16).padStart(8, '0')).join('');
+  }
+  function careerLock(write) {
+    return navigator.locks ? navigator.locks.request('gm_career_v2', write) : Promise.resolve().then(write);
+  }
+  function updateCareer(id, resultId, change, notice) {
+    return careerLock(() => {
+      const key = 'gm_career_v2';
+      const root = JSON.parse(localStorage.getItem(key) || '{}');
+      const record = root[id] || {elo:1500, matches:0, wins:0, badges:[], puzzlesSolved:[]};
+      const results = record.recordedResults || [];
+      if (resultId && results.includes(resultId)) return;
+      change(record);
+      if (resultId) record.recordedResults = results.concat(resultId);
+      root[id] = record;
+      localStorage.setItem(key, JSON.stringify(root));
+      if (window.parent !== window) window.parent.postMessage({type:'gm_telemetry', game:id, career:record}, '*');
+    }).catch(() => notice('Kariyer kaydedilemedi. Depolama alanını kontrol edin.'));
+  }
+  function saveCareerChange(id, before, after, resultId, notice) {
+    const completed = after.matches > before.matches;
+    const solved = after.puzzlesSolved.filter(item => !before.puzzlesSolved.includes(item));
+    return updateCareer(id, completed ? resultId : null, record => {
+      const duplicateLesson = solved.length && solved.every(item => record.puzzlesSolved.includes(item));
+      if (!duplicateLesson) record.elo += after.elo - before.elo;
+      for (const key of ['matches','wins','marsWins']) {
+        if (key in after) record[key] = (record[key] || 0) + after[key] - (before[key] || 0);
+      }
+      for (const key of ['bestAcc','highRun3C']) if (key in after) record[key] = Math.max(record[key] || 0, after[key]);
+      if ('bestPr' in after) record.bestPr = Math.min(record.bestPr ?? 99, after.bestPr);
+      record.puzzlesSolved = Array.from(new Set(record.puzzlesSolved.concat(solved)));
+      record.badges = Array.from(new Set(record.badges.concat(after.badges)));
+    }, notice);
+  }
+  return {eco, haptics, session, movePicker, newMatchId, careerLock, updateCareer, saveCareerChange};
+})();
+// END OFFLINE RUNTIME
+
 
   // Grandmaster Backgammon (Tavla) Official Rules, 21-Roll Expectiminimax, Janowski Cubeful Take-Point (%21.5), Academy & Turkish XAI Module — Platinum v2.0
 function createBackgammonEngineModule() {
@@ -1270,100 +1687,26 @@ function createBackgammonEngineModule() {
     const hitRiskB = new Uint8Array(25);
     const buildPower = new Uint8Array(25);
 
-    function measureReach(attackerSide, targetHitArr, isBuilderMap) {
-      for (let r = 0; r < ALL_21_ROLLS.length; r++) {
-        const [d1, d2, weight] = ALL_21_ROLLS[r];
-        const gen = generateLegalTurnSequences(s, attackerSide, d1, d2);
-        if (!gen || !gen.uniqueSequences || gen.uniqueSequences.length === 0) continue;
-        const touchedThisRoll = new Uint8Array(25);
-
-        for (let i = 0; i < gen.uniqueSequences.length; i++) {
-          const endPts = gen.uniqueSequences[i].endState.pts;
-          const steps = gen.uniqueSequences[i].steps;
-          if (isBuilderMap) {
+    for (const attacker of [WHITE, BLACK]) {
+      const risks = attacker === WHITE ? hitRiskB : hitRiskW;
+      const hasBlots = s.pts.some(count => count === -attacker);
+      if (!hasBlots && attacker !== activeSide) continue;
+      for (const [d1, d2, weight] of ALL_21_ROLLS) {
+        const turns = generateLegalTurnSequences(s, attacker, d1, d2).uniqueSequences;
+        const hits = new Set(), builds = new Set();
+        for (const turn of turns) {
+          for (const step of turn.steps) if (step.hit) hits.add(step.to);
+          if (attacker === activeSide) {
             for (let p = 1; p <= 24; p++) {
-              if (endPts[p] * attackerSide >= 2 && s.pts[p] * attackerSide < 2) {
-                touchedThisRoll[p] = 1;
-              }
-            }
-          } else {
-            for (let k = 0; k < steps.length; k++) {
-              const t = steps[k].to;
-              if (t >= 1 && t <= 24) touchedThisRoll[t] = 1;
+              if (turn.endState.pts[p] * attacker >= 2 && s.pts[p] * attacker < 2) builds.add(p);
             }
           }
         }
-        for (let p = 1; p <= 24; p++) {
-          if (touchedThisRoll[p]) targetHitArr[p] += weight;
-        }
+        for (const point of hits) risks[point] += weight;
+        for (const point of builds) buildPower[point] += weight;
       }
     }
-
-    function computeFastShotCounts(victimSide, outArr) {
-      const opp = -victimSide;
-      const oppOnBar = opp === WHITE ? s.barW : s.barB;
-      for (let target = 1; target <= 24; target++) {
-        if (s.pts[target] !== victimSide) continue;
-        let hits36 = 0;
-        for (let r = 0; r < ALL_21_ROLLS.length; r++) {
-          const [d1, d2, w] = ALL_21_ROLLS[r];
-          if (canRollHitPoint(s, opp, oppOnBar, d1, d2, target)) {
-            hits36 += w;
-          }
-        }
-        outArr[target] = hits36;
-      }
-    }
-
-    computeFastShotCounts(WHITE, hitRiskW);
-    computeFastShotCounts(BLACK, hitRiskB);
-    measureReach(activeSide, buildPower, true);
-
     return { hitRiskW, hitRiskB, buildPower };
-  }
-
-  function canRollHitPoint(s, attacker, oppOnBar, d1, d2, target) {
-    const dir = attacker === WHITE ? -1 : 1;
-    const barOrigin = attacker === WHITE ? 25 : 0;
-
-    function openMid(pt) {
-      if (pt < 1 || pt > 24) return false;
-      return attacker === WHITE ? (s.pts[pt] >= -1) : (s.pts[pt] <= 1);
-    }
-    function hasChecker(pt) {
-      if (pt === barOrigin) return oppOnBar > 0;
-      if (pt < 1 || pt > 24) return false;
-      return attacker === WHITE ? (s.pts[pt] > 0) : (s.pts[pt] < 0);
-    }
-
-    if (oppOnBar >= 2) {
-      const e1 = barOrigin + dir * d1;
-      const e2 = barOrigin + dir * d2;
-      return (e1 === target || e2 === target);
-    }
-    if (oppOnBar === 1) {
-      const e1 = barOrigin + dir * d1;
-      const e2 = barOrigin + dir * d2;
-      if (e1 === target || e2 === target) return true;
-      if (openMid(e1) && (e1 + dir * d2 === target || hasChecker(target - dir * d2))) return true;
-      if (openMid(e2) && (e2 + dir * d1 === target || hasChecker(target - dir * d1))) return true;
-      return false;
-    }
-
-    const src1 = target - dir * d1;
-    const src2 = target - dir * d2;
-    if (hasChecker(src1) || hasChecker(src2)) return true;
-
-    const src12 = target - dir * (d1 + d2);
-    if (hasChecker(src12) && (openMid(target - dir * d1) || openMid(target - dir * d2))) return true;
-
-    if (d1 === d2) {
-      const src3 = target - dir * (3 * d1);
-      if (hasChecker(src3) && openMid(target - dir * (2 * d1)) && openMid(target - dir * d1)) return true;
-      const src4 = target - dir * (4 * d1);
-      if (hasChecker(src4) && openMid(target - dir * (3 * d1)) && openMid(target - dir * (2 * d1)) && openMid(target - dir * d1)) return true;
-    }
-    return false;
   }
 
   // ===================== STRATEGIC EVALUATION, KEITH RACE & MARS (%) TELEMETRY =====================
@@ -1710,8 +2053,7 @@ function createBackgammonEngineModule() {
   }
 
   // ===================== JANOWSKI LIVE-CUBE DOUBLING & %21.5 TAKE-POINT ENGINE =====================
-  function evaluateDoublingDecision(state, offerSide) {
-    const ev = evaluatePositionDetailed(state);
+  function evaluateDoublingDecision(state, offerSide, ev = evaluatePositionDetailed(state)) {
     const moverWinP = offerSide === WHITE ? ev.winProbWhite : (1 - ev.winProbWhite);
     const oppWinP = 1 - moverWinP;
     const moverGammonP = offerSide === WHITE ? ev.gammonWhite : ev.gammonBlack;
@@ -2052,16 +2394,16 @@ self.onmessage = function(ev) {
   // Pure WebGL (WebGL2 + WebGL1) 3D Folding Luxury Backgammon Case Renderer — Platinum v2.0
 // Features: 1024x1024 RGBA8 PCF Directional Shadow Map, ACES Tone Mapping, 1-24 Engraved Point Inlays, Zero-Flicker Blot Flight & Self-Healing WebGL
 function createBgWebGLModule(canvas, engineRef) {
-  const gl = canvas.getContext('webgl2', { antialias: true, alpha: false, depth: true, stencil: false, powerPreference: 'high-performance' })
-          || canvas.getContext('webgl', { antialias: true, alpha: false, depth: true, stencil: false })
-          || canvas.getContext('experimental-webgl', { antialias: true, alpha: false, depth: true });
+  const gl = canvas.getContext('webgl2', { antialias: !gmRuntime.eco, alpha: false, depth: true, stencil: false, powerPreference: gmRuntime.eco ? 'low-power' : 'high-performance' })
+          || canvas.getContext('webgl', { antialias: !gmRuntime.eco, alpha: false, depth: true, stencil: false })
+          || canvas.getContext('experimental-webgl', { antialias: !gmRuntime.eco, alpha: false, depth: true });
 
   if (!gl) return { supported: false };
 
   const CHK_R = 0.272;
   const CHK_H = 0.112;
   const DIE_HALF = 0.195;
-  const SHADOW_SIZE = 1024;
+  const SHADOW_SIZE = gmRuntime.eco ? 512 : 1024;
 
   // ===================== 4x4 MATRIX MATH =====================
   function mat4Identity(out) {
@@ -2736,6 +3078,7 @@ function createBgWebGLModule(canvas, engineRef) {
         shininess = 104.0; specAmt = 0.82;
       }
 
+      if (uRole == 4 || uRole == 5) albedo *= 0.78 + 0.22 * smoothstep(-0.1, 0.7, N.y);
       albedo += vec3(0.35, 0.85, 0.65) * uHighlight * 0.38;
 
       float diff = max(dot(N, L1), 0.0) * 0.78 * sh + max(dot(N, L2), 0.0) * 0.25 + 0.28;
@@ -2940,7 +3283,7 @@ function createBgWebGLModule(canvas, engineRef) {
   }
 
   function resizeViewport() {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = Math.min(window.devicePixelRatio || 1, gmRuntime.eco ? 1 : 2);
     const rect = canvas.getBoundingClientRect();
     const w = Math.max(1, Math.round(rect.width * dpr));
     const h = Math.max(1, Math.round(rect.height * dpr));
@@ -2952,6 +3295,7 @@ function createBgWebGLModule(canvas, engineRef) {
   }
 
   function spawnHitSparks(x, z) {
+    if (gmRuntime.eco || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     for (let i = 0; i < 18; i++) {
       const ang = Math.random() * Math.PI * 2;
       const spd = 0.8 + Math.random() * 2.1;
@@ -3241,7 +3585,7 @@ function createBgWebGLModule(canvas, engineRef) {
     gl.disable(gl.BLEND);
 
     const aspect = w / Math.max(1, h);
-    const fovy = aspect < 1.0 ? (2.0 * Math.atan(Math.tan(0.42) / Math.max(0.45, aspect))) : 0.72;
+    const fovy = 2 * Math.atan(Math.max(Math.tan(0.36), 0.55 / aspect));
     mat4Perspective(mProj, fovy, aspect, 0.25, 55.0);
     mat4LookAt(mView, cam.eye, cam.target, [0, 1, 0]);
     mat4Multiply(mVP, mProj, mView);
@@ -3610,6 +3954,27 @@ function createBgWebGLModule(canvas, engineRef) {
   // 3D Spatial Backgammon Salon Acoustics (ConvolverNode Reverb + Leather Dice Cup Rattle) & Platinum v2.0 UI Orchestrator
 function createBgAudioModule() {
   let ctx = null;
+  let outputBus = null;
+  let studioAudioHidden = false;
+  function stopAudio() {
+    if (!ctx) return;
+    outputBus?.disconnect();
+    ctx.close?.().catch(() => {});
+    ctx = null;
+    outputBus = null;
+    reverbNode = null;
+    reverbWet = null;
+  }
+  function pauseBackgroundAudio() {
+    if (document.hidden || studioAudioHidden) stopAudio();
+  }
+  document.addEventListener('visibilitychange', pauseBackgroundAudio);
+  window.addEventListener('message', event => {
+    if (event.source === window.parent && event.data?.type === 'gm_visibility') {
+      studioAudioHidden = event.data.visible === false || Boolean(event.data.hidden);
+      pauseBackgroundAudio();
+    }
+  });
   let muted = false;
   let tabHidden = false;
   let noiseBuf = null;
@@ -3618,7 +3983,7 @@ function createBgAudioModule() {
 
   function buildClubImpulse(ac) {
     const rate = ac.sampleRate;
-    const len = Math.floor(rate * 0.78);
+    const len = Math.floor(rate * 0.19);
     const buf = ac.createBuffer(2, len, rate);
     const earlyMs = [11, 24, 39, 58];
     const earlyAmp = [0.44, 0.30, 0.21, 0.14];
@@ -3626,7 +3991,7 @@ function createBgAudioModule() {
       const d = buf.getChannelData(ch);
       for (let i = 0; i < len; i++) {
         const t = i / rate;
-        d[i] = (Math.random() * 2 - 1) * Math.exp(-t * 6.4) * 0.30;
+        d[i] = (Math.random() * 2 - 1) * Math.exp(-t * 27) * 0.30;
       }
       for (let e = 0; e < earlyMs.length; e++) {
         const idx = Math.min(len - 1, Math.floor(((earlyMs[e] + ch * 3) / 1000) * rate));
@@ -3637,12 +4002,24 @@ function createBgAudioModule() {
   }
 
   function ensureAc() {
+    if (document.hidden || studioAudioHidden) return false;
     if (muted || tabHidden) return null;
     try {
       if (!ctx) {
         const AC = window.AudioContext || window.webkitAudioContext;
         if (!AC) return null;
         ctx = new AC();
+        outputBus = ctx.createDynamicsCompressor();
+        outputBus.threshold.value = -12;
+        outputBus.knee.value = 6;
+        outputBus.ratio.value = 12;
+        outputBus.attack.value = 0.003;
+        outputBus.release.value = 0.12;
+        // Leave headroom for simultaneous impacts during the compressor attack.
+        const masterLevel = ctx.createGain();
+        masterLevel.gain.value = 0.70;
+        outputBus.connect(masterLevel);
+        masterLevel.connect(ctx.destination);
       }
       if (ctx.state === 'suspended') ctx.resume().catch(() => {});
       if (!noiseBuf && ctx) {
@@ -3656,9 +4033,9 @@ function createBgAudioModule() {
           reverbNode = ctx.createConvolver();
           reverbNode.buffer = buildClubImpulse(ctx);
           reverbWet = ctx.createGain();
-          reverbWet.gain.setValueAtTime(0.22, ctx.currentTime);
+          reverbWet.gain.setValueAtTime(0.11, ctx.currentTime);
           reverbNode.connect(reverbWet);
-          reverbWet.connect(ctx.destination);
+          reverbWet.connect(outputBus);
         } catch (e) {
           reverbNode = null;
         }
@@ -3670,6 +4047,7 @@ function createBgAudioModule() {
   }
 
   function vibrate(pat) {
+    if (!gmRuntime.haptics()) return;
     try {
       if (!muted && !tabHidden && typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
         navigator.vibrate(pat);
@@ -3699,7 +4077,7 @@ function createBgAudioModule() {
         pan.setPosition(lx, -0.3, lz);
       }
     } catch (e) {}
-    pan.connect(ac.destination);
+    pan.connect(outputBus);
     if (reverbNode) {
       try { pan.connect(reverbNode); } catch (e) {}
     }
@@ -3724,7 +4102,7 @@ function createBgAudioModule() {
     const g = ac.createGain();
     osc.type = 'triangle';
     osc.frequency.setValueAtTime(baseF, t0);
-    osc.frequency.exponentialRampToValueAtTime(baseF * 0.48, t0 + 0.065);
+    osc.frequency.exponentialRampToValueAtTime(baseF * 0.77, t0 + 0.065);
     g.gain.setValueAtTime(amp * 0.65, t0);
     g.gain.exponentialRampToValueAtTime(0.001, t0 + 0.07);
     osc.connect(g); g.connect(dest);
@@ -3733,8 +4111,8 @@ function createBgAudioModule() {
 
   return {
     get muted() { return muted; },
-    setMuted(m) { muted = !!m; },
-    setTabHidden(h) { tabHidden = !!h; },
+    setMuted(m) { muted = !!m; if (muted) stopAudio(); },
+    setTabHidden(h) { tabHidden = !!h; if (tabHidden) stopAudio(); },
     unlock: ensureAc,
 
     playCupRattle(cam) {
@@ -3794,7 +4172,7 @@ function createBgAudioModule() {
         osc.frequency.setValueAtTime(notes[i], t);
         g.gain.setValueAtTime(0.13, t);
         g.gain.exponentialRampToValueAtTime(0.0008, t + 0.48);
-        osc.connect(g); g.connect(ac.destination);
+        osc.connect(g); g.connect(outputBus);
         if (reverbNode) { try { g.connect(reverbNode); } catch (e) {} }
         osc.start(t); osc.stop(t + 0.52);
       }
@@ -3804,6 +4182,8 @@ function createBgAudioModule() {
 
 // Grandmaster Backgammon Application Controller — Platinum v2.0
 function initBgGrandmasterApp(CLEAN_INITIAL_HTML) {
+  let saveSession = () => {};
+
   function safeGet(k, def) {
     try { if (window.localStorage) { const v = window.localStorage.getItem(k); return v !== null ? v : def; } } catch (e) {}
     return def;
@@ -3836,21 +4216,13 @@ function initBgGrandmasterApp(CLEAN_INITIAL_HTML) {
   }
 
   function saveBgCareer(rec) {
-    try {
-      let root = {};
-      const raw = safeGet('gm_career_v2', '');
-      if (raw) {
-        try { root = JSON.parse(raw) || {}; } catch (e2) { root = {}; }
-      }
-      root.backgammon = rec;
-      safeSet('gm_career_v2', JSON.stringify(root));
-      if (window.parent && window.parent !== window) {
-        window.parent.postMessage({ type: 'gm_telemetry', game: 'backgammon', career: rec }, '*');
-      }
-    } catch (e) {}
+    const next = JSON.parse(JSON.stringify(rec));
+    gmRuntime.saveCareerChange('backgammon', previousCareer, next, game.resultId, showToast);
+    previousCareer = next;
   }
 
   let career = loadBgCareer();
+  let previousCareer = JSON.parse(JSON.stringify(career));
   function unlockBgBadge(id) {
     if (career.badges.indexOf(id) < 0) {
       career.badges.push(id);
@@ -3869,11 +4241,43 @@ function initBgGrandmasterApp(CLEAN_INITIAL_HTML) {
     return;
   }
 
+  let studioVisible = true;
+  let screenLock = null;
+  let requestingLock = false;
+  function needsScreenLock() {
+    return studioVisible && !document.hidden && (game.phase === 'rolling' || game.phase === 'moving' || game.phase === 'ai_thinking');
+  }
+  async function syncScreenLock() {
+    if (!navigator.wakeLock || requestingLock) return;
+    if (screenLock) {
+      if (!needsScreenLock()) await screenLock.release().catch(() => {});
+      return;
+    }
+    if (!needsScreenLock()) return;
+    requestingLock = true;
+    try {
+      const lock = await navigator.wakeLock.request('screen');
+      screenLock = lock;
+      lock.addEventListener('release', () => {
+        if (screenLock === lock) screenLock = null;
+      });
+      if (!needsScreenLock()) await lock.release();
+    } catch {
+      // Some embedded and offline contexts do not grant screen wake locks.
+    } finally {
+      requestingLock = false;
+    }
+  }
+  function syncVisibility() {
+    audio.setTabHidden(!studioVisible || document.hidden);
+    syncScreenLock();
+  }
   window.addEventListener('message', (ev) => {
-    const d = ev && ev.data;
-    if (d && d.type === 'gm_visibility') audio.setTabHidden(!!d.hidden);
+    if (ev.source !== window.parent || !ev.data || ev.data.type !== 'gm_visibility') return;
+    studioVisible = typeof ev.data.visible === 'boolean' ? ev.data.visible : !ev.data.hidden;
+    syncVisibility();
   });
-  document.addEventListener('visibilitychange', () => audio.setTabHidden(document.hidden));
+  document.addEventListener('visibilitychange', syncVisibility);
 
   const THEMES = [
     { name: 'Sedef & Ceviz Klasik', accent: '#d97706', soft: 'rgba(217,119,6,0.24)' },
@@ -3973,6 +4377,23 @@ function initBgGrandmasterApp(CLEAN_INITIAL_HTML) {
     engineModeInfo: document.getElementById('engineModeInfo')
   };
 
+  let handNumber = 0;
+  function afterHandDelay(callback, delay) {
+    const hand = handNumber;
+    setTimeout(() => {
+      if (hand === handNumber) callback();
+    }, delay);
+  }
+  function resetHandWork() {
+    handNumber++;
+    aiRunner.cancel();
+    el.btnHint.disabled = false;
+    el.aiThinkPill.style.display = 'none';
+    renderer.scene.dragging = null;
+    renderer.scene.checkerAnims.length = 0;
+    stopCupShake();
+  }
+
   let toastTimer = null;
   function showToast(msg) {
     el.toast.textContent = msg;
@@ -4026,17 +4447,53 @@ function initBgGrandmasterApp(CLEAN_INITIAL_HTML) {
     return game.cubeOwner === 0 || game.cubeOwner === side;
   }
 
+  const shell = document.querySelector('.app-shell');
+  const tablet = window.matchMedia('(min-width: 768px) and (min-height: 541px)');
+  const tabletopToggle = document.getElementById('tabletopToggle');
+  let tabletopEnabled = safeGet('bg_tabletop', '1') === '1';
+  function syncSeats() {
+    const twoPlayers = game.opponent === '2p' && !academyState.active;
+    const facing = tablet.matches && twoPlayers && tabletopEnabled;
+    tabletopToggle.hidden = !twoPlayers;
+    tabletopToggle.setAttribute('aria-pressed', String(facing));
+    shell.classList.toggle('face-to-face', facing);
+    shell.classList.toggle('black-turn', game.turnSide === eng.BLACK);
+    el.modalCube.classList.toggle('opposite-seat', facing && game.turnSide === eng.WHITE);
+    return facing;
+  }
+  function setSeatCamera() {
+    renderer.setCameraPreset(syncSeats() ? 'top2d' : 'club');
+  }
+  tabletopToggle.addEventListener('click', () => {
+    tabletopEnabled = !tabletopEnabled;
+    safeSet('bg_tabletop', tabletopEnabled ? '1' : '0');
+    setSeatCamera();
+  });
+  tablet.addEventListener('change', () => {
+    if (game.opponent === '2p' && !academyState.active && tabletopEnabled) setSeatCamera();
+  });
+
   function refreshTelemetryAndHud() {
+    queueMicrotask(saveSession);
+    retryLesson.hidden = !(academyState.active);
+    queueMicrotask(refreshMovePicker);
     const s = renderer.scene.state;
     const pips = eng.computePipCounts(s);
     const ev = eng.evaluatePositionDetailed(s);
 
+    syncSeats();
+    syncScreenLock();
+    const offerSide = game.phase === 'acad_cube_resp' ? eng.BLACK : game.turnSide;
+    const cube = eng.evaluateDoublingDecision(s, offerSide, ev);
+    document.getElementById('liveTakePoint').textContent = '%' + cube.takePointPct.toFixed(1);
+    document.getElementById('liveDefense').textContent = '%' + (cube.oppWinProb * 100).toFixed(1);
+    el.btnOfferCube.textContent = (game.cubeValue * 2) + '× Vido Çek';
     const wpPct = Math.round(ev.winProbWhite * 1000) / 10;
     const marsPct = Math.round(Math.max(ev.gammonWhite, ev.gammonBlack) * 100);
     el.evalFillW.style.width = Math.max(4, Math.min(96, wpPct)) + '%';
     el.winProbTxt.textContent = marsPct >= 5
-      ? `Beyaz %${wpPct.toFixed(1)} · Mars %${marsPct}`
-      : `Beyaz %${wpPct.toFixed(1)}`;
+      ? `Tahmin · Beyaz %${wpPct.toFixed(1)} · Mars %${marsPct}`
+      : `Tahmin · Beyaz %${wpPct.toFixed(1)}`;
     const eqSign = ev.equityWhite >= 0 ? '+' : '';
     el.equityTxt.textContent = `Eq ${eqSign}${ev.equityWhite.toFixed(2)} · Vido ${game.cubeValue}×`;
 
@@ -4085,7 +4542,7 @@ function initBgGrandmasterApp(CLEAN_INITIAL_HTML) {
     return game.legalGen.allValidSequences.filter((sq) => {
       if (sq.steps.length < pre.length) return false;
       for (let i = 0; i < pre.length; i++) {
-        if (sq.steps[i].from !== pre[i].from || sq.steps[i].to !== pre[i].to) return false;
+        if (sq.steps[i].from !== pre[i].from || sq.steps[i].to !== pre[i].to || sq.steps[i].die !== pre[i].die) return false;
       }
       return true;
     });
@@ -4204,7 +4661,7 @@ function initBgGrandmasterApp(CLEAN_INITIAL_HTML) {
     if (winCheck.over || game.playedSteps.length >= game.legalGen.maxDiceUsable) {
       game.phase = 'committing';
       el.btnUndoStep.style.display = 'none';
-      setTimeout(() => finalizeCompletedTurn(), 340);
+      afterHandDelay(() => finalizeCompletedTurn(), 340);
     }
   }
 
@@ -4252,11 +4709,12 @@ function initBgGrandmasterApp(CLEAN_INITIAL_HTML) {
       allowNoise: isAi
     });
 
-    setTimeout(() => {
+    const hand = handNumber;
+    afterHandDelay(() => {
       if (game.over) return;
       if (!game.legalGen || game.legalGen.maxDiceUsable === 0) {
         showToast((game.turnSide === eng.WHITE ? 'Beyaz' : 'Siyah') + ` (${game.d1}-${game.d2}): Kapılar Kapalı — Pas!`);
-        setTimeout(() => finalizeCompletedTurn(), 900);
+        afterHandDelay(() => finalizeCompletedTurn(), 900);
         return;
       }
 
@@ -4265,6 +4723,7 @@ function initBgGrandmasterApp(CLEAN_INITIAL_HTML) {
         el.aiThinkPill.style.display = 'inline-flex';
         el.aiThinkTxt.textContent = 'Büyükusta olasılık ağacını tarıyor';
         game.optimalPromise.then((sol) => {
+          if (hand !== handNumber) return;
           el.aiThinkPill.style.display = 'none';
           if (game.over || academyState.active) return;
           const seq = sol && sol.bestSeq ? sol.bestSeq.steps : game.legalGen.uniqueSequences[0].steps;
@@ -4281,7 +4740,7 @@ function initBgGrandmasterApp(CLEAN_INITIAL_HTML) {
   function playAiStepsSequentially(steps, idx) {
     if (game.over || academyState.active) return;
     if (idx >= steps.length) {
-      setTimeout(() => finalizeCompletedTurn(), 320);
+      afterHandDelay(() => finalizeCompletedTurn(), 320);
       return;
     }
     const st = steps[idx];
@@ -4307,7 +4766,7 @@ function initBgGrandmasterApp(CLEAN_INITIAL_HTML) {
     updateUsedDiceVisuals();
     refreshTelemetryAndHud();
 
-    setTimeout(() => playAiStepsSequentially(steps, idx + 1), 320);
+    afterHandDelay(() => playAiStepsSequentially(steps, idx + 1), 320);
   }
 
   function markAcademyStageSolved(st, headlineMsg, bodyMsg) {
@@ -4346,7 +4805,9 @@ function initBgGrandmasterApp(CLEAN_INITIAL_HTML) {
     // Academy Move Stage Check!
     if (academyState.active) {
       const st = eng.BG_ACADEMY[academyState.index];
+      const hand = handNumber;
       Promise.resolve(game.optimalPromise).then((optRes) => {
+        if (hand !== handNumber) return;
         let bestNotation = playedNotation;
         let eqLoss = 0;
         if (optRes && optRes.topOptimalSeq) {
@@ -4381,7 +4842,9 @@ function initBgGrandmasterApp(CLEAN_INITIAL_HTML) {
       return;
     }
 
+    const history = game.turnHistory;
     Promise.resolve(game.optimalPromise).then((optRes) => {
+      if (history !== game.turnHistory || academyState.active) return;
       let bestNotation = playedNotation;
       let eqLoss = 0;
       if (hadChoice && optRes && optRes.topOptimalSeq) {
@@ -4441,22 +4904,18 @@ function initBgGrandmasterApp(CLEAN_INITIAL_HTML) {
       if (canPlayerOfferDouble(eng.BLACK)) {
         const cubeDec = eng.evaluateDoublingDecision(renderer.scene.state, eng.BLACK);
         if (cubeDec.shouldDouble) {
-          game.phase = 'cube_prompt';
-          document.getElementById('cubePromptTxt').textContent =
-            `Büyükusta YZ Vido Çekiyor (${game.cubeValue}× → ${game.cubeValue * 2}×)! Kabul ediyor musunuz?`;
-          const humanWinPct = Math.round(cubeDec.oppWinProb * 1000) / 10;
-          const aiMarsPct = Math.round(cubeDec.moverGammonProb * 1000) / 10;
-          el.cubeTelemetryBox.textContent =
-            `Sizin Kazanma Şansınız: %${humanWinPct} · Rakip Mars Riski: %${aiMarsPct} · Canlı Take-Point Eşiği: %${cubeDec.takePointPct}`;
-          openModal(el.modalCube);
+          promptCubeResponse(cubeDec);
           return;
         }
       }
-      setTimeout(() => { if (!game.over && game.turnSide === eng.BLACK && !academyState.active) rollDiceAndBeginTurn(); }, 520);
+      afterHandDelay(() => { if (!game.over && game.turnSide === eng.BLACK && !academyState.active) rollDiceAndBeginTurn(); }, 520);
     }
   }
 
   function handleGameWon(winnerSide, ptsAwarded, marsMult) {
+    if (game.over) return;
+    game.phase = 'over';
+    game.over = true;
     if (winnerSide === eng.WHITE) {
       game.matchScores[0] += ptsAwarded;
       if (marsMult >= 2 && game.opponent === 'ai') {
@@ -4474,9 +4933,6 @@ function initBgGrandmasterApp(CLEAN_INITIAL_HTML) {
     refreshTelemetryAndHud();
 
     if (game.matchScores[0] >= game.matchTarget || game.matchScores[1] >= game.matchTarget) {
-      game.over = true;
-      game.phase = 'over';
-
       if (game.opponent === 'ai') {
         const rep = eng.computeBackgammonReport(game.turnHistory);
         career.matches++;
@@ -4495,15 +4951,15 @@ function initBgGrandmasterApp(CLEAN_INITIAL_HTML) {
       }
 
       showToast(`${winLabel} Seriyi Kazandı! (+${ptsAwarded} Puan · ${marsStr})`);
-      setTimeout(() => openReportModal(`${winLabel} Seriyi Kazandı!`), 950);
+      afterHandDelay(() => openReportModal(`${winLabel} Seriyi Kazandı!`), 950);
     } else {
       showToast(`${winLabel} Eli Kazandı (+${ptsAwarded} Puan · ${marsStr}) — Yeni El Başlıyor!`);
-      setTimeout(() => startNextGameInMatch(), 1500);
+      afterHandDelay(() => startNextGameInMatch(), 1500);
     }
   }
 
   function startNextGameInMatch() {
-    aiRunner.cancel();
+    resetHandWork();
     renderer.scene.state = eng.createInitialState();
     renderer.scene.diceVisible = false;
     renderer.scene.selectedLoc = -99;
@@ -4519,6 +4975,7 @@ function initBgGrandmasterApp(CLEAN_INITIAL_HTML) {
   }
 
   function startNewMatchSeries() {
+    game.resultId = gmRuntime.newMatchId();
     academyState.active = false;
     game.opponent = prefs.opponent;
     game.level = prefs.level;
@@ -4526,7 +4983,7 @@ function initBgGrandmasterApp(CLEAN_INITIAL_HTML) {
     game.matchScores = [0, 0];
     game.turnHistory = [];
     startNextGameInMatch();
-    renderer.setCameraPreset('club');
+    setSeatCamera();
     updateXaiCoachUI({
       badge: '★',
       headline: 'Ultra Platinum Tavla & Vido Olasılık Laboratuvarı',
@@ -4541,7 +4998,7 @@ function initBgGrandmasterApp(CLEAN_INITIAL_HTML) {
   function startAcademyStage(idx) {
     const st = eng.BG_ACADEMY[idx];
     if (!st) return;
-    aiRunner.cancel();
+    resetHandWork();
     academyState.active = true;
     academyState.index = idx;
     academyState.solvedNow = false;
@@ -4682,8 +5139,8 @@ function initBgGrandmasterApp(CLEAN_INITIAL_HTML) {
 
     updateXaiCoachUI({
       badge: '📐',
-      headline: `Janowski Vido Analizi: ${verdictLbl}`,
-      body: `**${sideLbl} Kazanma: %${(dec.moverWinProb * 100).toFixed(1)}** (Mars: **%${(dec.moverGammonProb * 100).toFixed(1)}**) · Savunan Şansı: **%${(dec.oppWinProb * 100).toFixed(1)}** · **Canlı Take-Point Eşiği: %${dec.takePointPct}** (Baz %21.5 + Mars düzeltmesi).`,
+      headline: `Vido tahmini · ${canPlayerOfferDouble(offerSide) ? verdictLbl : "Bu tur vido verilemez"}`,
+      body: `Küp ${game.cubeValue}× · ${game.cubeOwner === 0 ? "ortada" : game.cubeOwner === eng.WHITE ? "Beyazda" : "Siyahta"} · Maç ${game.matchScores.join("–")}/${game.matchTarget}. **${sideLbl} Kazanma: %${(dec.moverWinProb * 100).toFixed(1)}** (Mars: **%${(dec.moverGammonProb * 100).toFixed(1)}**) · Savunan Şansı: **%${(dec.oppWinProb * 100).toFixed(1)}** · **Canlı Take-Point Eşiği: %${dec.takePointPct}** (Baz %21.5 + Mars düzeltmesi).`,
       deltas: { race: dec.moverEquity * 0.25, primes: 0, homeBoard: 0, safety: 0, barPressure: 0 }
     });
     showToast(`Take-Point Eşiği: %${dec.takePointPct} · ${verdictLbl}`);
@@ -4762,7 +5219,8 @@ function initBgGrandmasterApp(CLEAN_INITIAL_HTML) {
       mode = 'checker-drag';
     }
     if (mode === 'checker-drag') {
-      const liftY = ev.pointerType === 'mouse' ? 10 : 38;
+      const oppositeSeat = shell.classList.contains('face-to-face') && game.turnSide === eng.BLACK;
+      const liftY = (ev.pointerType === 'mouse' ? 10 : 38) * (oppositeSeat ? -1 : 1);
       const xz = renderer.screenToBoardXZ(ev.clientX, ev.clientY - liftY, 0.45);
       if (xz) {
         renderer.scene.dragging = {
@@ -4860,42 +5318,29 @@ function initBgGrandmasterApp(CLEAN_INITIAL_HTML) {
 
   // ===================== LEATHER DICE CUP SHAKE & ROLL, DOUBLING CUBE, X-RAY & HINT =====================
   let cupShakeTimer = null;
-  let rollLaunchedByPointer = false;
-
   function stopCupShake() {
-    if (cupShakeTimer) {
-      clearInterval(cupShakeTimer);
-      cupShakeTimer = null;
-    }
+    clearInterval(cupShakeTimer);
+    cupShakeTimer = null;
     el.btnRollDice.classList.remove('shaking');
   }
 
-  el.btnRollDice.addEventListener('pointerdown', () => {
+  el.btnRollDice.addEventListener('pointerdown', (ev) => {
+    if (!ev.isPrimary || ev.button !== 0 || !isHumanActive() || game.phase !== 'pre_roll') return;
     audio.unlock();
-    if (!isHumanActive() || game.phase !== 'pre_roll') return;
+    stopCupShake();
     audio.playCupRattle(renderer.cam);
     el.btnRollDice.classList.add('shaking');
-    if (cupShakeTimer) clearInterval(cupShakeTimer);
     cupShakeTimer = setInterval(() => audio.playCupRattle(renderer.cam), 165);
   });
-
-  el.btnRollDice.addEventListener('pointerup', () => {
-    if (!cupShakeTimer) return;
-    stopCupShake();
-    if (isHumanActive() && game.phase === 'pre_roll') {
-      rollLaunchedByPointer = true;
-      rollDiceAndBeginTurn();
-      setTimeout(() => { rollLaunchedByPointer = false; }, 100);
-    }
-  });
-  el.btnRollDice.addEventListener('pointercancel', stopCupShake);
-  el.btnRollDice.addEventListener('pointerleave', stopCupShake);
-
+  for (const event of ['pointerup', 'pointercancel', 'pointerleave', 'lostpointercapture']) {
+    el.btnRollDice.addEventListener(event, stopCupShake);
+  }
+  window.addEventListener('blur', stopCupShake);
   el.btnRollDice.addEventListener('click', () => {
-    if (rollLaunchedByPointer) return;
-    audio.unlock();
     stopCupShake();
-    if (isHumanActive() && game.phase === 'pre_roll') rollDiceAndBeginTurn();
+    if (!isHumanActive() || game.phase !== 'pre_roll') return;
+    audio.unlock();
+    rollDiceAndBeginTurn();
   });
 
   el.btnUndoStep.addEventListener('click', () => {
@@ -4913,8 +5358,21 @@ function initBgGrandmasterApp(CLEAN_INITIAL_HTML) {
     showToast('↩ Son adım geri alındı.');
   });
 
+  function promptCubeResponse(decision) {
+    game.phase = 'cube_prompt';
+    const name = game.turnSide === eng.WHITE ? el.wName.textContent : el.bName.textContent;
+    document.getElementById('cubePromptTxt').textContent =
+      name + ' vidoyu ' + (game.cubeValue * 2) + '× yapmak istiyor. Kabul ediyor musunuz?';
+    el.cubeTelemetryBox.textContent = 'Kazanma şansınız %' + (decision.oppWinProb * 100).toFixed(1)
+      + ' · Kabul eşiği %' + decision.takePointPct;
+    refreshTelemetryAndHud();
+    openModal(el.modalCube);
+    shell.inert = true;
+    document.getElementById('btnCubeTake').focus();
+  }
+
   el.btnOfferCube.addEventListener('click', () => {
-    if (!canPlayerOfferDouble(game.turnSide)) return;
+    if (!isHumanActive() || !canPlayerOfferDouble(game.turnSide)) return;
     if (academyState.active) {
       evaluateAcademyCubeChoice('double');
       return;
@@ -4934,25 +5392,29 @@ function initBgGrandmasterApp(CLEAN_INITIAL_HTML) {
         handleGameWon(game.turnSide, game.cubeValue, 1);
       }
     } else {
-      game.cubeValue = nextCube;
-      game.cubeOwner = -game.turnSide;
-      showToast(`Vido Kabul Edildi: Küp ${nextCube}×!`);
-      refreshTelemetryAndHud();
+      promptCubeResponse(eng.evaluateDoublingDecision(renderer.scene.state, game.turnSide));
     }
   });
 
   document.getElementById('btnCubeTake').addEventListener('click', () => {
+    if (game.phase !== 'cube_prompt') return;
     closeModal(el.modalCube);
     game.cubeValue *= 2;
-    game.cubeOwner = eng.WHITE;
+    game.cubeOwner = -game.turnSide;
     game.phase = 'pre_roll';
     refreshTelemetryAndHud();
-    showToast(`Vido Kabul Edildi (${game.cubeValue}×)! YZ zar atıyor.`);
-    setTimeout(() => { if (!game.over && !academyState.active) rollDiceAndBeginTurn(); }, 450);
+    showToast(`Vido kabul edildi (${game.cubeValue}×).`);
+    if (game.opponent === '2p') el.btnRollDice.focus();
+    if (game.opponent === 'ai') {
+      afterHandDelay(() => {
+        if (!game.over && game.phase === 'pre_roll' && game.opponent === 'ai' && game.turnSide === eng.BLACK && !academyState.active) rollDiceAndBeginTurn();
+      }, 450);
+    }
   });
   document.getElementById('btnCubeDrop').addEventListener('click', () => {
+    if (game.phase !== 'cube_prompt') return;
     closeModal(el.modalCube);
-    handleGameWon(eng.BLACK, game.cubeValue, 1);
+    handleGameWon(game.turnSide, game.cubeValue, 1);
   });
 
   document.getElementById('camClub').addEventListener('click', () => renderer.setCameraPreset('club'));
@@ -4979,10 +5441,17 @@ function initBgGrandmasterApp(CLEAN_INITIAL_HTML) {
       return;
     }
     el.btnHint.disabled = true;
-    Promise.resolve(game.optimalPromise).then((sol) => {
+    const hand = handNumber;
+    const analysis = game.optimalPromise;
+    Promise.resolve(analysis).then((sol) => {
+      if (hand !== handNumber) return;
       el.btnHint.disabled = false;
-      if (!sol || !sol.topOptimalSeq) return;
-      const optSteps = sol.topOptimalSeq.steps;
+      if (analysis !== game.optimalPromise || game.phase !== 'moving' || !sol || !sol.topOptimalSeq) return;
+      const remaining = getMatchingRemainingSequences();
+      if (!remaining.length) return;
+      const best = game.playedSteps.length ? remaining.reduce((a,b) =>
+        game.turnSide * (eng.evaluatePositionDetailed(b.endState).equityWhite - eng.evaluatePositionDetailed(a.endState).equityWhite) > 0 ? b : a) : sol.topOptimalSeq;
+      const optSteps = best.steps.slice(game.playedSteps.length);
       const arrows = [];
       const colors = [
         [0.18, 0.96, 0.64, 0.92],
@@ -4990,7 +5459,7 @@ function initBgGrandmasterApp(CLEAN_INITIAL_HTML) {
         [0.26, 0.84, 0.98, 0.85],
         [0.94, 0.45, 0.92, 0.85]
       ];
-      const tempS = eng.cloneState(game.turnStartState);
+      const tempS = eng.cloneState(game.workingState);
       for (let i = 0; i < optSteps.length; i++) {
         const st = optSteps[i];
         const fCnt = st.from === eng.BAR_W ? tempS.barW : (st.from === eng.BAR_B ? tempS.barB : Math.abs(tempS.pts[st.from]));
@@ -5004,8 +5473,8 @@ function initBgGrandmasterApp(CLEAN_INITIAL_HTML) {
       renderer.requestRender();
 
       const notStr = eng.formatSequenceNotation(optSteps, game.turnSide);
-      const ev0 = eng.evaluatePositionDetailed(game.turnStartState);
-      const ev1 = eng.evaluatePositionDetailed(sol.topOptimalSeq.endState);
+      const ev0 = eng.evaluatePositionDetailed(game.workingState);
+      const ev1 = eng.evaluatePositionDetailed(best.endState);
       const coach = eng.generateTurkishBgXai({
         side: game.turnSide,
         diceStr: `${game.d1}-${game.d2}`,
@@ -5018,10 +5487,26 @@ function initBgGrandmasterApp(CLEAN_INITIAL_HTML) {
         badgeInfo: { badge: '💡', label: 'En Yüksek Equity' },
         isSuggestion: true
       });
+      function describe(candidate) {
+        const state = candidate.endState, side = game.turnSide;
+        const pips = side === eng.WHITE ? 'pipW' : 'pipB';
+        const gain = eng.computePipCounts(game.workingState)[pips] - eng.computePipCounts(state)[pips];
+        const map = eng.computeXRayRiskMap(state, -side);
+        const risk = side === eng.WHITE ? map.hitRiskW : map.hitRiskB;
+        const blots = [], gates = [];
+        for (let p = 1; p <= 24; p++) {
+          if (state.pts[p] === side) blots.push(p + ' (' + risk[p] + '/36)');
+          if (state.pts[p] * side >= 2 && game.workingState.pts[p] * side < 2) gates.push(p);
+        }
+        return eng.formatSequenceNotation(candidate.steps.slice(game.playedSteps.length), side)
+          + ' · ' + gain + ' pip kazanç · Vurulabilen açıklar: ' + (blots.join(', ') || 'yok')
+          + ' · Yeni kapılar: ' + (gates.join(', ') || 'yok');
+      }
+      const alternative = remaining.find(seq => seq.endState.pts.some((v,i) => v !== best.endState.pts[i]));
       updateXaiCoachUI({
         badge: '💡',
         headline: coach.headline,
-        body: coach.body,
+        body: describe(best) + (alternative ? '. Alternatif: ' + describe(alternative) : ''),
         deltas: coach.deltas
       });
     });
@@ -5051,6 +5536,9 @@ function initBgGrandmasterApp(CLEAN_INITIAL_HTML) {
   }
 
   function renderTurnStripUI() {
+    const report = eng.computeBackgammonReport(game.turnHistory);
+    document.getElementById('livePrW').textContent = report.white.decisions ? report.white.pr.toFixed(1) : '—';
+    document.getElementById('livePrB').textContent = report.black.decisions ? report.black.pr.toFixed(1) : '—';
     el.turnStrip.textContent = '';
     if (game.turnHistory.length === 0) {
       const emp = document.createElement('span');
@@ -5076,7 +5564,7 @@ function initBgGrandmasterApp(CLEAN_INITIAL_HTML) {
     if (!c) return;
     const rect = c.getBoundingClientRect();
     if (rect.width < 10 || rect.height < 10) return;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = Math.min(window.devicePixelRatio || 1, gmRuntime.eco ? 1 : 2);
     c.width = Math.round(rect.width * dpr);
     c.height = Math.round(rect.height * dpr);
     const ctx = c.getContext('2d');
@@ -5138,9 +5626,59 @@ function initBgGrandmasterApp(CLEAN_INITIAL_HTML) {
   });
 
   function openModal(m) { m.classList.add('open'); }
-  function closeModal(m) { m.classList.remove('open'); }
+  function closeModal(m) {
+    m.classList.remove('open');
+    if (m === el.modalCube) shell.inert = false;
+  }
   document.querySelectorAll('[data-close-modal]').forEach(b => b.addEventListener('click', () => closeModal(b.closest('.modal-backdrop'))));
-  document.querySelectorAll('.modal-backdrop').forEach(bd => bd.addEventListener('click', (ev) => { if (ev.target === bd) closeModal(bd); }));
+  document.querySelectorAll('.modal-backdrop').forEach(bd => bd.addEventListener('click', (ev) => { if (ev.target === bd && bd !== el.modalCube) closeModal(bd); }));
+
+  const sheetLayout = window.matchMedia('(max-width: 767px), (max-height: 540px)');
+  document.querySelectorAll('.modal-backdrop:not(#modalCube) .modal-header').forEach((header) => {
+    const card = header.closest('.modal-card');
+    let activePointer = null;
+    let startY = 0;
+    header.addEventListener('pointerdown', (ev) => {
+      if (!sheetLayout.matches || !ev.isPrimary || ev.button !== 0 || ev.target.closest('button')) return;
+      activePointer = ev.pointerId;
+      startY = ev.clientY;
+      header.setPointerCapture(activePointer);
+    });
+    header.addEventListener('pointermove', (ev) => {
+      if (ev.pointerId !== activePointer) return;
+      card.style.transform = 'translateY(' + Math.max(0, ev.clientY - startY) + 'px)';
+    });
+    function endDrag(ev) {
+      if (ev.pointerId !== activePointer) return;
+      activePointer = null;
+      card.style.transform = '';
+      if (sheetLayout.matches && ev.type === 'pointerup' && ev.clientY - startY > 68) {
+        closeModal(header.closest('.modal-backdrop'));
+      }
+    }
+    header.addEventListener('pointerup', endDrag);
+    header.addEventListener('pointercancel', endDrag);
+    header.addEventListener('lostpointercapture', endDrag);
+  });
+
+  const keys = { '1': 'camClub', '2': 'camLow', '3': 'camTop', x: 'btnXray', h: 'btnHint', z: 'btnUndoStep', v: 'btnOfferCube', ' ': 'btnRollDice' };
+  window.addEventListener('keydown', (ev) => {
+    if (ev.defaultPrevented || ev.metaKey || ev.ctrlKey || ev.altKey || ev.repeat) return;
+    const modal = document.querySelector('.modal-backdrop.open');
+    if (modal) {
+      if (ev.key === 'Escape' && modal !== el.modalCube) { closeModal(modal); ev.preventDefault(); }
+      return;
+    }
+    if (ev.target.isContentEditable || ev.target.closest?.('input, select, textarea')) return;
+    if (ev.key === ' ' && ev.target.closest?.('button, a')) return;
+    const key = ev.key.toLowerCase();
+    if (!Object.hasOwn(keys, key)) return;
+    const button = document.getElementById(keys[key]);
+    if (!button.disabled && button.getClientRects().length) {
+      ev.preventDefault();
+      button.click();
+    }
+  });
 
   function syncOpt(id, val) {
     const g = document.getElementById(id);
@@ -5264,15 +5802,58 @@ function initBgGrandmasterApp(CLEAN_INITIAL_HTML) {
     safeCopy(b64, 'iOS Kestirme Base64 URL panoya kopyalandı!');
   });
 
-  window.addEventListener('resize', () => {
+  function resizeBoard() {
     renderer.resizeViewport();
     drawEquityGraph();
-  });
+  }
+  if (typeof ResizeObserver === 'function') {
+    const observer = new ResizeObserver(resizeBoard);
+    observer.observe(canvas.parentElement);
+    observer.observe(paneGraph);
+  }
+  window.addEventListener('resize', resizeBoard);
 
   applyTheme(prefs.theme);
-  saveBgCareer(career);
   renderer.resizeViewport();
-  startNewMatchSeries();
+  const retryLesson = document.getElementById('retryLesson');
+  retryLesson.onclick = () => { if (academyState.active) startAcademyStage(academyState.index); };
+  const refreshMovePicker = gmRuntime.movePicker(document.getElementById('keyboardMove'), () => {
+    if (game.phase !== 'moving' || !isHumanActive()) return [];
+    const steps = new Map();
+    for (const seq of getMatchingRemainingSequences()) {
+      const move = seq.steps[game.playedSteps.length];
+      if (!move) continue;
+      const value = move.from + '/' + move.to + '/' + move.die;
+      steps.set(value,{move,value,label:eng.formatSequenceNotation([move],game.turnSide) + ' · Zar ' + move.die});
+    }
+    return Array.from(steps.values());
+  }, move => executeHumanSteps([move]));
+  saveSession = gmRuntime.session('tavla', () => academyState.active ? null : {
+      game:Object.assign({}, game, {legalGen:null, optimalPromise:null}), board:renderer.scene.state
+    }, saved => {
+    Object.assign(game, saved.game);
+    renderer.scene.state = eng.cloneState(saved.board);
+    setSeatCamera();
+    if (['moving', 'rolling', 'ai_thinking', 'committing'].includes(game.phase)) {
+      const played = game.playedSteps.slice();
+      renderer.scene.state = eng.cloneState(game.turnStartState);
+      rollDiceAndBeginTurn(game.d1, game.d2);
+      if (game.opponent !== 'ai' || game.turnSide === eng.WHITE) {
+        for (const step of played) eng.applyStepInPlace(game.workingState, game.turnSide, step);
+        game.playedSteps = played;
+        renderer.scene.state = eng.cloneState(game.workingState);
+        if (played.length && (played.length === game.legalGen.maxDiceUsable || eng.checkWinOutcome(game.workingState).over)) {
+          afterHandDelay(finalizeCompletedTurn, 680);
+        }
+      }
+    } else if (game.phase === 'cube_prompt') {
+      promptCubeResponse(eng.evaluateDoublingDecision(renderer.scene.state, game.turnSide));
+    } else if (game.over && Math.max(...game.matchScores) < game.matchTarget) startNextGameInMatch();
+    else if (!game.over && game.opponent === 'ai' && game.turnSide === eng.BLACK) afterHandDelay(rollDiceAndBeginTurn, 450);
+    refreshTelemetryAndHud();
+    renderTurnStripUI();
+    drawEquityGraph();
+  }, startNewMatchSeries, showToast);
 }
 
   if (document.readyState === 'loading') {

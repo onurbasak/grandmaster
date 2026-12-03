@@ -2,10 +2,12 @@
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>3B Büyükusta Go (Baduk) &amp; Alan Hakimiyeti Laboratuvarı — Platinum v2.0</title>
+<meta name="theme-color" content="#09080a">
+<title>3B Büyükusta Go (Baduk) &amp; Alan Hakimiyeti Laboratuvarı — Mobile-First v4.0</title>
+<link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5NiA5NiI+PHJlY3Qgd2lkdGg9Ijk2IiBoZWlnaHQ9Ijk2IiByeD0iMjAiIGZpbGw9IiNkNmFjNjkiLz48cGF0aCBkPSJNMjkgN3Y4Mm0zOC04MnY4Mk03IDI5aDgyTTcgNjdoODIiIHN0cm9rZT0iIzU4M2IyMSIgc3Ryb2tlLXdpZHRoPSIzIi8+PGNpcmNsZSBjeD0iMjkiIGN5PSIyOSIgcj0iMTciIGZpbGw9IiMxZDIwMjMiLz48Y2lyY2xlIGN4PSI2NyIgY3k9IjY3IiByPSIxNyIgZmlsbD0iI2ZiZjZlNyIvPjwvc3ZnPg==">
 <style>
   :root {
     --accent: #eab308;
@@ -673,6 +675,171 @@
     padding: 24px;
     z-index: 300;
   }
+  .app-shell {
+    display: grid; padding-inline: env(safe-area-inset-left, 0px) env(safe-area-inset-right, 0px);
+    grid-template-columns: minmax(0,1fr);
+    grid-template-rows: auto auto minmax(0,1fr) auto auto;
+    grid-template-areas: "head" "eval" "board" "review" "actions";
+  }
+  .top-bar { grid-area: head; height: 48px; }
+  .eval-strip { grid-area: eval; }
+  .stage-wrap { grid-area: board; display: flex; flex-direction: column; }
+  .board-view { position: relative; flex: 1; min-height: 0; overflow: hidden; }
+  .score-hud, .cam-bar { position: static; padding: 3px 6px; }
+  .cam-bar { pointer-events: auto; overflow-x: auto; gap: 4px; flex-shrink: 0; }
+  .pill-group { flex-shrink: 0; }
+  .academy-banner { position: static; margin: 0 6px; }
+  .ai-pill { top: 5px; }
+  .loupe-wrap { width: min(106px, 34vw, 32dvh); }
+  .loupe-label { max-width: 100%; white-space: normal; text-align: center; }
+  #loupeCanvas { width: 100%; height: auto; aspect-ratio: 1; }
+  .stage-controls {
+    grid-area: actions; position: static; flex-direction: column; gap: 2px;
+    border-top: 1px solid var(--border); background: var(--glass-strong);
+    padding: 3px 6px; min-width: 0;
+  }
+  .play-actions, .aim-steps { display: flex; align-items: center; justify-content: center; gap: 4px; }
+  .play-actions { min-height: 44px; }
+  .aim-steps[hidden] { display: none; }
+  .aim-steps { pointer-events: auto; }
+  .aim-steps button { font-size: 16px; }
+  .mini-btn:disabled { opacity: .4; }
+  .bottom-dock { grid-area: review; height: clamp(166px, 26dvh, 210px); min-width: 0; }
+  .dock-toolbar {
+    order: 1; height: auto; flex-shrink: 0; flex-direction: column; align-items: stretch;
+    gap: 4px; padding: 4px 6px;
+  }
+  .nav-group { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; width: 100%; }
+  .tab-group { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; width: 100%; }
+  .dock-toolbar .mini-btn, .dock-toolbar .tab-btn { min-width: 0; padding: 0 4px; }
+  .dock-pane { overflow: auto; }
+  .icon-btn, .hud-pill, .mini-btn, .tab-btn, .confirm-cta, .pass-cta, .mv-pill, .close-x,
+  .opt-btn, .acad-exit-btn, .primary-btn, .secondary-btn { min-height: 44px; min-width: 44px; }
+  .record-panel { display: none; }
+  .modal-backdrop { align-items: flex-end; padding: 0; }
+  .modal-card {
+    max-width: none; border-radius: 18px 18px 0 0; overscroll-behavior: contain;
+    padding-inline: max(14px, env(safe-area-inset-left)) max(14px, env(safe-area-inset-right));
+    padding-bottom: max(16px, env(safe-area-inset-bottom));
+  }
+  .modal-header { touch-action: none; flex-wrap: wrap; }
+  .modal-header::before {
+    content: ""; width: 100%; height: 4px; margin-bottom: 8px;
+    background: linear-gradient(var(--muted),var(--muted)) center / 36px 4px no-repeat;
+  }
+  @media (orientation: landscape) and (max-height: 540px), (min-width: 768px) {
+    .app-shell {
+      grid-template-columns: minmax(0,1fr) clamp(220px,31vw,380px);
+      grid-template-rows: auto auto minmax(0,1fr) auto;
+      grid-template-areas: "head head" "eval eval" "board review" "board actions";
+    }
+    .bottom-dock { height: auto; min-height: 0; border-left: 1px solid var(--border); }
+    .play-actions { max-width: 100%; }
+    .pass-cta, .confirm-cta { padding-inline: 8px; }
+  }
+  @media (min-width: 768px) and (min-height: 541px) {
+    .app-shell {
+      grid-template-rows: auto auto minmax(0,1fr) minmax(0,1fr) auto;
+      grid-template-areas: "head head" "eval eval" "board record" "board review" "board actions";
+    }
+    .record-panel {
+      grid-area: record; display: flex; flex-direction: column; gap: 8px;
+      overflow: auto; padding: 12px; border-left: 1px solid var(--border); min-width: 0;
+      background: var(--glass-strong);
+    }
+    .record-panel h2 { color: var(--accent); font-size: 14px; }
+    .record-panel dl { display: grid; grid-template-columns: 1fr auto; gap: 4px; font-size: 12px; }
+    .record-panel dd { font-variant-numeric: tabular-nums; text-align: end; }
+    .record-panel label { font-size: 12px; color: var(--muted); }
+    #sgfPreview { width: 100%; min-height: 52px; flex: 1; resize: none; }
+    .bottom-dock { overflow: auto; }
+    .dock-toolbar .tab-group { display: none; }
+    #paneCoach, #paneGraph { display: flex !important; flex: 0 0 auto; padding: 10px; gap: 6px; }
+    .xai-headline { white-space: normal; }
+    .xai-body { display: block; }
+    .move-strip { height: auto; flex-wrap: wrap; }
+    .modal-backdrop { align-items: center; padding: 16px; }
+    .modal-card { max-width: 460px; border-radius: 16px; }
+    .modal-header { touch-action: auto; }
+    .modal-header::before { display: none; }
+  }
+  @media (min-width: 768px) and (orientation: portrait) {
+    .app-shell {
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: auto auto minmax(0,1fr) minmax(172px,22dvh) auto;
+      grid-template-areas: "head head" "eval eval" "board board" "record review" "actions actions";
+    }
+    .stage-controls { flex-direction: row; gap: 12px; }
+  }
+  @media (min-width: 1120px) and (min-height: 541px) and (orientation: landscape) and (hover: hover) and (pointer: fine) {
+    .app-shell {
+      grid-template-columns: clamp(220px,20vw,320px) minmax(0,1fr) clamp(230px,21vw,340px);
+      grid-template-rows: auto auto minmax(0,1fr) auto;
+      grid-template-areas: "head head head" "eval eval eval" "review board record" "review board actions";
+    }
+    .hud-pill:hover, .mini-btn:hover:enabled { border-color: var(--accent); }
+  }
+
+  /* GRANDMASTER DESIGN SYSTEM v4.0 UNIFIED TOKENS & STANDARDS */
+  .btn-txt-lbl { display: none; }
+  .desk-kbd-hint { display: none; }
+  .toast { top: calc(74px + env(safe-area-inset-top, 0px)) !important; }
+  @media (max-width: 767px), (max-height: 540px) {
+    .modal-card { border-radius: 22px 22px 0 0 !important; }
+    .modal-header::before { background: linear-gradient(rgba(255,255,255,0.28), rgba(255,255,255,0.28)) center / 42px 4.5px no-repeat; }
+  }
+  @media (min-width: 768px) and (min-height: 541px) {
+    .btn-txt-lbl { display: inline; margin-left: 5px; font-size: 11px; font-weight: 700; }
+    .top-actions .icon-btn { width: auto; min-width: 34px; padding: 0 10px; }
+    .modal-card { border-radius: 18px !important; }
+  }
+  @media (min-width: 1120px) and (min-height: 541px) and (hover: hover) and (pointer: fine) {
+    .desk-kbd-hint {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+      margin-top: auto;
+      padding: 8px 2px 2px;
+      border-top: 1px solid var(--border);
+      font-size: 10.5px;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+    .desk-kbd-hint kbd {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1px 5px;
+      border-radius: 5px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.08);
+      color: #f8fafc;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 10px;
+      font-weight: 700;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+  }
+
+  :focus-visible { outline: 3px solid #facc15; outline-offset: 2px; }
+  .gm-resume { background:#17202e; color:white; border:1px solid #8493a5; border-radius:16px; padding:24px; }
+  .gm-resume::backdrop { background:rgba(8,12,18,.76); }
+  .gm-resume button { padding:10px 16px; margin:4px; border-radius:8px; cursor:pointer; }
+  @media (min-width:700px) and (min-height:600px) and (pointer:coarse) {
+    .score-hud.opposite-seats {display:contents;}
+    .stage-wrap:has(.opposite-seats) .p-card {align-self:center; flex:none;}
+    .stage-wrap:has(.opposite-seats) .p-card:first-child {order:3;}
+    .score-hud.opposite-seats .p-card:last-child {order:-1; transform:rotate(180deg);}
+  }
+  #paneCoach { overflow-y: auto; }
+  #paneCoach:has(.coach-details[open]) .xai-body { display: block; overflow: visible; }
+  .coach-details { flex: 0 0 auto; font-size: 12px; }
+  .coach-details > summary { cursor: pointer; padding: 5px 0; }
+  .coach-details[open] .factor-row { flex-wrap: wrap; overflow: visible; }
+  #retryLesson[hidden] {display:none;}
 </style>
 </head>
 <body>
@@ -684,12 +851,12 @@
       <div id="termBadge" class="term-pill">9×9 Goban · Başlangıç</div>
     </div>
     <div class="top-actions">
-      <button id="btnOpenAcademy" class="icon-btn" type="button" title="10 Aşamalı Tsumego Akademisi">🎯</button>
+      <button id="btnOpenAcademy" class="icon-btn" type="button" title="10 Aşamalı Tsumego Akademisi">🎯<span class="btn-txt-lbl">Akademi</span></button>
       <button id="btnThemeCycle" class="icon-btn" type="button" title="Goban Teması">🎨</button>
       <button id="btnMute" class="icon-btn" type="button" title="3B Goban &amp; Shoji Akustiği">🔊</button>
-      <button id="btnOpenReport" class="icon-btn" type="button" title="Kyu/Dan Karnesi">📊</button>
-      <button id="btnOpenSettings" class="icon-btn" type="button" title="Goban Boyutu, Handikap ve Zorluk">⚙️</button>
-      <button id="btnOpenInstall" class="icon-btn accent-outline" type="button">? Kurulum</button>
+      <button id="btnOpenReport" class="icon-btn" type="button" title="Kyu/Dan Karnesi">📊<span class="btn-txt-lbl">Karne</span></button>
+      <button id="btnOpenSettings" class="icon-btn" type="button" title="Goban Boyutu, Handikap ve Zorluk">⚙️<span class="btn-txt-lbl">Ayarlar</span></button>
+      <button id="btnOpenInstall" class="icon-btn accent-outline" type="button" title="Çevrimdışı kurulum">📲<span class="btn-txt-lbl">Kurulum</span></button>
     </div>
   </header>
 
@@ -705,8 +872,6 @@
 
   <!-- 3. 3D WEBGL HERO STAGE -->
   <main class="stage-wrap">
-    <canvas id="glCanvas"></canvas>
-
     <!-- Player & Territory HUD -->
     <div class="score-hud">
       <div class="p-card">
@@ -725,6 +890,30 @@
       </div>
     </div>
 
+    <!-- Tsumego Academy Banner -->
+    <div id="academyBanner" class="academy-banner">
+      <div class="acad-top-row">
+        <span id="academyBadge" class="acad-badge">⚫ Tori</span>
+        <span id="academyTitle" class="acad-title">Tsumego Akademisi</span>
+        <button id="btnExitAcademy" class="acad-exit-btn" type="button">Çıkış ✕</button>
+      </div>
+      <div id="academyDesc" class="acad-desc"></div>
+    </div>
+
+    <div class="board-view">
+      <canvas id="glCanvas"></canvas>
+      <!-- 2.5x Optical Magnifier Loupe -->
+      <div id="loupeWrap" class="loupe-wrap">
+        <canvas id="loupeCanvas" width="228" height="228"></canvas>
+        <span id="loupeLabel" class="loupe-label">Q16 · 4 Nefes</span>
+      </div>
+
+      <!-- RAVE-MCTS AI Thinking Indicator -->
+      <div id="aiThinkPill" class="ai-pill">
+        <span>🧠</span>
+        <span id="aiThinkTxt">RAVE-MCTS ağacı okunuyor</span>
+      </div>
+    </div>
     <!-- Camera Presets & Bouzy X-Ray / RAVE-MCTS Hint -->
     <div class="cam-bar">
       <div class="pill-group">
@@ -738,45 +927,42 @@
       </div>
     </div>
 
-    <!-- Tsumego Academy Banner -->
-    <div id="academyBanner" class="academy-banner">
-      <div class="acad-top-row">
-        <span id="academyBadge" class="acad-badge">⚫ Tori</span>
-        <span id="academyTitle" class="acad-title">Tsumego Akademisi</span>
-        <button id="btnExitAcademy" class="acad-exit-btn" type="button">Çıkış ✕</button>
-      </div>
-      <div id="academyDesc" class="acad-desc"></div>
-    </div>
-
-    <!-- 2.5x Optical Magnifier Loupe -->
-    <div id="loupeWrap" class="loupe-wrap">
-      <canvas id="loupeCanvas" width="228" height="228"></canvas>
-      <span id="loupeLabel" class="loupe-label">Q16 · 4 Nefes</span>
-    </div>
-
-    <!-- RAVE-MCTS AI Thinking Indicator -->
-    <div id="aiThinkPill" class="ai-pill">
-      <span>🧠</span>
-      <span id="aiThinkTxt">RAVE-MCTS ağacı okunuyor</span>
-    </div>
-
+  </main>
     <!-- Precision Crosshair Confirm, Pass, Next Lesson & Scoring Finish Controls -->
-    <div class="stage-controls">
-      <button id="btnConfirmPlace" class="confirm-cta" type="button">✓ Taşı Koy</button>
+  <section class="stage-controls" aria-label="Hamle kontrolleri">
+    <div class="aim-steps" id="aimSteps" role="group" aria-label="Kesişimi bir çizgi kaydır" hidden>
+      <button type="button" class="mini-btn" data-step="left" aria-label="Bir sütun sola">←</button>
+      <button type="button" class="mini-btn" data-step="up" aria-label="Bir satır yukarı">↑</button>
+      <button type="button" class="mini-btn" data-step="down" aria-label="Bir satır aşağı">↓</button>
+      <button type="button" class="mini-btn" data-step="right" aria-label="Bir sütun sağa">→</button>
+    </div>
+    <div class="play-actions">
+      <button aria-live="polite" aria-atomic="true" id="btnConfirmPlace" class="confirm-cta" type="button">✓ Taşı Koy</button>
       <button id="btnPass" class="pass-cta" type="button">⏭ Pas Geç</button>
       <button id="btnNextAcademy" class="confirm-cta" type="button">Sonraki Ders ▶</button>
       <button id="btnFinishScoring" class="confirm-cta" type="button">✓ Sayımı Tamamla</button>
     </div>
-  </main>
+  </section>
+
+  <aside class="record-panel" aria-labelledby="areaTitle">
+    <h2 id="areaTitle">Bouzy alan analizi</h2>
+    <dl>
+      <dt>Siyah bölge</dt><dd id="blackTerritory"></dd>
+      <dt>Beyaz bölge</dt><dd id="whiteTerritory"></dd>
+      <dt>Atarideki gruplar</dt><dd id="atariGroups"></dd>
+    </dl>
+    <label for="sgfPreview">Bu konuma kadar SGF</label>
+    <textarea id="sgfPreview" class="code-input" readonly spellcheck="false"></textarea>
+  </aside>
 
   <!-- 4. BOTTOM XAI JOSEKI COACH, SGF & MOMENTUM DOCK -->
   <section class="bottom-dock">
     <div class="dock-toolbar">
       <div class="nav-group">
-        <button id="navFirst" class="mini-btn" type="button">⏮</button>
-        <button id="navPrev" class="mini-btn" type="button">◀</button>
-        <button id="navNext" class="mini-btn" type="button">▶</button>
-        <button id="navLast" class="mini-btn" type="button">⏭</button>
+        <button id="navFirst" title="Başlangıç konumu" class="mini-btn" type="button">⏮</button>
+        <button id="navPrev" title="Önceki hamle" class="mini-btn" type="button">◀</button>
+        <button id="navNext" title="Sonraki hamle" class="mini-btn" type="button">▶</button>
+        <button id="navLast" title="Son konum" class="mini-btn" type="button">⏭</button>
         <button id="btnUndo" class="mini-btn" type="button">↩ Geri</button>
         <button id="btnSgf" class="mini-btn" type="button">SGF</button>
       </div>
@@ -789,10 +975,14 @@
     <div id="paneCoach" class="dock-pane">
       <div class="xai-title-row">
         <span id="xaiBadge" class="quality-badge">★</span>
-        <span id="xaiHeadline" class="xai-headline">Kaya Goban &amp; Alan Laboratuvarı Hazır</span>
+        <span id="xaiHeadline" aria-live="polite" class="xai-headline">Kaya Goban &amp; Alan Laboratuvarı Hazır</span>
       </div>
+      <button id="retryLesson" class="mini-btn" type="button" hidden>Dersi yeniden dene</button>
       <p id="xaiBody" class="xai-body"></p>
-      <div id="xaiChips" class="factor-row"></div>
+      <details class="coach-details">
+        <summary>Ayrıntılı analiz</summary>
+        <div id="xaiChips" class="factor-row"></div>
+      </details>
     </div>
 
     <div id="paneGraph" class="dock-pane" style="display:none;">
@@ -800,6 +990,18 @@
         <canvas id="momentumCanvas"></canvas>
       </div>
       <div id="moveStrip" class="move-strip"></div>
+    </div>
+
+    <div class="desk-kbd-hint">
+      <span><kbd>Shift+←↑↓→</kbd> Nişan</span>
+      <span><kbd>Boşluk</kbd> Taş Koy</span>
+      <span><kbd>←</kbd><kbd>→</kbd> Hamle</span>
+      <span><kbd>X</kbd> X-Ray</span>
+      <span><kbd>H</kbd> İpucu</span>
+      <span><kbd>Z</kbd> Geri</span>
+      <span><kbd>S</kbd> SGF</span>
+      <span><kbd>1–3</kbd> Kamera</span>
+      <span><kbd>Esc</kbd> Kapat</span>
     </div>
   </section>
 </div>
@@ -812,6 +1014,7 @@
       <button class="close-x" type="button" data-close-modal>✕</button>
     </div>
 
+    <label><input type="checkbox" id="speakCoord"> Seçilen koordinatı seslendir</label>
     <div class="field-label">Goban Tahta Boyutu</div>
     <div id="optSize" class="opt-grid cols-3">
       <button class="opt-btn sel" type="button" data-val="9">9×9 Hızlı</button>
@@ -950,13 +1153,245 @@
   </div>
 </div>
 
-<div id="toastMsg" class="toast"></div>
+<div id="toastMsg" role="status" class="toast"></div>
 <div id="webglFallbackMsg">Cihazınızda WebGL donanım hızlandırması etkinleştirilemedi.</div>
 
 <script>
 (function() {
   'use strict';
   const CLEAN_INITIAL_HTML = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+// BEGIN OFFLINE RUNTIME
+// Inlined in each HTML document so downloads and data URLs remain self-contained.
+const gmRuntime = (() => {
+  function preference(key, fallback) {
+    try { return localStorage.getItem(key) || fallback; } catch { return fallback; }
+  }
+  const eco = preference('gm_quality', 'ultra') === 'eco';
+  const haptics = () => preference('gm_haptic', 'on') === 'on';
+  function registerOfflineUpdates() {
+    const workers = navigator.serviceWorker;
+    if (!workers) return;
+    let controller = workers.controller;
+    let updateShown = false;
+    workers.addEventListener('controllerchange', () => {
+      const previous = controller;
+      controller = workers.controller;
+      if (!previous || !controller || previous === controller || window.top !== window) return;
+      if (updateShown) return;
+      updateShown = true;
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = 'Yeni sürüm hazır · Yenile';
+      button.style.cssText = 'position:fixed;z-index:2147483647;right:max(1rem,env(safe-area-inset-right));bottom:max(1rem,env(safe-area-inset-bottom));padding:.75rem 1rem;border:1px solid #eab308;border-radius:.75rem;background:#121725;color:#fff;font:600 14px system-ui;cursor:pointer';
+      button.onclick = () => location.reload();
+      document.body.append(button);
+    });
+    workers.register('./sw.js', {updateViaCache:'none'}).then(registration => {
+      if (window.top !== window) return;
+      let lastCheck = -Infinity;
+      function check() {
+        if (document.hidden || navigator.onLine === false || performance.now() - lastCheck < 60000) return;
+        lastCheck = performance.now();
+        registration.update().catch(() => {});
+      }
+      // Registration already starts a first install when there is no active release.
+      if (registration.active) check();
+      document.addEventListener('visibilitychange', check);
+      window.addEventListener('online', check);
+      window.addEventListener('pageshow', check);
+      window.setInterval(check, 60 * 60 * 1000);
+    }).catch(() => {});
+  }
+  function setupControls() {
+    const panel = document.querySelector('#modalSettings .modal-card, #modalCareer .modal-card');
+    if (panel) {
+      const row = document.createElement('div');
+      row.className = 'opt-grid';
+      const quality = document.createElement('button');
+      quality.className = 'opt-btn';
+      quality.textContent = eco ? 'Eko 3B' : 'Ultra 3B';
+      quality.title = 'Çizim profilini değiştir';
+      quality.onclick = () => {
+        try { localStorage.setItem('gm_quality', eco ? 'ultra' : 'eco'); location.reload(); }
+        catch { quality.textContent = 'Tercih kaydedilemedi'; }
+      };
+      const vibration = document.createElement('button');
+      vibration.className = 'opt-btn';
+      const sync = () => vibration.textContent = 'Titreşim ' + (haptics() ? 'açık' : 'kapalı');
+      vibration.onclick = () => {
+        try { localStorage.setItem('gm_haptic', haptics() ? 'off' : 'on'); sync(); }
+        catch { vibration.textContent = 'Tercih kaydedilemedi'; }
+      };
+      sync();
+      row.append(quality, vibration);
+      panel.append(row);
+    }
+    let active = null, opener = null;
+    const modals = Array.from(document.querySelectorAll('.modal-backdrop'));
+    function buttons(modal) {
+      return Array.from(modal.querySelectorAll('button, input, textarea, select, [tabindex="0"]'))
+        .filter(el => !el.disabled && el.getClientRects().length);
+    }
+    const observer = new MutationObserver(() => {
+      const modal = modals.find(el => el.classList.contains('open'));
+      if (modal === active) return;
+      if (modal) {
+        if (!active) opener = document.activeElement;
+        buttons(modal)[0]?.focus();
+      } else if (opener) opener.focus();
+      active = modal;
+    });
+    modals.forEach(modal => {
+      modal.setAttribute('role', 'dialog');
+      modal.setAttribute('aria-modal', 'true');
+      modal.setAttribute('aria-label', modal.querySelector('.modal-title')?.textContent || 'Seçenekler');
+      observer.observe(modal, {attributes:true, attributeFilter:['class']});
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key !== 'Tab' || !active) return;
+      const items = buttons(active);
+      const end = event.shiftKey ? items[0] : items.at(-1);
+      if (end && (document.activeElement === end || !active.contains(document.activeElement))) {
+        event.preventDefault();
+        (event.shiftKey ? items.at(-1) : items[0]).focus();
+      }
+    });
+    if (location.protocol === 'https:' || (location.protocol === 'http:' && window.isSecureContext)) {
+      const manifest = document.createElement('link');
+      manifest.rel = 'manifest';
+      manifest.href = './manifest.webmanifest';
+      document.head.append(manifest);
+      registerOfflineUpdates();
+    }
+  }
+  document.addEventListener('DOMContentLoaded', setupControls);
+  function session(id, capture, restore, start, notice) {
+    const key = 'gm_session_' + id;
+    let previous = preference(key, ''), ready = false, failed = false;
+    let revision = 0;
+    function unavailable() {
+      if (!failed) notice('Maç kaydedilemedi. Depolama alanını kontrol edin.');
+      failed = true;
+    }
+    function save(event) {
+      if (!ready || failed) return;
+      try {
+        const state = capture();
+        if (!state) return;
+        const revisionToSave = ++revision;
+        const value = JSON.stringify({version:1, game:id, state}, (_, v) =>
+          ArrayBuffer.isView(v) || v instanceof Set ? Array.from(v) : v);
+        if (value === previous) return;
+        function commit() {
+          if (failed || revisionToSave !== revision) return;
+          if ((localStorage.getItem(key) || '') !== previous) {
+            failed = true;
+            notice('Başka sekme maçı kaydetti. Bu sekmede otomatik kayıt durdu.');
+            return;
+          }
+          localStorage.setItem(key, value);
+          previous = value;
+        }
+        // Flush synchronously when the document is about to be discarded.
+        if (event?.type === 'pagehide' || !navigator.locks) commit();
+        else navigator.locks.request(key, commit).catch(unavailable);
+      } catch { unavailable(); }
+    }
+    window.addEventListener('pagehide', save);
+    document.addEventListener('visibilitychange', () => { if (document.hidden) save(); });
+    function begin() { start(); ready = true; save(); }
+    let backup;
+    try { backup = JSON.parse(previous); } catch {}
+    if (!previous) begin();
+    else {
+      const dialog = document.createElement('dialog');
+      dialog.className = 'gm-resume';
+      const title = document.createElement('h2');
+      title.textContent = 'Kayıtlı maç';
+      const resume = document.createElement('button'), fresh = document.createElement('button');
+      resume.textContent = 'Maça devam et';
+      fresh.textContent = 'Yeni maç';
+      resume.disabled = backup?.version !== 1 || backup.game !== id;
+      if (resume.disabled) title.textContent = 'Kayıt okunamadı';
+      dialog.append(title, resume, fresh);
+      document.body.append(dialog);
+      dialog.addEventListener('cancel', e => e.preventDefault());
+      fresh.onclick = () => { dialog.remove(); begin(); };
+      resume.onclick = () => {
+        try { restore(backup.state); ready = true; dialog.remove(); save(); }
+        catch { title.textContent = 'Kayıt geri yüklenemedi'; resume.disabled = true; }
+      };
+      // Existing board shortcuts listen on window even when a native dialog has focus.
+      function guardShortcuts(event) {
+        if (!dialog.isConnected) { window.removeEventListener('keydown', guardShortcuts, true); return; }
+        event.stopImmediatePropagation();
+      }
+      window.addEventListener('keydown', guardShortcuts, true);
+      dialog.showModal();
+    }
+    return save;
+  }
+  function movePicker(group, choices, play) {
+    const select = group.querySelector('select');
+    const button = group.querySelector('button');
+    function refresh() {
+      if (!group.open) return;
+      const previous = select.value;
+      select.replaceChildren();
+      for (const item of choices()) select.add(new Option(item.label, item.value));
+      if (Array.from(select.options).some(option => option.value === previous)) select.value = previous;
+      button.disabled = !select.options.length;
+    }
+    group.addEventListener('toggle', refresh);
+    group.addEventListener('keydown', event => event.stopPropagation());
+    button.onclick = () => {
+      const item = choices().find(choice => String(choice.value) === select.value);
+      if (item) play(item.move);
+      refresh();
+    };
+    return refresh;
+  }
+  function newMatchId() {
+    const bytes = new Uint32Array(4);
+    crypto.getRandomValues(bytes);
+    return Array.from(bytes, n => n.toString(16).padStart(8, '0')).join('');
+  }
+  function careerLock(write) {
+    return navigator.locks ? navigator.locks.request('gm_career_v2', write) : Promise.resolve().then(write);
+  }
+  function updateCareer(id, resultId, change, notice) {
+    return careerLock(() => {
+      const key = 'gm_career_v2';
+      const root = JSON.parse(localStorage.getItem(key) || '{}');
+      const record = root[id] || {elo:1500, matches:0, wins:0, badges:[], puzzlesSolved:[]};
+      const results = record.recordedResults || [];
+      if (resultId && results.includes(resultId)) return;
+      change(record);
+      if (resultId) record.recordedResults = results.concat(resultId);
+      root[id] = record;
+      localStorage.setItem(key, JSON.stringify(root));
+      if (window.parent !== window) window.parent.postMessage({type:'gm_telemetry', game:id, career:record}, '*');
+    }).catch(() => notice('Kariyer kaydedilemedi. Depolama alanını kontrol edin.'));
+  }
+  function saveCareerChange(id, before, after, resultId, notice) {
+    const completed = after.matches > before.matches;
+    const solved = after.puzzlesSolved.filter(item => !before.puzzlesSolved.includes(item));
+    return updateCareer(id, completed ? resultId : null, record => {
+      const duplicateLesson = solved.length && solved.every(item => record.puzzlesSolved.includes(item));
+      if (!duplicateLesson) record.elo += after.elo - before.elo;
+      for (const key of ['matches','wins','marsWins']) {
+        if (key in after) record[key] = (record[key] || 0) + after[key] - (before[key] || 0);
+      }
+      for (const key of ['bestAcc','highRun3C']) if (key in after) record[key] = Math.max(record[key] || 0, after[key]);
+      if ('bestPr' in after) record.bestPr = Math.min(record.bestPr ?? 99, after.bestPr);
+      record.puzzlesSolved = Array.from(new Set(record.puzzlesSolved.concat(solved)));
+      record.badges = Array.from(new Set(record.badges.concat(after.badges)));
+    }, notice);
+  }
+  return {eco, haptics, session, movePicker, newMatchId, careerLock, updateCareer, saveCareerChange};
+})();
+// END OFFLINE RUNTIME
+
 
   // Grandmaster Go (Baduk / Weiqi) Engine — Platinum v2.0
 // Features: 9x9/13x13/19x19 Rules, Handicap (2-9), Zobrist Superko, Bouzy Territory & Liberty Chains, RAVE/AMAF Accelerated PUCT-MCTS, 10-Stage Tsumego Academy, SGF & Turkish XAI
@@ -1190,7 +1625,8 @@ function createGoEngineModule() {
     function inspectMove(idx, forSide) {
       const s = forSide || side;
       if (idx === PASS_MOVE) return { legal: true, capturedStones: [], newLiberties: 99 };
-      if (idx < 0 || idx >= total || grid[idx] !== EMPTY) return { legal: false };
+      if (!Number.isInteger(idx) || idx < 0 || idx >= total) return { legal: false, reason: 'outside' };
+      if (grid[idx] !== EMPTY) return { legal: false, reason: 'occupied' };
       if (idx === koIdx) return { legal: false, reason: 'ko' };
 
       const opp = -s;
@@ -1268,7 +1704,7 @@ function createGoEngineModule() {
       const prevPasses = consecutivePasses;
       const prevHi = hashHi, prevLo = hashLo;
 
-      if (check.capturedStones.length === 1 && check.newLiberties === 1) {
+      if (check.capturedStones.length === 1 && check.newLiberties === 1 && getChainAndLiberties(idx).stones.length === 1) {
         koIdx = check.capturedStones[0];
       } else {
         koIdx = -1;
@@ -2046,9 +2482,11 @@ function createGoEngineModule() {
   }
 
   // SGF (Smart Game Format) Export & Import (with Handicap AB/AW support!)
-  function exportSGF(size, komi, moveRecords, initBlack, initWhite) {
+  function exportSGF(size, komi, moveRecords, initBlack, initWhite, initSide) {
     const sgfAlpha = 'abcdefghijklmnopqrst';
     let out = `(;GM[1]FF[4]SZ[${size}]KM[${komi}]PB[Siyah]PW[Beyaz]`;
+    const firstSide = initSide || moveRecords[0]?.side || (initBlack?.length >= 2 && !initWhite?.length ? WHITE : BLACK);
+    out += firstSide === WHITE ? 'PL[W]' : 'PL[B]';
     if (initBlack && initBlack.length > 0) {
       if (!initWhite || initWhite.length === 0) out += `HA[${initBlack.length}]`;
       out += 'AB';
@@ -2079,15 +2517,15 @@ function createGoEngineModule() {
   }
 
   function importSGF(sgfText) {
-    if (!sgfText || !sgfText.trim()) return null;
+    if (!sgfText || !/^\s*\(;/.test(sgfText) || !/\)\s*$/.test(sgfText)) return null;
     let size = 9;
     const szM = sgfText.match(/SZ\[(\d+)\]/i);
     if (szM) {
       const parsedSz = parseInt(szM[1], 10);
-      if (parsedSz === 9 || parsedSz === 13 || parsedSz === 19) size = parsedSz;
+      if (parsedSz === 9 || parsedSz === 13 || parsedSz === 19) size = parsedSz; else return null;
     }
     let komi = 6.5;
-    const kmM = sgfText.match(/KM\[([0-9.]+)\]/i);
+    const kmM = sgfText.match(/KM\[(-?\d+(?:\.\d+)?)\]/i);
     if (kmM) komi = parseFloat(kmM[1]);
 
     const initBlack = [], initWhite = [];
@@ -2111,21 +2549,27 @@ function createGoEngineModule() {
     }
 
     const moves = [];
+    const pl = sgfText.match(/PL\[([BW])\]/i);
+    const initSide = pl ? (pl[1].toUpperCase() === 'W' ? WHITE : BLACK) : (initBlack.length >= 2 && !initWhite.length ? WHITE : BLACK);
+    const trial = createGoBoard(size, komi);
+    trial.setupInitialStones(initBlack, initWhite, initSide);
     const re = /;\s*([BW])\s*\[([a-s]{0,2})\]/gi;
     let m;
     while ((m = re.exec(sgfText)) !== null) {
+      if (trial.side !== (m[1].toUpperCase() === 'W' ? WHITE : BLACK)) return null;
       const coord = m[2].toLowerCase();
-      if (coord.length < 2) {
+      if (!coord.length) {
         moves.push(PASS_MOVE);
       } else {
         const x = coord.charCodeAt(0) - 97;
         const y = coord.charCodeAt(1) - 97;
         if (x >= 0 && x < size && y >= 0 && y < size) {
           moves.push(y * size + x);
-        }
+        } else return null;
       }
+      if (!trial.playMove(moves.at(-1)).ok) return null;
     }
-    return { size, komi, initBlack, initWhite, moves };
+    return { size, komi, initBlack, initWhite, initSide, moves };
   }
 
   return {
@@ -2237,15 +2681,15 @@ self.onmessage = function(ev) {
 // Features: Self-Healing WebGL, 1024x1024 RGBA8 PCF Directional Shoji Shadows, 3D Tatami Floor,
 // Kaya Goban + Kuchinashi Legs + Go-ke Captured Stone Bowls, ACES Filmic, Bouzy X-Ray & 3D Liberty Badges
 function createGoWebGLModule(canvas, engineRef) {
-  const gl = canvas.getContext('webgl2', { antialias: true, alpha: false, depth: true, stencil: false, powerPreference: 'high-performance' })
-          || canvas.getContext('webgl', { antialias: true, alpha: false, depth: true, stencil: false })
-          || canvas.getContext('experimental-webgl', { antialias: true, alpha: false, depth: true });
+  const gl = canvas.getContext('webgl2', { antialias: !gmRuntime.eco, alpha: false, depth: true, stencil: false, powerPreference: gmRuntime.eco ? 'low-power' : 'high-performance' })
+          || canvas.getContext('webgl', { antialias: !gmRuntime.eco, alpha: false, depth: true, stencil: false })
+          || canvas.getContext('experimental-webgl', { antialias: !gmRuntime.eco, alpha: false, depth: true });
 
   if (!gl) return { supported: false };
 
   const BOARD_HALF = 4.28; // Outer half-width of 3D Kaya Goban block
   const GRID_SPAN = 7.40;  // Intersections span [-3.70, +3.70]
-  const SHADOW_RES = 1024;
+  const SHADOW_RES = gmRuntime.eco ? 512 : 1024;
 
   // ===================== 4x4 MATRIX HELPERS =====================
   function mat4Identity(out) {
@@ -2884,12 +3328,12 @@ function createGoWebGLModule(canvas, engineRef) {
       if (uRole == 3) {
         float microSlate = 0.95 + 0.05 * noise2(vWorldPos.xz * 40.0);
         float specB = pow(max(dot(N, H1), 0.0), blackShine) * blackSpec * shStone;
-        vec3 col = blackCol * microSlate * diffS + vec3(0.85, 0.90, 1.0) * specB + vec3(0.28, 0.34, 0.44) * fresS * 0.36;
+        vec3 col = blackCol * microSlate * diffS + vec3(0.85, 0.90, 1.0) * specB + vec3(0.28, 0.34, 0.44) * fresS * 0.56;
         gl_FragColor = vec4(acesFilm(col * 1.14), 1.0);
       } else {
         float stria = 0.965 + 0.035 * sin(vLocalPos.x * 46.0 + vLocalPos.z * 12.0);
         float specW = pow(max(dot(N, H1), 0.0), whiteShine) * whiteSpec * shStone;
-        vec3 col = whiteCol * stria * diffS + vec3(1.0) * specW + vec3(0.9, 0.95, 1.0) * fresS * 0.22;
+        vec3 col = whiteCol * stria * diffS + vec3(1.0) * specW + vec3(0.9, 0.95, 1.0) * fresS * 0.16;
         gl_FragColor = vec4(acesFilm(col * 1.08), 1.0);
       }
     }
@@ -3088,7 +3532,7 @@ function createGoWebGLModule(canvas, engineRef) {
   }
 
   function resizeViewport() {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = Math.min(window.devicePixelRatio || 1, gmRuntime.eco ? 1 : 2);
     const rect = canvas.getBoundingClientRect();
     const w = Math.max(1, Math.round(rect.width * dpr));
     const h = Math.max(1, Math.round(rect.height * dpr));
@@ -3100,6 +3544,7 @@ function createGoWebGLModule(canvas, engineRef) {
   }
 
   function spawnCaptureParticles(capturedIndices, capturedSide) {
+    if (gmRuntime.eco || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const col = capturedSide === engineRef.BLACK ? [0.22, 0.25, 0.32] : [0.96, 0.95, 0.90];
     for (let c = 0; c < capturedIndices.length; c++) {
       const [wx, wz] = idxToWorldXZ(capturedIndices[c], scene.size, false);
@@ -3249,7 +3694,7 @@ function createGoWebGLModule(canvas, engineRef) {
     updateGobanGridTexture(scene.size, themeIdx);
 
     const aspect = w / Math.max(1, h);
-    const fovy = aspect < 1.0 ? (2.0 * Math.atan(Math.tan(0.41) / Math.max(0.46, aspect))) : 0.72;
+    const fovy = 2 * Math.atan(Math.max(Math.tan(0.36), 0.52 / aspect));
     mat4Perspective(mProj, fovy, aspect, 0.25, 55.0);
     mat4LookAt(mView, cam.eye, cam.target, [0, 1, 0]);
     mat4Multiply(mVP, mProj, mView);
@@ -3657,6 +4102,27 @@ function createGoWebGLModule(canvas, engineRef) {
 // Handicap (2-9), 10-Stage Tsumego Academy, SGF & Unified Career Passport (`gm_career_v2.go`)
 function createGoAudioModule() {
   let ctx = null;
+  let outputBus = null;
+  let studioAudioHidden = false;
+  function stopAudio() {
+    if (!ctx) return;
+    outputBus?.disconnect();
+    ctx.close?.().catch(() => {});
+    ctx = null;
+    outputBus = null;
+    reverbNode = null;
+    wetGain = null;
+  }
+  function pauseBackgroundAudio() {
+    if (document.hidden || studioAudioHidden) stopAudio();
+  }
+  document.addEventListener('visibilitychange', pauseBackgroundAudio);
+  window.addEventListener('message', event => {
+    if (event.source === window.parent && event.data?.type === 'gm_visibility') {
+      studioAudioHidden = event.data.visible === false || Boolean(event.data.hidden);
+      pauseBackgroundAudio();
+    }
+  });
   let userMuted = false;
   let tabHiddenMuted = false;
   let noiseBuf = null;
@@ -3668,7 +4134,7 @@ function createGoAudioModule() {
   }
 
   function buildShojiImpulse(ac) {
-    const dur = 0.48;
+    const dur = 0.18;
     const len = Math.floor(ac.sampleRate * dur);
     const buf = ac.createBuffer(2, len, ac.sampleRate);
     for (let ch = 0; ch < 2; ch++) {
@@ -3677,19 +4143,27 @@ function createGoAudioModule() {
         const t = i / ac.sampleRate;
         // Early wooden wall reflections + warm Tatami room decay
         const early = (i === Math.floor(ac.sampleRate * 0.014) || i === Math.floor(ac.sampleRate * 0.029)) ? 0.45 : 0.0;
-        d[i] = ((Math.random() * 2 - 1) * Math.exp(-t * 8.2) * 0.55 + early) * (ch === 0 ? 1 : 0.96);
+        d[i] = ((Math.random() * 2 - 1) * Math.exp(-t * 28) * 0.55 + early) * (ch === 0 ? 1 : 0.96);
       }
     }
     return buf;
   }
 
   function ensureAc() {
+    if (document.hidden || studioAudioHidden) return false;
     if (isMutedNow()) return null;
     try {
       if (!ctx) {
         const AC = window.AudioContext || window.webkitAudioContext;
         if (!AC) return null;
         ctx = new AC();
+        outputBus = ctx.createDynamicsCompressor();
+        outputBus.threshold.value = -12;
+        outputBus.knee.value = 6;
+        outputBus.ratio.value = 8;
+        outputBus.attack.value = 0.003;
+        outputBus.release.value = 0.10;
+        outputBus.connect(ctx.destination);
       }
       if (ctx.state === 'suspended') ctx.resume().catch(() => {});
       if (!noiseBuf && ctx) {
@@ -3703,9 +4177,9 @@ function createGoAudioModule() {
           reverbNode = ctx.createConvolver();
           reverbNode.buffer = buildShojiImpulse(ctx);
           wetGain = ctx.createGain();
-          wetGain.gain.value = 0.24;
+          wetGain.gain.value = 0.10;
           reverbNode.connect(wetGain);
-          wetGain.connect(ctx.destination);
+          wetGain.connect(outputBus);
         } catch (e) {
           reverbNode = null;
         }
@@ -3717,6 +4191,7 @@ function createGoAudioModule() {
   }
 
   function vibrate(pat) {
+    if (!gmRuntime.haptics()) return;
     try {
       if (!isMutedNow() && typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
         navigator.vibrate(pat);
@@ -3746,7 +4221,7 @@ function createGoAudioModule() {
         pan.setPosition(lx, -0.3, lz);
       }
     } catch (e) {}
-    pan.connect(ac.destination);
+    pan.connect(outputBus);
     if (reverbNode) {
       try { pan.connect(reverbNode); } catch (e) {}
     }
@@ -3755,12 +4230,10 @@ function createGoAudioModule() {
 
   return {
     get muted() { return userMuted; },
-    setMuted(m) { userMuted = !!m; },
+    setMuted(m) { userMuted = !!m; if (userMuted) stopAudio(); },
     setTabHidden(h) {
       tabHiddenMuted = !!h;
-      if (tabHiddenMuted && ctx && ctx.state === 'running') {
-        try { ctx.suspend().catch(() => {}); } catch (e) {}
-      }
+      if (tabHiddenMuted) stopAudio();
     },
     unlock: ensureAc,
 
@@ -3786,15 +4259,15 @@ function createGoAudioModule() {
         ns.start(now); ns.stop(now + 0.042);
       }
 
-      const bodyFreqs = themeIdx === 3 ? [320, 1890, 3620] : (themeIdx === 1 ? [240, 1420, 2680] : [178, 385, 820]);
+      const bodyFreqs = themeIdx === 3 ? [320, 1890, 3620] : (themeIdx === 1 ? [240, 1420, 2680] : [380, 1050, 2240]);
       const bodyGains = [0.52, 0.28, 0.14];
-      const bodyDurs = [0.115, 0.075, 0.05];
+      const bodyDurs = [0.048, 0.035, 0.023];
       for (let i = 0; i < 3; i++) {
         const osc = ac.createOscillator();
         const g = ac.createGain();
         osc.type = i === 0 ? 'triangle' : 'sine';
         osc.frequency.setValueAtTime(bodyFreqs[i], now);
-        if (i === 0) osc.frequency.exponentialRampToValueAtTime(bodyFreqs[i] * 0.62, now + bodyDurs[i]);
+        if (i === 0) osc.frequency.exponentialRampToValueAtTime(bodyFreqs[i] * 0.85, now + bodyDurs[i]);
         g.gain.setValueAtTime(bodyGains[i], now);
         g.gain.exponentialRampToValueAtTime(0.0008, now + bodyDurs[i]);
         osc.connect(g); g.connect(pan);
@@ -3847,7 +4320,7 @@ function createGoAudioModule() {
         osc.frequency.setValueAtTime(notes[i], now + i * 0.06);
         g.gain.setValueAtTime(0.08, now + i * 0.06);
         g.gain.exponentialRampToValueAtTime(0.0008, now + i * 0.06 + 0.25);
-        osc.connect(g); g.connect(ac.destination);
+        osc.connect(g); g.connect(outputBus);
         if (reverbNode) { try { g.connect(reverbNode); } catch (e) {} }
         osc.start(now + i * 0.06); osc.stop(now + i * 0.06 + 0.27);
       }
@@ -3865,7 +4338,7 @@ function createGoAudioModule() {
       osc.frequency.linearRampToValueAtTime(165, now + 0.18);
       g.gain.setValueAtTime(0.11, now);
       g.gain.exponentialRampToValueAtTime(0.0008, now + 0.20);
-      osc.connect(g); g.connect(ac.destination);
+      osc.connect(g); g.connect(outputBus);
       osc.start(now); osc.stop(now + 0.22);
     },
 
@@ -3883,7 +4356,7 @@ function createGoAudioModule() {
         osc.frequency.setValueAtTime(notes[i], t);
         g.gain.setValueAtTime(0.12, t);
         g.gain.exponentialRampToValueAtTime(0.0008, t + 0.58);
-        osc.connect(g); g.connect(ac.destination);
+        osc.connect(g); g.connect(outputBus);
         if (reverbNode) { try { g.connect(reverbNode); } catch (e) {} }
         osc.start(t); osc.stop(t + 0.62);
       }
@@ -3893,6 +4366,8 @@ function createGoAudioModule() {
 
 // Grandmaster Go Platinum v2.0 Application Controller
 function initGoGrandmasterApp(CLEAN_INITIAL_HTML) {
+  let saveSession = () => {};
+
   function safeGet(k, def) {
     try { if (window.localStorage) { const v = window.localStorage.getItem(k); return v !== null ? v : def; } } catch (e) {}
     return def;
@@ -3924,21 +4399,13 @@ function initGoGrandmasterApp(CLEAN_INITIAL_HTML) {
   }
 
   function saveGoCareer(rec) {
-    try {
-      let all = {};
-      const raw = safeGet(CAREER_KEY, '');
-      if (raw) {
-        try { all = JSON.parse(raw) || {}; } catch (e2) { all = {}; }
-      }
-      all.go = rec;
-      safeSet(CAREER_KEY, JSON.stringify(all));
-      if (window.parent && window.parent !== window) {
-        window.parent.postMessage({ type: 'gm_telemetry', game: 'go', career: rec }, '*');
-      }
-    } catch (e) {}
+    const next = JSON.parse(JSON.stringify(rec));
+    gmRuntime.saveCareerChange('go', previousCareer, next, match.resultId, showToast);
+    previousCareer = next;
   }
 
   let career = loadGoCareer();
+  let previousCareer = JSON.parse(JSON.stringify(career));
   function unlockGoBadge(id) {
     if (career.badges.indexOf(id) === -1) career.badges.push(id);
   }
@@ -3946,7 +4413,6 @@ function initGoGrandmasterApp(CLEAN_INITIAL_HTML) {
   const eng = createGoEngineModule();
   const aiRunner = createGoAiRunner(createGoEngineModule, eng);
   const audio = createGoAudioModule();
-  const stageWrap = document.querySelector('.stage-wrap');
   const canvas = document.getElementById('glCanvas');
   const renderer = createGoWebGLModule(canvas, eng);
 
@@ -3955,16 +4421,50 @@ function initGoGrandmasterApp(CLEAN_INITIAL_HTML) {
     return;
   }
 
-  // Tab Visibility & Parent Launcher Power Manager Bridge
-  document.addEventListener('visibilitychange', () => {
-    audio.setTabHidden(document.hidden);
-  });
-  window.addEventListener('message', (ev) => {
-    const d = ev && ev.data;
-    if (d && d.type === 'gm_visibility') {
-      audio.setTabHidden(!d.visible);
+  let studioVisible = true;
+  let speechTimer, spokenTarget;
+  function cancelCoordinate() {
+    clearTimeout(speechTimer);
+    if (spokenTarget) window.speechSynthesis?.cancel();
+    spokenTarget = null;
+  }
+  let screenLock = null;
+  let requestingLock = false;
+  function needsScreenLock() {
+    return studioVisible && !document.hidden && !match.over && (match.moves.length > 0 || match.aiThinking);
+  }
+  async function syncScreenLock() {
+    if (!navigator.wakeLock || requestingLock) return;
+    if (screenLock) {
+      if (!needsScreenLock()) await screenLock.release().catch(() => {});
+      return;
     }
+    if (!needsScreenLock()) return;
+    requestingLock = true;
+    try {
+      const lock = await navigator.wakeLock.request('screen');
+      screenLock = lock;
+      lock.addEventListener('release', () => {
+        if (screenLock === lock) screenLock = null;
+      });
+      if (!needsScreenLock()) await lock.release();
+    } catch {
+      // Some embedded and offline contexts do not grant screen wake locks.
+    } finally {
+      requestingLock = false;
+    }
+  }
+  function syncVisibility() {
+    audio.setTabHidden(!studioVisible || document.hidden);
+    if (!studioVisible || document.hidden) cancelCoordinate();
+    syncScreenLock();
+  }
+  window.addEventListener('message', (ev) => {
+    if (ev.source !== window.parent || !ev.data || ev.data.type !== 'gm_visibility') return;
+    studioVisible = typeof ev.data.visible === 'boolean' ? ev.data.visible : !ev.data.hidden;
+    syncVisibility();
   });
+  document.addEventListener('visibilitychange', syncVisibility);
 
   const THEMES = [
     { name: 'Kaya Ağacı & Deniz Kabuğu', accent: '#eab308', soft: 'rgba(234,179,8,0.24)', boardHex: '#d49b4b', lineHex: '#1c120b' },
@@ -4106,20 +4606,18 @@ function initGoGrandmasterApp(CLEAN_INITIAL_HTML) {
       hideLoupe();
       return;
     }
-    const rect = stageWrap.getBoundingClientRect();
-    const loupeSize = 114;
-    let lx = (clientX - rect.left) - loupeSize * 0.5;
-    let ly = (clientY - rect.top) - loupeSize - 42;
-    if (ly < 46) {
-      // Shift below/sideways when finger is near the top edge so Loupe never clips or hides under finger!
-      ly = Math.min(rect.height - loupeSize - 48, (clientY - rect.top) + 34);
-    }
-    lx = Math.max(8, Math.min(rect.width - loupeSize - 8, lx));
-    el.loupeWrap.style.left = Math.round(lx) + 'px';
-    el.loupeWrap.style.top = Math.round(ly) + 'px';
+    const rect = canvas.getBoundingClientRect();
     el.loupeWrap.style.display = 'flex';
+    const loupeSize = el.loupeCanvas.clientWidth;
+    const height = el.loupeWrap.offsetHeight;
+    const fingerY = clientY - rect.top;
+    const above = fingerY - height - 16;
+    const top = above >= 4 ? above : fingerY + 20;
+    const left = clientX - rect.left - loupeSize / 2;
+    el.loupeWrap.style.left = Math.max(4, Math.min(rect.width - loupeSize - 4, left)) + 'px';
+    el.loupeWrap.style.top = Math.max(4, Math.min(rect.height - height - 4, top)) + 'px';
 
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = Math.min(window.devicePixelRatio || 1, gmRuntime.eco ? 1 : 2);
     const px = Math.round(loupeSize * dpr);
     if (el.loupeCanvas.width !== px || el.loupeCanvas.height !== px) {
       el.loupeCanvas.width = px;
@@ -4242,33 +4740,36 @@ function initGoGrandmasterApp(CLEAN_INITIAL_HTML) {
     ctx.restore();
 
     const coord = eng.idxToCoord(hoverIdx, N);
-    if (el.loupeLabel) {
-      if (!chk || !chk.legal) {
-        el.loupeLabel.textContent = coord + ' · Yasak';
-      } else if (chk.capturedStones.length > 0) {
-        el.loupeLabel.textContent = coord + ' · +' + chk.capturedStones.length + ' Esir';
-      } else {
-        el.loupeLabel.textContent = coord + ' · ' + chk.newLiberties + ' Nefes';
-      }
-    }
+    if (el.loupeLabel) el.loupeLabel.textContent = coord + ' · ' + describeTarget(chk);
+  }
+
+  function describeTarget(chk) {
+    if (chk?.legal) return chk.newLiberties + ' nefes · ' + chk.capturedStones.length + ' esir';
+    const reasons = { occupied: 'Dolu kesişim', ko: 'Ko · hemen geri alınamaz', superko: 'Süperko · konum tekrarı', suicide: 'İntihar · nefes kalmıyor' };
+    return reasons[chk?.reason] || 'Tahta dışında';
   }
 
   function isHumanTurnNow() {
     if (match.over || match.aiThinking || match.scoringPhase) return false;
     if (match.viewPly !== match.moves.length) return false;
-    if (match.academyStage) return !match.academySolved;
+    if (match.academyStage) return !match.academySolved && match.moves.length === 0;
     return match.opponent === '2p' || liveBoard.side === match.humanSide;
   }
 
   function syncBoardToViewPly(placedIdxAnim) {
+    queueMicrotask(saveSession);
+    retryLesson.hidden = !(match.academyStage);
+    cancelBoardGesture();
+    syncScreenLock();
     viewBoard = eng.createGoBoard(match.size, match.komi);
-    if (match.initBlack.length > 0 || match.initWhite.length > 0) {
+    if (match.initBlack.length > 0 || match.initWhite.length > 0 || match.initSide === eng.WHITE) {
       viewBoard.setupInitialStones(match.initBlack, match.initWhite, match.initSide);
     }
     for (let i = 0; i < match.viewPly; i++) {
       viewBoard.playMove(match.moves[i].idx);
     }
 
+    document.querySelector('.score-hud').classList.toggle('opposite-seats', match.opponent === '2p' && !match.academyStage);
     renderer.scene.size = match.size;
     renderer.scene.grid = new Int8Array(viewBoard.grid);
     renderer.scene.capByBlack = viewBoard.capByBlack;
@@ -4277,12 +4778,18 @@ function initGoGrandmasterApp(CLEAN_INITIAL_HTML) {
     renderer.scene.koIdx = viewBoard.koIdx;
     renderer.scene.hoverIdx = -1;
     renderer.scene.topCandidates = [];
-    renderer.scene.deadStones = match.scoringPhase ? match.deadStones : null;
+    const scoredPosition = (match.scoringPhase || (match.over && !match.academyStage)) && match.viewPly === match.moves.length;
+    renderer.scene.deadStones = scoredPosition ? match.deadStones : null;
     el.btnConfirmPlace.style.display = 'none';
     hideLoupe();
 
-    const analysis = viewBoard.analyzeInfluenceAndScore(match.scoringPhase ? match.deadStones : null);
+    const analysis = viewBoard.analyzeInfluenceAndScore(renderer.scene.deadStones);
     renderer.scene.analysis = analysis;
+    document.getElementById('blackTerritory').textContent = String(analysis.blackTerr);
+    document.getElementById('whiteTerritory').textContent = String(analysis.whiteTerr);
+    document.getElementById('atariGroups').textContent = String(analysis.groupBadges.filter(g => g.liberties === 1).length);
+    document.getElementById('sgfPreview').value = eng.exportSGF(match.size, match.komi, match.moves.slice(0, match.viewPly), match.initBlack, match.initWhite, match.initSide);
+    document.getElementById('aimSteps').hidden = match.size < 13 || !isHumanTurnNow();
 
     if (placedIdxAnim !== undefined && placedIdxAnim >= 0) {
       renderer.scene.placeAnims.push({ idx: placedIdxAnim, t0: performance.now(), dur: 180 });
@@ -4290,13 +4797,14 @@ function initGoGrandmasterApp(CLEAN_INITIAL_HTML) {
 
     const bPct = Math.round(analysis.winProbBlack * 1000) / 10;
     el.evalFillB.style.width = Math.max(4, Math.min(96, bPct)) + '%';
-    el.winProbTxt.textContent = 'Siyah %' + bPct.toFixed(1);
-    const lead = match.scoringPhase ? analysis.exactDiffBlack : analysis.liveLeadBlack;
-    el.leadTxt.textContent = (lead >= 0 ? 'S+' + lead.toFixed(1) : 'B+' + (-lead).toFixed(1)) + ' (Komi ' + match.komi + ')';
+    el.winProbTxt.textContent = 'Tahmin · Siyah %' + bPct.toFixed(1);
+    el.leadTxt.style.borderBottom = scoredPosition ? '2px solid currentColor' : '1px dashed currentColor';
+    const lead = scoredPosition ? analysis.exactDiffBlack : analysis.liveLeadBlack;
+    el.leadTxt.textContent = (scoredPosition ? 'Sayım · ' : 'Tahmin · ') + (lead >= 0 ? 'S+' + lead.toFixed(1) : 'B+' + (-lead).toFixed(1)) + ' (Komi ' + match.komi + ')';
 
     if (match.academyStage) {
       el.termBadge.textContent = '🎯 Ders #' + match.academyStage.num + ' · ' + match.academyStage.title;
-    } else if (match.scoringPhase) {
+    } else if (match.scoringPhase && scoredPosition) {
       el.termBadge.textContent = 'Alan Sayımı · Ölü Taşlara Dokunun';
     } else if (match.viewPly > 0) {
       const r = match.moves[match.viewPly - 1];
@@ -4321,7 +4829,7 @@ function initGoGrandmasterApp(CLEAN_INITIAL_HTML) {
     el.wDot.classList.toggle('on', !match.over && !match.scoringPhase && viewBoard.side === eng.WHITE);
 
     el.btnPass.style.display = (!match.academyStage && isHumanTurnNow()) ? 'inline-flex' : 'none';
-    el.btnFinishScoring.style.display = match.scoringPhase ? 'inline-flex' : 'none';
+    el.btnFinishScoring.style.display = match.scoringPhase && scoredPosition ? 'inline-flex' : 'none';
 
     if (match.viewPly > 0) {
       updateXaiUI(match.moves[match.viewPly - 1]);
@@ -4480,8 +4988,9 @@ function initGoGrandmasterApp(CLEAN_INITIAL_HTML) {
         syncBoardToViewPly(idx);
         audio.playErrorBuzz();
         showToast('Yanlış Nokta (' + coordStr + ') — Kilit nefes noktasını tekrar deneyin!');
+        const attempt = match.moves[match.moves.length - 1];
         setTimeout(() => {
-          if (match.academyStage === st && !match.academySolved && match.moves.length > 0) {
+          if (match.moves[match.moves.length - 1] === attempt && match.academyStage === st && !match.academySolved && match.moves.length > 0) {
             liveBoard.undoMove();
             match.moves.pop();
             match.viewPly = 0;
@@ -4607,6 +5116,8 @@ function initGoGrandmasterApp(CLEAN_INITIAL_HTML) {
 
   function scheduleAiMove() {
     match.aiThinking = true;
+    syncScreenLock();
+    const position = liveBoard;
     el.aiThinkPill.style.display = 'inline-flex';
     el.aiThinkTxt.textContent = 'RAVE-MCTS ağacı okunuyor · ' + LEVEL_NAMES[match.level];
 
@@ -4621,6 +5132,7 @@ function initGoGrandmasterApp(CLEAN_INITIAL_HTML) {
       level: match.level,
       allowNoise: true
     }).then((sol) => {
+      if (liveBoard !== position || !match.aiThinking || match.moves.length !== histIndices.length) return;
       match.aiThinking = false;
       el.aiThinkPill.style.display = 'none';
       if (match.over || match.scoringPhase || match.academyStage) return;
@@ -4645,6 +5157,7 @@ function initGoGrandmasterApp(CLEAN_INITIAL_HTML) {
   }
 
   function completeMatchScoring() {
+    if (match.over || !match.scoringPhase) return;
     const finalAnalysis = liveBoard.analyzeInfluenceAndScore(match.deadStones);
     match.scoringPhase = false;
     match.over = true;
@@ -4679,10 +5192,14 @@ function initGoGrandmasterApp(CLEAN_INITIAL_HTML) {
     audio.playGameEnd();
     syncBoardToViewPly();
     showToast(match.resultSummary);
-    setTimeout(() => openReportModal(match.resultSummary), 800);
+    const finishedBoard = liveBoard;
+    setTimeout(() => {
+      if (liveBoard === finishedBoard && match.over) openReportModal(match.resultSummary);
+    }, 800);
   }
 
-  function startNewGoMatch(customSize, customKomi, customInitB, customInitW) {
+  function startNewGoMatch(customSize, customKomi, customInitB, customInitW, customSide) {
+    match.resultId = gmRuntime.newMatchId();
     aiRunner.cancel();
     match.academyStage = null;
     match.academySolved = false;
@@ -4698,7 +5215,7 @@ function initGoGrandmasterApp(CLEAN_INITIAL_HTML) {
       match.handicap = (customInitB && (!customInitW || customInitW.length === 0)) ? customInitB.length : 0;
       match.initBlack = (customInitB || []).slice();
       match.initWhite = (customInitW || []).slice();
-      match.initSide = (match.initBlack.length >= 2 && match.initWhite.length === 0) ? eng.WHITE : eng.BLACK;
+      match.initSide = customSide || ((match.initBlack.length >= 2 && match.initWhite.length === 0) ? eng.WHITE : eng.BLACK);
       match.komi = customKomi !== undefined ? customKomi : (match.handicap >= 2 ? 0.5 : prefs.komi);
     } else {
       const hc = prefs.handicap >= 2 ? eng.getHandicapIndices(match.size, prefs.handicap) : [];
@@ -4719,7 +5236,7 @@ function initGoGrandmasterApp(CLEAN_INITIAL_HTML) {
     el.aiThinkPill.style.display = 'none';
 
     liveBoard = eng.createGoBoard(match.size, match.komi);
-    if (match.initBlack.length > 0 || match.initWhite.length > 0) {
+    if (match.initBlack.length > 0 || match.initWhite.length > 0 || match.initSide === eng.WHITE) {
       liveBoard.setupInitialStones(match.initBlack, match.initWhite, match.initSide);
     }
     renderer.setCameraPreset('club');
@@ -4745,49 +5262,92 @@ function initGoGrandmasterApp(CLEAN_INITIAL_HTML) {
   let prevConfirmedHover = -1;
   let pinchD0 = 1, pinchR0 = 12.2;
 
-  function updateCrosshairHover(clientX, clientY, isTouch) {
-    const liftPx = isTouch && match.size >= 13 ? 30 : 0;
-    const xz = renderer.screenToBoardXZ(clientX, clientY - liftPx);
-    if (!xz) {
-      hideLoupe();
-      return -1;
-    }
-    const idx = renderer.worldXZToIdx(xz[0], xz[1], match.size);
-    if (idx < 0 || liveBoard.grid[idx] !== 0) {
-      renderer.scene.hoverIdx = -1;
-      el.btnConfirmPlace.style.display = 'none';
-      hideLoupe();
-      renderer.requestRender();
-      return -1;
-    }
+  function clearTarget() {
+    renderer.scene.hoverIdx = -1;
+    el.btnConfirmPlace.dataset.valid = '0';
+    el.btnConfirmPlace.disabled = true;
+    el.btnConfirmPlace.style.display = 'none';
+    hideLoupe();
+    renderer.requestRender();
+  }
 
+  function cancelBoardGesture() {
+    pointers.clear();
+    mode = 'idle';
+    prevConfirmedHover = -1;
+    clearTarget();
+  }
+
+  function intersectionAt(clientX, clientY) {
+    const rect = canvas.getBoundingClientRect();
+    if (clientX < rect.left || clientX >= rect.right || clientY < rect.top || clientY >= rect.bottom) return -1;
+    const xz = renderer.screenToBoardXZ(clientX, clientY);
+    return xz ? renderer.worldXZToIdx(xz[0], xz[1], match.size) : -1;
+  }
+
+  const speakCoord = document.getElementById('speakCoord');
+  speakCoord.checked = safeGet('go_speak_coord','0') === '1';
+  speakCoord.disabled = !window.speechSynthesis;
+  speakCoord.onchange = () => {
+    if (!speakCoord.checked) cancelCoordinate();
+    safeSet('go_speak_coord', speakCoord.checked ? '1' : '0');
+  };
+  function announceCoordinate(idx, coord) {
+    clearTimeout(speechTimer);
+    if (!studioVisible || !speakCoord.checked || !window.speechSynthesis || audio.muted || document.hidden) return;
+    speechTimer = setTimeout(() => {
+      if (!studioVisible || !speakCoord.checked || renderer.scene.hoverIdx !== idx || audio.muted || document.hidden) return;
+      const utterance = new SpeechSynthesisUtterance(coord[0] + ' ' + coord.slice(1));
+      utterance.lang = 'tr-TR';
+      cancelCoordinate();
+      spokenTarget = utterance;
+      utterance.onend = utterance.onerror = () => { if (spokenTarget === utterance) spokenTarget = null; };
+      window.speechSynthesis.speak(utterance);
+    }, 250);
+  }
+  function selectTarget(idx, pointer) {
+    if (idx < 0 || !isHumanTurnNow()) {
+      clearTarget();
+      return;
+    }
     const chk = liveBoard.inspectMove(idx, liveBoard.side);
     renderer.scene.hoverIdx = idx;
     renderer.scene.hoverSide = liveBoard.side;
     renderer.requestRender();
 
     // Show 2.5x Optical Magnifier Loupe on 13x13 & 19x19 (or during touch drag on any Goban!)
-    if (match.size >= 13 || isTouch) {
-      renderOpticalLoupe(idx, clientX, clientY, chk);
+    if (pointer && (match.size >= 13 || pointer.pointerType !== 'mouse')) {
+      renderOpticalLoupe(idx, pointer.clientX, pointer.clientY, chk);
     } else {
       hideLoupe();
     }
 
     const coord = eng.idxToCoord(idx, match.size);
-    if (!chk.legal) {
-      el.btnConfirmPlace.style.display = 'inline-flex';
-      el.btnConfirmPlace.textContent = '✕ Yasak (' + coord + ')';
-      el.btnConfirmPlace.dataset.valid = '0';
-    } else {
-      el.btnConfirmPlace.style.display = 'inline-flex';
-      const capStr = chk.capturedStones.length > 0 ? (' · +' + chk.capturedStones.length + ' Esir!') : (' · ' + chk.newLiberties + ' Nefes');
-      el.btnConfirmPlace.textContent = '✓ Taşı Koy: ' + coord + capStr;
-      el.btnConfirmPlace.dataset.valid = '1';
-    }
-    return idx;
+    announceCoordinate(idx, coord);
+    el.btnConfirmPlace.disabled = !chk.legal;
+    el.btnConfirmPlace.style.display = 'inline-flex';
+    el.btnConfirmPlace.textContent = (chk.legal ? '✓ Taşı koy · ' : '') + coord + ' · ' + describeTarget(chk);
+    el.btnConfirmPlace.dataset.valid = chk.legal ? '1' : '0';
   }
 
+  function stepTarget(direction) {
+    if (!isHumanTurnNow() || pointers.size) return;
+    const size = match.size;
+    const previous = renderer.scene.hoverIdx;
+    const idx = previous >= 0 ? previous : Math.floor(size * size / 2);
+    let x = idx % size, y = Math.floor(idx / size);
+    if (direction === 'left') x--;
+    if (direction === 'right') x++;
+    if (direction === 'up') y--;
+    if (direction === 'down') y++;
+    selectTarget(Math.max(0, Math.min(size - 1, y)) * size + Math.max(0, Math.min(size - 1, x)));
+  }
+  document.querySelectorAll('[data-step]').forEach(btn => {
+    btn.addEventListener('click', () => stepTarget(btn.dataset.step));
+  });
+
   canvas.addEventListener('pointerdown', (ev) => {
+    if (ev.button !== 0) return;
     audio.unlock();
     pointers.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
     try { canvas.setPointerCapture(ev.pointerId); } catch (e) {}
@@ -4795,7 +5355,7 @@ function initGoGrandmasterApp(CLEAN_INITIAL_HTML) {
 
     if (pointers.size >= 2) {
       mode = 'pinch';
-      hideLoupe();
+      clearTarget();
       const arr = Array.from(pointers.values());
       pinchD0 = Math.hypot(arr[1].x - arr[0].x, arr[1].y - arr[0].y) || 1;
       pinchR0 = renderer.cam.radius;
@@ -4805,31 +5365,19 @@ function initGoGrandmasterApp(CLEAN_INITIAL_HTML) {
     startX = lastX = ev.clientX;
     startY = lastY = ev.clientY;
 
-    if (match.scoringPhase) {
-      const xz = renderer.screenToBoardXZ(ev.clientX, ev.clientY);
-      if (xz) {
-        const idx = renderer.worldXZToIdx(xz[0], xz[1], match.size);
-        if (idx >= 0 && liveBoard.grid[idx] !== 0) {
-          const ch = liveBoard.getChainAndLiberties(idx);
-          const makeDead = !match.deadStones.has(idx);
-          ch.stones.forEach(s => { if (makeDead) match.deadStones.add(s); else match.deadStones.delete(s); });
-          syncBoardToViewPly();
-          return;
-        }
-      }
+    const idx = intersectionAt(ev.clientX, ev.clientY);
+    if (match.scoringPhase && match.viewPly === match.moves.length && idx >= 0 && liveBoard.grid[idx] !== 0) {
+      mode = 'score';
+      return;
+    }
+    if (isHumanTurnNow() && idx >= 0) {
+      prevConfirmedHover = renderer.scene.hoverIdx;
+      mode = 'aim-stone';
+      selectTarget(idx, ev);
+      return;
     }
 
-    if (isHumanTurnNow()) {
-      const xz = renderer.screenToBoardXZ(ev.clientX, ev.clientY);
-      if (xz && Math.abs(xz[0]) <= 4.1 && Math.abs(xz[1]) <= 4.1) {
-        prevConfirmedHover = renderer.scene.hoverIdx;
-        mode = 'aim-stone';
-        updateCrosshairHover(ev.clientX, ev.clientY, ev.pointerType !== 'mouse');
-        return;
-      }
-    }
-
-    hideLoupe();
+    clearTarget();
     mode = 'orbit';
   });
 
@@ -4849,7 +5397,7 @@ function initGoGrandmasterApp(CLEAN_INITIAL_HTML) {
     lastX = ev.clientX; lastY = ev.clientY;
 
     if (mode === 'aim-stone') {
-      updateCrosshairHover(ev.clientX, ev.clientY, ev.pointerType !== 'mouse');
+      selectTarget(intersectionAt(ev.clientX, ev.clientY), ev);
     } else if (mode === 'orbit') {
       const dTh = -dx * 0.0068, dPh = -dy * 0.0058;
       renderer.cam.theta += dTh;
@@ -4861,30 +5409,42 @@ function initGoGrandmasterApp(CLEAN_INITIAL_HTML) {
   });
 
   function endPointer(ev) {
-    pointers.delete(ev.pointerId);
-    if (mode === 'aim-stone') {
-      mode = 'idle';
-      const hov = renderer.scene.hoverIdx;
-      const moved = Math.hypot(ev.clientX - startX, ev.clientY - startY);
-      if (hov >= 0 && (match.size === 9 || ev.pointerType === 'mouse' || (moved < 8 && hov === prevConfirmedHover))) {
-        hideLoupe();
-        commitGoMove(hov);
-      }
-      return;
-    }
+    if (!pointers.delete(ev.pointerId)) return;
+    const finished = mode;
     mode = 'idle';
+    const moved = Math.hypot(ev.clientX - startX, ev.clientY - startY);
+    const idx = intersectionAt(ev.clientX, ev.clientY);
+    if (finished === 'score' && match.scoringPhase && moved < 8 && idx >= 0 && liveBoard.grid[idx] !== 0) {
+      const dead = !match.deadStones.has(idx);
+      liveBoard.getChainAndLiberties(idx).stones.forEach(i => {
+        if (dead) match.deadStones.add(i); else match.deadStones.delete(i);
+      });
+      syncBoardToViewPly();
+    } else if (finished === 'aim-stone') {
+      selectTarget(idx, ev);
+      if (idx >= 0 && el.btnConfirmPlace.dataset.valid === '1' &&
+          (match.size === 9 || ev.pointerType === 'mouse' || (moved < 8 && idx === prevConfirmedHover))) {
+        commitGoMove(idx);
+      }
+    }
   }
   canvas.addEventListener('pointerup', endPointer);
-  canvas.addEventListener('pointercancel', () => { pointers.clear(); mode = 'idle'; hideLoupe(); });
+  for (const event of ['pointercancel', 'lostpointercapture']) {
+    canvas.addEventListener(event, ev => {
+      if (pointers.has(ev.pointerId)) cancelBoardGesture();
+    });
+  }
   canvas.addEventListener('contextmenu', (ev) => ev.preventDefault());
   canvas.addEventListener('wheel', (ev) => {
     ev.preventDefault();
+    cancelBoardGesture();
+    renderer.cam.animActive = false;
     renderer.cam.radius = Math.max(6.2, Math.min(18.5, renderer.cam.radius + ev.deltaY * 0.008));
     renderer.requestRender();
   }, { passive: false });
 
   el.btnConfirmPlace.addEventListener('click', () => {
-    if (el.btnConfirmPlace.dataset.valid === '1' && renderer.scene.hoverIdx >= 0) {
+    if (isHumanTurnNow() && el.btnConfirmPlace.dataset.valid === '1' && renderer.scene.hoverIdx >= 0) {
       hideLoupe();
       commitGoMove(renderer.scene.hoverIdx);
     }
@@ -5051,7 +5611,7 @@ function initGoGrandmasterApp(CLEAN_INITIAL_HTML) {
     if (!c) return;
     const rect = c.getBoundingClientRect();
     if (rect.width < 10 || rect.height < 10) return;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = Math.min(window.devicePixelRatio || 1, gmRuntime.eco ? 1 : 2);
     c.width = Math.round(rect.width * dpr);
     c.height = Math.round(rect.height * dpr);
     const ctx = c.getContext('2d');
@@ -5119,14 +5679,43 @@ function initGoGrandmasterApp(CLEAN_INITIAL_HTML) {
   syncMuteIcon();
   el.btnMute.addEventListener('click', () => {
     audio.setMuted(!audio.muted);
+    if (audio.muted) cancelCoordinate();
     prefs.muted = audio.muted;
     safeSet('go_mute', prefs.muted ? '1' : '0');
     syncMuteIcon();
     showToast(audio.muted ? '3B Goban Sesi Kapatıldı' : '3B Goban & Shoji Akustiği Açık');
   });
 
-  function openModal(m) { m.classList.add('open'); }
+  function openModal(m) { cancelBoardGesture(); m.classList.add('open'); }
   function closeModal(m) { m.classList.remove('open'); }
+  const sheetLayout = window.matchMedia('(max-width: 767px), (max-height: 540px)');
+  document.querySelectorAll('.modal-header').forEach((header) => {
+    const card = header.closest('.modal-card');
+    let activePointer = null;
+    let startY = 0;
+    header.addEventListener('pointerdown', (ev) => {
+      if (!sheetLayout.matches || !ev.isPrimary || ev.button !== 0 || ev.target.closest('button')) return;
+      activePointer = ev.pointerId;
+      startY = ev.clientY;
+      header.setPointerCapture(activePointer);
+    });
+    header.addEventListener('pointermove', (ev) => {
+      if (ev.pointerId !== activePointer) return;
+      card.style.transform = 'translateY(' + Math.max(0, ev.clientY - startY) + 'px)';
+    });
+    function endDrag(ev) {
+      if (ev.pointerId !== activePointer) return;
+      activePointer = null;
+      card.style.transform = '';
+      if (sheetLayout.matches && ev.type === 'pointerup' && ev.clientY - startY > 68) {
+        closeModal(header.closest('.modal-backdrop'));
+      }
+    }
+    header.addEventListener('pointerup', endDrag);
+    header.addEventListener('pointercancel', endDrag);
+    header.addEventListener('lostpointercapture', endDrag);
+  });
+
   document.querySelectorAll('[data-close-modal]').forEach(b => b.addEventListener('click', () => closeModal(b.closest('.modal-backdrop'))));
   document.querySelectorAll('.modal-backdrop').forEach(bd => bd.addEventListener('click', (ev) => { if (ev.target === bd) closeModal(bd); }));
 
@@ -5137,7 +5726,7 @@ function initGoGrandmasterApp(CLEAN_INITIAL_HTML) {
 
   // SGF Modal
   document.getElementById('btnSgf').addEventListener('click', () => {
-    el.sgfInput.value = eng.exportSGF(match.size, match.komi, match.moves, match.initBlack, match.initWhite);
+    el.sgfInput.value = eng.exportSGF(match.size, match.komi, match.moves, match.initBlack, match.initWhite, match.initSide);
     openModal(el.modalSgf);
   });
 
@@ -5171,7 +5760,7 @@ function initGoGrandmasterApp(CLEAN_INITIAL_HTML) {
     if (!parsed) { showToast('Geçersiz SGF formatı!'); return; }
     prefs.opponent = '2p';
     syncOpt('optOpponent', '2p');
-    startNewGoMatch(parsed.size, parsed.komi, parsed.initBlack, parsed.initWhite);
+    startNewGoMatch(parsed.size, parsed.komi, parsed.initBlack, parsed.initWhite, parsed.initSide);
     for (let i = 0; i < parsed.moves.length; i++) {
       commitGoMove(parsed.moves[i]);
     }
@@ -5301,15 +5890,56 @@ function initGoGrandmasterApp(CLEAN_INITIAL_HTML) {
     safeCopy(b64, 'iOS Kestirme Base64 URL panoya kopyalandı!');
   });
 
-  window.addEventListener('resize', () => {
+  const shortKeys = {
+    '1': 'camClub', '2': 'camZen', '3': 'camTop', x: 'btnXray', h: 'btnHint', z: 'btnUndo',
+    s: 'btnSgf', arrowleft: 'navPrev', arrowright: 'navNext', home: 'navFirst', end: 'navLast', ' ': 'btnConfirmPlace'
+  };
+  window.addEventListener('keydown', ev => {
+    if (ev.defaultPrevented || ev.ctrlKey || ev.metaKey || ev.altKey) return;
+    const modal = document.querySelector('.modal-backdrop.open');
+    if (modal) {
+      if (ev.key === 'Escape') { closeModal(modal); ev.preventDefault(); }
+      return;
+    }
+    if (ev.target.isContentEditable || ev.target.closest?.('textarea, input, select')) return;
+    const key = ev.key.toLowerCase();
+    if (ev.shiftKey && ['arrowleft', 'arrowright', 'arrowup', 'arrowdown'].includes(key)) {
+      stepTarget(key.slice(5));
+      ev.preventDefault();
+      return;
+    }
+    if (ev.repeat || !Object.hasOwn(shortKeys, key) || (key === ' ' && ev.target.closest?.('button, a'))) return;
+    const button = document.getElementById(shortKeys[key]);
+    if (button.disabled || !button.getClientRects().length) return;
+    button.click();
+    ev.preventDefault();
+  });
+
+  function resizeBoard() {
+    cancelBoardGesture();
     renderer.resizeViewport();
     drawMomentumChart();
-  });
+  }
+  if (typeof ResizeObserver === 'function') {
+    new ResizeObserver(resizeBoard).observe(canvas.parentElement);
+  }
+  window.addEventListener('resize', resizeBoard);
 
   applyTheme(prefs.theme);
   renderer.resizeViewport();
-  saveGoCareer(career);
-  startNewGoMatch();
+  const retryLesson = document.getElementById('retryLesson');
+  retryLesson.onclick = () => { if (match.academyStage) startAcademyStage(eng.GO_ACADEMY.indexOf(match.academyStage)); };
+  saveSession = gmRuntime.session('go', () => match.academyStage ? null : match, saved => {
+    const restored = eng.createGoBoard(saved.size, saved.komi);
+    restored.setupInitialStones(saved.initBlack, saved.initWhite, saved.initSide);
+    for (const rec of saved.moves) {
+      if (rec.side !== restored.side || !restored.playMove(rec.idx).ok) throw Error('Hamle');
+    }
+    liveBoard = restored;
+    Object.assign(match, saved, {deadStones:new Set(saved.deadStones), aiThinking:false});
+    syncBoardToViewPly();
+    if (!match.over && !match.scoringPhase && match.opponent === 'ai' && liveBoard.side !== match.humanSide) scheduleAiMove();
+  }, startNewGoMatch, showToast);
 }
 
   if (document.readyState === 'loading') {

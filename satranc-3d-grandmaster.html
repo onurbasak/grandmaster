@@ -2,10 +2,14 @@
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#07090e">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>3B Büyükusta Satranç &amp; Analiz Laboratuvarı — Platinum v2.0</title>
+<meta name="apple-mobile-web-app-title" content="3B Satranç">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4Ij48cmVjdCB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCIgcng9IjI4IiBmaWxsPSIjMDcwOTBlIi8+PHJlY3QgeD0iNiIgeT0iNiIgd2lkdGg9IjExNiIgaGVpZ2h0PSIxMTYiIHJ4PSIyNCIgZmlsbD0iIzExMTgyNyIgc3Ryb2tlPSIjZWFiMzA4IiBzdHJva2Utd2lkdGg9IjQiLz48dGV4dCB4PSI2NCIgeT0iOTAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iNzgiIGZvbnQtZmFtaWx5PSJzZXJpZiIgZmlsbD0iI2VhYjMwOCI+JiM5ODEyOzwvdGV4dD48L3N2Zz4=">
+<link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4Ij48cmVjdCB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCIgcng9IjI4IiBmaWxsPSIjMDcwOTBlIi8+PHJlY3QgeD0iNiIgeT0iNiIgd2lkdGg9IjExNiIgaGVpZ2h0PSIxMTYiIHJ4PSIyNCIgZmlsbD0iIzExMTgyNyIgc3Ryb2tlPSIjZWFiMzA4IiBzdHJva2Utd2lkdGg9IjQiLz48dGV4dCB4PSI2NCIgeT0iOTAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iNzgiIGZvbnQtZmFtaWx5PSJzZXJpZiIgZmlsbD0iI2VhYjMwOCI+JiM5ODEyOzwvdGV4dD48L3N2Zz4=">
+<title>3B Büyükusta Satranç &amp; Analiz Laboratuvarı — Mobile-First v4.0</title>
 <style>
   :root {
     --accent: #eab308;
@@ -860,7 +864,7 @@
 
   .toast {
     position: fixed;
-    top: 56px;
+    top: calc(74px + env(safe-area-inset-top, 0px));
     left: 50%;
     transform: translateX(-50%) translateY(-10px);
     max-width: calc(100vw - 20px);
@@ -896,6 +900,307 @@
     padding: 24px;
     z-index: 300;
   }
+
+  /* ==========================================================================
+     MOBILE-FIRST v4.0 — LAYER 1: PORTRAIT PHONE (Base, One-Thumb Ergonomics)
+     ========================================================================== */
+  html, body { overscroll-behavior: none; }
+  .top-bar { height: 48px; padding: 0 9px; gap: 6px; }
+  .crown-mark { width: 30px; height: 30px; border-radius: 9px; font-size: 16px; }
+  .opening-pill { font-size: clamp(11.5px, 3.3vw, 13px); }
+  .icon-btn { height: 36px; min-width: 36px; padding: 0 7px; border-radius: 10px; font-size: 14px; }
+  .btn-txt-lbl { display: none; }
+
+  .cam-bar { top: 48px; gap: 4px; }
+  .cam-bar .pill-group:first-child {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .cam-bar .pill-group:first-child::-webkit-scrollbar { display: none; }
+  .cam-bar .pill-group:last-child { flex-shrink: 0; }
+  .hud-pill { height: 32px; padding: 0 7px; font-size: 9.8px; flex-shrink: 0; }
+  .academy-banner, .editor-panel { top: 86px; }
+  .acad-exit-btn { min-height: 30px; padding: 0 10px; font-size: 11px; }
+  .ed-piece-btn { height: 36px; font-size: 17px; }
+  .ed-act-btn { height: 34px; padding: 0 8px; font-size: 11px; }
+  .next-acad-cta { height: 42px; bottom: 52px; }
+  .clock-pill { font-size: 14px; padding: 5px 10px; }
+  .player-hud.top.tabletop-180 { transform: rotate(180deg); }
+  .player-hud { transition: transform 0.3s ease; }
+
+  /* Bottom Thumb-Zone Dock: Tabs on top -> Pane -> Navigation row flush to thumb edge */
+  .bottom-dock { height: auto; min-height: 0; flex-shrink: 0; }
+  .dock-toolbar { display: contents; }
+  .tab-group {
+    order: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: 6px 8px 0;
+    padding: 3px;
+    border-radius: 10px;
+  }
+  .tab-btn { height: 30px; font-size: 11.5px; border-radius: 8px; }
+  #paneCoach, #paneGraph { order: 1; height: 118px; flex: 0 0 auto; padding: 6px 11px; }
+  .nav-group {
+    order: 2;
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 4px;
+    padding: 4px 6px 6px;
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+  }
+  .mini-btn { height: 42px; min-width: 0; padding: 0; border-radius: 10px; font-size: 14px; font-weight: 700; }
+  .mini-btn#btnPgnFen { font-size: 11.5px; }
+  .pv-pill { min-height: 28px; padding: 0 9px; font-size: 10.6px; }
+  .move-strip { height: 40px; }
+  .mv-pill { min-height: 30px; padding: 0 9px; font-size: 11.6px; }
+  .desk-kbd-hint { display: none; }
+
+  /* Mobile Bottom Sheet Modals */
+  .modal-backdrop { align-items: flex-end; padding: 0; }
+  .modal-card {
+    max-width: 100%;
+    border-radius: 22px 22px 0 0;
+    border-bottom: none;
+    padding: 8px 15px calc(18px + env(safe-area-inset-bottom, 0px));
+    box-shadow: 0 -14px 44px rgba(0, 0, 0, 0.72);
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .sheet-drag-zone { cursor: grab; touch-action: none; padding-top: 2px; }
+  .sheet-pill { width: 40px; height: 4.5px; border-radius: 99px; background: rgba(255,255,255,0.24); margin: 2px auto 10px; }
+  .close-x { width: 36px; height: 36px; border-radius: 10px; }
+  .opt-btn { min-height: 44px; font-size: 12px; }
+  .acad-item { min-height: 54px; }
+  .promo-btn { min-height: 76px; }
+  .primary-btn, .secondary-btn { min-height: 44px; }
+  .btn-row > button { min-height: 42px; }
+
+  @media (pointer: coarse) {
+    .hud-pill, .mv-pill, .tab-btn { position: relative; }
+    .hud-pill::after, .mv-pill::after {
+      content: '';
+      position: absolute;
+      inset: -6px -2px;
+    }
+  }
+
+  @media (max-width: 359px) {
+    #btnThemeCycle { display: none; }
+    .hud-pill { padding: 0 8px; font-size: 10.4px; }
+  }
+
+  /* ==========================================================================
+     LAYER 2 + 4: SIDE-COCKPIT GRID — Landscape Phone, Landscape Tablet & Desktop
+     (Left: Full 3D Board Stage · Right: XAI Coach / Momentum / Moves / Nav Sidebar)
+     ========================================================================== */
+  @media (orientation: landscape) and (max-height: 540px), (min-width: 768px) and (orientation: landscape) and (min-height: 541px) {
+    .app-shell {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) clamp(272px, 34vw, 400px);
+      grid-template-rows: auto auto minmax(0, 1fr);
+    }
+    .top-bar, .eval-strip { grid-column: 1 / -1; }
+    .stage-wrap { grid-column: 1; grid-row: 3; min-height: 0; height: 100%; }
+    .bottom-dock {
+      grid-column: 2;
+      grid-row: 3;
+      height: 100%;
+      min-height: 0;
+      border-top: none;
+      border-left: 1px solid var(--border);
+    }
+    #paneCoach, #paneGraph { flex: 1 1 auto; height: auto; min-height: 0; overflow-y: auto; justify-content: flex-start; gap: 7px; }
+    .xai-body { -webkit-line-clamp: 8; }
+    .momentum-box { flex: 0 0 auto; height: 86px; }
+    .move-strip {
+      flex: 1 1 auto;
+      height: auto;
+      min-height: 0;
+      flex-wrap: wrap;
+      align-content: flex-start;
+      white-space: normal;
+      overflow-x: hidden;
+      overflow-y: auto;
+    }
+  }
+
+  /* Landscape Phone Compaction (max-height 540) */
+  @media (orientation: landscape) and (max-height: 540px) {
+    .top-bar { height: 40px; }
+    .icon-btn { height: 32px; min-width: 32px; }
+    .crown-mark { width: 26px; height: 26px; font-size: 14px; }
+    .cam-bar { top: 44px; }
+    .hud-pill { height: 28px; }
+    .academy-banner, .editor-panel { top: 78px; }
+    .tab-btn { height: 28px; }
+    .nav-group { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .mini-btn { height: 36px; }
+    .player-hud.top { top: 5px; }
+    .player-hud.bottom { bottom: 5px; }
+  }
+
+  /* ==========================================================================
+     LAYER 3: PORTRAIT TABLET (min-width 768px) — Wide Dual-Pane Bottom Console
+     ========================================================================== */
+  @media (min-width: 768px) and (orientation: portrait) {
+    .top-bar { height: 56px; padding: 0 18px; }
+    .btn-txt-lbl { display: inline; font-size: 12px; }
+    .icon-btn { height: 40px; padding: 0 11px; }
+    .cam-bar { top: 56px; left: 14px; right: 14px; }
+    .academy-banner, .editor-panel { top: 98px; left: 14px; right: 14px; }
+    .bottom-dock {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      grid-template-rows: auto minmax(0, 1fr);
+      height: 260px;
+    }
+    .dock-toolbar {
+      display: flex;
+      grid-column: 1 / -1;
+      height: 52px;
+      padding: 0 12px;
+      gap: 10px;
+    }
+    .nav-group {
+      flex: 1;
+      grid-template-columns: repeat(8, minmax(44px, 1fr));
+      padding: 0;
+      border-top: none;
+    }
+    .tab-group { display: none; }
+    #paneCoach, #paneGraph { display: flex !important; height: auto; min-height: 0; padding: 10px 16px; }
+    #paneGraph { border-left: 1px solid rgba(255,255,255,0.08); }
+    .xai-body { -webkit-line-clamp: 6; font-size: 12.4px; }
+    .momentum-box { height: 96px; }
+    .move-strip { flex-wrap: wrap; align-content: flex-start; white-space: normal; height: auto; flex: 1; overflow-y: auto; overflow-x: hidden; }
+  }
+
+  /* ==========================================================================
+     TABLET (>=768px) — Floating Glass Dialogs Instead of Bottom Sheets
+     ========================================================================== */
+  @media (min-width: 768px) and (min-height: 541px) {
+    .modal-backdrop { align-items: center; padding: 20px; }
+    .modal-card {
+      max-width: 480px;
+      border-radius: 18px;
+      border-bottom: 1px solid rgba(255,255,255,0.15);
+      padding: 18px;
+      box-shadow: 0 24px 56px rgba(0,0,0,0.72);
+    }
+    .sheet-pill { display: none; }
+    .sheet-drag-zone { cursor: default; }
+  }
+
+  /* Landscape Tablet & Desktop Sidebar: Coach + Momentum + Full PGN List Together */
+  @media (min-width: 768px) and (orientation: landscape) and (min-height: 541px) {
+    .top-bar { height: 54px; padding: 0 16px; }
+    .btn-txt-lbl { display: inline; font-size: 12px; }
+    .icon-btn { height: 38px; padding: 0 11px; }
+    .cam-bar { top: 52px; left: 12px; right: 12px; }
+    .academy-banner, .editor-panel { top: 92px; left: 12px; right: 12px; max-width: 620px; }
+    .tab-group { display: none; }
+    #paneCoach { display: flex !important; flex: 0 0 auto; max-height: 46%; border-bottom: 1px solid rgba(255,255,255,0.08); padding: 12px 15px; }
+    #paneGraph { display: flex !important; flex: 1 1 auto; padding: 12px 15px; }
+    .xai-headline { white-space: normal; }
+    .momentum-box { height: 104px; }
+    .nav-group { grid-template-columns: repeat(8, minmax(0, 1fr)); padding: 7px 10px 9px; }
+    .mini-btn { height: 40px; }
+  }
+
+  /* LAYER 4: Pointer-Fine Desktop Workstation */
+  @media (min-width: 1120px) and (min-height: 541px) and (orientation: landscape) and (hover: hover) and (pointer: fine) {
+    .app-shell {
+      grid-template-columns: clamp(190px, 18vw, 280px) minmax(0, 1fr) clamp(260px, 22vw, 360px);
+      grid-template-rows: auto auto minmax(0, 1fr) auto auto;
+    }
+    .stage-wrap { grid-column: 2; grid-row: 3 / 6; }
+    .bottom-dock { display: contents; }
+    #paneCoach {
+      grid-column: 1;
+      grid-row: 3 / 6;
+      max-height: none;
+      border-right: 1px solid var(--border);
+    }
+    #paneCoach .xai-head { flex-wrap: wrap; }
+    #paneGraph { grid-column: 3; grid-row: 3; }
+    .nav-group { grid-column: 3; grid-row: 4; }
+    .desk-kbd-hint { grid-column: 3; grid-row: 5; }
+    .desk-kbd-hint {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+      order: 3;
+      margin: 0 10px 10px;
+      padding: 7px 10px;
+      border-radius: 9px;
+      font-size: 10.5px;
+      line-height: 1.5;
+      color: var(--muted);
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.07);
+    }
+    .desk-kbd-hint kbd {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1px 5px;
+      border-radius: 5px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.08);
+      color: #f8fafc;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 10px;
+      font-weight: 700;
+    }
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .icon-btn:hover, .hud-pill:hover, .mini-btn:hover:not(:disabled), .mv-pill:hover {
+      border-color: var(--accent);
+      background: rgba(255,255,255,0.09);
+    }
+    .acad-item:hover, .opt-btn:hover { border-color: var(--accent); }
+    #glCanvas { cursor: grab; }
+  }
+  @media (pointer: coarse) {
+    .icon-btn, .hud-pill, .mini-btn, .tab-btn, .close-x {
+      min-height: 44px;
+      min-width: 44px;
+    }
+    .top-bar { min-height: 48px; }
+    .nav-group { overflow-x: auto; }
+    .academy-banner, .editor-panel { top: 98px; }
+  }
+  @media (pointer: coarse) and (min-width: 768px) and (orientation: landscape) {
+    .nav-group { grid-template-columns: repeat(4, minmax(44px, 1fr)); }
+  }
+  @media (pointer: coarse) and (max-width: 767px) and (orientation: portrait) {
+    .nav-group {
+      grid-template-columns: repeat(8, minmax(44px, 1fr));
+      gap: 0;
+      padding-inline: 4px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+  }
+
+  :focus-visible { outline: 3px solid #facc15; outline-offset: 2px; }
+  .gm-resume { background:#17202e; color:white; border:1px solid #8493a5; border-radius:16px; padding:24px; }
+  .gm-resume::backdrop { background:rgba(8,12,18,.76); }
+  .gm-resume button { padding:10px 16px; margin:4px; border-radius:8px; cursor:pointer; }
+  #paneCoach { overflow-y: auto; }
+  #paneCoach:has(.coach-details[open]) .xai-body { display: block; overflow: visible; }
+  .coach-details { flex: 0 0 auto; font-size: 12px; }
+  .coach-details > summary { cursor: pointer; padding: 5px 0; }
+  .coach-details[open] .factor-row { flex-wrap: wrap; overflow: visible; }
+  #retryLesson[hidden] {display:none;}
+  #keyboardMove {font-size:12px; flex:none;}
+  #keyboardMove summary {cursor:pointer;} #keyboardMove select, #keyboardMove button {padding:4px;}
+  #paneCoach:has(#keyboardMove[open]) {overflow-y:auto;}
 </style>
 </head>
 <body>
@@ -907,12 +1212,12 @@
       <div id="openingBadge" class="opening-pill">Başlangıç Konumu</div>
     </div>
     <div class="top-actions">
-      <button id="btnOpenAcademy" class="icon-btn" type="button" title="12 Aşamalı Mat &amp; Taktik Akademisi">🎯</button>
+      <button id="btnOpenAcademy" class="icon-btn" type="button" title="12 Aşamalı Mat &amp; Taktik Akademisi"><span>🎯</span><span class="btn-txt-lbl">Akademi</span></button>
       <button id="btnThemeCycle" class="icon-btn" type="button" title="Tema Değiştir">🎨</button>
       <button id="btnMute" class="icon-btn" type="button" title="3B Salon Akustiği">🔊</button>
-      <button id="btnOpenReport" class="icon-btn" type="button" title="Bilimsel Karne">📊</button>
-      <button id="btnOpenSettings" class="icon-btn" type="button" title="Oyun Ayarları &amp; Chess960">⚙️</button>
-      <button id="btnOpenInstall" class="icon-btn accent-outline" type="button" title="Çevrimdışı Kurulum">? Kurulum</button>
+      <button id="btnOpenReport" class="icon-btn" type="button" title="Bilimsel Karne"><span>📊</span><span class="btn-txt-lbl">Karne</span></button>
+      <button id="btnOpenSettings" class="icon-btn" type="button" title="Oyun Ayarları &amp; Chess960"><span>⚙️</span><span class="btn-txt-lbl">Ayarlar</span></button>
+      <button id="btnOpenInstall" class="icon-btn accent-outline" type="button" title="Çevrimdışı Kurulum"><span>📲</span><span class="btn-txt-lbl">Kurulum</span></button>
     </div>
   </header>
 
@@ -927,11 +1232,11 @@
   </div>
 
   <!-- 3. 3D WEBGL VIEWPORT & FLOATING HUD -->
-  <main class="stage-wrap">
+  <main id="stageWrap" class="stage-wrap">
     <canvas id="glCanvas"></canvas>
 
     <!-- Opponent Info & Fischer Clock -->
-    <div class="player-hud top">
+    <div id="topHudRow" class="player-hud top">
       <div class="player-chip">
         <span id="topTurnDot" class="turn-dot"></span>
         <div class="p-meta">
@@ -948,7 +1253,8 @@
         <button id="camClub" class="hud-pill" type="button">45° Kulüp</button>
         <button id="camCine" class="hud-pill" type="button">Sinematik</button>
         <button id="camTop" class="hud-pill" type="button">90° 2B</button>
-        <button id="camFlip" class="hud-pill" type="button" title="Tahtayı Çevir">🔄</button>
+        <button id="camFlip" class="hud-pill" type="button" title="Tahtayı Çevir (F)">🔄</button>
+        <button id="btnTabletop" class="hud-pill" type="button" style="display:none;" title="Tablet Masa Üstü 180° Karşılıklı Mod">⇅ Masa</button>
       </div>
       <div class="pill-group">
         <button id="btnXray" class="hud-pill" type="button">🔥 X-Ray</button>
@@ -1037,12 +1343,17 @@
       <div class="xai-head">
         <div class="xai-title-wrap">
           <span id="xaiBadge" class="quality-badge">★</span>
-          <span id="xaiHeadline" class="xai-headline">Büyükusta XAI Koçu Hazır</span>
+          <span id="xaiHeadline" aria-live="polite" class="xai-headline">Büyükusta XAI Koçu Hazır</span>
         </div>
         <button id="xaiPvBtn" class="pv-pill" type="button" title="3B Ana Varyasyon Oklarını Göster">💡 Motor Analizi</button>
       </div>
+      <button id="retryLesson" class="mini-btn" type="button" hidden>Dersi yeniden dene</button>
+      <details id="keyboardMove"><summary>Hamle seç</summary><select aria-label="Yasal hamleler"></select> <button type="button">Oyna</button></details>
       <p id="xaiBody" class="xai-body"></p>
-      <div id="xaiFactors" class="factor-row"></div>
+      <details class="coach-details">
+        <summary>Ayrıntılı analiz</summary>
+        <div id="xaiFactors" class="factor-row"></div>
+      </details>
     </div>
 
     <!-- Pane 2: Clickable Momentum Graph & Algebraic Move Strip -->
@@ -1052,15 +1363,20 @@
       </div>
       <div id="moveStrip" class="move-strip"></div>
     </div>
+
+    <div class="desk-kbd-hint"><span><kbd>←</kbd><kbd>→</kbd> Hamle</span><span><kbd>Home</kbd><kbd>End</kbd> Baş/Son</span><span><kbd>Z</kbd> Geri Al</span><span><kbd>X</kbd> X-Ray</span><span><kbd>H</kbd> İpucu</span><span><kbd>F</kbd> Çevir</span><span><kbd>1–3</kbd> Kamera</span><span><kbd>Esc</kbd> Kapat</span></div>
   </section>
 </div>
 
 <!-- MODAL 1: NEW GAME, CHESS960 & TABLE SETTINGS -->
 <div id="modalSettings" class="modal-backdrop">
   <div class="modal-card">
-    <div class="modal-header">
+    <div class="sheet-drag-zone">
+      <div class="sheet-pill"></div>
+      <div class="modal-header">
       <span class="modal-title">⚙️ Satranç, Chess960 &amp; Masa Ayarları</span>
       <button class="close-x" type="button" data-close-modal>✕</button>
+    </div>
     </div>
 
     <div class="field-label">Satranç Varyantı</div>
@@ -1113,9 +1429,12 @@
 <!-- MODAL 2: 12-STAGE CHECKMATE & COMBINATION ACADEMY -->
 <div id="modalAcademy" class="modal-backdrop">
   <div class="modal-card">
-    <div class="modal-header">
+    <div class="sheet-drag-zone">
+      <div class="sheet-pill"></div>
+      <div class="modal-header">
       <span class="modal-title">🎯 Büyükusta Mat &amp; Taktik Akademisi</span>
       <button class="close-x" type="button" data-close-modal>✕</button>
+    </div>
     </div>
     <div id="academyProgressTxt" style="font-size:11.5px;font-weight:700;color:#6ee7b7;margin-bottom:6px;">0 / 12 Görev Çözüldü</div>
     <div id="academyList" class="acad-list"></div>
@@ -1125,9 +1444,12 @@
 <!-- MODAL 3: PAWN PROMOTION (WITH UNDERPROMOTION) -->
 <div id="modalPromo" class="modal-backdrop">
   <div class="modal-card">
-    <div class="modal-header">
+    <div class="sheet-drag-zone">
+      <div class="sheet-pill"></div>
+      <div class="modal-header">
       <span class="modal-title">👑 Piyon Terfisi Seçin</span>
       <button class="close-x" type="button" data-close-modal>✕</button>
+    </div>
     </div>
     <div class="promo-grid">
       <button class="promo-btn" type="button" data-promo-pt="5">
@@ -1153,9 +1475,12 @@
 <!-- MODAL 4: SCIENTIFIC REPORT CARD (ACPL, ACCURACY %, ELO) -->
 <div id="modalReport" class="modal-backdrop">
   <div class="modal-card">
-    <div class="modal-header">
+    <div class="sheet-drag-zone">
+      <div class="sheet-pill"></div>
+      <div class="modal-header">
       <span id="repTitle" class="modal-title">📊 Bilimsel Maç Karnesi</span>
       <button class="close-x" type="button" data-close-modal>✕</button>
+    </div>
     </div>
 
     <div class="report-cols">
@@ -1190,9 +1515,12 @@
 <!-- MODAL 5: PGN / FEN COPY & LOAD LAB -->
 <div id="modalPgn" class="modal-backdrop">
   <div class="modal-card">
-    <div class="modal-header">
+    <div class="sheet-drag-zone">
+      <div class="sheet-pill"></div>
+      <div class="modal-header">
       <span class="modal-title">📋 PGN &amp; FEN Analiz Araçları</span>
       <button class="close-x" type="button" data-close-modal>✕</button>
+    </div>
     </div>
 
     <div class="field-label">FEN Konum Dizilimi</div>
@@ -1214,9 +1542,12 @@
 <!-- MODAL 6: OFFLINE INSTALL & iOS SHORTCUTS BASE64 GENERATOR -->
 <div id="modalInstall" class="modal-backdrop">
   <div class="modal-card">
-    <div class="modal-header">
+    <div class="sheet-drag-zone">
+      <div class="sheet-pill"></div>
+      <div class="modal-header">
       <span class="modal-title">📲 %100 Çevrimdışı Kurulum &amp; iOS</span>
       <button class="close-x" type="button" data-close-modal>✕</button>
+    </div>
     </div>
 
     <p style="font-size:11.8px;color:#cbd5e1;line-height:1.45;">
@@ -1239,13 +1570,245 @@
   </div>
 </div>
 
-<div id="toastMsg" class="toast"></div>
+<div id="toastMsg" role="status" class="toast"></div>
 <div id="webglFallbackMsg">Cihazınızda WebGL donanım hızlandırması etkinleştirilemedi.</div>
 
 <script>
 (function() {
   'use strict';
   const CLEAN_INITIAL_HTML = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+// BEGIN OFFLINE RUNTIME
+// Inlined in each HTML document so downloads and data URLs remain self-contained.
+const gmRuntime = (() => {
+  function preference(key, fallback) {
+    try { return localStorage.getItem(key) || fallback; } catch { return fallback; }
+  }
+  const eco = preference('gm_quality', 'ultra') === 'eco';
+  const haptics = () => preference('gm_haptic', 'on') === 'on';
+  function registerOfflineUpdates() {
+    const workers = navigator.serviceWorker;
+    if (!workers) return;
+    let controller = workers.controller;
+    let updateShown = false;
+    workers.addEventListener('controllerchange', () => {
+      const previous = controller;
+      controller = workers.controller;
+      if (!previous || !controller || previous === controller || window.top !== window) return;
+      if (updateShown) return;
+      updateShown = true;
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = 'Yeni sürüm hazır · Yenile';
+      button.style.cssText = 'position:fixed;z-index:2147483647;right:max(1rem,env(safe-area-inset-right));bottom:max(1rem,env(safe-area-inset-bottom));padding:.75rem 1rem;border:1px solid #eab308;border-radius:.75rem;background:#121725;color:#fff;font:600 14px system-ui;cursor:pointer';
+      button.onclick = () => location.reload();
+      document.body.append(button);
+    });
+    workers.register('./sw.js', {updateViaCache:'none'}).then(registration => {
+      if (window.top !== window) return;
+      let lastCheck = -Infinity;
+      function check() {
+        if (document.hidden || navigator.onLine === false || performance.now() - lastCheck < 60000) return;
+        lastCheck = performance.now();
+        registration.update().catch(() => {});
+      }
+      // Registration already starts a first install when there is no active release.
+      if (registration.active) check();
+      document.addEventListener('visibilitychange', check);
+      window.addEventListener('online', check);
+      window.addEventListener('pageshow', check);
+      window.setInterval(check, 60 * 60 * 1000);
+    }).catch(() => {});
+  }
+  function setupControls() {
+    const panel = document.querySelector('#modalSettings .modal-card, #modalCareer .modal-card');
+    if (panel) {
+      const row = document.createElement('div');
+      row.className = 'opt-grid';
+      const quality = document.createElement('button');
+      quality.className = 'opt-btn';
+      quality.textContent = eco ? 'Eko 3B' : 'Ultra 3B';
+      quality.title = 'Çizim profilini değiştir';
+      quality.onclick = () => {
+        try { localStorage.setItem('gm_quality', eco ? 'ultra' : 'eco'); location.reload(); }
+        catch { quality.textContent = 'Tercih kaydedilemedi'; }
+      };
+      const vibration = document.createElement('button');
+      vibration.className = 'opt-btn';
+      const sync = () => vibration.textContent = 'Titreşim ' + (haptics() ? 'açık' : 'kapalı');
+      vibration.onclick = () => {
+        try { localStorage.setItem('gm_haptic', haptics() ? 'off' : 'on'); sync(); }
+        catch { vibration.textContent = 'Tercih kaydedilemedi'; }
+      };
+      sync();
+      row.append(quality, vibration);
+      panel.append(row);
+    }
+    let active = null, opener = null;
+    const modals = Array.from(document.querySelectorAll('.modal-backdrop'));
+    function buttons(modal) {
+      return Array.from(modal.querySelectorAll('button, input, textarea, select, [tabindex="0"]'))
+        .filter(el => !el.disabled && el.getClientRects().length);
+    }
+    const observer = new MutationObserver(() => {
+      const modal = modals.find(el => el.classList.contains('open'));
+      if (modal === active) return;
+      if (modal) {
+        if (!active) opener = document.activeElement;
+        buttons(modal)[0]?.focus();
+      } else if (opener) opener.focus();
+      active = modal;
+    });
+    modals.forEach(modal => {
+      modal.setAttribute('role', 'dialog');
+      modal.setAttribute('aria-modal', 'true');
+      modal.setAttribute('aria-label', modal.querySelector('.modal-title')?.textContent || 'Seçenekler');
+      observer.observe(modal, {attributes:true, attributeFilter:['class']});
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key !== 'Tab' || !active) return;
+      const items = buttons(active);
+      const end = event.shiftKey ? items[0] : items.at(-1);
+      if (end && (document.activeElement === end || !active.contains(document.activeElement))) {
+        event.preventDefault();
+        (event.shiftKey ? items.at(-1) : items[0]).focus();
+      }
+    });
+    if (location.protocol === 'https:' || (location.protocol === 'http:' && window.isSecureContext)) {
+      const manifest = document.createElement('link');
+      manifest.rel = 'manifest';
+      manifest.href = './manifest.webmanifest';
+      document.head.append(manifest);
+      registerOfflineUpdates();
+    }
+  }
+  document.addEventListener('DOMContentLoaded', setupControls);
+  function session(id, capture, restore, start, notice) {
+    const key = 'gm_session_' + id;
+    let previous = preference(key, ''), ready = false, failed = false;
+    let revision = 0;
+    function unavailable() {
+      if (!failed) notice('Maç kaydedilemedi. Depolama alanını kontrol edin.');
+      failed = true;
+    }
+    function save(event) {
+      if (!ready || failed) return;
+      try {
+        const state = capture();
+        if (!state) return;
+        const revisionToSave = ++revision;
+        const value = JSON.stringify({version:1, game:id, state}, (_, v) =>
+          ArrayBuffer.isView(v) || v instanceof Set ? Array.from(v) : v);
+        if (value === previous) return;
+        function commit() {
+          if (failed || revisionToSave !== revision) return;
+          if ((localStorage.getItem(key) || '') !== previous) {
+            failed = true;
+            notice('Başka sekme maçı kaydetti. Bu sekmede otomatik kayıt durdu.');
+            return;
+          }
+          localStorage.setItem(key, value);
+          previous = value;
+        }
+        // Flush synchronously when the document is about to be discarded.
+        if (event?.type === 'pagehide' || !navigator.locks) commit();
+        else navigator.locks.request(key, commit).catch(unavailable);
+      } catch { unavailable(); }
+    }
+    window.addEventListener('pagehide', save);
+    document.addEventListener('visibilitychange', () => { if (document.hidden) save(); });
+    function begin() { start(); ready = true; save(); }
+    let backup;
+    try { backup = JSON.parse(previous); } catch {}
+    if (!previous) begin();
+    else {
+      const dialog = document.createElement('dialog');
+      dialog.className = 'gm-resume';
+      const title = document.createElement('h2');
+      title.textContent = 'Kayıtlı maç';
+      const resume = document.createElement('button'), fresh = document.createElement('button');
+      resume.textContent = 'Maça devam et';
+      fresh.textContent = 'Yeni maç';
+      resume.disabled = backup?.version !== 1 || backup.game !== id;
+      if (resume.disabled) title.textContent = 'Kayıt okunamadı';
+      dialog.append(title, resume, fresh);
+      document.body.append(dialog);
+      dialog.addEventListener('cancel', e => e.preventDefault());
+      fresh.onclick = () => { dialog.remove(); begin(); };
+      resume.onclick = () => {
+        try { restore(backup.state); ready = true; dialog.remove(); save(); }
+        catch { title.textContent = 'Kayıt geri yüklenemedi'; resume.disabled = true; }
+      };
+      // Existing board shortcuts listen on window even when a native dialog has focus.
+      function guardShortcuts(event) {
+        if (!dialog.isConnected) { window.removeEventListener('keydown', guardShortcuts, true); return; }
+        event.stopImmediatePropagation();
+      }
+      window.addEventListener('keydown', guardShortcuts, true);
+      dialog.showModal();
+    }
+    return save;
+  }
+  function movePicker(group, choices, play) {
+    const select = group.querySelector('select');
+    const button = group.querySelector('button');
+    function refresh() {
+      if (!group.open) return;
+      const previous = select.value;
+      select.replaceChildren();
+      for (const item of choices()) select.add(new Option(item.label, item.value));
+      if (Array.from(select.options).some(option => option.value === previous)) select.value = previous;
+      button.disabled = !select.options.length;
+    }
+    group.addEventListener('toggle', refresh);
+    group.addEventListener('keydown', event => event.stopPropagation());
+    button.onclick = () => {
+      const item = choices().find(choice => String(choice.value) === select.value);
+      if (item) play(item.move);
+      refresh();
+    };
+    return refresh;
+  }
+  function newMatchId() {
+    const bytes = new Uint32Array(4);
+    crypto.getRandomValues(bytes);
+    return Array.from(bytes, n => n.toString(16).padStart(8, '0')).join('');
+  }
+  function careerLock(write) {
+    return navigator.locks ? navigator.locks.request('gm_career_v2', write) : Promise.resolve().then(write);
+  }
+  function updateCareer(id, resultId, change, notice) {
+    return careerLock(() => {
+      const key = 'gm_career_v2';
+      const root = JSON.parse(localStorage.getItem(key) || '{}');
+      const record = root[id] || {elo:1500, matches:0, wins:0, badges:[], puzzlesSolved:[]};
+      const results = record.recordedResults || [];
+      if (resultId && results.includes(resultId)) return;
+      change(record);
+      if (resultId) record.recordedResults = results.concat(resultId);
+      root[id] = record;
+      localStorage.setItem(key, JSON.stringify(root));
+      if (window.parent !== window) window.parent.postMessage({type:'gm_telemetry', game:id, career:record}, '*');
+    }).catch(() => notice('Kariyer kaydedilemedi. Depolama alanını kontrol edin.'));
+  }
+  function saveCareerChange(id, before, after, resultId, notice) {
+    const completed = after.matches > before.matches;
+    const solved = after.puzzlesSolved.filter(item => !before.puzzlesSolved.includes(item));
+    return updateCareer(id, completed ? resultId : null, record => {
+      const duplicateLesson = solved.length && solved.every(item => record.puzzlesSolved.includes(item));
+      if (!duplicateLesson) record.elo += after.elo - before.elo;
+      for (const key of ['matches','wins','marsWins']) {
+        if (key in after) record[key] = (record[key] || 0) + after[key] - (before[key] || 0);
+      }
+      for (const key of ['bestAcc','highRun3C']) if (key in after) record[key] = Math.max(record[key] || 0, after[key]);
+      if ('bestPr' in after) record.bestPr = Math.min(record.bestPr ?? 99, after.bestPr);
+      record.puzzlesSolved = Array.from(new Set(record.puzzlesSolved.concat(solved)));
+      record.badges = Array.from(new Set(record.badges.concat(after.badges)));
+    }, notice);
+  }
+  return {eco, haptics, session, movePicker, newMatchId, careerLock, updateCareer, saveCareerChange};
+})();
+// END OFFLINE RUNTIME
+
 
   // Grandmaster Chess Engine, FIDE Rules, Turkish Opening Book & XAI Coach Module
 function createChessEngineModule() {
@@ -1797,10 +2360,10 @@ function createChessEngineModule() {
       }
       s += ' ' + (side === WHITE ? 'w' : 'b') + ' ';
       let cs = '';
-      if (castling & CW_K) cs += 'K';
-      if (castling & CW_Q) cs += 'Q';
-      if (castling & CB_K) cs += 'k';
-      if (castling & CB_Q) cs += 'q';
+      if (castling & CW_K) cs += castleRooks[1] === 7 ? 'K' : String.fromCharCode(65 + (castleRooks[1] & 7));
+      if (castling & CW_Q) cs += castleRooks[0] === 0 ? 'Q' : String.fromCharCode(65 + (castleRooks[0] & 7));
+      if (castling & CB_K) cs += castleRooks[3] === 63 ? 'k' : String.fromCharCode(97 + (castleRooks[3] & 7));
+      if (castling & CB_Q) cs += castleRooks[2] === 56 ? 'q' : String.fromCharCode(97 + (castleRooks[2] & 7));
       s += (cs || '-') + ' ';
       s += (epSq >= 0 ? sqToAlg(epSq) : '-') + ' ';
       s += halfMove + ' ' + fullMove;
@@ -3192,7 +3755,7 @@ function createChessEngineModule() {
             const sc = negamax(4, -INF, INF, 0, true);
             const wCp = state.side === WHITE ? sc : -sc;
             const pv = extractPvArray().map(moveToUci);
-            if (pv[0] !== moveToUci(pick)) pv.unshift(moveToUci(pick));
+            if (pv[0] !== moveToUci(pick)) pv.splice(0, pv.length, moveToUci(pick));
             return {
               bestMove: pick,
               bestUci: moveToUci(pick),
@@ -3310,7 +3873,7 @@ function createChessEngineModule() {
             setTimeout(() => {
               const quick = searchSync({ startFen: opts.startFen, uciHistory, maxDepth: 3, timeMs: 35 });
               const pv = quick.pvUci || [];
-              if (pv[0] !== moveToUci(pick)) pv.unshift(moveToUci(pick));
+              if (pv[0] !== moveToUci(pick)) pv.splice(0, pv.length, moveToUci(pick));
               onDone({
                 bestMove: pick,
                 bestUci: moveToUci(pick),
@@ -3697,6 +4260,29 @@ function createChessEngineModule() {
     };
   }
 
+  // Compare continuations at a common horizon of one move and one reply.
+  function compareCandidates(fen, recommended) {
+    const board = createBoard();
+    if (!board.loadFEN(fen)) return [];
+    const lines = [];
+    for (const move of board.genLegalMoves()) {
+      board.makeMove(move);
+      let reply = 0, score = Infinity;
+      const replies = board.genLegalMoves();
+      if (!replies.length) score = board.inCheck() ? 29000 : 0;
+      for (const response of replies) {
+        board.makeMove(response);
+        const value = board.evaluateFast();
+        board.unmakeMove();
+        if (value < score) { score = value; reply = response; }
+      }
+      board.unmakeMove();
+      lines.push({move, score, pv:reply ? [moveToUci(move), moveToUci(reply)] : [moveToUci(move)]});
+    }
+    lines.sort((a,b)=>b.score-a.score);
+    return [lines.find(line=>line.move===recommended),lines.find(line=>line.move!==recommended)].filter(Boolean);
+  }
+
   // Opponent Null-Move Threat X-Ray ("Rakip şu an hamle yapsaydı en tehlikeli tehdidi ne olurdu?")
   function findOpponentThreat(fen) {
     const tmp = createBoard();
@@ -3931,7 +4517,7 @@ function createChessEngineModule() {
     generateTurkishXaiCoach,
     generateChess960FEN,
     findQuickOpponentReply,
-    findOpponentThreat,
+    findOpponentThreat, compareCandidates,
     CHESS_ACADEMY,
     exportPGN,
     importPGN
@@ -4073,9 +4659,9 @@ self.onmessage = function(ev) {
 
   // Pure WebGL (WebGL2 + WebGL1 Fallback) 3D Staunton Procedural Geometry, Shaders, Shadow Map & Battery-Friendly Renderer
 function createWebGLRendererModule(canvas, engineRef) {
-  const gl = canvas.getContext('webgl2', { antialias: true, alpha: false, depth: true, stencil: false, powerPreference: 'high-performance' })
-          || canvas.getContext('webgl', { antialias: true, alpha: false, depth: true, stencil: false })
-          || canvas.getContext('experimental-webgl', { antialias: true, alpha: false, depth: true });
+  const gl = canvas.getContext('webgl2', { antialias: !gmRuntime.eco, alpha: false, depth: true, stencil: false, powerPreference: gmRuntime.eco ? 'low-power' : 'high-performance' })
+          || canvas.getContext('webgl', { antialias: !gmRuntime.eco, alpha: false, depth: true, stencil: false })
+          || canvas.getContext('experimental-webgl', { antialias: !gmRuntime.eco, alpha: false, depth: true });
 
   if (!gl) {
     return { supported: false };
@@ -5191,7 +5777,7 @@ function createWebGLRendererModule(canvas, engineRef) {
         : 1.0;
 
       float fresnel = pow(1.0 - max(dot(N, V), 0.0), 3.2);
-      vec3 rimTerm = rimTint * fresnel * (effRole <= 1 ? 0.42 : 0.18);
+      vec3 rimTerm = rimTint * fresnel * (effRole <= 1 ? 0.49 : 0.18);
 
       vec3 baseDiffuse = albedo * (1.0 - metallic * 0.35);
       vec3 lit = baseDiffuse * (ambColor * contactAO + (diffKey * shadow * 0.82) + diffFill)
@@ -5282,7 +5868,7 @@ function createWebGLRendererModule(canvas, engineRef) {
   `;
 
   // ===================== SELF-HEALING GPU RESOURCE LIFECYCLE =====================
-  const SHADOW_SIZE = 1024;
+  const SHADOW_SIZE = gmRuntime.eco ? 512 : 1024;
   let shadowProg = null, mainProg = null, overlayProg = null;
   let shadowLoc = null, mainLoc = null, ovLoc = null;
   let shadowFbo = null, shadowTex = null, shadowDepthRb = null;
@@ -5473,7 +6059,7 @@ function createWebGLRendererModule(canvas, engineRef) {
   }
 
   function resizeViewport() {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = Math.min(window.devicePixelRatio || 1, gmRuntime.eco ? 1 : 2);
     const rect = canvas.getBoundingClientRect();
     const w = Math.max(1, Math.round(rect.width * dpr));
     const h = Math.max(1, Math.round(rect.height * dpr));
@@ -5698,8 +6284,11 @@ function createWebGLRendererModule(canvas, engineRef) {
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
 
     const aspect = w / Math.max(1, h);
-    const fovy = aspect < 1.0 ? (2.0 * Math.atan(Math.tan(0.41) / Math.max(0.45, aspect))) : 0.74;
-    mat4Perspective(mProj, fovy, aspect, 0.25, 55.0);
+    // Continuous Hor+ Aspect-Aware Camera Framing (Phone Portrait 0.45 -> Landscape/Tablet/Desktop 2.4)
+    const fovy = aspect < 1.16
+      ? (2.0 * Math.atan(0.435 / Math.max(0.42, aspect)))
+      : 0.718;
+    mat4Perspective(mProj, fovy, aspect, 0.25, 58.0);
     mat4LookAt(mView, cam.eye, cam.target, [0, 1, 0]);
     mat4Multiply(mVP, mProj, mView);
     mat4Invert(mInvVP, mVP);
@@ -5884,9 +6473,12 @@ function createWebGLRendererModule(canvas, engineRef) {
     if (scene.lastFrom >= 0) drawBoardQuad(scene.lastFrom, 0.005, 0.96, 3, 0.96, 0.78, 0.24, 0.32);
     if (scene.lastTo >= 0) drawBoardQuad(scene.lastTo, 0.005, 0.96, 3, 0.96, 0.78, 0.24, 0.44);
 
-    // 3D. Selected Square & Drag-Hover Target Illumination
+    // 3D. Selected Square, Pointer-Fine Hover Aura & Drag-Hover Target Illumination
     if (scene.selectedSq >= 0) {
       drawBoardQuad(scene.selectedSq, 0.006, 0.97, 3, 0.25, 0.88, 0.98, 0.52);
+    }
+    if (scene.pointerHoverSq !== undefined && scene.pointerHoverSq >= 0 && !scene.dragging && scene.pointerHoverSq !== scene.selectedSq) {
+      drawBoardQuad(scene.pointerHoverSq, 0.0055, 0.96, 2, 1.0, 0.88, 0.48, 0.44);
     }
     if (scene.hoveredSq >= 0 && scene.dragging) {
       drawBoardQuad(scene.hoveredSq, 0.008, 0.98, 3, 1.0, 0.92, 0.45, 0.65);
@@ -6085,6 +6677,7 @@ function createWebGLRendererModule(canvas, engineRef) {
 
   // Spawn 3D Capture Shatter / Dust Particles!
   function spawnCaptureShatter(sq, capturedPiece) {
+    if (gmRuntime.eco || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const [wx, , wz] = sqToWorld(sq);
     const isWhiteCap = capturedPiece > 0;
     const baseColors = [
@@ -6119,6 +6712,7 @@ function createWebGLRendererModule(canvas, engineRef) {
   }
 
   function spawnVictorySparks(sq) {
+    if (gmRuntime.eco || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const [wx, , wz] = sqToWorld(sq >= 0 ? sq : 28);
     for (let i = 0; i < 42; i++) {
       const ang = Math.random() * Math.PI * 2;
@@ -6200,6 +6794,27 @@ function createWebGLRendererModule(canvas, engineRef) {
   // 3D Spatial Acoustics (Web Audio PannerNode + Theme Material Synthesis + Haptics) & 3D Touch/Orbit/Drag Controller
 function createSpatialAudioModule() {
   let ctx = null;
+  let outputBus = null;
+  let studioAudioHidden = false;
+  function stopAudio() {
+    if (!ctx) return;
+    outputBus?.disconnect();
+    ctx.close?.().catch(() => {});
+    ctx = null;
+    outputBus = null;
+    reverbNode = null;
+    wetGain = null;
+  }
+  function pauseBackgroundAudio() {
+    if (document.hidden || studioAudioHidden) stopAudio();
+  }
+  document.addEventListener('visibilitychange', pauseBackgroundAudio);
+  window.addEventListener('message', event => {
+    if (event.source === window.parent && event.data?.type === 'gm_visibility') {
+      studioAudioHidden = event.data.visible === false || Boolean(event.data.hidden);
+      pauseBackgroundAudio();
+    }
+  });
   let userMuted = false;
   let tabHiddenMuted = false;
   let noiseBuf = null;
@@ -6211,7 +6826,7 @@ function createSpatialAudioModule() {
   }
 
   function buildTournamentHallImpulse(ac) {
-    const dur = 0.62;
+    const dur = 0.22;
     const len = Math.floor(ac.sampleRate * dur);
     const buf = ac.createBuffer(2, len, ac.sampleRate);
     for (let ch = 0; ch < 2; ch++) {
@@ -6219,19 +6834,27 @@ function createSpatialAudioModule() {
       for (let i = 0; i < len; i++) {
         const t = i / ac.sampleRate;
         const early = (i === Math.floor(ac.sampleRate * 0.018) || i === Math.floor(ac.sampleRate * 0.037)) ? 0.42 : 0.0;
-        d[i] = ((Math.random() * 2 - 1) * Math.exp(-t * 6.4) * 0.52 + early) * (ch === 0 ? 1 : 0.95);
+        d[i] = ((Math.random() * 2 - 1) * Math.exp(-t * 24) * 0.52 + early) * (ch === 0 ? 1 : 0.95);
       }
     }
     return buf;
   }
 
   function ensureContext() {
+    if (document.hidden || studioAudioHidden) return false;
     if (isMutedNow()) return null;
     try {
       if (!ctx) {
         const AC = window.AudioContext || window.webkitAudioContext;
         if (!AC) return null;
         ctx = new AC();
+        outputBus = ctx.createDynamicsCompressor();
+        outputBus.threshold.value = -12;
+        outputBus.knee.value = 6;
+        outputBus.ratio.value = 8;
+        outputBus.attack.value = 0.003;
+        outputBus.release.value = 0.10;
+        outputBus.connect(ctx.destination);
       }
       if (ctx.state === 'suspended') {
         ctx.resume().catch(() => {});
@@ -6249,9 +6872,9 @@ function createSpatialAudioModule() {
           reverbNode = ctx.createConvolver();
           reverbNode.buffer = buildTournamentHallImpulse(ctx);
           wetGain = ctx.createGain();
-          wetGain.gain.value = 0.24;
+          wetGain.gain.value = 0.12;
           reverbNode.connect(wetGain);
-          wetGain.connect(ctx.destination);
+          wetGain.connect(outputBus);
         } catch (e) {
           reverbNode = null;
         }
@@ -6263,6 +6886,7 @@ function createSpatialAudioModule() {
   }
 
   function vibrate(pattern) {
+    if (!gmRuntime.haptics()) return;
     try {
       if (!isMutedNow() && typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
         navigator.vibrate(pattern);
@@ -6306,7 +6930,7 @@ function createSpatialAudioModule() {
       }
     } catch (e) {}
 
-    panner.connect(ac.destination);
+    panner.connect(outputBus);
     if (reverbNode) {
       try { panner.connect(reverbNode); } catch (e) {}
     }
@@ -6387,15 +7011,15 @@ function createSpatialAudioModule() {
       }
     } else {
       // ONİKS & ALTIN (Default): Heavy stone sub-thump + warm brushed gold metallic ring
-      const freqs = [138, 890, 1540, 2310];
-      const gains = [0.62, 0.30, 0.18, 0.10];
+      const freqs = [235, 890, 1540, 2310];
+      const gains = [0.40, 0.30, 0.18, 0.10];
       const durs = [0.085, 0.07, 0.18, 0.15];
       for (let i = 0; i < 4; i++) {
         const osc = ac.createOscillator();
         const g = ac.createGain();
         osc.type = i === 0 ? 'triangle' : 'sine';
         osc.frequency.setValueAtTime(freqs[i], t0);
-        if (i === 0) osc.frequency.exponentialRampToValueAtTime(62, t0 + durs[i]);
+        if (i === 0) osc.frequency.exponentialRampToValueAtTime(175, t0 + durs[i]);
         g.gain.setValueAtTime(gains[i], t0);
         g.gain.exponentialRampToValueAtTime(0.0008, t0 + durs[i]);
         osc.connect(g); g.connect(master);
@@ -6406,12 +7030,10 @@ function createSpatialAudioModule() {
 
   return {
     get muted() { return userMuted; },
-    setMuted(m) { userMuted = !!m; },
+    setMuted(m) { userMuted = !!m; if (userMuted) stopAudio(); },
     setTabHidden(h) {
       tabHiddenMuted = !!h;
-      if (tabHiddenMuted && ctx && ctx.state === 'running') {
-        try { ctx.suspend().catch(() => {}); } catch (e) {}
-      }
+      if (tabHiddenMuted) stopAudio();
     },
     unlock: ensureContext,
 
@@ -6427,7 +7049,7 @@ function createSpatialAudioModule() {
       osc.frequency.linearRampToValueAtTime(155, now + 0.18);
       g.gain.setValueAtTime(0.11, now);
       g.gain.exponentialRampToValueAtTime(0.0008, now + 0.20);
-      osc.connect(g); g.connect(ac.destination);
+      osc.connect(g); g.connect(outputBus);
       osc.start(now); osc.stop(now + 0.22);
     },
 
@@ -6477,21 +7099,21 @@ function createSpatialAudioModule() {
       if (!ac) return;
       const pan = createSquarePanner(ac, kingSq, cam);
       const now = ac.currentTime;
-      // Dramatic minor-second + diminished tension chord
-      const chord = [220, 233.08, 311.13, 440];
+      // A short two-note warning leaves the board contact audible.
+      const chord = [440, 523.25];
       for (let i = 0; i < chord.length; i++) {
         const osc = ac.createOscillator();
         const g = ac.createGain();
-        osc.type = i < 2 ? 'sawtooth' : 'triangle';
+        osc.type = 'triangle';
         const lp = ac.createBiquadFilter();
         lp.type = 'lowpass';
         lp.frequency.setValueAtTime(1400, now);
         osc.frequency.setValueAtTime(chord[i], now);
         g.gain.setValueAtTime(0.001, now);
         g.gain.linearRampToValueAtTime(0.085, now + 0.035);
-        g.gain.exponentialRampToValueAtTime(0.0008, now + 0.48);
+        g.gain.exponentialRampToValueAtTime(0.0008, now + 0.20);
         osc.connect(lp); lp.connect(g); g.connect(pan);
-        osc.start(now); osc.stop(now + 0.50);
+        osc.start(now); osc.stop(now + 0.22);
       }
     },
 
@@ -6529,7 +7151,7 @@ function createSpatialAudioModule() {
         osc.frequency.setValueAtTime(notes[i], t);
         g.gain.setValueAtTime(0.12, t);
         g.gain.exponentialRampToValueAtTime(0.0008, t + 0.65);
-        osc.connect(g); g.connect(ac.destination);
+        osc.connect(g); g.connect(outputBus);
         osc.start(t); osc.stop(t + 0.68);
       }
     },
@@ -6544,7 +7166,7 @@ function createSpatialAudioModule() {
       osc.frequency.setValueAtTime(isTock ? 1050 : 1340, now);
       g.gain.setValueAtTime(0.065, now);
       g.gain.exponentialRampToValueAtTime(0.0008, now + 0.028);
-      osc.connect(g); g.connect(ac.destination);
+      osc.connect(g); g.connect(outputBus);
       osc.start(now); osc.stop(now + 0.032);
     }
   };
@@ -6704,7 +7326,32 @@ function attach3DInputController(canvas, renderer, callbacks) {
   });
 
   canvas.addEventListener('pointermove', (ev) => {
-    if (!activeTouches.has(ev.pointerId)) return;
+    if (!activeTouches.has(ev.pointerId)) {
+      // Desktop pointer-fine subtle 3D square hover preview (0% GPU when stationary!)
+      if (ev.pointerType === 'mouse' && activeTouches.size === 0) {
+        const side = callbacks.getInteractiveSide();
+        const pick = renderer.pickSquareAtScreen(ev.clientX, ev.clientY, side);
+        const hSq = pick ? pick.sq : -1;
+        if (renderer.scene.pointerHoverSq !== hSq) {
+          renderer.scene.pointerHoverSq = hSq;
+          renderer.requestRender();
+        }
+        let actionable = false;
+        if (callbacks.isEditorActive && callbacks.isEditorActive() && hSq >= 0) {
+          actionable = true;
+        } else if (side !== 0 && hSq >= 0) {
+          if (renderer.scene.board[hSq] * side > 0) actionable = true;
+          else {
+            const legals = renderer.scene.legalMovesForSelected || [];
+            for (let i = 0; i < legals.length; i++) {
+              if (((legals[i] >> 6) & 63) === hSq) { actionable = true; break; }
+            }
+          }
+        }
+        canvas.style.cursor = actionable ? 'pointer' : 'grab';
+      }
+      return;
+    }
     activeTouches.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
 
     if (mode === 'pinch' && activeTouches.size >= 2) {
@@ -6830,6 +7477,13 @@ function attach3DInputController(canvas, renderer, callbacks) {
     mode = 'idle';
   });
 
+  canvas.addEventListener('pointerleave', () => {
+    if (renderer.scene.pointerHoverSq !== undefined && renderer.scene.pointerHoverSq >= 0) {
+      renderer.scene.pointerHoverSq = -1;
+      renderer.requestRender();
+    }
+  });
+
   canvas.addEventListener('contextmenu', (ev) => ev.preventDefault());
 
   canvas.addEventListener('wheel', (ev) => {
@@ -6844,6 +7498,8 @@ function attach3DInputController(canvas, renderer, callbacks) {
   // Grandmaster Chess Platinum v2.0 Application Orchestrator:
 // Chess960, 12-Stage Tactics/Mate Academy, Live 3D Board Editor, Bullet-Time Replay, Threat X-Ray & Career Passport (`gm_career_v2.chess`)
 function initGrandmasterApp(CLEAN_INITIAL_HTML) {
+  let saveSession = () => {};
+
   const STD_START_FEN = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
 
   function safeGetStorage(key, fallback) {
@@ -6886,21 +7542,13 @@ function initGrandmasterApp(CLEAN_INITIAL_HTML) {
   }
 
   function saveChessCareer(rec) {
-    try {
-      let all = {};
-      const raw = safeGetStorage(CAREER_KEY, '');
-      if (raw) {
-        try { all = JSON.parse(raw) || {}; } catch (e2) { all = {}; }
-      }
-      all.chess = rec;
-      safeSetStorage(CAREER_KEY, JSON.stringify(all));
-      if (window.parent && window.parent !== window) {
-        window.parent.postMessage({ type: 'gm_telemetry', game: 'chess', career: rec }, '*');
-      }
-    } catch (e) {}
+    const next = JSON.parse(JSON.stringify(rec));
+    gmRuntime.saveCareerChange('chess', previousCareer, next, match.resultId, showToast);
+    previousCareer = next;
   }
 
   const career = loadChessCareer();
+  let previousCareer = JSON.parse(JSON.stringify(career));
   function unlockChessBadge(id) {
     if (career.badges.indexOf(id) === -1) career.badges.push(id);
   }
@@ -6993,7 +7641,8 @@ function initGrandmasterApp(CLEAN_INITIAL_HTML) {
     baselineBestSanTr: 'e4',
     baselinePvUci: ['e2e4', 'e7e5', 'g1f3', 'b8c6', 'f1b5', 'a7a6'],
     pendingPromo: null,
-    flippedManual: false
+    flippedManual: false,
+    tabletop180: false
   };
 
   // Live 3D Sandbox Board Position Editor State
@@ -7030,6 +7679,9 @@ function initGrandmasterApp(CLEAN_INITIAL_HTML) {
     aiThinkTxt: document.getElementById('aiThinkTxt'),
     btnXray: document.getElementById('btnXray'),
     btnHint: document.getElementById('btnHint'),
+    btnTabletop: document.getElementById('btnTabletop'),
+    topHudRow: document.getElementById('topHudRow'),
+    stageWrap: document.getElementById('stageWrap'),
     btnMute: document.getElementById('btnMute'),
     btnThemeCycle: document.getElementById('btnThemeCycle'),
     btnReplay: document.getElementById('btnReplay'),
@@ -7189,6 +7841,14 @@ function initGrandmasterApp(CLEAN_INITIAL_HTML) {
       el.topClock.classList.toggle('low-time', effTimeKey !== 'none' && match.whiteMs < 20000);
       el.topTurnDot.classList.toggle('on', !match.over && activeSide === eng.WHITE);
     }
+
+    if (el.btnTabletop) {
+      el.btnTabletop.style.display = match.mode === '2p' ? 'inline-flex' : 'none';
+      el.btnTabletop.classList.toggle('active-pill', !!(match.mode === '2p' && match.tabletop180));
+    }
+    if (el.topHudRow) {
+      el.topHudRow.classList.toggle('tabletop-180', !!(match.mode === '2p' && match.tabletop180));
+    }
   }
 
   function formatPvToTurkishSan(fen, pvUciList) {
@@ -7260,7 +7920,7 @@ function initGrandmasterApp(CLEAN_INITIAL_HTML) {
     el.xaiHeadline.textContent = rec.xaiHeadline || (rec.sanTr + ' Analizi');
     setRichCoachText(el.xaiBody, rec.xaiExplanation || 'Konumsal değerlendirme güncelleniyor.');
     const pvTxt = (rec.pvSanList && rec.pvSanList.length)
-      ? ('PV: ' + rec.pvSanList.slice(0, 6).join(' '))
+      ? ('Aday cevap: ' + rec.pvSanList.slice(0, 4).join(' '))
       : 'PV hesaplanıyor';
     el.xaiPvBtn.textContent = pvTxt;
     renderFactorChips(rec.xaiDeltas || { material: 0, center: 0, kingSafety: 0, mobility: 0, pawnStructure: 0, threats: 0 });
@@ -7292,7 +7952,7 @@ function initGrandmasterApp(CLEAN_INITIAL_HTML) {
     if (!c) return;
     const rect = c.getBoundingClientRect();
     if (rect.width < 10 || rect.height < 10) return;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = Math.min(window.devicePixelRatio || 1, gmRuntime.eco ? 1 : 2);
     const w = Math.round(rect.width * dpr);
     const h = Math.round(rect.height * dpr);
     if (c.width !== w || c.height !== h) {
@@ -7473,6 +8133,9 @@ function initGrandmasterApp(CLEAN_INITIAL_HTML) {
 
   // Synchronize 3D board & telemetry to `match.viewPly`
   function syncViewToPly(animateMoveRecord, speedMul) {
+    queueMicrotask(saveSession);
+    retryLesson.hidden = !(match.academyStage);
+    queueMicrotask(refreshMovePicker);
     viewBoard.loadFEN(match.startFen);
     const preBoard = eng.createBoard();
     preBoard.loadFEN(match.startFen);
@@ -7735,6 +8398,7 @@ function initGrandmasterApp(CLEAN_INITIAL_HTML) {
     }
 
     const moverSide = liveBoard.side;
+    const fenBefore = liveBoard.toFEN();
     const moveNum = liveBoard.fullMove;
     const sanTr = liveBoard.moveToSan(m, true);
     const sanEn = liveBoard.moveToSan(m, false);
@@ -7826,8 +8490,10 @@ function initGrandmasterApp(CLEAN_INITIAL_HTML) {
       sanEn,
       side: moverSide,
       moveNum,
+      fenBefore,
       fenAfter: liveBoard.toFEN(),
       evalBeforeWhiteCp: prevEvalWhite,
+      analysisComplete: false,
       evalAfterWhiteCp: prelimWhiteCp,
       winProbBefore: eng.cpToWinProb(prevEvalWhite * moverSide),
       winProbAfter: eng.cpToWinProb(prelimWhiteCp * moverSide),
@@ -7836,6 +8502,7 @@ function initGrandmasterApp(CLEAN_INITIAL_HTML) {
       badge: match.academyStage ? '!!' : '!',
       badgeLabel: match.academyStage ? 'Muhteşem' : 'İyi',
       badgeColor: match.academyStage ? '#22d3ee' : '#34d399',
+      candidateLine: formatPvToTurkishSan(fenBefore, match.baselinePvUci).slice(0, 3),
       bestSanTr: match.baselineBestSanTr || sanTr,
       pvSanList: [],
       xaiBefore,
@@ -7963,7 +8630,17 @@ function initGrandmasterApp(CLEAN_INITIAL_HTML) {
     });
     rec.xaiHeadline = refinedCoach.headline;
     rec.xaiExplanation = refinedCoach.explanation;
+    if (cpLoss >= 100 && rec.fenBefore && rec.pvSanList.length) {
+      const threat = eng.findOpponentThreat(rec.fenBefore);
+      if (threat?.sanTr) rec.xaiExplanation += ' Önceki konumda rakibin tehdidi: **' + threat.sanTr + '**.';
+      rec.xaiExplanation += ' Oynanan: **' + rec.sanTr + ' ' + rec.pvSanList.slice(0, 2).join(' ') + '**.';
+      if (rec.candidateLine?.length && rec.bestSanTr !== rec.sanTr) {
+        rec.xaiExplanation += ' Diğer aday: **' + rec.candidateLine.join(' ') + '**.';
+      }
+      rec.xaiExplanation += ' Değerlendirme kaybı: ' + (cpLoss / 100).toFixed(2) + ' piyon.';
+    }
     rec.xaiDeltas = refinedCoach.deltas;
+    rec.analysisComplete = true;
 
     if (searchRes.bestMove) {
       const tmp = eng.createBoard();
@@ -7980,6 +8657,7 @@ function initGrandmasterApp(CLEAN_INITIAL_HTML) {
     }
     renderMoveListUI();
     drawMomentumChart();
+    saveSession();
   }
 
   function schedulePostMoveSearch(justPlayedRec) {
@@ -8033,6 +8711,7 @@ function initGrandmasterApp(CLEAN_INITIAL_HTML) {
   }
 
   function handleGameOver(status) {
+    if (match.over) return;
     match.over = true;
     match.clockRunning = false;
     match.aiThinking = false;
@@ -8060,6 +8739,7 @@ function initGrandmasterApp(CLEAN_INITIAL_HTML) {
       career.elo = Math.max(950, career.elo - 8);
     }
     saveChessCareer(career);
+    saveSession();
 
     audio.playGameOver(humanWon);
     updatePlayersAndClocksUI();
@@ -8119,6 +8799,7 @@ function initGrandmasterApp(CLEAN_INITIAL_HTML) {
 
   // Start a new match (Standard, Chess960 Fischer Random, or Custom FEN)
   function startNewGame(customFen) {
+    match.resultId = gmRuntime.newMatchId();
     if (editor.active) {
       editor.active = false;
       el.editorPanel.style.display = 'none';
@@ -8187,6 +8868,7 @@ function initGrandmasterApp(CLEAN_INITIAL_HTML) {
     match.overReasonTr = '';
     match.aiThinking = false;
     match.flippedManual = false;
+    match.tabletop180 = false;
     match.pendingPromo = null;
     el.aiThinkPill.style.display = 'none';
 
@@ -8309,9 +8991,21 @@ function initGrandmasterApp(CLEAN_INITIAL_HTML) {
     }
   });
 
-  // ===================== UI CONTROLS & MODALS WIRING =====================
-  function openModal(mEl) { mEl.classList.add('open'); }
-  function closeModal(mEl) { mEl.classList.remove('open'); }
+  // ===================== UI CONTROLS, SWIPE BOTTOM SHEETS & MODALS WIRING =====================
+  const ALL_CHESS_MODALS = [el.modalSettings, el.modalAcademy, el.modalPromo, el.modalReport, el.modalPgn, el.modalInstall];
+
+  function openModal(mEl) {
+    if (!mEl) return;
+    mEl.classList.add('open');
+    const mc = mEl.querySelector('.modal-card');
+    if (mc) mc.style.transform = '';
+  }
+  function closeModal(mEl) {
+    if (!mEl) return;
+    mEl.classList.remove('open');
+    const mc = mEl.querySelector('.modal-card');
+    if (mc) mc.style.transform = '';
+  }
 
   document.querySelectorAll('[data-close-modal]').forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -8323,6 +9017,42 @@ function initGrandmasterApp(CLEAN_INITIAL_HTML) {
     bd.addEventListener('click', (ev) => {
       if (ev.target === bd) closeModal(bd);
     });
+  });
+
+  // Native-Feel Touch Swipe-Down-to-Dismiss on Mobile Bottom Sheets (< 768px)
+  document.querySelectorAll('.modal-card').forEach((card) => {
+    const grabZone = card.querySelector('.sheet-drag-zone');
+    if (!grabZone) return;
+    let pointerId = null;
+    let startY = 0;
+
+    grabZone.addEventListener('pointerdown', (ev) => {
+      if (!ev.isPrimary || ev.button !== 0 || ev.target.closest('button')) return;
+      if (window.matchMedia('(min-width: 768px) and (min-height: 541px)').matches) return;
+      pointerId = ev.pointerId;
+      startY = ev.clientY;
+      card.style.transition = 'none';
+      grabZone.setPointerCapture(pointerId);
+    });
+
+    grabZone.addEventListener('pointermove', (ev) => {
+      if (ev.pointerId !== pointerId) return;
+      const distance = Math.max(0, ev.clientY - startY);
+      card.style.transform = 'translateY(' + distance + 'px)';
+    });
+
+    function finishSheetDrag(ev) {
+      if (ev.pointerId !== pointerId) return;
+      pointerId = null;
+      card.style.transition = '';
+      card.style.transform = '';
+      if (ev.type === 'pointerup' && ev.clientY - startY > 68) {
+        closeModal(card.closest('.modal-backdrop'));
+      }
+    }
+    grabZone.addEventListener('pointerup', finishSheetDrag);
+    grabZone.addEventListener('lostpointercapture', finishSheetDrag);
+    grabZone.addEventListener('pointercancel', finishSheetDrag);
   });
 
   // Promotion choice buttons (Vezir=5, Kale=4, Fil=3, At=2)
@@ -8351,6 +9081,20 @@ function initGrandmasterApp(CLEAN_INITIAL_HTML) {
     renderer.animateCameraTo(renderer.cam.theta + Math.PI, renderer.cam.phi, renderer.cam.radius);
     updatePlayersAndClocksUI();
   });
+
+  if (el.btnTabletop) {
+    el.btnTabletop.addEventListener('click', () => {
+      match.tabletop180 = !match.tabletop180;
+      if (match.tabletop180) {
+        renderer.setCameraPreset('top2d', !isBottomWhite());
+        showToast('180° Karşılıklı Masa Modu Açık (Üst Saat Çevrildi)');
+      } else {
+        renderer.setCameraPreset('club', !isBottomWhite());
+        showToast('Standart Kamera Modu');
+      }
+      updatePlayersAndClocksUI();
+    });
+  }
 
   // X-Ray Heatmap + Opponent Null-Move Threat Arrow Toggle!
   el.btnXray.addEventListener('click', () => {
@@ -8396,7 +9140,7 @@ function initGrandmasterApp(CLEAN_INITIAL_HTML) {
       allowNoise: false
     }).then((res) => {
       el.btnHint.disabled = false;
-      if (!res || !res.bestMove) return;
+      if (!res || !res.bestMove || viewBoard.toFEN() !== fenNow) return;
       const pv = res.pvUci || [res.bestUci];
       const arrows = [];
       const colors = [
@@ -8437,7 +9181,15 @@ function initGrandmasterApp(CLEAN_INITIAL_HTML) {
         });
         el.xaiBadge.textContent = '💡';
         el.xaiHeadline.textContent = 'Öneri: ' + bestSan + ' (' + formatEvalCp(res.scoreWhiteCp) + ')';
-        setRichCoachText(el.xaiBody, coach.explanation);
+        const threat = eng.findOpponentThreat(fenNow);
+        const candidates = eng.compareCandidates(fenNow, res.bestMove);
+        const descriptions = candidates.map(line => {
+          const moves = formatPvToTurkishSan(fenNow, line.pv).join(' ');
+          const score = Math.abs(line.score) >= 28000 ? 'mat' : (line.score / 100).toFixed(2) + ' piyon';
+          return '**' + moves + '** (' + score + ')';
+        });
+        const danger = viewBoard.inCheck() ? 'Şahınızı koruyun.' : threat ? 'Sıra rakipte olsaydı: **' + threat.sanTr + '**.' : '';
+        setRichCoachText(el.xaiBody, danger + ' Bir cevap sonrası tahmin, oynayan taraf açısından: ' + descriptions.join(' / ') + '. ' + coach.explanation);
         el.xaiPvBtn.textContent = 'PV: ' + pvSan.join(' ');
         renderFactorChips(coach.deltas);
       }
@@ -8820,6 +9572,60 @@ function initGrandmasterApp(CLEAN_INITIAL_HTML) {
     }
   });
 
+  // Screen WakeLock (prevents phone/tablet screen dimming during timed or AI matches)
+  let wakeSentinel = null;
+  async function syncWakeLock() {
+    try {
+      if (!navigator.wakeLock) return;
+      const shouldLock = !document.hidden && !tabHidden && !match.over && (match.clockRunning || match.aiThinking);
+      if (shouldLock && !wakeSentinel) {
+        wakeSentinel = await navigator.wakeLock.request('screen');
+        wakeSentinel.addEventListener('release', () => { wakeSentinel = null; });
+      } else if (!shouldLock && wakeSentinel) {
+        await wakeSentinel.release();
+        wakeSentinel = null;
+      }
+    } catch (e) {
+      wakeSentinel = null;
+    }
+  }
+  setInterval(syncWakeLock, 2500);
+
+  // Instant ResizeObserver for Phone Portrait <-> Landscape <-> Tablet Split <-> Desktop
+  if (typeof ResizeObserver !== 'undefined' && el.stageWrap) {
+    const stageRo = new ResizeObserver(() => {
+      renderer.resizeViewport();
+      drawMomentumChart();
+    });
+    stageRo.observe(el.stageWrap);
+  }
+
+  // Desktop Pro Keyboard Shortcuts (<-, ->, Home, End, Z, X, H, F, 1-3, Escape)
+  window.addEventListener('keydown', (ev) => {
+    const tag = (ev.target && ev.target.tagName) ? ev.target.tagName.toUpperCase() : '';
+    if (ev.metaKey || ev.ctrlKey || ev.altKey) return;
+
+    const openMod = ALL_CHESS_MODALS.find(m => m && m.classList.contains('open'));
+    if (ev.key === 'Escape') {
+      if (openMod && openMod !== el.modalPromo) { closeModal(openMod); ev.preventDefault(); }
+      else if (editor.active) { closeBoardEditor(); ev.preventDefault(); }
+      return;
+    }
+    if (openMod || tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || ev.target.isContentEditable) return;
+
+    if (ev.key === 'ArrowLeft') { jumpToPly(match.viewPly - 1); ev.preventDefault(); }
+    else if (ev.key === 'ArrowRight') { jumpToPly(match.viewPly + 1); ev.preventDefault(); }
+    else if (ev.key === 'Home') { jumpToPly(0); ev.preventDefault(); }
+    else if (ev.key === 'End') { jumpToPly(match.moves.length); ev.preventDefault(); }
+    else if (ev.key === 'z' || ev.key === 'Z') { document.getElementById('btnUndo').click(); ev.preventDefault(); }
+    else if (ev.key === 'x' || ev.key === 'X') { el.btnXray.click(); ev.preventDefault(); }
+    else if (ev.key === 'h' || ev.key === 'H') { showHintAndPvArrows(); ev.preventDefault(); }
+    else if (ev.key === 'f' || ev.key === 'F') { document.getElementById('camFlip').click(); ev.preventDefault(); }
+    else if (ev.key === '1') { renderer.setCameraPreset('club', !isBottomWhite()); ev.preventDefault(); }
+    else if (ev.key === '2') { renderer.setCameraPreset('cinematic', !isBottomWhite()); ev.preventDefault(); }
+    else if (ev.key === '3') { renderer.setCameraPreset('top2d', !isBottomWhite()); ev.preventDefault(); }
+  });
+
   window.addEventListener('resize', () => {
     renderer.resizeViewport();
     drawMomentumChart();
@@ -8827,8 +9633,35 @@ function initGrandmasterApp(CLEAN_INITIAL_HTML) {
 
   applyTheme(prefs.theme);
   renderer.resizeViewport();
-  saveChessCareer(career);
-  startNewGame();
+  const retryLesson = document.getElementById('retryLesson');
+  retryLesson.onclick = () => { if (match.academyStage) startAcademyStage(eng.CHESS_ACADEMY.indexOf(match.academyStage)); };
+  const refreshMovePicker = gmRuntime.movePicker(document.getElementById('keyboardMove'), () => {
+    if (match.over || match.aiThinking || editor.active || match.viewPly !== match.moves.length ||
+        (!match.academyStage && match.mode === 'ai' && liveBoard.side !== match.humanSide)) return [];
+    return liveBoard.genLegalMoves().map(move => ({move, value:move, label:liveBoard.moveToSan(move,true)}));
+  }, move => commitMove(move,false));
+  saveSession = gmRuntime.session('satranc', () => match.academyStage ? null : match, saved => {
+    if (!liveBoard.loadFEN(saved.startFen)) throw Error('FEN');
+    for (const rec of saved.moves) {
+      const move = liveBoard.genLegalMoves().includes(rec.move) && eng.moveToUci(rec.move) === rec.uci ? rec.move : liveBoard.parseMoveString(rec.uci);
+      if (!move) throw Error('Hamle');
+      rec.move = move;
+      liveBoard.makeMove(move);
+    }
+    Object.assign(match, saved, {aiThinking:false, pendingPromo:null, lastClockTick:performance.now()});
+    renderer.setCameraPreset('club', !isBottomWhite());
+    syncViewToPly(null);
+    if (!match.over && match.moves.length) {
+      const last = match.moves.at(-1);
+      const complete = last.analysisComplete ?? Boolean(last.pvSanList?.length);
+      const needsReply = match.mode === 'ai' && liveBoard.side !== match.humanSide;
+      if (!complete || needsReply) schedulePostMoveSearch(last);
+    } else if (!match.over && match.mode === 'ai' && liveBoard.side !== match.humanSide) {
+      runner.search({startFen:match.startFen, uciHistory:[], level:match.level}).then(result => {
+        if (result && !match.moves.length && liveBoard.genLegalMoves().includes(result.bestMove)) commitMove(result.bestMove, false);
+      });
+    }
+  }, startNewGame, showToast);
 }
 
   if (document.readyState === 'loading') {

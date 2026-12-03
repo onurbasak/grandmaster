@@ -2,20 +2,31 @@
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#060910">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>3B Büyükusta Strateji &amp; Fizik Laboratuvarları — Platin v2.0 Stüdyo</title>
+<meta name="apple-mobile-web-app-title" content="Büyükusta 3B">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4Ij48ZGVmcz48cmFkaWFsR3JhZGllbnQgaWQ9ImciIGN4PSIzMCUiIGN5PSIyNSUiIHI9Ijc1JSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2ZlZjA4YSIvPjxzdG9wIG9mZnNldD0iNDglIiBzdG9wLWNvbG9yPSIjZWFiMzA4Ii8+PHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjMGYxNzJhIi8+PC9yYWRpYWxHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjEyOCIgaGVpZ2h0PSIxMjgiIHJ4PSIyOCIgZmlsbD0iIzA2MDkxMCIvPjxyZWN0IHg9IjYiIHk9IjYiIHdpZHRoPSIxMTYiIGhlaWdodD0iMTE2IiByeD0iMjQiIGZpbGw9InVybCgjZykiIHN0cm9rZT0iI2VhYjMwOCIgc3Ryb2tlLXdpZHRoPSI0Ii8+PHRleHQgeD0iNjQiIHk9Ijg2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjcyIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZmlsbD0iIzA5MGQxNiI+JiM5ODE5OzwvdGV4dD48L3N2Zz4=">
+<link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4Ij48ZGVmcz48cmFkaWFsR3JhZGllbnQgaWQ9ImciIGN4PSIzMCUiIGN5PSIyNSUiIHI9Ijc1JSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2ZlZjA4YSIvPjxzdG9wIG9mZnNldD0iNDglIiBzdG9wLWNvbG9yPSIjZWFiMzA4Ii8+PHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjMGYxNzJhIi8+PC9yYWRpYWxHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjEyOCIgaGVpZ2h0PSIxMjgiIHJ4PSIyOCIgZmlsbD0iIzA2MDkxMCIvPjxyZWN0IHg9IjYiIHk9IjYiIHdpZHRoPSIxMTYiIGhlaWdodD0iMTE2IiByeD0iMjQiIGZpbGw9InVybCgjZykiIHN0cm9rZT0iI2VhYjMwOCIgc3Ryb2tlLXdpZHRoPSI0Ii8+PHRleHQgeD0iNjQiIHk9Ijg2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjcyIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZmlsbD0iIzA5MGQxNiI+JiM5ODE5OzwvdGV4dD48L3N2Zz4=">
+<title>3B Büyükusta Strateji &amp; Fizik Laboratuvarları — Mobile-First v4.0 Stüdyo</title>
 <style>
+  /* ==========================================================================
+     1. BASE LAYER: MOBILE-FIRST PORTRAIT PHONE (320px–767px, One-Thumb UX)
+     ========================================================================== */
   :root {
     --accent: #eab308;
     --accent-soft: rgba(234, 179, 8, 0.22);
     --bg-deep: #060910;
-    --glass: rgba(13, 18, 29, 0.82);
-    --glass-strong: rgba(9, 13, 23, 0.95);
+    --glass: rgba(13, 18, 29, 0.84);
+    --glass-strong: rgba(9, 13, 23, 0.96);
     --border: rgba(255, 255, 255, 0.11);
     --text: #f8fafc;
     --muted: #94a3b8;
+    --safe-t: env(safe-area-inset-top, 0px);
+    --safe-r: env(safe-area-inset-right, 0px);
+    --safe-b: env(safe-area-inset-bottom, 0px);
+    --safe-l: env(safe-area-inset-left, 0px);
   }
 
   * {
@@ -32,6 +43,8 @@
     height: 100vh;
     height: 100dvh;
     overflow: hidden;
+    overflow-x: clip;
+    overscroll-behavior: none;
     background: var(--bg-deep);
     color: var(--text);
     font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, system-ui, sans-serif;
@@ -42,18 +55,21 @@
     flex-direction: column;
     width: 100%;
     height: 100%;
-    padding-top: env(safe-area-inset-top, 0px);
-    padding-bottom: env(safe-area-inset-bottom, 0px);
+    overflow: hidden;
+    overflow: clip;
+    padding-top: var(--safe-t);
+    padding-left: var(--safe-l);
+    padding-right: var(--safe-r);
   }
 
-  /* 1. TOP LUXURY HEADER */
+  /* TOP HEADER (Minimalist on Portrait Phone; Full Bar on Landscape/Tablet/Desktop) */
   .top-bar {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 6px;
+    gap: 8px;
     height: 48px;
-    padding: 0 10px;
+    padding: 0 12px;
     background: var(--glass-strong);
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
@@ -61,17 +77,17 @@
     flex-shrink: 0;
     z-index: 20;
   }
-  .brand-wrap { display: flex; align-items: center; gap: 7px; min-width: 0; flex: 1; }
+  .brand-wrap { display: flex; align-items: center; gap: 9px; min-width: 0; flex: 1; }
   .crest-mark {
-    width: 28px;
-    height: 28px;
-    border-radius: 8px;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
     background: radial-gradient(circle at 30% 25%, #fef08a 0%, var(--accent) 45%, #111827 95%);
     border: 1.5px solid var(--accent);
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 13px;
+    font-size: 16px;
     font-weight: 900;
     color: #090d16;
     flex-shrink: 0;
@@ -81,7 +97,7 @@
   .crest-mark:active { transform: scale(0.94); }
   .brand-col { display: flex; flex-direction: column; min-width: 0; overflow: hidden; }
   .brand-title {
-    font-size: 12.4px;
+    font-size: clamp(13px, 3.6vw, 15px);
     font-weight: 800;
     letter-spacing: 0.12px;
     color: #f8fafc;
@@ -92,14 +108,14 @@
   .brand-sub {
     display: flex;
     align-items: center;
-    gap: 5px;
-    font-size: 9.4px;
+    gap: 6px;
+    font-size: 10px;
     color: var(--muted);
     white-space: nowrap;
     overflow: hidden;
   }
   .gpu-badge {
-    font-size: 8.8px;
+    font-size: 9.2px;
     font-weight: 700;
     padding: 1px 6px;
     border-radius: 99px;
@@ -115,20 +131,21 @@
     border-color: var(--accent);
   }
 
-  .top-actions { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+  .top-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
   .icon-btn {
-    height: 29px;
-    min-width: 29px;
-    padding: 0 7px;
-    border-radius: 8px;
+    height: 38px;
+    min-width: 38px;
+    padding: 0 10px;
+    border-radius: 10px;
     border: 1px solid var(--border);
     background: rgba(255, 255, 255, 0.05);
     color: var(--text);
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 700;
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    gap: 5px;
     cursor: pointer;
   }
   .icon-btn:active { transform: scale(0.95); }
@@ -142,20 +159,45 @@
     background: var(--accent-soft);
     color: #fef9c3;
   }
+  /* Hidden on Portrait Phone because they live in the Bottom Thumb-Zone Dock! */
+  .desk-only-btn { display: none; }
+  .btn-txt-lbl { display: none; }
 
-  /* 2. 3D WEBGL KINETIC MUSEUM SHOWCASE STAGE */
+  /* MAIN LOBBY WORKSPACE (Flex Column on Portrait Phone) */
+  .lobby-workspace {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-height: 0;
+    width: 100%;
+    overflow: hidden;
+    overflow: clip;
+  }
+  .showcase-pane {
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    min-width: 0;
+  }
+  .catalog-pane {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-height: 0;
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  /* 3D WEBGL KINETIC MUSEUM SHOWCASE STAGE */
   .hero-stage {
     position: relative;
-    height: 184px;
+    height: clamp(164px, 22.5dvh, 194px);
     width: 100%;
     border-bottom: 1px solid var(--border);
     overflow: hidden;
     flex-shrink: 0;
     display: flex;
     align-items: stretch;
-  }
-  @media (min-width: 760px) {
-    .hero-stage { height: 224px; }
   }
 
   #heroCanvas {
@@ -171,16 +213,16 @@
   .hero-scrim {
     position: absolute;
     inset: 0;
-    background: linear-gradient(90deg, rgba(6,9,16,0.91) 0%, rgba(6,9,16,0.58) 54%, rgba(6,9,16,0.10) 100%);
+    background: linear-gradient(90deg, rgba(6,9,16,0.92) 0%, rgba(6,9,16,0.58) 56%, rgba(6,9,16,0.10) 100%);
     pointer-events: none;
   }
 
   .hero-spotlight {
     position: relative;
     z-index: 5;
-    width: 67%;
-    max-width: 450px;
-    padding: 11px 11px 11px 13px;
+    width: 70%;
+    max-width: 460px;
+    padding: 10px 12px 11px 13px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -190,7 +232,7 @@
   .spot-badge-row { display: flex; align-items: center; gap: 6px; }
   .spot-ico { font-size: 16px; }
   .spot-cat {
-    font-size: 9.8px;
+    font-size: 10px;
     font-weight: 800;
     text-transform: uppercase;
     letter-spacing: 0.45px;
@@ -200,23 +242,23 @@
     text-overflow: ellipsis;
   }
   .spot-title {
-    font-size: 15px;
+    font-size: clamp(14.5px, 4.1vw, 17px);
     font-weight: 900;
     line-height: 1.18;
     color: #ffffff;
     text-shadow: 0 2px 10px rgba(0,0,0,0.82);
   }
   .spot-status {
-    font-size: 10.6px;
+    font-size: 11px;
     font-weight: 600;
     color: #e2e8f0;
-    margin-top: 2px;
+    margin-top: 1px;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
   }
   .spot-engine {
-    font-size: 9.6px;
+    font-size: 9.8px;
     color: #94a3b8;
     white-space: nowrap;
     overflow: hidden;
@@ -226,31 +268,31 @@
   .spot-cta-row {
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 7px;
     pointer-events: auto;
   }
   .spot-btn-primary {
-    height: 31px;
-    padding: 0 12px;
-    border-radius: 9px;
+    min-height: 38px;
+    padding: 0 14px;
+    border-radius: 10px;
     border: 1px solid var(--accent);
-    background: linear-gradient(135deg, var(--accent-soft), rgba(255,255,255,0.08));
+    background: linear-gradient(135deg, var(--accent-soft), rgba(255,255,255,0.09));
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
     color: #ffffff;
-    font-size: 11.6px;
+    font-size: 12px;
     font-weight: 800;
     cursor: pointer;
     white-space: nowrap;
   }
   .spot-btn-secondary {
-    height: 31px;
-    padding: 0 10px;
-    border-radius: 9px;
+    min-height: 38px;
+    padding: 0 11px;
+    border-radius: 10px;
     border: 1px solid var(--border);
-    background: rgba(15, 23, 42, 0.78);
+    background: rgba(15, 23, 42, 0.80);
     color: #cbd5e1;
-    font-size: 10.8px;
+    font-size: 11.2px;
     font-weight: 700;
     text-decoration: none;
     display: inline-flex;
@@ -264,27 +306,27 @@
     bottom: 8px;
     font-size: 9.2px;
     font-weight: 600;
-    color: rgba(226, 232, 240, 0.68);
+    color: rgba(226, 232, 240, 0.72);
     padding: 2px 7px;
     border-radius: 99px;
-    background: rgba(8, 12, 22, 0.68);
-    border: 1px solid rgba(255,255,255,0.09);
+    background: rgba(8, 12, 22, 0.70);
+    border: 1px solid rgba(255,255,255,0.10);
     pointer-events: none;
     z-index: 5;
   }
 
-  /* 2B. UNIFIED CAREER PASSPORT TELEMETRY RIBBON */
+  /* UNIFIED CAREER PASSPORT TELEMETRY RIBBON */
   .career-ribbon {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 6px;
-    height: 32px;
+    min-height: 36px;
     width: 100%;
-    padding: 0 11px;
+    padding: 0 12px;
     border: none;
     border-bottom: 1px solid var(--border);
-    background: linear-gradient(90deg, rgba(234, 179, 8, 0.13) 0%, rgba(15, 23, 42, 0.92) 55%, rgba(16, 185, 129, 0.12) 100%);
+    background: linear-gradient(90deg, rgba(234, 179, 8, 0.14) 0%, rgba(15, 23, 42, 0.92) 55%, rgba(16, 185, 129, 0.12) 100%);
     color: var(--text);
     cursor: pointer;
     flex-shrink: 0;
@@ -298,7 +340,7 @@
     min-width: 0;
   }
   .rib-rank {
-    font-size: 9.8px;
+    font-size: 10px;
     font-weight: 800;
     padding: 2px 6px;
     border-radius: 6px;
@@ -308,13 +350,13 @@
     white-space: nowrap;
   }
   .rib-elo {
-    font-size: 11.4px;
+    font-size: 11.8px;
     font-weight: 900;
     color: #ffffff;
     white-space: nowrap;
   }
   .rib-sub {
-    font-size: 10px;
+    font-size: 10.2px;
     font-weight: 600;
     color: #cbd5e1;
     white-space: nowrap;
@@ -322,7 +364,7 @@
     text-overflow: ellipsis;
   }
   .rib-pill {
-    font-size: 10px;
+    font-size: 10.2px;
     font-weight: 800;
     padding: 2px 7px;
     border-radius: 99px;
@@ -337,36 +379,41 @@
     color: #fef08a;
   }
 
-  /* 3. CATEGORY FILTER & OPEN STUDIO TABLES BAR */
+  /* Desktop Inline Radar Dock (Hidden on Mobile & Tablet) */
+  .desk-radar-box { display: none; }
+
+  /* CATEGORY FILTER & RESUME BAR */
   .filter-strip {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 6px;
-    height: 36px;
-    padding: 0 10px;
-    background: rgba(10, 14, 24, 0.92);
+    min-height: 42px;
+    padding: 0 11px;
+    background: rgba(10, 14, 24, 0.94);
     border-bottom: 1px solid var(--border);
     flex-shrink: 0;
   }
   .filter-pills {
     display: flex;
     align-items: center;
-    gap: 5px;
+    gap: 6px;
     overflow-x: auto;
     scrollbar-width: none;
     flex: 1;
     min-width: 0;
+    padding: 4px 0;
   }
   .filter-pills::-webkit-scrollbar { display: none; }
   .f-pill {
-    height: 24px;
-    padding: 0 9px;
+    position: relative;
+    min-height: 30px;
+    padding: 0 11px;
     border-radius: 99px;
     border: 1px solid var(--border);
     background: rgba(255,255,255,0.04);
     color: var(--muted);
-    font-size: 10.3px;
+    font-size: 11px;
     font-weight: 700;
     white-space: nowrap;
     cursor: pointer;
@@ -379,46 +426,48 @@
 
   .resume-pill {
     display: none;
-    height: 25px;
-    padding: 0 9px;
+    min-height: 30px;
+    padding: 0 11px;
     border-radius: 99px;
     border: 1px solid #10b981;
-    background: rgba(6, 78, 59, 0.88);
+    background: rgba(6, 78, 59, 0.90);
     color: #d1fae5;
-    font-size: 10.2px;
+    font-size: 10.8px;
     font-weight: 800;
     white-space: nowrap;
     cursor: pointer;
     flex-shrink: 0;
   }
 
-  /* 4. SCROLLABLE 6-LAB LUXURY GRID */
+  /* SCROLLABLE 6-LAB LUXURY GRID (1-Column on Phone) */
   .cards-scroll {
     flex: 1 1 auto;
     min-height: 0;
     overflow-y: auto;
-    padding: 10px 10px 18px;
+    overflow-x: hidden;
+    padding: 10px 11px 16px;
     -webkit-overflow-scrolling: touch;
   }
   .cards-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    grid-template-columns: minmax(0, 1fr);
     gap: 10px;
-    max-width: 1200px;
+    max-width: 1280px;
     margin: 0 auto;
   }
 
   .lab-card {
-    background: linear-gradient(160deg, rgba(18, 25, 40, 0.88), rgba(10, 15, 25, 0.95));
+    background: linear-gradient(160deg, rgba(18, 25, 40, 0.90), rgba(10, 15, 25, 0.96));
     border: 1px solid rgba(255, 255, 255, 0.10);
-    border-radius: 14px;
-    padding: 11px 12px;
+    border-radius: 15px;
+    padding: 12px 13px;
     display: flex;
     flex-direction: column;
-    gap: 7px;
-    transition: border-color 0.18s, box-shadow 0.18s, transform 0.14s;
+    gap: 8px;
+    transition: border-color 0.18s, box-shadow 0.18s, transform 0.16s;
     cursor: pointer;
     min-width: 0;
+    overflow: hidden;
   }
   .lab-card.selected {
     border-color: var(--card-accent, var(--accent));
@@ -426,39 +475,42 @@
   }
 
   .card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-  .card-title-wrap { display: flex; align-items: center; gap: 9px; min-width: 0; flex: 1; }
+  .card-title-wrap { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
   .card-ico {
-    width: 36px;
-    height: 36px;
-    border-radius: 10px;
+    width: 40px;
+    height: 40px;
+    border-radius: 11px;
     background: rgba(255,255,255,0.05);
     border: 1px solid rgba(255,255,255,0.12);
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 19px;
+    font-size: 20px;
     flex-shrink: 0;
   }
   .card-tcol { display: flex; flex-direction: column; min-width: 0; flex: 1; }
-  .card-title { font-size: 13.4px; font-weight: 800; color: #f8fafc; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .card-meta { font-size: 10px; font-weight: 600; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .card-title { font-size: clamp(13.5px, 3.7vw, 14.5px); font-weight: 800; color: #f8fafc; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .card-meta { font-size: 10.4px; font-weight: 600; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
   .fav-btn {
-    width: 28px;
-    height: 28px;
-    border-radius: 8px;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
     border: 1px solid transparent;
-    background: rgba(255,255,255,0.03);
+    background: rgba(255,255,255,0.04);
     color: #64748b;
-    font-size: 15px;
+    font-size: 17px;
     cursor: pointer;
     flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
   }
-  .fav-btn.on { color: #facc15; background: rgba(250, 204, 21, 0.12); border-color: rgba(250, 204, 21, 0.35); }
+  .fav-btn.on { color: #facc15; background: rgba(250, 204, 21, 0.14); border-color: rgba(250, 204, 21, 0.38); }
 
   .card-desc {
-    font-size: 11.1px;
-    line-height: 1.38;
+    font-size: 11.4px;
+    line-height: 1.40;
     color: #cbd5e1;
     display: -webkit-box;
     -webkit-line-clamp: 2;
@@ -467,12 +519,12 @@
   }
 
   .card-status {
-    font-size: 10.2px;
+    font-size: 10.6px;
     font-weight: 700;
     color: #93c5fd;
-    padding: 4px 8px;
-    border-radius: 7px;
-    background: rgba(15, 23, 42, 0.65);
+    padding: 5px 9px;
+    border-radius: 8px;
+    background: rgba(15, 23, 42, 0.68);
     border: 1px solid rgba(255,255,255,0.06);
     white-space: nowrap;
     overflow: hidden;
@@ -481,50 +533,52 @@
 
   .preset-row {
     display: flex;
-    gap: 5px;
+    gap: 6px;
     overflow-x: auto;
     scrollbar-width: none;
+    padding: 2px 0;
   }
   .preset-row::-webkit-scrollbar { display: none; }
   .preset-chip {
-    height: 24px;
-    padding: 0 8px;
-    border-radius: 6px;
-    border: 1px solid rgba(255,255,255,0.11);
-    background: rgba(255,255,255,0.04);
+    min-height: 30px;
+    padding: 0 10px;
+    border-radius: 8px;
+    border: 1px solid rgba(255,255,255,0.12);
+    background: rgba(255,255,255,0.045);
     color: #e2e8f0;
-    font-size: 10.1px;
+    font-size: 10.8px;
     font-weight: 600;
     white-space: nowrap;
     cursor: pointer;
   }
-  .preset-chip:hover { border-color: var(--card-accent, var(--accent)); }
 
-  .card-actions { display: flex; align-items: center; gap: 6px; margin-top: 2px; }
+  .card-actions { display: flex; align-items: center; gap: 7px; margin-top: 2px; }
   .card-play-btn {
     flex: 1;
-    height: 32px;
-    border-radius: 8px;
+    min-height: 42px;
+    border-radius: 10px;
     border: 1px solid var(--card-accent, var(--accent));
-    background: rgba(255, 255, 255, 0.06);
+    background: rgba(255, 255, 255, 0.07);
     color: #ffffff;
-    font-size: 11.8px;
+    font-size: 12.4px;
     font-weight: 800;
     cursor: pointer;
   }
+  .card-play-btn:active { transform: scale(0.98); }
   .card-direct-link {
-    height: 32px;
-    padding: 0 10px;
-    border-radius: 8px;
+    min-height: 42px;
+    padding: 0 12px;
+    border-radius: 10px;
     border: 1px solid var(--border);
-    background: rgba(255,255,255,0.03);
+    background: rgba(255,255,255,0.04);
     color: #cbd5e1;
-    font-size: 11px;
+    font-size: 11.5px;
     font-weight: 700;
     text-decoration: none;
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    white-space: nowrap;
   }
 
   .empty-filter {
@@ -534,7 +588,74 @@
     color: var(--muted);
   }
 
-  /* 5. MULTI-TABLE LIVE STUDIO OVERLAY (100dvh ZERO-OVERLAP WORKSPACE) */
+  /* MOBILE THUMB-ZONE BOTTOM NAVIGATION DOCK (Portrait Phone Primary Navigation!) */
+  .mobile-dock {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    min-height: calc(54px + var(--safe-b));
+    padding: 4px 6px calc(4px + var(--safe-b));
+    background: var(--glass-strong);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-top: 1px solid rgba(255, 255, 255, 0.13);
+    flex-shrink: 0;
+    z-index: 40;
+  }
+  .dock-btn {
+    min-height: 46px;
+    border: none;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--muted);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    cursor: pointer;
+    min-width: 0;
+  }
+  .dock-btn:active { transform: scale(0.94); }
+  .dock-btn.active {
+    color: #fef08a;
+    background: rgba(234, 179, 8, 0.12);
+  }
+  .dock-btn.live-tables {
+    color: #6ee7b7;
+  }
+  .dock-ico-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .dock-ico { font-size: 17px; line-height: 1; }
+  .dock-badge {
+    position: absolute;
+    top: -4px;
+    right: -12px;
+    min-width: 15px;
+    height: 14px;
+    padding: 0 3px;
+    border-radius: 99px;
+    background: #eab308;
+    color: #090d16;
+    font-size: 8.8px;
+    font-weight: 900;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .dock-lbl {
+    font-size: 10px;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+  }
+
+  /* MULTI-TABLE LIVE STUDIO OVERLAY (100dvh ZERO-OVERLAP WORKSPACE) */
   .studio-overlay {
     position: fixed;
     inset: 0;
@@ -542,12 +663,14 @@
     display: none;
     flex-direction: column;
     z-index: 120;
-    padding-top: env(safe-area-inset-top, 0px);
+    padding-top: var(--safe-t);
+    padding-left: var(--safe-l);
+    padding-right: var(--safe-r);
   }
   .studio-overlay.open { display: flex; }
 
   .studio-bar {
-    height: 32px;
+    min-height: 36px;
     padding: 0 8px;
     background: #090d16;
     border-bottom: 1px solid rgba(255,255,255,0.14);
@@ -558,13 +681,13 @@
     flex-shrink: 0;
   }
   .st-back-btn {
-    height: 24px;
-    padding: 0 9px;
-    border-radius: 6px;
+    min-height: 28px;
+    padding: 0 10px;
+    border-radius: 7px;
     border: 1px solid var(--accent);
     background: var(--accent-soft);
     color: #fef9c3;
-    font-size: 10.8px;
+    font-size: 11px;
     font-weight: 800;
     white-space: nowrap;
     cursor: pointer;
@@ -573,7 +696,7 @@
   .studio-tabs {
     display: flex;
     align-items: center;
-    gap: 4px;
+    gap: 5px;
     overflow-x: auto;
     scrollbar-width: none;
     flex: 1;
@@ -583,8 +706,8 @@
   .st-tab {
     display: inline-flex;
     align-items: center;
-    height: 24px;
-    border-radius: 6px;
+    height: 28px;
+    border-radius: 7px;
     border: 1px solid rgba(255,255,255,0.12);
     background: rgba(255,255,255,0.04);
     overflow: hidden;
@@ -592,37 +715,60 @@
   }
   .st-tab.active {
     border-color: #34d399;
-    background: rgba(16, 185, 129, 0.22);
+    background: rgba(16, 185, 129, 0.24);
+  }
+  .st-tab.secondary-active {
+    border-color: #38bdf8;
+    background: rgba(56, 189, 248, 0.18);
   }
   .st-tab-btn {
     height: 100%;
-    padding: 0 7px;
+    padding: 0 8px;
     border: none;
     background: transparent;
     color: #f1f5f9;
-    font-size: 10.5px;
+    font-size: 11px;
     font-weight: 700;
     cursor: pointer;
     white-space: nowrap;
   }
   .st-tab-close {
     height: 100%;
-    padding: 0 6px;
+    padding: 0 7px;
     border: none;
     border-left: 1px solid rgba(255,255,255,0.10);
     background: transparent;
     color: #94a3b8;
-    font-size: 10px;
+    font-size: 11px;
     cursor: pointer;
   }
+  .st-split-btn {
+    display: none;
+    min-height: 28px;
+    padding: 0 9px;
+    border-radius: 7px;
+    border: 1px solid rgba(56, 189, 248, 0.45);
+    background: rgba(56, 189, 248, 0.12);
+    color: #bae6fd;
+    font-size: 10.8px;
+    font-weight: 800;
+    white-space: nowrap;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .st-split-btn.active {
+    border-color: #38bdf8;
+    background: rgba(56, 189, 248, 0.28);
+    color: #ffffff;
+  }
   .st-direct-btn {
-    height: 24px;
-    padding: 0 7px;
-    border-radius: 6px;
+    min-height: 28px;
+    padding: 0 8px;
+    border-radius: 7px;
     border: 1px solid var(--border);
     background: rgba(255,255,255,0.05);
     color: #cbd5e1;
-    font-size: 10.2px;
+    font-size: 10.6px;
     font-weight: 700;
     text-decoration: none;
     display: inline-flex;
@@ -636,6 +782,13 @@
     min-height: 0;
     width: 100%;
     position: relative;
+    background: #03050a;
+  }
+  .studio-frames.split-two {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2px;
+    background: rgba(255,255,255,0.16);
   }
   .studio-iframe {
     width: 100%;
@@ -644,63 +797,82 @@
     display: block;
     background: #060910;
   }
+  .studio-iframe.split-primary {
+    outline: 2px solid rgba(52, 211, 153, 0.65);
+    outline-offset: -2px;
+  }
 
-  /* MODALS */
+  /* MODALS: NATIVE MOBILE BOTTOM SHEETS ON PHONE (< 768px) */
   .modal-backdrop {
     position: fixed;
     inset: 0;
-    background: rgba(3, 6, 14, 0.82);
+    background: rgba(3, 6, 14, 0.80);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
     display: none;
-    align-items: center;
+    align-items: flex-end;
     justify-content: center;
-    padding: 12px;
+    padding: 0;
     z-index: 150;
   }
   .modal-backdrop.open { display: flex; }
   .modal-card {
     width: 100%;
-    max-width: 460px;
+    max-width: 100%;
     max-height: 88dvh;
     overflow-y: auto;
-    background: rgba(13, 18, 30, 0.98);
-    border: 1px solid rgba(255,255,255,0.15);
-    border-radius: 16px;
-    padding: 15px;
-    box-shadow: 0 20px 50px rgba(0,0,0,0.70);
+    background: rgba(12, 17, 29, 0.99);
+    border-top: 1px solid rgba(255,255,255,0.18);
+    border-radius: 22px 22px 0 0;
+    padding: 8px 15px calc(18px + var(--safe-b));
+    box-shadow: 0 -14px 44px rgba(0,0,0,0.72);
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .sheet-drag-zone {
+    cursor: grab;
+    touch-action: none;
+    padding-top: 2px;
+  }
+  .sheet-pill {
+    width: 40px;
+    height: 4.5px;
+    border-radius: 99px;
+    background: rgba(255, 255, 255, 0.24);
+    margin: 2px auto 10px;
   }
   .modal-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 11px; }
-  .modal-title { font-size: 14.5px; font-weight: 800; }
+  .modal-title { font-size: 15px; font-weight: 800; }
   .close-x {
-    width: 28px;
-    height: 28px;
-    border-radius: 8px;
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
     border: 1px solid var(--border);
     background: rgba(255,255,255,0.06);
     color: #cbd5e1;
+    font-size: 14px;
     cursor: pointer;
     flex-shrink: 0;
   }
-  .field-label { font-size: 10.8px; font-weight: 800; color: var(--muted); text-transform: uppercase; margin: 11px 0 6px; letter-spacing: 0.3px; }
-  .opt-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+  .field-label { font-size: 10.8px; font-weight: 800; color: var(--muted); text-transform: uppercase; margin: 12px 0 6px; letter-spacing: 0.3px; }
+  .opt-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
   .opt-btn {
-    padding: 9px 7px;
-    border-radius: 9px;
+    min-height: 42px;
+    padding: 9px 8px;
+    border-radius: 10px;
     border: 1px solid var(--border);
-    background: rgba(255,255,255,0.04);
+    background: rgba(255,255,255,0.045);
     color: #e2e8f0;
-    font-size: 11.4px;
+    font-size: 11.8px;
     font-weight: 700;
     text-align: center;
     cursor: pointer;
   }
   .opt-btn:active { transform: scale(0.97); background: var(--accent-soft); border-color: var(--accent); }
 
-  /* CAREER PASSPORT & TROPHY CABINET MODAL STYLES */
+  /* CAREER PASSPORT & TROPHY CABINET STYLES */
   .career-hero-box {
     padding: 12px;
-    border-radius: 12px;
+    border-radius: 13px;
     background: linear-gradient(135deg, rgba(234, 179, 8, 0.16), rgba(15, 23, 42, 0.90));
     border: 1px solid rgba(234, 179, 8, 0.38);
     display: flex;
@@ -730,19 +902,20 @@
     color: #ffffff;
   }
   .career-sub-line {
-    font-size: 11px;
+    font-size: 11.2px;
     font-weight: 600;
     color: #cbd5e1;
   }
 
   .car-game-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 6px;
   }
   .car-game-cell {
+    min-height: 48px;
     padding: 8px 9px;
-    border-radius: 9px;
+    border-radius: 10px;
     border: 1px solid rgba(255,255,255,0.10);
     background: rgba(255,255,255,0.035);
     color: #f8fafc;
@@ -754,18 +927,17 @@
     min-width: 0;
     overflow: hidden;
   }
-  .car-game-cell:hover { border-color: var(--cell-accent, var(--accent)); }
   .car-game-top {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 4px;
-    font-size: 11.4px;
+    font-size: 11.5px;
     font-weight: 800;
     min-width: 0;
   }
   .car-game-sub {
-    font-size: 9.7px;
+    font-size: 9.8px;
     font-weight: 600;
     color: #94a3b8;
     white-space: nowrap;
@@ -782,12 +954,12 @@
     overflow-x: hidden;
     padding-right: 2px;
   }
-  @media (max-width: 360px) {
+  @media (max-width: 359px) {
     .trophy-grid { grid-template-columns: minmax(0, 1fr); }
   }
   .trophy-chip {
     padding: 8px 9px;
-    border-radius: 9px;
+    border-radius: 10px;
     border: 1px solid rgba(255,255,255,0.08);
     background: rgba(255,255,255,0.025);
     display: flex;
@@ -800,15 +972,8 @@
     border-color: rgba(250, 204, 21, 0.48);
     background: linear-gradient(145deg, rgba(234, 179, 8, 0.16), rgba(15, 23, 42, 0.85));
   }
-  .trophy-chip.locked {
-    opacity: 0.58;
-  }
-  .trophy-head {
-    display: flex;
-    align-items: center;
-    gap: 5px;
-    min-width: 0;
-  }
+  .trophy-chip.locked { opacity: 0.58; }
+  .trophy-head { display: flex; align-items: center; gap: 5px; min-width: 0; }
   .trophy-ico { font-size: 13px; flex-shrink: 0; }
   .trophy-ttl {
     font-size: 10.8px;
@@ -819,11 +984,7 @@
     text-overflow: ellipsis;
   }
   .trophy-chip.locked .trophy-ttl { color: #cbd5e1; }
-  .trophy-dsc {
-    font-size: 9.5px;
-    line-height: 1.3;
-    color: #94a3b8;
-  }
+  .trophy-dsc { font-size: 9.6px; line-height: 1.32; color: #94a3b8; }
 
   .radar-wrap {
     width: 100%;
@@ -851,14 +1012,15 @@
     background: linear-gradient(90deg, #10b981, #eab308);
     transition: width 0.3s ease;
   }
-  .marathon-chips { display: grid; grid-template-columns: repeat(2, 1fr); gap: 5px; }
+  .marathon-chips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
   .mar-chip {
-    padding: 7px 8px;
-    border-radius: 8px;
+    min-height: 40px;
+    padding: 8px 9px;
+    border-radius: 9px;
     border: 1px solid var(--border);
     background: rgba(255,255,255,0.03);
     color: #cbd5e1;
-    font-size: 11px;
+    font-size: 11.2px;
     font-weight: 700;
     text-align: left;
     cursor: pointer;
@@ -871,25 +1033,27 @@
 
   .primary-btn {
     width: 100%;
+    min-height: 44px;
     padding: 11px 14px;
     margin-top: 12px;
-    border-radius: 10px;
+    border-radius: 11px;
     border: 1px solid var(--accent);
     background: linear-gradient(135deg, var(--accent-soft), rgba(234,179,8,0.14));
     color: #fef9c3;
-    font-size: 12.6px;
+    font-size: 13px;
     font-weight: 800;
     cursor: pointer;
   }
   .secondary-btn {
     width: 100%;
+    min-height: 42px;
     padding: 10px 12px;
     margin-top: 8px;
-    border-radius: 10px;
+    border-radius: 11px;
     border: 1px solid rgba(56, 189, 248, 0.45);
     background: rgba(56, 189, 248, 0.14);
     color: #bae6fd;
-    font-size: 11.8px;
+    font-size: 12px;
     font-weight: 700;
     cursor: pointer;
   }
@@ -907,30 +1071,34 @@
     user-select: text;
     -webkit-user-select: text;
   }
-  .dl-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-top: 6px; }
+  .dl-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-top: 6px; }
   .dl-link {
-    padding: 7px 8px;
-    border-radius: 8px;
+    min-height: 40px;
+    padding: 8px;
+    border-radius: 9px;
     border: 1px solid var(--border);
     background: rgba(255,255,255,0.04);
     color: #e2e8f0;
-    font-size: 11px;
+    font-size: 11.2px;
     font-weight: 700;
     text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     text-align: center;
   }
 
   .toast {
     position: fixed;
-    top: 56px;
+    top: calc(74px + var(--safe-t));
     left: 50%;
     transform: translateX(-50%) translateY(-10px);
-    padding: 7px 14px;
+    padding: 8px 15px;
     border-radius: 99px;
     background: rgba(12, 18, 32, 0.96);
     border: 1px solid var(--accent);
     color: #fef9c3;
-    font-size: 11.5px;
+    font-size: 11.8px;
     font-weight: 700;
     opacity: 0;
     pointer-events: none;
@@ -942,103 +1110,363 @@
     text-overflow: ellipsis;
   }
   .toast.visible { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* Invisible Hit-Slop Expansion on Coarse Touch Screens (Phones & Tablets) */
+  @media (pointer: coarse) {
+    .f-pill, .preset-chip, .st-back-btn, .st-tab-btn { position: relative; }
+    .f-pill::after, .preset-chip::after, .st-back-btn::after, .st-tab-btn::after {
+      content: '';
+      position: absolute;
+      inset: -6px 0;
+    }
+  }
+
+  /* ==========================================================================
+     2. PHONE LANDSCAPE LAYER: 2-PANE HORIZONTAL SPLIT-DECK
+        (Sol: Tam Boy 3B Vitrin + Kariyer | Sağ: Filtre + Kaydırılabilir Kartlar)
+     ========================================================================== */
+  @media (orientation: landscape) and (max-height: 540px) {
+    .top-bar { height: 40px; padding: 0 10px; }
+    .crest-mark { width: 30px; height: 30px; font-size: 14px; }
+    .icon-btn { height: 32px; min-width: 32px; padding: 0 8px; }
+    .desk-only-btn { display: inline-flex; }
+    .mobile-dock { display: none; }
+
+    .lobby-workspace {
+      display: grid;
+      grid-template-columns: 42% 58%;
+      flex: 1 1 auto;
+      min-height: 0;
+    }
+    .showcase-pane {
+      height: 100%;
+      min-height: 0;
+      border-right: 1px solid var(--border);
+    }
+    .hero-stage {
+      flex: 1 1 auto;
+      height: auto;
+      min-height: 0;
+    }
+    .hero-scrim {
+      background: linear-gradient(180deg, rgba(6,9,16,0.18) 0%, rgba(6,9,16,0.58) 52%, rgba(6,9,16,0.94) 100%);
+    }
+    .hero-spotlight {
+      width: 100%;
+      max-width: none;
+      justify-content: flex-end;
+      gap: 7px;
+      padding: 10px 11px;
+    }
+    .hero-spin-hint { top: 8px; bottom: auto; }
+    .filter-strip { min-height: 36px; }
+    .cards-scroll { padding: 8px 10px calc(12px + var(--safe-b)); }
+    .studio-bar { min-height: 30px; }
+  }
+
+  /* ==========================================================================
+     3. TABLET LAYER (min-width: 768px): 2-COLUMN MATRIX, LABELED TOP BAR,
+        FLOATING GLASS DIALOGS & 50%/50% DUAL-TABLE SPLIT-VIEW STUDIO
+     ========================================================================== */
+  @media (min-width: 768px) and (min-height: 541px) {
+    .top-bar { height: 54px; padding: 0 18px; }
+    .desk-only-btn { display: inline-flex; }
+    .btn-txt-lbl { display: inline; font-size: 11.8px; }
+    .mobile-dock { display: none; }
+
+    .hero-stage { height: 232px; }
+    .hero-spotlight { width: 62%; max-width: 520px; padding: 16px 20px; }
+    .spot-title { font-size: 20px; }
+
+    .career-ribbon { min-height: 40px; padding: 0 18px; }
+    .filter-strip { min-height: 46px; padding: 0 18px; }
+
+    .cards-scroll { padding: 14px 18px 24px; }
+    .cards-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 13px;
+    }
+
+    .modal-backdrop {
+      align-items: center;
+      padding: 20px;
+    }
+    .modal-card {
+      max-width: 500px;
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: 0 24px 56px rgba(0,0,0,0.72);
+    }
+    .sheet-pill { display: none; }
+    .sheet-drag-zone { cursor: default; }
+  }
+
+  /* ==========================================================================
+     4. DESKTOP PRO WORKSTATION LAYER (min-width: 1120px):
+        3-ZONE PERSISTENT LEFT 3D STAGE + LIVE RADAR DOCK + MULTI-COLUMN MATRIX
+     ========================================================================== */
+  @media (min-width: 1120px) and (min-height: 541px) {
+    .lobby-workspace {
+      display: grid;
+      grid-template-columns: 396px minmax(0, 1fr);
+      flex: 1 1 auto;
+      min-height: 0;
+    }
+    .showcase-pane {
+      height: 100%;
+      min-height: 0;
+      border-right: 1px solid var(--border);
+      background: rgba(8, 12, 21, 0.72);
+    }
+    .hero-stage {
+      height: 274px;
+    }
+    .hero-scrim {
+      background: linear-gradient(180deg, rgba(6,9,16,0.16) 0%, rgba(6,9,16,0.56) 54%, rgba(6,9,16,0.95) 100%);
+    }
+    .hero-spotlight {
+      width: 100%;
+      max-width: none;
+      justify-content: flex-end;
+      gap: 9px;
+      padding: 14px 16px;
+    }
+    .hero-spin-hint { top: 10px; bottom: auto; }
+    .spot-title { font-size: 18.5px; }
+
+    .desk-radar-box {
+      display: flex;
+      flex-direction: column;
+      flex: 1 1 auto;
+      min-height: 0;
+      padding: 12px 16px 14px;
+      gap: 8px;
+      justify-content: space-between;
+    }
+    .desk-radar-ttl {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: #fef08a;
+    }
+    .desk-radar-canvas-wrap {
+      flex: 1 1 auto;
+      min-height: 165px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.025);
+      border: 1px solid rgba(255,255,255,0.08);
+      position: relative;
+      overflow: hidden;
+    }
+    #deskInlineRadar {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .desk-shortcut-hint {
+      font-size: 10.2px;
+      line-height: 1.38;
+      color: var(--muted);
+      padding: 6px 9px;
+      border-radius: 8px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .cards-scroll { padding: 16px 20px 26px; }
+    .cards-grid {
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 14px;
+    }
+  }
+
+  /* Pointer-Fine Desktop Hover Polish */
+  @media (hover: hover) and (pointer: fine) {
+    .lab-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--card-accent, var(--accent));
+    }
+    .preset-chip:hover {
+      border-color: var(--card-accent, var(--accent));
+      background: rgba(255,255,255,0.09);
+    }
+    .card-play-btn:hover, .spot-btn-primary:hover {
+      filter: brightness(1.12);
+    }
+    .car-game-cell:hover {
+      border-color: var(--cell-accent, var(--accent));
+      background: rgba(255,255,255,0.06);
+    }
+  }
+
+  /* Design System v4.0 Shared Keyboard Pill & Reduced Motion Parity */
+  .desk-kbd-hint { display: none; }
+  @media (min-width: 1120px) and (min-height: 541px) and (hover: hover) and (pointer: fine) {
+    .desk-kbd-hint { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+    .desk-kbd-hint kbd {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1px 5px;
+      border-radius: 5px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.08);
+      color: #f8fafc;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 10px;
+      font-weight: 700;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+  }
+
+  :focus-visible { outline: 3px solid #facc15; outline-offset: 2px; }
+  .gm-resume { background:#17202e; color:white; border:1px solid #8493a5; border-radius:16px; padding:24px; }
+  .gm-resume::backdrop { background:rgba(8,12,18,.76); }
+  .gm-resume button { padding:10px 16px; margin:4px; border-radius:8px; cursor:pointer; }
 </style>
 </head>
 <body>
 <div class="app-shell">
-  <!-- 1. TOP LUXURY HEADER -->
+  <!-- 1. TOP ADAPTIVE HEADER -->
   <header class="top-bar">
     <div class="brand-wrap">
       <button id="crestBtn" class="crest-mark" type="button" title="3B Platin Büyükusta Kupasını Göster">♛</button>
       <div class="brand-col">
         <span class="brand-title">3B Büyükusta Stüdyo</span>
         <div class="brand-sub">
-          <span>Platin v2.0</span>
+          <span>v4.0 Mobil</span>
           <span id="gpuBadge" class="gpu-badge">GPU %0 Uyku</span>
         </div>
       </div>
     </div>
     <div class="top-actions">
-      <button id="btnMute" class="icon-btn" type="button" title="Müze Fuaye Akustiği">🔊</button>
-      <button id="btnOpenCareer" class="icon-btn gold-btn" type="button" title="Birleşik Kariyer Pasaportu &amp; Platin Kupalar">🏆</button>
-      <button id="btnOpenRadar" class="icon-btn" type="button" title="Disiplin Radarı &amp; Günlük Seri">📊</button>
-      <button id="btnOpenGlobal" class="icon-btn" type="button" title="Evrensel Stüdyo Konsolu">⚙️</button>
-      <button id="btnOpenInstall" class="icon-btn accent-outline" type="button" title="Çevrimdışı Kurulum &amp; Modüller">📲</button>
+      <button id="btnMute" class="icon-btn" type="button" title="Müze Fuaye Akustiği (M)">🔊</button>
+      <button id="btnOpenCareer" class="icon-btn gold-btn desk-only-btn" type="button" title="Kariyer Pasaportu &amp; Kupalar (K)"><span>🏆</span><span class="btn-txt-lbl">Kariyer</span></button>
+      <button id="btnOpenRadar" class="icon-btn desk-only-btn" type="button" title="Disiplin Radarı &amp; Günlük Seri (R)"><span>📊</span><span class="btn-txt-lbl">Radar</span></button>
+      <button id="btnOpenGlobal" class="icon-btn desk-only-btn" type="button" title="Evrensel Stüdyo Konsolu (G)"><span>⚙️</span><span class="btn-txt-lbl">Konsol</span></button>
+      <button id="btnOpenInstall" class="icon-btn accent-outline desk-only-btn" type="button" title="Çevrimdışı Kurulum &amp; Modüller"><span>📲</span><span class="btn-txt-lbl">Kurulum</span></button>
     </div>
   </header>
 
-  <!-- 2. INTERACTIVE 3D WEBGL MUSEUM SHOWCASE STAGE (WITH PLANAR MIRROR REFLECTIONS) -->
-  <section class="hero-stage">
-    <canvas id="heroCanvas"></canvas>
-    <div class="hero-scrim"></div>
+  <!-- 2. PROGRESSIVE LOBBY WORKSPACE (Phone Column ➔ Landscape Split ➔ Tablet 2-Col ➔ Desktop 3-Zone) -->
+  <div class="lobby-workspace">
+    <aside class="showcase-pane">
+      <section class="hero-stage">
+        <canvas id="heroCanvas"></canvas>
+        <div class="hero-scrim"></div>
 
-    <div class="hero-spotlight">
-      <div class="spot-top">
-        <div class="spot-badge-row">
-          <span id="spotIcon" class="spot-ico">♟️</span>
-          <span id="spotCat" class="spot-cat">Saf Strateji · 316 KB · 1500 ELO</span>
+        <div class="hero-spotlight">
+          <div class="spot-top">
+            <div class="spot-badge-row">
+              <span id="spotIcon" class="spot-ico">♟️</span>
+              <span id="spotCat" class="spot-cat">Saf Strateji · 354 KiB · 1500 ELO</span>
+            </div>
+            <h2 id="spotTitle" class="spot-title">3B Satranç &amp; Analiz Laboratuvarı</h2>
+            <div id="spotStatus" class="spot-status">3+2 Blitz · Usta · Oniks &amp; Altın · 🎯 0/12 Akademi</div>
+            <div id="spotEngine" class="spot-engine">Chess960 · PeSTO Engine 2.0 · 12 Mat Akademisi</div>
+          </div>
+
+          <div class="spot-cta-row">
+            <button id="btnSpotStudio" class="spot-btn-primary" type="button">▶ Stüdyoda Başlat</button>
+            <a id="btnSpotDirect" class="spot-btn-secondary" href="./satranc-3d-grandmaster.html">↗ Tam Sayfa</a>
+          </div>
         </div>
-        <h2 id="spotTitle" class="spot-title">3B Satranç &amp; Analiz Laboratuvarı</h2>
-        <div id="spotStatus" class="spot-status">3+2 Blitz · Usta · Oniks &amp; Altın · 🎯 0/12 Akademi</div>
-        <div id="spotEngine" class="spot-engine">Chess960 · PeSTO Engine 2.0 · 12 Mat Akademisi</div>
+
+        <div class="hero-spin-hint">↻ 3B Ayna Kaideyi Çevir</div>
+      </section>
+
+      <button id="careerRibbon" class="career-ribbon" type="button" title="Kariyer Pasaportu ve Platin Kupa Dolabını Aç">
+        <div class="rib-left">
+          <span id="ribRankTxt" class="rib-rank">🌱 Aday</span>
+          <strong id="ribEloTxt" class="rib-elo">1500 ELO</strong>
+          <span class="rib-sub">Pasaport</span>
+        </div>
+        <div class="rib-right">
+          <span id="ribAcadTxt" class="rib-pill">🎯 0/62</span>
+          <span id="ribTrophyTxt" class="rib-pill gold">🏆 0/25</span>
+        </div>
+      </button>
+
+      <!-- Desktop Workstation Persistent Live 6-Axis Radar Panel (>= 1120px) -->
+      <div class="desk-radar-box">
+        <div id="deskRadarTitle" class="desk-radar-ttl">♟️ Satranç · 6 Eksen Disiplin Radarı</div>
+        <div class="desk-radar-canvas-wrap">
+          <canvas id="deskInlineRadar"></canvas>
+        </div>
+        <div class="desk-shortcut-hint desk-kbd-hint"><span><kbd>1–6</kbd> Oyun Seç</span><span><kbd>Enter</kbd> Başlat</span><span><kbd>K</kbd> Kariyer</span><span><kbd>R</kbd> Radar</span><span><kbd>G</kbd> Konsol</span><span><kbd>M</kbd> Ses</span><span><kbd>Esc</kbd> Kapat</span></div>
       </div>
+    </aside>
 
-      <div class="spot-cta-row">
-        <button id="btnSpotStudio" class="spot-btn-primary" type="button">▶ Stüdyoda Başlat</button>
-        <a id="btnSpotDirect" class="spot-btn-secondary" href="./satranc-3d-grandmaster.html">↗ Tam Sayfa</a>
-      </div>
-    </div>
+    <section class="catalog-pane">
+      <nav class="filter-strip">
+        <div id="filterBar" class="filter-pills">
+          <button class="f-pill active" type="button" data-filter="all">Tümü (6)</button>
+          <button class="f-pill" type="button" data-filter="strategy">Saf Strateji (3)</button>
+          <button class="f-pill" type="button" data-filter="physics">Fizik &amp; Spor (2)</button>
+          <button class="f-pill" type="button" data-filter="prob">Olasılık (1)</button>
+          <button class="f-pill" type="button" data-filter="fav">★ Favoriler</button>
+        </div>
+        <button id="btnResumeStudio" class="resume-pill" type="button">🟢 Açık Masalar (1)</button>
+      </nav>
 
-    <div class="hero-spin-hint">↻ 3B Ayna Kaideyi Çevir</div>
-  </section>
+      <main id="cardsScroll" class="cards-scroll">
+        <div id="cardsGrid" class="cards-grid"></div>
+      </main>
+    </section>
+  </div>
 
-  <!-- 2B. UNIFIED GRANDMASTER CAREER PASSPORT TELEMETRY RIBBON -->
-  <button id="careerRibbon" class="career-ribbon" type="button" title="Kariyer Pasaportu ve Platin Kupa Dolabını Aç">
-    <div class="rib-left">
-      <span id="ribRankTxt" class="rib-rank">🌱 Aday</span>
-      <strong id="ribEloTxt" class="rib-elo">1500 ELO</strong>
-      <span class="rib-sub">Pasaport</span>
-    </div>
-    <div class="rib-right">
-      <span id="ribAcadTxt" class="rib-pill">🎯 0/62</span>
-      <span id="ribTrophyTxt" class="rib-pill gold">🏆 0/27</span>
-    </div>
-  </button>
-
-  <!-- 3. CATEGORY FILTER & LIVE STUDIO RESUME BAR -->
-  <nav class="filter-strip">
-    <div id="filterBar" class="filter-pills">
-      <button class="f-pill active" type="button" data-filter="all">Tümü (6)</button>
-      <button class="f-pill" type="button" data-filter="strategy">Saf Strateji (3)</button>
-      <button class="f-pill" type="button" data-filter="physics">Fizik &amp; Spor (2)</button>
-      <button class="f-pill" type="button" data-filter="prob">Olasılık (1)</button>
-      <button class="f-pill" type="button" data-filter="fav">★ Favoriler</button>
-    </div>
-    <button id="btnResumeStudio" class="resume-pill" type="button">🟢 Açık Masalar (1)</button>
+  <!-- 3. PORTRAIT PHONE BOTTOM THUMB-ZONE DOCK (< 768px) -->
+  <nav id="mobileDock" class="mobile-dock" aria-label="Alt Başparmak Menüsü">
+    <button id="dockHome" class="dock-btn active" type="button">
+      <span class="dock-ico">🏛️</span>
+      <span class="dock-lbl">Vitrin</span>
+    </button>
+    <button id="dockCareer" class="dock-btn" type="button">
+      <span class="dock-ico-wrap">
+        <span class="dock-ico">🏆</span>
+        <span id="dockTrophyBadge" class="dock-badge">0</span>
+      </span>
+      <span class="dock-lbl">Kariyer</span>
+    </button>
+    <button id="dockRadar" class="dock-btn" type="button">
+      <span class="dock-ico">📊</span>
+      <span class="dock-lbl">Radar</span>
+    </button>
+    <button id="dockGlobal" class="dock-btn" type="button">
+      <span class="dock-ico">⚙️</span>
+      <span class="dock-lbl">Konsol</span>
+    </button>
+    <button id="dockStudioOrInstall" class="dock-btn" type="button">
+      <span id="dockStudioIco" class="dock-ico">📲</span>
+      <span id="dockStudioLbl" class="dock-lbl">Kurulum</span>
+    </button>
   </nav>
-
-  <!-- 4. 6-LAB LUXURY CARDS GRID -->
-  <main class="cards-scroll">
-    <div id="cardsGrid" class="cards-grid"></div>
-  </main>
 </div>
 
-<!-- 5. MULTI-TABLE LIVE STUDIO WORKSPACE (UP TO 3 SIMULTANEOUS WEBGL TABLES + SMART POWER MANAGER) -->
+<!-- 4. MULTI-TABLE LIVE STUDIO WORKSPACE (WITH TABLET/DESKTOP 50%/50% SPLIT-VIEW) -->
 <div id="studioOverlay" class="studio-overlay">
   <div class="studio-bar">
     <button id="btnStudioBack" class="st-back-btn" type="button">⊞ Lobi</button>
     <div id="studioTabs" class="studio-tabs"></div>
+    <button id="btnStudioSplit" class="st-split-btn" type="button" title="Tablet ve Masaüstünde İki Oyunu Yan Yana Göster (S)">⊞ Yan Yana</button>
     <a id="btnStudioDirect" class="st-direct-btn" href="./satranc-3d-grandmaster.html">↗ Tam Ekran</a>
   </div>
   <div id="studioFrames" class="studio-frames"></div>
 </div>
 
-<!-- MODAL 0: UNIFIED GRANDMASTER CAREER PASSPORT & PLATINUM TROPHY CABINET -->
+<!-- MODAL 0: UNIFIED CAREER PASSPORT & TROPHY CABINET (Bottom Sheet on Phone ➔ Glass Dialog on Tablet/Desktop) -->
 <div id="modalCareer" class="modal-backdrop">
   <div class="modal-card">
-    <div class="modal-header">
-      <span class="modal-title">🏆 Büyükusta Kariyer Pasaportu &amp; Kupalar</span>
-      <button class="close-x" type="button" data-close-modal>✕</button>
+    <div class="sheet-drag-zone">
+      <div class="sheet-pill"></div>
+      <div class="modal-header">
+        <span class="modal-title">🏆 Büyükusta Kariyer Pasaportu &amp; Kupalar</span>
+        <button class="close-x" type="button" data-close-modal>✕</button>
+      </div>
     </div>
 
     <div class="career-hero-box">
@@ -1056,24 +1484,28 @@
     <div class="field-label">6 Disiplin Canlı ELO &amp; Akademi Karnesi (Masaya Gitmek İçin Dokun)</div>
     <div id="carPerGameGrid" class="car-game-grid"></div>
 
-    <div id="carTrophyCount" class="field-label">Platin Kupa &amp; Rozet Dolabı (0 / 27 Açıldı)</div>
+    <div id="carTrophyCount" class="field-label">Platin Kupa &amp; Rozet Dolabı (0 / 25 Açıldı)</div>
     <div id="carTrophyGrid" class="trophy-grid"></div>
 
     <div class="field-label">Çevrimdışı Kariyer Yedeği (JSON Dışa / İçe Aktar)</div>
     <div class="opt-grid">
-      <button id="btnExportCareer" class="opt-btn" type="button">📋 Kariyer JSON Kopyala</button>
-      <button id="btnImportCareer" class="opt-btn" type="button">📥 Kariyer JSON Yükle</button>
+      <button id="btnExportCareer" class="opt-btn" type="button">Kariyeri indir (.json)</button>
+      <button id="btnImportCareer" class="opt-btn" type="button">JSON metnini yükle</button>
     </div>
-    <textarea id="careerJsonBox" class="code-input" style="display:none;"></textarea>
+    <label class="opt-btn">Yedek dosyasını aç <input id="careerFile" type="file" accept=".json,application/json"></label>
+    <textarea aria-label="Kariyer yedeği" id="careerJsonBox" class="code-input" style="display:none;"></textarea>
   </div>
 </div>
 
-<!-- MODAL 1: 6-AXIS COGNITIVE/PHYSICS RADAR & DAILY GRANDMASTER MARATHON -->
+<!-- MODAL 1: 6-AXIS RADAR & DAILY GRANDMASTER MARATHON -->
 <div id="modalRadar" class="modal-backdrop">
   <div class="modal-card">
-    <div class="modal-header">
-      <span class="modal-title">📊 Büyükusta Disiplin Radarı &amp; Seri</span>
-      <button class="close-x" type="button" data-close-modal>✕</button>
+    <div class="sheet-drag-zone">
+      <div class="sheet-pill"></div>
+      <div class="modal-header">
+        <span class="modal-title">📊 Büyükusta Disiplin Radarı &amp; Seri</span>
+        <button class="close-x" type="button" data-close-modal>✕</button>
+      </div>
     </div>
 
     <div id="radarLabTitle" class="field-label" style="margin-top:0; color:#fef08a;">♟️ Satranç · Bilimsel Disiplin Profili</div>
@@ -1090,15 +1522,18 @@
   </div>
 </div>
 
-<!-- MODAL 2: UNIVERSAL STUDIO CONSOLE (ONE-TAP SYNC ACROSS ALL 6 LABS) -->
+<!-- MODAL 2: UNIVERSAL STUDIO CONSOLE -->
 <div id="modalGlobal" class="modal-backdrop">
   <div class="modal-card">
-    <div class="modal-header">
-      <span class="modal-title">⚙️ Evrensel Stüdyo Konsolu (6 Oyun Birden)</span>
-      <button class="close-x" type="button" data-close-modal>✕</button>
+    <div class="sheet-drag-zone">
+      <div class="sheet-pill"></div>
+      <div class="modal-header">
+        <span class="modal-title">⚙️ Evrensel Stüdyo Konsolu (6 Oyun Birden)</span>
+        <button class="close-x" type="button" data-close-modal>✕</button>
+      </div>
     </div>
 
-    <p style="font-size:11.5px; color:#cbd5e1; line-height:1.42;">
+    <p style="font-size:11.6px; color:#cbd5e1; line-height:1.44;">
       Aşağıdaki toplu komutlar 6 laboratuvarın tamamındaki <code>localStorage</code> tercihlerini tek dokunuşla senkronlar:
     </p>
 
@@ -1127,13 +1562,16 @@
 <!-- MODAL 3: OFFLINE SUITE ARCHITECTURE & DIRECT MODULE DOWNLOADS -->
 <div id="modalInstall" class="modal-backdrop">
   <div class="modal-card">
-    <div class="modal-header">
-      <span class="modal-title">📲 Çevrimdışı Koleksiyon &amp; Kurulum</span>
-      <button class="close-x" type="button" data-close-modal>✕</button>
+    <div class="sheet-drag-zone">
+      <div class="sheet-pill"></div>
+      <div class="modal-header">
+        <span class="modal-title">📲 Çevrimdışı Koleksiyon &amp; Kurulum</span>
+        <button class="close-x" type="button" data-close-modal>✕</button>
+      </div>
     </div>
 
     <p style="font-size:11.6px; color:#cbd5e1; line-height:1.46;">
-      Bu 7 dosyalık (<code>index.html</code> + 6 bağımsız Platin v2.0 laboratuvar) koleksiyon <strong>sıfır dış kütüphane, sıfır CDN ve sıfır sunucu</strong> gerektirir. Klasörü telefonunuza veya bilgisayarınıza kopyaladığınızda Çoklu Masa Stüdyosu ve Birleşik Kariyer Pasaportu tamamen çevrimdışı çalışır.
+      Bu 7 dosyalık koleksiyon <strong>sıfır dış kütüphane, sıfır CDN ve sıfır sunucu</strong> gerektirir. Safari veya Chrome üzerinden <strong>Ana Ekrana Ekle</strong> seçildiğinde gömülü vektör ikonla yerel uygulama gibi tam ekran çalışır.
     </p>
 
     <div class="field-label">Bağımsız Laboratuvar Dosyalarına Doğrudan Erişim</div>
@@ -1152,20 +1590,252 @@
   </div>
 </div>
 
-<div id="toastMsg" class="toast"></div>
+<div id="toastMsg" role="status" class="toast"></div>
 
 <script>
 (function () {
   'use strict';
   const CLEAN_INITIAL_HTML = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+// BEGIN OFFLINE RUNTIME
+// Inlined in each HTML document so downloads and data URLs remain self-contained.
+const gmRuntime = (() => {
+  function preference(key, fallback) {
+    try { return localStorage.getItem(key) || fallback; } catch { return fallback; }
+  }
+  const eco = preference('gm_quality', 'ultra') === 'eco';
+  const haptics = () => preference('gm_haptic', 'on') === 'on';
+  function registerOfflineUpdates() {
+    const workers = navigator.serviceWorker;
+    if (!workers) return;
+    let controller = workers.controller;
+    let updateShown = false;
+    workers.addEventListener('controllerchange', () => {
+      const previous = controller;
+      controller = workers.controller;
+      if (!previous || !controller || previous === controller || window.top !== window) return;
+      if (updateShown) return;
+      updateShown = true;
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = 'Yeni sürüm hazır · Yenile';
+      button.style.cssText = 'position:fixed;z-index:2147483647;right:max(1rem,env(safe-area-inset-right));bottom:max(1rem,env(safe-area-inset-bottom));padding:.75rem 1rem;border:1px solid #eab308;border-radius:.75rem;background:#121725;color:#fff;font:600 14px system-ui;cursor:pointer';
+      button.onclick = () => location.reload();
+      document.body.append(button);
+    });
+    workers.register('./sw.js', {updateViaCache:'none'}).then(registration => {
+      if (window.top !== window) return;
+      let lastCheck = -Infinity;
+      function check() {
+        if (document.hidden || navigator.onLine === false || performance.now() - lastCheck < 60000) return;
+        lastCheck = performance.now();
+        registration.update().catch(() => {});
+      }
+      // Registration already starts a first install when there is no active release.
+      if (registration.active) check();
+      document.addEventListener('visibilitychange', check);
+      window.addEventListener('online', check);
+      window.addEventListener('pageshow', check);
+      window.setInterval(check, 60 * 60 * 1000);
+    }).catch(() => {});
+  }
+  function setupControls() {
+    const panel = document.querySelector('#modalSettings .modal-card, #modalCareer .modal-card');
+    if (panel) {
+      const row = document.createElement('div');
+      row.className = 'opt-grid';
+      const quality = document.createElement('button');
+      quality.className = 'opt-btn';
+      quality.textContent = eco ? 'Eko 3B' : 'Ultra 3B';
+      quality.title = 'Çizim profilini değiştir';
+      quality.onclick = () => {
+        try { localStorage.setItem('gm_quality', eco ? 'ultra' : 'eco'); location.reload(); }
+        catch { quality.textContent = 'Tercih kaydedilemedi'; }
+      };
+      const vibration = document.createElement('button');
+      vibration.className = 'opt-btn';
+      const sync = () => vibration.textContent = 'Titreşim ' + (haptics() ? 'açık' : 'kapalı');
+      vibration.onclick = () => {
+        try { localStorage.setItem('gm_haptic', haptics() ? 'off' : 'on'); sync(); }
+        catch { vibration.textContent = 'Tercih kaydedilemedi'; }
+      };
+      sync();
+      row.append(quality, vibration);
+      panel.append(row);
+    }
+    let active = null, opener = null;
+    const modals = Array.from(document.querySelectorAll('.modal-backdrop'));
+    function buttons(modal) {
+      return Array.from(modal.querySelectorAll('button, input, textarea, select, [tabindex="0"]'))
+        .filter(el => !el.disabled && el.getClientRects().length);
+    }
+    const observer = new MutationObserver(() => {
+      const modal = modals.find(el => el.classList.contains('open'));
+      if (modal === active) return;
+      if (modal) {
+        if (!active) opener = document.activeElement;
+        buttons(modal)[0]?.focus();
+      } else if (opener) opener.focus();
+      active = modal;
+    });
+    modals.forEach(modal => {
+      modal.setAttribute('role', 'dialog');
+      modal.setAttribute('aria-modal', 'true');
+      modal.setAttribute('aria-label', modal.querySelector('.modal-title')?.textContent || 'Seçenekler');
+      observer.observe(modal, {attributes:true, attributeFilter:['class']});
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key !== 'Tab' || !active) return;
+      const items = buttons(active);
+      const end = event.shiftKey ? items[0] : items.at(-1);
+      if (end && (document.activeElement === end || !active.contains(document.activeElement))) {
+        event.preventDefault();
+        (event.shiftKey ? items.at(-1) : items[0]).focus();
+      }
+    });
+    if (location.protocol === 'https:' || (location.protocol === 'http:' && window.isSecureContext)) {
+      const manifest = document.createElement('link');
+      manifest.rel = 'manifest';
+      manifest.href = './manifest.webmanifest';
+      document.head.append(manifest);
+      registerOfflineUpdates();
+    }
+  }
+  document.addEventListener('DOMContentLoaded', setupControls);
+  function session(id, capture, restore, start, notice) {
+    const key = 'gm_session_' + id;
+    let previous = preference(key, ''), ready = false, failed = false;
+    let revision = 0;
+    function unavailable() {
+      if (!failed) notice('Maç kaydedilemedi. Depolama alanını kontrol edin.');
+      failed = true;
+    }
+    function save(event) {
+      if (!ready || failed) return;
+      try {
+        const state = capture();
+        if (!state) return;
+        const revisionToSave = ++revision;
+        const value = JSON.stringify({version:1, game:id, state}, (_, v) =>
+          ArrayBuffer.isView(v) || v instanceof Set ? Array.from(v) : v);
+        if (value === previous) return;
+        function commit() {
+          if (failed || revisionToSave !== revision) return;
+          if ((localStorage.getItem(key) || '') !== previous) {
+            failed = true;
+            notice('Başka sekme maçı kaydetti. Bu sekmede otomatik kayıt durdu.');
+            return;
+          }
+          localStorage.setItem(key, value);
+          previous = value;
+        }
+        // Flush synchronously when the document is about to be discarded.
+        if (event?.type === 'pagehide' || !navigator.locks) commit();
+        else navigator.locks.request(key, commit).catch(unavailable);
+      } catch { unavailable(); }
+    }
+    window.addEventListener('pagehide', save);
+    document.addEventListener('visibilitychange', () => { if (document.hidden) save(); });
+    function begin() { start(); ready = true; save(); }
+    let backup;
+    try { backup = JSON.parse(previous); } catch {}
+    if (!previous) begin();
+    else {
+      const dialog = document.createElement('dialog');
+      dialog.className = 'gm-resume';
+      const title = document.createElement('h2');
+      title.textContent = 'Kayıtlı maç';
+      const resume = document.createElement('button'), fresh = document.createElement('button');
+      resume.textContent = 'Maça devam et';
+      fresh.textContent = 'Yeni maç';
+      resume.disabled = backup?.version !== 1 || backup.game !== id;
+      if (resume.disabled) title.textContent = 'Kayıt okunamadı';
+      dialog.append(title, resume, fresh);
+      document.body.append(dialog);
+      dialog.addEventListener('cancel', e => e.preventDefault());
+      fresh.onclick = () => { dialog.remove(); begin(); };
+      resume.onclick = () => {
+        try { restore(backup.state); ready = true; dialog.remove(); save(); }
+        catch { title.textContent = 'Kayıt geri yüklenemedi'; resume.disabled = true; }
+      };
+      // Existing board shortcuts listen on window even when a native dialog has focus.
+      function guardShortcuts(event) {
+        if (!dialog.isConnected) { window.removeEventListener('keydown', guardShortcuts, true); return; }
+        event.stopImmediatePropagation();
+      }
+      window.addEventListener('keydown', guardShortcuts, true);
+      dialog.showModal();
+    }
+    return save;
+  }
+  function movePicker(group, choices, play) {
+    const select = group.querySelector('select');
+    const button = group.querySelector('button');
+    function refresh() {
+      if (!group.open) return;
+      const previous = select.value;
+      select.replaceChildren();
+      for (const item of choices()) select.add(new Option(item.label, item.value));
+      if (Array.from(select.options).some(option => option.value === previous)) select.value = previous;
+      button.disabled = !select.options.length;
+    }
+    group.addEventListener('toggle', refresh);
+    group.addEventListener('keydown', event => event.stopPropagation());
+    button.onclick = () => {
+      const item = choices().find(choice => String(choice.value) === select.value);
+      if (item) play(item.move);
+      refresh();
+    };
+    return refresh;
+  }
+  function newMatchId() {
+    const bytes = new Uint32Array(4);
+    crypto.getRandomValues(bytes);
+    return Array.from(bytes, n => n.toString(16).padStart(8, '0')).join('');
+  }
+  function careerLock(write) {
+    return navigator.locks ? navigator.locks.request('gm_career_v2', write) : Promise.resolve().then(write);
+  }
+  function updateCareer(id, resultId, change, notice) {
+    return careerLock(() => {
+      const key = 'gm_career_v2';
+      const root = JSON.parse(localStorage.getItem(key) || '{}');
+      const record = root[id] || {elo:1500, matches:0, wins:0, badges:[], puzzlesSolved:[]};
+      const results = record.recordedResults || [];
+      if (resultId && results.includes(resultId)) return;
+      change(record);
+      if (resultId) record.recordedResults = results.concat(resultId);
+      root[id] = record;
+      localStorage.setItem(key, JSON.stringify(root));
+      if (window.parent !== window) window.parent.postMessage({type:'gm_telemetry', game:id, career:record}, '*');
+    }).catch(() => notice('Kariyer kaydedilemedi. Depolama alanını kontrol edin.'));
+  }
+  function saveCareerChange(id, before, after, resultId, notice) {
+    const completed = after.matches > before.matches;
+    const solved = after.puzzlesSolved.filter(item => !before.puzzlesSolved.includes(item));
+    return updateCareer(id, completed ? resultId : null, record => {
+      const duplicateLesson = solved.length && solved.every(item => record.puzzlesSolved.includes(item));
+      if (!duplicateLesson) record.elo += after.elo - before.elo;
+      for (const key of ['matches','wins','marsWins']) {
+        if (key in after) record[key] = (record[key] || 0) + after[key] - (before[key] || 0);
+      }
+      for (const key of ['bestAcc','highRun3C']) if (key in after) record[key] = Math.max(record[key] || 0, after[key]);
+      if ('bestPr' in after) record.bestPr = Math.min(record.bestPr ?? 99, after.bestPr);
+      record.puzzlesSolved = Array.from(new Set(record.puzzlesSolved.concat(solved)));
+      record.badges = Array.from(new Set(record.badges.concat(after.badges)));
+    }, notice);
+  }
+  return {eco, haptics, session, movePicker, newMatchId, careerLock, updateCareer, saveCareerChange};
+})();
+// END OFFLINE RUNTIME
+
 
 // Pure WebGL (WebGL2 + WebGL1) 3D Kinetic Grandmaster Museum Showcase — Platinum v2.0
 // Features: 6 Bespoke Lab Dioramas + 7th Platinum Trophy Chalice, Exact Ray-Clipped Planar Mirror Reflections,
 // ACES Filmic Tone Mapping, Self-Healing WebGL Context Recovery & Strict 0% GPU Idle Loop
 function createLauncherShowcaseWebGL(canvas) {
-  const gl = canvas.getContext('webgl2', { antialias: true, alpha: false, depth: true, stencil: false, powerPreference: 'high-performance' })
-          || canvas.getContext('webgl', { antialias: true, alpha: false, depth: true, stencil: false })
-          || canvas.getContext('experimental-webgl', { antialias: true, alpha: false, depth: true });
+  const gl = canvas.getContext('webgl2', { antialias: !gmRuntime.eco, alpha: false, depth: true, stencil: false, powerPreference: gmRuntime.eco ? 'low-power' : 'high-performance' })
+          || canvas.getContext('webgl', { antialias: !gmRuntime.eco, alpha: false, depth: true, stencil: false })
+          || canvas.getContext('experimental-webgl', { antialias: !gmRuntime.eco, alpha: false, depth: true });
 
   if (!gl) return { supported: false };
 
@@ -1713,7 +2383,7 @@ function createLauncherShowcaseWebGL(canvas) {
   }
 
   function resizeViewport() {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = Math.min(window.devicePixelRatio || 1, gmRuntime.eco ? 1 : 2);
     const rect = canvas.getBoundingClientRect();
     const w = Math.max(1, Math.round(rect.width * dpr));
     const h = Math.max(1, Math.round(rect.height * dpr));
@@ -1805,10 +2475,15 @@ function createLauncherShowcaseWebGL(canvas) {
     gl.disable(gl.BLEND);
 
     const aspect = w / Math.max(1, h);
-    mat4Perspective(mProj, 0.62, aspect, 0.2, 30.0);
+    // Hor+ Aspect-Aware Camera Auto-Framing (Phone Portrait, Phone Landscape, Tablet & Desktop Dock)
+    const horPlusScale = aspect < 1.05 ? Math.min(1.38, 1.02 / Math.max(0.52, Math.sqrt(aspect))) : 1.0;
+    const effRadius = state.radius * horPlusScale;
+    // On wide horizontal stages (aspect >= 1.45), offset target slightly left so 3D pedestal shines in right open half!
+    const targetX = aspect >= 1.45 ? -0.52 : 0.0;
+    mat4Perspective(mProj, 0.62, aspect, 0.2, 32.0);
     const sp = Math.sin(state.phi), cp = Math.cos(state.phi);
-    const eye = [state.radius * sp * Math.sin(state.theta), 0.35 + state.radius * cp, state.radius * sp * Math.cos(state.theta)];
-    mat4LookAt(mView, eye, [0, 0.38, 0], [0, 1, 0]);
+    const eye = [targetX + effRadius * sp * Math.sin(state.theta), 0.35 + effRadius * cp, effRadius * sp * Math.cos(state.theta)];
+    mat4LookAt(mView, eye, [targetX, 0.36, 0], [0, 1, 0]);
     mat4Multiply(mVP, mProj, mView);
 
     gl.useProgram(prog);
@@ -1917,18 +2592,39 @@ function createLauncherShowcaseWebGL(canvas) {
   };
 }
 
-// Grandmaster Suite Platinum v2.0 Orchestrator:
-// Museum Foyer ConvolverNode Reverb, Unified Career Passport (`gm_career_v2`), Platinum Trophy Cabinet,
-// Bidirectional `postMessage` Telemetry & Smart Multi-Table Power Manager (`gm_visibility`)
+// Grandmaster Suite Mobile-First v4.0 (Telefon ➔ Tablet ➔ Masaüstü) Orchestrator:
+// Thumb-Zone Bottom Dock, Touch Swipe-to-Dismiss Bottom Sheets, Landscape Phone Split-Deck,
+// Tablet/Desktop 50%/50% Dual-Table Split-View Studio, WakeLock, Wheel Zoom & Pro Keyboard Shortcuts
 function createLauncherAudio() {
   let ctx = null;
+  let outputBus = null;
+  let studioAudioHidden = false;
+  function stopAudio() {
+    if (!ctx) return;
+    outputBus?.disconnect();
+    ctx.close?.().catch(() => {});
+    ctx = null;
+    outputBus = null;
+    reverbNode = null;
+    wetGain = null;
+  }
+  function pauseBackgroundAudio() {
+    if (document.hidden || studioAudioHidden) stopAudio();
+  }
+  document.addEventListener('visibilitychange', pauseBackgroundAudio);
+  window.addEventListener('message', event => {
+    if (event.source === window.parent && event.data?.type === 'gm_visibility') {
+      studioAudioHidden = event.data.visible === false || Boolean(event.data.hidden);
+      pauseBackgroundAudio();
+    }
+  });
   let reverbNode = null;
   let wetGain = null;
   let muted = false;
 
   function buildMuseumImpulse(ac) {
     const sr = ac.sampleRate || 44100;
-    const len = Math.floor(sr * 0.85);
+    const len = Math.floor(sr * 0.27);
     const buf = ac.createBuffer(2, len, sr);
     for (let ch = 0; ch < 2; ch++) {
       const d = buf.getChannelData(ch);
@@ -1943,12 +2639,20 @@ function createLauncherAudio() {
   }
 
   function ensureAc() {
+    if (document.hidden || studioAudioHidden) return false;
     if (muted || (typeof document !== 'undefined' && document.hidden)) return null;
     try {
       if (!ctx) {
         const AC = window.AudioContext || window.webkitAudioContext;
         if (!AC) return null;
         ctx = new AC();
+        outputBus = ctx.createDynamicsCompressor();
+        outputBus.threshold.value = -12;
+        outputBus.knee.value = 6;
+        outputBus.ratio.value = 8;
+        outputBus.attack.value = 0.003;
+        outputBus.release.value = 0.10;
+        outputBus.connect(ctx.destination);
       }
       if (ctx.state === 'suspended') ctx.resume().catch(() => {});
       if (!reverbNode && ctx) {
@@ -1956,9 +2660,9 @@ function createLauncherAudio() {
           reverbNode = ctx.createConvolver();
           reverbNode.buffer = buildMuseumImpulse(ctx);
           wetGain = ctx.createGain();
-          wetGain.gain.value = 0.22;
+          wetGain.gain.value = 0.12;
           reverbNode.connect(wetGain);
-          wetGain.connect(ctx.destination);
+          wetGain.connect(outputBus);
         } catch (e2) {
           reverbNode = null;
         }
@@ -1970,13 +2674,14 @@ function createLauncherAudio() {
   }
 
   function routeOut(ac, node) {
-    node.connect(ac.destination);
+    node.connect(outputBus);
     if (reverbNode) {
       try { node.connect(reverbNode); } catch (e) {}
     }
   }
 
   function vibrate(ms) {
+    if (!gmRuntime.haptics()) return;
     try {
       if (!muted && typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
         navigator.vibrate(ms);
@@ -1984,23 +2689,11 @@ function createLauncherAudio() {
     } catch (e) {}
   }
 
-  if (typeof document !== 'undefined') {
-    document.addEventListener('visibilitychange', () => {
-      if (document.hidden && ctx && ctx.state === 'running') {
-        try { ctx.suspend().catch(() => {}); } catch (e) {}
-      }
-    });
-  }
-
   return {
     get muted() { return muted; },
-    setMuted(m) {
-      muted = !!m;
-      if (muted && ctx && ctx.state === 'running') {
-        try { ctx.suspend().catch(() => {}); } catch (e) {}
-      }
-    },
+    setMuted(m) { muted = !!m; if (muted) stopAudio(); },
     unlock: ensureAc,
+    vibrate,
 
     playSelect(idx) {
       vibrate(8);
@@ -2081,8 +2774,24 @@ function initGrandmasterHubApp(CLEAN_INITIAL_HTML) {
   const heroCanvas = document.getElementById('heroCanvas');
   const showcase = createLauncherShowcaseWebGL(heroCanvas);
 
-  // 6 Platinum v2.0 Laboratories Metadata, Live localStorage Readers, Academy Counts & Quick Presets
-  // Radar Axes: [Ağaç Arama, Vektör Fizik, Olasılık, Alan Sezgisi, Hassas Kontrol, Graf/Ekonomi]
+  // Screen WakeLock controller (keeps mobile/tablet screen awake during active Studio play)
+  let wakeLockSentinel = null;
+  async function setStudioWakeLock(enable) {
+    try {
+      if (!navigator.wakeLock) return;
+      if (enable && !wakeLockSentinel && !document.hidden) {
+        wakeLockSentinel = await navigator.wakeLock.request('screen');
+        wakeLockSentinel.addEventListener('release', () => { wakeLockSentinel = null; });
+      } else if (!enable && wakeLockSentinel) {
+        await wakeLockSentinel.release();
+        wakeLockSentinel = null;
+      }
+    } catch (e) {
+      wakeLockSentinel = null;
+    }
+  }
+
+  // 6 Laboratories Metadata, Live localStorage Readers, Academy Counts & Quick Presets
   const LABS = [
     {
       id: 'chess',
@@ -2091,7 +2800,7 @@ function initGrandmasterHubApp(CLEAN_INITIAL_HTML) {
       title: '3B Satranç & Analiz Laboratuvarı',
       shortTitle: 'Satranç',
       file: 'satranc-3d-grandmaster.html',
-      sizeKb: '316 KB',
+      sizeKb: '354 KiB',
       academyTotal: 12,
       category: 'strategy',
       catLabel: 'Saf Strateji',
@@ -2121,7 +2830,7 @@ function initGrandmasterHubApp(CLEAN_INITIAL_HTML) {
       title: '3B Bilardo & 3-Bant Karambol',
       shortTitle: 'Bilardo',
       file: 'bilardo-3d-grandmaster.html',
-      sizeKb: '216 KB',
+      sizeKb: '242 KiB',
       academyTotal: 10,
       category: 'physics',
       catLabel: 'Fizik & Spor',
@@ -2148,7 +2857,7 @@ function initGrandmasterHubApp(CLEAN_INITIAL_HTML) {
       title: '3B Tavla & Olasılık Laboratuvarı',
       shortTitle: 'Tavla',
       file: 'tavla-3d-grandmaster.html',
-      sizeKb: '191 KB',
+      sizeKb: '221 KiB',
       academyTotal: 10,
       category: 'prob',
       catLabel: 'Olasılık & Strateji',
@@ -2176,7 +2885,7 @@ function initGrandmasterHubApp(CLEAN_INITIAL_HTML) {
       title: '3B Go (Baduk) & Alan Laboratuvarı',
       shortTitle: 'Go (Baduk)',
       file: 'go-3d-grandmaster.html',
-      sizeKb: '193 KB',
+      sizeKb: '224 KiB',
       academyTotal: 10,
       category: 'strategy',
       catLabel: 'Saf Strateji',
@@ -2204,7 +2913,7 @@ function initGrandmasterHubApp(CLEAN_INITIAL_HTML) {
       title: '3B Olimpik Curling & Buz Laboratuvarı',
       shortTitle: 'Curling',
       file: 'curling-3d-grandmaster.html',
-      sizeKb: '165 KB',
+      sizeKb: '197 KiB',
       academyTotal: 10,
       category: 'physics',
       catLabel: 'Fizik & Spor',
@@ -2231,7 +2940,7 @@ function initGrandmasterHubApp(CLEAN_INITIAL_HTML) {
       title: '3B Quoridor & En Kısa Yol Labirenti',
       shortTitle: 'Quoridor',
       file: 'quoridor-3d-grandmaster.html',
-      sizeKb: '184 KB',
+      sizeKb: '218 KiB',
       academyTotal: 10,
       category: 'strategy',
       catLabel: 'Saf Strateji',
@@ -2256,7 +2965,6 @@ function initGrandmasterHubApp(CLEAN_INITIAL_HTML) {
 
   const TOTAL_SUITE_ACADEMY = LABS.reduce((acc, l) => acc + l.academyTotal, 0); // 62 Stages
 
-  // Persistent Hub Stats (Favorites, Launch Counts, Daily 6-Lab Hexathlon Progress)
   function loadHubStats() {
     try {
       const raw = safeGet('gm_hub_stats_v1', '');
@@ -2300,6 +3008,7 @@ function initGrandmasterHubApp(CLEAN_INITIAL_HTML) {
       highRun3C: r.highRun3C | 0,
       marsWins: r.marsWins | 0,
       puzzlesSolved: puzzles,
+      recordedResults: Array.isArray(r.recordedResults) ? r.recordedResults.slice() : [],
       badges: badges
     };
   }
@@ -2320,12 +3029,6 @@ function initGrandmasterHubApp(CLEAN_INITIAL_HTML) {
     return out;
   }
 
-  function saveUnifiedCareer(careerMap) {
-    try {
-      safeSet('gm_career_v2', JSON.stringify(careerMap));
-    } catch (e) {}
-  }
-
   let careerMap = loadUnifiedCareer();
 
   function getRankTier(avgElo, totalSolved) {
@@ -2337,38 +3040,30 @@ function initGrandmasterHubApp(CLEAN_INITIAL_HTML) {
     return { title: 'Stüdyo Aday Ustası', badge: '🌱 Aday' };
   }
 
-  // Platinum Trophy Catalog (Suite Milestones + All 6 Games' Exact Badges)
   const TROPHY_CATALOG = [
-    // Suite Milestones
     { id: 'suite_explorer', icon: '🧭', title: 'Koleksiyon Kaşifi', game: 'Koleksiyon', check: (s) => s.labsPlayedCount >= 3, desc: 'En az 3 farklı 3B laboratuvarı deneyimle.' },
     { id: 'suite_hexathlon', icon: '🔥', title: '6\'lı Günlük Seri', game: 'Koleksiyon', check: (s) => s.dailyDoneCount >= 6, desc: 'Aynı gün içinde 6 oyunun tamamında oturum aç.' },
     { id: 'suite_academy_15', icon: '🎓', title: 'Akademi Ustası', game: 'Koleksiyon', check: (s) => s.totalSolved >= 15, desc: 'Koleksiyon genelinde 15 Akademi görevini çöz.' },
     { id: 'suite_academy_62', icon: '🏛️', title: 'Platin Akademi Dekanı', game: 'Koleksiyon', check: (s) => s.totalSolved >= 62, desc: '62 Akademi dersinin tamamını kusursuz tamamla.' },
     { id: 'suite_gm_1600', icon: '👑', title: '1600+ Büyükusta Pasaportu', game: 'Koleksiyon', check: (s) => s.avgElo >= 1600, desc: 'Genel Koleksiyon ELO ortalamasını 1600+ seviyesine çıkar.' },
-    // Chess
     { id: 'chess_tactician', icon: '⚡', title: 'Taktik Avcısı', game: 'Satranç', badgeOf: 'chess', check: (s) => s.c.chess.puzzlesSolved.length >= 1, desc: 'Satranç Akademisinde ilk taktik/mat kombinasyonunu çöz.' },
     { id: 'chess_960_pioneer', icon: '🎲', title: 'Fischer 960 Öncüsü', game: 'Satranç', badgeOf: 'chess', desc: 'Resmi FIDE Chess960 (Fischer Random) maçını kazan.' },
     { id: 'chess_master_victor', icon: '♟️', title: 'Usta Matçısı', game: 'Satranç', badgeOf: 'chess', desc: 'Usta veya Büyükusta satranç motorunu mağlup et.' },
     { id: 'chess_academy_gm', icon: '👑', title: 'Satranç Akademi GM', game: 'Satranç', badgeOf: 'chess', check: (s) => s.c.chess.puzzlesSolved.length >= 12, desc: '12 aşamalı Satranç Mat Akademisini bitir.' },
-    // Billiards
     { id: 'ilk_karambol', icon: '🔴', title: 'İlk Karambol', game: 'Bilardo', badgeOf: 'pool', desc: '3-Bant Karambol masasında ilk sayını üret.' },
     { id: 'masse_ustasi', icon: '🌀', title: 'Massé & Falso Ustası', game: 'Bilardo', badgeOf: 'pool', desc: 'Artistik Massé (kavisli ıstaka) vuruşuyla hedefi çöz.' },
     { id: 'seri_5', icon: '🎱', title: '5\'li Seri Istaka', game: 'Bilardo', badgeOf: 'pool', desc: 'Bilardoda kesintisiz 5 sayı serisine ulaş.' },
     { id: 'bilardo_akademi_10', icon: '🎯', title: 'Artistik Bilardo Mezunu', game: 'Bilardo', badgeOf: 'pool', check: (s) => s.c.pool.puzzlesSolved.length >= 10, desc: '10 aşamalı Bilardo & 3-Bant Akademisini tamamla.' },
-    // Backgammon
     { id: 'mars_ustasi', icon: '🎲', title: 'Mars Ustası', game: 'Tavla', badgeOf: 'backgammon', check: (s) => s.c.backgammon.marsWins >= 1, desc: 'Rakibi Mars veya Katmerli Mars ile mağlup et.' },
     { id: 'vido_deha', icon: '📐', title: 'Janowski Vido Dehası', game: 'Tavla', badgeOf: 'backgammon', desc: 'Vido küpü kararlarında matematiksel ustalık göster.' },
     { id: 'kusursuz_pr', icon: '💎', title: 'Kusursuz PR (<3.0)', game: 'Tavla', badgeOf: 'backgammon', check: (s) => s.c.backgammon.matches > 0 && s.c.backgammon.bestPr <= 3.0, desc: 'USBGF Hata Puanını (PR) 3.0 altına indir.' },
     { id: 'tavla_akademi_10', icon: '🏅', title: 'Tavla Akademi Mezunu', game: 'Tavla', badgeOf: 'backgammon', check: (s) => s.c.backgammon.puzzlesSolved.length >= 10, desc: '10 aşamalı Tavla & Vido Akademisini tamamla.' },
-    // Go
     { id: 'go_first_tesuji', icon: '⚫', title: 'İlk Tesuji', game: 'Go', badgeOf: 'go', check: (s) => s.c.go.puzzlesSolved.length >= 1, desc: 'Go Tsumego Akademisinde ilk yaşam-ölüm problemini çöz.' },
     { id: 'go_19x19_master', icon: '🏯', title: '19×19 Goban Hakimi', game: 'Go', badgeOf: 'go', desc: 'Tam boy 19×19 Goban üzerinde zafer kazan.' },
     { id: 'go_dan_victor', icon: '🥋', title: 'Dan Seviyesi Zaferi', game: 'Go', badgeOf: 'go', desc: '1 Dan veya 4 Dan PUCT-MCTS motorunu mağlup et.' },
     { id: 'go_tsumego_master', icon: '📜', title: 'Tsumego Büyükustası', game: 'Go', badgeOf: 'go', check: (s) => s.c.go.puzzlesSolved.length >= 10, desc: '10 aşamalı Tsumego & Tesuji Akademisini bitir.' },
-    // Curling
     { id: 'Olimpik Buz Ustası', icon: '🥌', title: 'Olimpik Buz Ustası', game: 'Curling', badgeOf: 'curling', check: (s) => s.c.curling.puzzlesSolved.length >= 10, desc: '10 aşamalı Olimpik Skip Akademisini tamamla.' },
     { id: 'curling_victor', icon: '🥇', title: 'Olimpik Skip Zaferi', game: 'Curling', check: (s) => s.c.curling.wins >= 1, desc: 'Olimpik Curling maçında rakip takımı mağlup et.' },
-    // Quoridor
     { id: 'Labirent Büyükustası', icon: '🏛️', title: 'Labirent Büyükustası', game: 'Quoridor', badgeOf: 'quoridor', check: (s) => s.c.quoridor.puzzlesSolved.length >= 10, desc: '10 aşamalı Quoridor Labirent Akademisini tamamla.' },
     { id: 'quoridor_victor', icon: '🧭', title: 'Büyükusta Mimar Zaferi', game: 'Quoridor', check: (s) => s.c.quoridor.wins >= 1, desc: 'Quoridor labirentinde en kısa yol zaferine ulaş.' }
   ];
@@ -2423,7 +3118,6 @@ function initGrandmasterHubApp(CLEAN_INITIAL_HTML) {
       };
     });
 
-    // Also surface any extra dynamic badges awarded inside the 6 games!
     for (let i = 0; i < LABS.length; i++) {
       const lab = LABS[i];
       const bList = careerMap[lab.id].badges;
@@ -2459,10 +3153,12 @@ function initGrandmasterHubApp(CLEAN_INITIAL_HTML) {
   if (selectedIdx < 0 || selectedIdx >= LABS.length) selectedIdx = 0;
   let activeFilter = 'all';
 
-  // Multi-Table Live Studio State (Up to 3 simultaneous live WebGL iframes + Smart Power Manager)
+  // Multi-Table Live Studio State (Up to 3 simultaneous live WebGL iframes + Tablet/Desktop Split-View!)
   const MAX_LIVE_TABLES = 3;
   const openTables = []; // [{ id, lab, iframe, isSleeping }]
   let activeTableId = null;
+  let secondaryTableId = null;
+  let splitStudioMode = false;
 
   // DOM References
   const el = {
@@ -2470,6 +3166,9 @@ function initGrandmasterHubApp(CLEAN_INITIAL_HTML) {
     gpuBadge: document.getElementById('gpuBadge'),
     btnMute: document.getElementById('btnMute'),
     btnOpenCareer: document.getElementById('btnOpenCareer'),
+    btnOpenRadar: document.getElementById('btnOpenRadar'),
+    btnOpenGlobal: document.getElementById('btnOpenGlobal'),
+    btnOpenInstall: document.getElementById('btnOpenInstall'),
     careerRibbon: document.getElementById('careerRibbon'),
     ribEloTxt: document.getElementById('ribEloTxt'),
     ribRankTxt: document.getElementById('ribRankTxt'),
@@ -2484,11 +3183,24 @@ function initGrandmasterHubApp(CLEAN_INITIAL_HTML) {
     btnSpotDirect: document.getElementById('btnSpotDirect'),
     filterBar: document.getElementById('filterBar'),
     btnResumeStudio: document.getElementById('btnResumeStudio'),
+    cardsScroll: document.getElementById('cardsScroll'),
     cardsGrid: document.getElementById('cardsGrid'),
+    deskInlineRadar: document.getElementById('deskInlineRadar'),
+    deskRadarTitle: document.getElementById('deskRadarTitle'),
+    mobileDock: document.getElementById('mobileDock'),
+    dockHome: document.getElementById('dockHome'),
+    dockCareer: document.getElementById('dockCareer'),
+    dockTrophyBadge: document.getElementById('dockTrophyBadge'),
+    dockRadar: document.getElementById('dockRadar'),
+    dockGlobal: document.getElementById('dockGlobal'),
+    dockStudioOrInstall: document.getElementById('dockStudioOrInstall'),
+    dockStudioIco: document.getElementById('dockStudioIco'),
+    dockStudioLbl: document.getElementById('dockStudioLbl'),
     studioOverlay: document.getElementById('studioOverlay'),
     studioTabs: document.getElementById('studioTabs'),
     studioFrames: document.getElementById('studioFrames'),
     btnStudioBack: document.getElementById('btnStudioBack'),
+    btnStudioSplit: document.getElementById('btnStudioSplit'),
     btnStudioDirect: document.getElementById('btnStudioDirect'),
     radarCanvas: document.getElementById('radarCanvas'),
     radarLabTitle: document.getElementById('radarLabTitle'),
@@ -2527,7 +3239,7 @@ function initGrandmasterHubApp(CLEAN_INITIAL_HTML) {
     });
   }
 
-  // Hero 3D Drag-to-Spin Gesture
+  // Hero 3D Drag-to-Spin + Desktop Optical Wheel Zoom
   let draggingHero = false;
   let lastHeroX = 0;
   heroCanvas.addEventListener('pointerdown', (ev) => {
@@ -2548,11 +3260,27 @@ function initGrandmasterHubApp(CLEAN_INITIAL_HTML) {
   heroCanvas.addEventListener('pointerup', stopHeroDrag);
   heroCanvas.addEventListener('pointercancel', stopHeroDrag);
 
-  // Tapping the Royal Crest previews the 7th 3D Platinum Championship Chalice on the museum plinth!
+  heroCanvas.addEventListener('wheel', (ev) => {
+    if (!showcase.supported) return;
+    ev.preventDefault();
+    showcase.state.radius = Math.max(3.45, Math.min(6.1, showcase.state.radius + ev.deltaY * 0.0025));
+    showcase.requestRender();
+  }, { passive: false });
+
+  // ResizeObserver keeps WebGL aspect crisp across Phone Portrait, Phone Landscape, Tablet & Desktop Dock!
+  if (typeof ResizeObserver !== 'undefined' && heroCanvas.parentElement) {
+    const ro = new ResizeObserver(() => {
+      if (showcase.supported) showcase.resizeViewport();
+      drawInlineDesktopRadar();
+    });
+    ro.observe(heroCanvas.parentElement);
+  }
+
+  // Tapping the Royal Crest previews the 7th 3D Platinum Championship Chalice
   if (el.crestBtn) {
     el.crestBtn.addEventListener('click', () => {
       audio.playTrophyFanfare();
-      if (showcase.supported) showcase.selectDiorama(6);
+      if (showcase.supported) showcase.selectDiorama(6, true);
       const sum = computeCareerSummary();
       el.spotIcon.textContent = '🏆';
       el.spotCat.textContent = `${sum.rank.badge} · ${sum.unlockedCount}/${sum.trophies.length} Kupa`;
@@ -2562,12 +3290,38 @@ function initGrandmasterHubApp(CLEAN_INITIAL_HTML) {
     });
   }
 
+  function syncDockActiveState() {
+    if (!el.mobileDock) return;
+    const careerOpen = el.modalCareer.classList.contains('open');
+    const radarOpen = el.modalRadar.classList.contains('open');
+    const globalOpen = el.modalGlobal.classList.contains('open');
+    const installOpen = el.modalInstall.classList.contains('open');
+    const anyModal = careerOpen || radarOpen || globalOpen || installOpen;
+
+    el.dockHome.classList.toggle('active', !anyModal);
+    el.dockCareer.classList.toggle('active', careerOpen);
+    el.dockRadar.classList.toggle('active', radarOpen);
+    el.dockGlobal.classList.toggle('active', globalOpen);
+    el.dockStudioOrInstall.classList.toggle('active', installOpen);
+
+    if (openTables.length > 0) {
+      el.dockStudioIco.textContent = '🟢';
+      el.dockStudioLbl.textContent = `Masalar (${openTables.length})`;
+      el.dockStudioOrInstall.classList.add('live-tables');
+    } else {
+      el.dockStudioIco.textContent = '📲';
+      el.dockStudioLbl.textContent = 'Kurulum';
+      el.dockStudioOrInstall.classList.remove('live-tables');
+    }
+  }
+
   function updateCareerRibbonAndModal() {
     const sum = computeCareerSummary();
     if (el.ribEloTxt) el.ribEloTxt.textContent = `${sum.avgElo} ELO`;
     if (el.ribRankTxt) el.ribRankTxt.textContent = sum.rank.badge;
     if (el.ribAcadTxt) el.ribAcadTxt.textContent = `🎯 ${sum.totalSolved}/${sum.totalAcademy}`;
     if (el.ribTrophyTxt) el.ribTrophyTxt.textContent = `🏆 ${sum.unlockedCount}/${sum.trophies.length}`;
+    if (el.dockTrophyBadge) el.dockTrophyBadge.textContent = String(sum.unlockedCount);
 
     if (!el.modalCareer) return;
     el.carAvgElo.textContent = `${sum.avgElo} ELO`;
@@ -2578,7 +3332,6 @@ function initGrandmasterHubApp(CLEAN_INITIAL_HTML) {
     const winPct = sum.totalMatches > 0 ? Math.round((sum.totalWins / sum.totalMatches) * 100) : 0;
     el.carMatchSummary.textContent = `Kayıtlı Maç: ${sum.totalMatches} · Galibiyet: ${sum.totalWins}` + (sum.totalMatches > 0 ? ` (%${winPct})` : '');
 
-    // Per-Game 6-Discipline Passport Cards
     el.carPerGameGrid.textContent = '';
     for (let i = 0; i < LABS.length; i++) {
       const lab = LABS[i];
@@ -2613,7 +3366,6 @@ function initGrandmasterHubApp(CLEAN_INITIAL_HTML) {
       el.carPerGameGrid.appendChild(cell);
     }
 
-    // Platinum Trophy Cabinet Grid
     el.carTrophyCount.textContent = `Platin Kupa & Rozet Dolabı (${sum.unlockedCount} / ${sum.trophies.length} Açıldı)`;
     el.carTrophyGrid.textContent = '';
     for (let i = 0; i < sum.trophies.length; i++) {
@@ -2666,6 +3418,7 @@ function initGrandmasterHubApp(CLEAN_INITIAL_HTML) {
       card.classList.toggle('selected', parseInt(card.getAttribute('data-idx'), 10) === idx);
     });
     drawRadarChart();
+    drawInlineDesktopRadar();
   }
 
   function recordLabLaunch(lab) {
@@ -2686,13 +3439,32 @@ function initGrandmasterHubApp(CLEAN_INITIAL_HTML) {
     launchLab(lab, mode || 'studio', kv !== null);
   }
 
-  // ===================== MULTI-TABLE LIVE STUDIO & SMART POWER MANAGER =====================
+  // ===================== MULTI-TABLE STUDIO + TABLET/DESKTOP 50%/50% SPLIT-VIEW =====================
+  function isSplitViewEffective() {
+    return splitStudioMode && openTables.length >= 2 && window.innerWidth >= 768;
+  }
+
+  function ensureSecondaryTable() {
+    if (openTables.length < 2) {
+      secondaryTableId = null;
+      return;
+    }
+    if (!secondaryTableId || secondaryTableId === activeTableId || !openTables.some(t => t.id === secondaryTableId)) {
+      const candidate = openTables.find(t => t.id !== activeTableId);
+      secondaryTableId = candidate ? candidate.id : null;
+    }
+  }
+
   function broadcastStudioVisibility() {
     const studioOpen = el.studioOverlay.classList.contains('open');
     const pageVis = typeof document === 'undefined' ? true : !document.hidden;
+    const splitNow = isSplitViewEffective();
+    if (splitNow) ensureSecondaryTable();
+
     for (let i = 0; i < openTables.length; i++) {
       const t = openTables[i];
-      const isVis = studioOpen && pageVis && (t.id === activeTableId);
+      const isShown = (t.id === activeTableId) || (splitNow && t.id === secondaryTableId);
+      const isVis = studioOpen && pageVis && isShown;
       t.isSleeping = !isVis;
       try {
         if (t.iframe && t.iframe.contentWindow) {
@@ -2704,19 +3476,25 @@ function initGrandmasterHubApp(CLEAN_INITIAL_HTML) {
 
   document.addEventListener('visibilitychange', () => {
     broadcastStudioVisibility();
+    if (document.hidden) setStudioWakeLock(false);
+    else if (el.studioOverlay.classList.contains('open')) setStudioWakeLock(true);
   });
 
-  // Live Telemetry Bridge from Active Studio iframes (`gm_telemetry`) & Cross-Tab Storage
   window.addEventListener('message', (ev) => {
     const d = ev && ev.data;
     if (!d || typeof d !== 'object') return;
     if (d.type === 'gm_telemetry' && d.game && d.career) {
+      if (!openTables.some(t => t.id === d.game && t.iframe.contentWindow === ev.source)) return;
+      // Local-file browsers can allocate a separate storage area to each HTML document.
+      if (location.protocol === 'file:') {
+        try {
+          const merged = loadUnifiedCareer();
+          merged[d.game] = validatePassport({[d.game]:d.career}).career[d.game];
+          window.localStorage.setItem('gm_career_v2', JSON.stringify(merged));
+        } catch { showToast('Masadaki kariyer stüdyoya aktarılamadı.'); }
+      }
       const prevUnlocked = computeCareerSummary().unlockedCount;
       careerMap = loadUnifiedCareer();
-      if (careerMap[d.game]) {
-        careerMap[d.game] = normalizeGameCareer(d.career);
-        saveUnifiedCareer(careerMap);
-      }
       const nextSum = computeCareerSummary();
       updateCareerRibbonAndModal();
       renderCardsGrid();
@@ -2731,6 +3509,7 @@ function initGrandmasterHubApp(CLEAN_INITIAL_HTML) {
   window.addEventListener('storage', (ev) => {
     if (!ev || !ev.key || ev.key === 'gm_career_v2' || ev.key === 'gm_hub_stats_v1') {
       hubStats = loadHubStats();
+      careerMap = loadUnifiedCareer();
       updateCareerRibbonAndModal();
       renderCardsGrid();
       selectLab(selectedIdx, false);
@@ -2777,9 +3556,14 @@ function initGrandmasterHubApp(CLEAN_INITIAL_HTML) {
       openTables.push(entry);
     }
 
+    if (activeTableId && activeTableId !== lab.id) {
+      secondaryTableId = activeTableId;
+    }
     activeTableId = lab.id;
     if (showcase.supported) showcase.setPaused(true);
+    closeAllModals();
     el.studioOverlay.classList.add('open');
+    setStudioWakeLock(true);
     syncStudioUI();
   }
 
@@ -2797,23 +3581,29 @@ function initGrandmasterHubApp(CLEAN_INITIAL_HTML) {
 
     if (openTables.length === 0) {
       activeTableId = null;
+      secondaryTableId = null;
+      splitStudioMode = false;
       exitStudioToLobby();
     } else {
       if (activeTableId === labId) {
         activeTableId = openTables[openTables.length - 1].id;
       }
+      if (openTables.length < 2) splitStudioMode = false;
+      ensureSecondaryTable();
       syncStudioUI();
     }
   }
 
   function exitStudioToLobby() {
     el.studioOverlay.classList.remove('open');
-    broadcastStudioVisibility(); // Put all background Studio iframes into 0% Audio/Clock sleep!
+    setStudioWakeLock(false);
+    broadcastStudioVisibility();
     if (showcase.supported) showcase.setPaused(false);
     updateCareerRibbonAndModal();
     selectLab(selectedIdx, false);
     renderCardsGrid();
     syncResumePill();
+    syncDockActiveState();
   }
 
   function syncResumePill() {
@@ -2823,29 +3613,55 @@ function initGrandmasterHubApp(CLEAN_INITIAL_HTML) {
     } else {
       el.btnResumeStudio.style.display = 'none';
     }
+    syncDockActiveState();
   }
 
   function syncStudioUI() {
+    const canSplit = openTables.length >= 2 && window.innerWidth >= 768;
+    if (el.btnStudioSplit) {
+      el.btnStudioSplit.style.display = canSplit ? 'inline-flex' : 'none';
+      const splitNow = isSplitViewEffective();
+      el.btnStudioSplit.classList.toggle('active', splitNow);
+      el.btnStudioSplit.textContent = splitNow ? '⊡ Tek Masa' : '⊞ Yan Yana';
+    }
+
+    const splitNow = isSplitViewEffective();
+    if (splitNow) ensureSecondaryTable();
+    el.studioFrames.classList.toggle('split-two', splitNow);
+
     broadcastStudioVisibility();
     el.studioTabs.textContent = '';
+
     for (let i = 0; i < openTables.length; i++) {
       const t = openTables[i];
-      const isAct = t.id === activeTableId;
-      t.iframe.style.display = isAct ? 'block' : 'none';
-      if (isAct) {
+      const isPrimary = t.id === activeTableId;
+      const isSecondary = splitNow && t.id === secondaryTableId;
+      const isShown = isPrimary || isSecondary;
+
+      t.iframe.style.display = isShown ? 'block' : 'none';
+      t.iframe.style.order = isPrimary ? '1' : '2';
+      t.iframe.classList.toggle('split-primary', splitNow && isPrimary);
+      t.iframe.classList.toggle('split-secondary', splitNow && isSecondary);
+
+      if (isPrimary) {
         el.btnStudioDirect.setAttribute('href', './' + t.lab.file);
       }
 
       const tab = document.createElement('div');
-      tab.className = 'st-tab' + (isAct ? ' active' : '');
+      tab.className = 'st-tab' + (isPrimary ? ' active' : (isSecondary ? ' secondary-active' : ''));
 
       const lbl = document.createElement('button');
       lbl.type = 'button';
       lbl.className = 'st-tab-btn';
-      lbl.textContent = isAct ? `${t.lab.icon} ${t.lab.shortTitle}` : `${t.lab.icon} ${t.lab.shortTitle} 💤`;
-      lbl.title = isAct ? 'Aktif Masa' : 'Arka Plan Uyku Modunda (Saat & Ses Duraklatıldı)';
+      lbl.textContent = isShown ? `${t.lab.icon} ${t.lab.shortTitle}` : `${t.lab.icon} ${t.lab.shortTitle} 💤`;
+      lbl.title = isShown ? 'Aktif Masa' : 'Arka Plan Uyku Modunda (Saat & Ses Duraklatıldı)';
       lbl.addEventListener('click', () => {
-        activeTableId = t.id;
+        if (splitNow && t.id !== activeTableId) {
+          secondaryTableId = activeTableId;
+          activeTableId = t.id;
+        } else {
+          activeTableId = t.id;
+        }
         syncStudioUI();
       });
 
@@ -2866,6 +3682,16 @@ function initGrandmasterHubApp(CLEAN_INITIAL_HTML) {
     syncResumePill();
   }
 
+  if (el.btnStudioSplit) {
+    el.btnStudioSplit.addEventListener('click', () => {
+      if (openTables.length < 2 || window.innerWidth < 768) return;
+      splitStudioMode = !splitStudioMode;
+      ensureSecondaryTable();
+      syncStudioUI();
+      showToast(splitStudioMode ? '⊞ Yan Yana Çift Masa Aktif!' : 'Tek Masa Görünümüne Dönüldü');
+    });
+  }
+
   el.btnSpotStudio.addEventListener('click', () => launchLab(LABS[selectedIdx], 'studio', false));
   el.btnSpotDirect.addEventListener('click', () => recordLabLaunch(LABS[selectedIdx]));
   el.btnStudioBack.addEventListener('click', exitStudioToLobby);
@@ -2874,11 +3700,14 @@ function initGrandmasterHubApp(CLEAN_INITIAL_HTML) {
       if (!activeTableId) activeTableId = openTables[openTables.length - 1].id;
       if (showcase.supported) showcase.setPaused(true);
       el.studioOverlay.classList.add('open');
+      setStudioWakeLock(true);
       syncStudioUI();
     }
   });
 
-  // ===================== RENDER 6 LUXURY LAB CARDS WITH LIVE CAREER TELEMETRY =====================
+  // ===================== RENDER 6 LUXURY LAB CARDS =====================
+  const hasFinePointer = typeof window.matchMedia === 'function' && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
   function renderCardsGrid() {
     careerMap = loadUnifiedCareer();
     el.cardsGrid.textContent = '';
@@ -2910,6 +3739,13 @@ function initGrandmasterHubApp(CLEAN_INITIAL_HTML) {
       card.style.setProperty('--card-accent', lab.accent);
 
       card.addEventListener('click', () => selectLab(lab.idx, true));
+      if (hasFinePointer) {
+        card.addEventListener('mouseenter', () => {
+          if (window.innerWidth >= 1120 && selectedIdx !== lab.idx && !draggingHero) {
+            selectLab(lab.idx, false);
+          }
+        });
+      }
 
       const head = document.createElement('div');
       head.className = 'card-head';
@@ -3017,25 +3853,21 @@ function initGrandmasterHubApp(CLEAN_INITIAL_HTML) {
     });
   });
 
-  // ===================== 6-AXIS COGNITIVE & PHYSICS RADAR + DAILY MARATHON =====================
-  function drawRadarChart() {
-    const c = el.radarCanvas;
+  // ===================== 6-AXIS COGNITIVE & PHYSICS RADAR (MODAL + DESKTOP DOCK) =====================
+  function paintRadarToCanvas(c, lab) {
     if (!c) return;
     const rect = c.getBoundingClientRect();
-    const wCss = rect.width > 20 ? rect.width : 280;
-    const hCss = rect.height > 20 ? rect.height : 210;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    c.width = Math.round(wCss * dpr);
-    c.height = Math.round(hCss * dpr);
+    if (rect.width < 20 || rect.height < 20) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, gmRuntime.eco ? 1 : 2);
+    c.width = Math.round(rect.width * dpr);
+    c.height = Math.round(rect.height * dpr);
     const ctx = c.getContext('2d');
     const w = c.width, h = c.height;
     ctx.clearRect(0, 0, w, h);
 
     const cx = w * 0.5, cy = h * 0.51;
-    const maxR = Math.min(w, h) * 0.32;
+    const maxR = Math.min(w, h) * 0.31;
     const labels = ['Ağaç Arama', 'Vektör Fizik', 'Olasılık', 'Alan Sezgisi', 'Hassas Kontrol', 'Graf & Ekonomi'];
-    const lab = LABS[selectedIdx];
-    el.radarLabTitle.textContent = `${lab.icon} ${lab.shortTitle} · Bilimsel Disiplin Profili`;
 
     for (let ring = 1; ring <= 3; ring++) {
       const rr = (ring / 3) * maxR;
@@ -3051,9 +3883,8 @@ function initGrandmasterHubApp(CLEAN_INITIAL_HTML) {
       ctx.stroke();
     }
 
-    ctx.font = `700 ${10 * dpr}px -apple-system, BlinkMacSystemFont, sans-serif`;
+    ctx.font = `700 ${9.5 * dpr}px -apple-system, BlinkMacSystemFont, sans-serif`;
     ctx.fillStyle = '#cbd5e1';
-    ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     for (let i = 0; i < 6; i++) {
       const a = -Math.PI * 0.5 + (i * Math.PI * 2) / 6;
@@ -3064,13 +3895,12 @@ function initGrandmasterHubApp(CLEAN_INITIAL_HTML) {
       ctx.stroke();
 
       ctx.textAlign = (i === 0 || i === 3) ? 'center' : (i < 3 ? 'left' : 'right');
-      const pad = (i === 0 || i === 3) ? (14 * dpr) : (9 * dpr);
+      const pad = (i === 0 || i === 3) ? (13 * dpr) : (8 * dpr);
       const lx = cx + Math.cos(a) * (maxR + pad);
       const ly = cy + Math.sin(a) * (maxR + pad);
       ctx.fillText(labels[i], lx, ly);
     }
 
-    // Selected Lab Polygon
     ctx.beginPath();
     for (let i = 0; i < 6; i++) {
       const a = -Math.PI * 0.5 + (i * Math.PI * 2) / 6;
@@ -3084,6 +3914,19 @@ function initGrandmasterHubApp(CLEAN_INITIAL_HTML) {
     ctx.strokeStyle = lab.accent;
     ctx.lineWidth = 2.2 * dpr;
     ctx.stroke();
+  }
+
+  function drawRadarChart() {
+    const lab = LABS[selectedIdx];
+    if (el.radarLabTitle) el.radarLabTitle.textContent = `${lab.icon} ${lab.shortTitle} · Bilimsel Disiplin Profili`;
+    paintRadarToCanvas(el.radarCanvas, lab);
+  }
+
+  function drawInlineDesktopRadar() {
+    if (!el.deskInlineRadar || window.innerWidth < 1120) return;
+    const lab = LABS[selectedIdx];
+    if (el.deskRadarTitle) el.deskRadarTitle.textContent = `${lab.icon} ${lab.shortTitle} · 6 Eksen Disiplin Radarı`;
+    paintRadarToCanvas(el.deskInlineRadar, lab);
   }
 
   function updateMarathonUI() {
@@ -3114,7 +3957,7 @@ function initGrandmasterHubApp(CLEAN_INITIAL_HTML) {
     el.totalPlaysTxt.textContent = `Toplam Laboratuvar Oturumu: ${totalPlays}`;
   }
 
-  // ===================== GLOBAL MASTER CONSOLE (SYNC ALL 6 GAMES AT ONCE!) =====================
+  // ===================== GLOBAL MASTER CONSOLE =====================
   function syncGlobalLevelAll(lvlStr) {
     safeSet('gm_level', lvlStr);
     safeSet('pl_lvl', lvlStr);
@@ -3163,30 +4006,184 @@ function initGrandmasterHubApp(CLEAN_INITIAL_HTML) {
     b.addEventListener('click', () => syncGlobalAudioAll(b.getAttribute('data-global-mute')));
   });
 
-  // Modals & Top Bar
-  function openModal(m) { m.classList.add('open'); }
-  function closeModal(m) { m.classList.remove('open'); }
+  // ===================== MODALS, SWIPE-DOWN BOTTOM SHEETS & DOCK =====================
+  const ALL_MODALS = [el.modalCareer, el.modalRadar, el.modalGlobal, el.modalInstall];
+
+  function closeAllModals() {
+    for (let i = 0; i < ALL_MODALS.length; i++) {
+      if (ALL_MODALS[i]) {
+        ALL_MODALS[i].classList.remove('open');
+        const mc = ALL_MODALS[i].querySelector('.modal-card');
+        if (mc) mc.style.transform = '';
+      }
+    }
+    syncDockActiveState();
+  }
+
+  function openModal(m) {
+    closeAllModals();
+    m.classList.add('open');
+    const mc = m.querySelector('.modal-card');
+    if (mc) mc.style.transform = '';
+    syncDockActiveState();
+  }
+
+  function closeModal(m) {
+    if (!m) return;
+    m.classList.remove('open');
+    const mc = m.querySelector('.modal-card');
+    if (mc) mc.style.transform = '';
+    syncDockActiveState();
+  }
+
   document.querySelectorAll('[data-close-modal]').forEach(b => b.addEventListener('click', () => closeModal(b.closest('.modal-backdrop'))));
   document.querySelectorAll('.modal-backdrop').forEach(bd => bd.addEventListener('click', (ev) => { if (ev.target === bd) closeModal(bd); }));
 
+  // Native-Feel Touch Swipe-Down-to-Dismiss on Mobile Bottom Sheets (< 768px)
+  document.querySelectorAll('.modal-card').forEach((card) => {
+    const grabZone = card.querySelector('.sheet-drag-zone');
+    if (!grabZone) return;
+    let draggingSheet = false;
+    let startY = 0;
+    let curDy = 0;
+
+    grabZone.addEventListener('pointerdown', (ev) => {
+      if (window.innerWidth >= 768) return;
+      if (ev.target.closest('button')) return;
+      draggingSheet = true;
+      startY = ev.clientY;
+      curDy = 0;
+      card.style.transition = 'none';
+      try { grabZone.setPointerCapture(ev.pointerId); } catch (e) {}
+    });
+
+    grabZone.addEventListener('pointermove', (ev) => {
+      if (!draggingSheet) return;
+      curDy = Math.max(0, ev.clientY - startY);
+      card.style.transform = `translateY(${curDy}px)`;
+    });
+
+    function finishSheetDrag() {
+      if (!draggingSheet) return;
+      draggingSheet = false;
+      card.style.transition = 'transform 0.22s cubic-bezier(0.22, 1, 0.36, 1)';
+      if (curDy > 68) {
+        audio.vibrate(8);
+        closeModal(card.closest('.modal-backdrop'));
+      } else {
+        card.style.transform = '';
+      }
+      curDy = 0;
+    }
+
+    grabZone.addEventListener('pointerup', finishSheetDrag);
+    grabZone.addEventListener('pointercancel', finishSheetDrag);
+  });
+
   function syncMuteBtn() { el.btnMute.textContent = audio.muted ? '🔇' : '🔊'; }
   syncMuteBtn();
-  el.btnMute.addEventListener('click', () => {
+  function toggleHubMute() {
     audio.setMuted(!audio.muted);
     safeSet('hub_mute', audio.muted ? '1' : '0');
     syncMuteBtn();
     showToast(audio.muted ? 'Lobi Sesleri Kapatıldı' : 'Lobi Akustiği Açık');
-  });
+  }
+  el.btnMute.addEventListener('click', toggleHubMute);
 
   function openCareerPassportModal() {
     audio.playTrophyFanfare();
     updateCareerRibbonAndModal();
-    if (showcase.supported) showcase.selectDiorama(6);
+    if (showcase.supported) showcase.selectDiorama(6, false);
     openModal(el.modalCareer);
+  }
+  function openRadarModal() {
+    updateMarathonUI();
+    openModal(el.modalRadar);
+    setTimeout(drawRadarChart, 30);
   }
 
   if (el.btnOpenCareer) el.btnOpenCareer.addEventListener('click', openCareerPassportModal);
   if (el.careerRibbon) el.careerRibbon.addEventListener('click', openCareerPassportModal);
+  if (el.btnOpenRadar) el.btnOpenRadar.addEventListener('click', openRadarModal);
+  if (el.btnOpenGlobal) el.btnOpenGlobal.addEventListener('click', () => openModal(el.modalGlobal));
+  if (el.btnOpenInstall) el.btnOpenInstall.addEventListener('click', () => openModal(el.modalInstall));
+
+  // Mobile Bottom Thumb-Zone Dock Actions
+  if (el.dockHome) {
+    el.dockHome.addEventListener('click', () => {
+      closeAllModals();
+      if (el.cardsScroll) el.cardsScroll.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+  if (el.dockCareer) el.dockCareer.addEventListener('click', () => {
+    if (el.modalCareer.classList.contains('open')) closeAllModals(); else openCareerPassportModal();
+  });
+  if (el.dockRadar) el.dockRadar.addEventListener('click', () => {
+    if (el.modalRadar.classList.contains('open')) closeAllModals(); else openRadarModal();
+  });
+  if (el.dockGlobal) el.dockGlobal.addEventListener('click', () => {
+    if (el.modalGlobal.classList.contains('open')) closeAllModals(); else openModal(el.modalGlobal);
+  });
+  if (el.dockStudioOrInstall) {
+    el.dockStudioOrInstall.addEventListener('click', () => {
+      if (openTables.length > 0) {
+        closeAllModals();
+        if (!activeTableId) activeTableId = openTables[openTables.length - 1].id;
+        if (showcase.supported) showcase.setPaused(true);
+        el.studioOverlay.classList.add('open');
+        setStudioWakeLock(true);
+        syncStudioUI();
+      } else if (el.modalInstall.classList.contains('open')) {
+        closeAllModals();
+      } else {
+        openModal(el.modalInstall);
+      }
+    });
+  }
+
+  // Desktop Pro Keyboard Shortcuts (1-6, Enter, K, R, G, M, S, Escape)
+  window.addEventListener('keydown', (ev) => {
+    const tag = (ev.target && ev.target.tagName) ? ev.target.tagName.toUpperCase() : '';
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+    if (ev.metaKey || ev.ctrlKey || ev.altKey) return;
+
+    const studioOpen = el.studioOverlay.classList.contains('open');
+    const anyModalOpen = ALL_MODALS.some(m => m && m.classList.contains('open'));
+
+    if (ev.key === 'Escape') {
+      if (anyModalOpen) { closeAllModals(); ev.preventDefault(); }
+      else if (studioOpen) { exitStudioToLobby(); ev.preventDefault(); }
+      return;
+    }
+
+    if (studioOpen) {
+      if ((ev.key === 's' || ev.key === 'S') && openTables.length >= 2 && window.innerWidth >= 768) {
+        el.btnStudioSplit.click();
+        ev.preventDefault();
+      }
+      return;
+    }
+
+    if (ev.key >= '1' && ev.key <= '6') {
+      selectLab(parseInt(ev.key, 10) - 1, true);
+      ev.preventDefault();
+    } else if (ev.key === 'Enter' && !anyModalOpen) {
+      launchLab(LABS[selectedIdx], 'studio', false);
+      ev.preventDefault();
+    } else if (ev.key === 'k' || ev.key === 'K') {
+      if (el.modalCareer.classList.contains('open')) closeAllModals(); else openCareerPassportModal();
+      ev.preventDefault();
+    } else if (ev.key === 'r' || ev.key === 'R') {
+      if (el.modalRadar.classList.contains('open')) closeAllModals(); else openRadarModal();
+      ev.preventDefault();
+    } else if (ev.key === 'g' || ev.key === 'G') {
+      if (el.modalGlobal.classList.contains('open')) closeAllModals(); else openModal(el.modalGlobal);
+      ev.preventDefault();
+    } else if (ev.key === 'm' || ev.key === 'M') {
+      toggleHubMute();
+      ev.preventDefault();
+    }
+  });
 
   // Career Passport JSON Backup Export / Import
   const btnExportCareer = document.getElementById('btnExportCareer');
@@ -3194,7 +4191,7 @@ function initGrandmasterHubApp(CLEAN_INITIAL_HTML) {
   if (btnExportCareer) {
     btnExportCareer.addEventListener('click', () => {
       const payload = JSON.stringify({
-        version: 'gm_passport_v2',
+        version: 'gm_passport_v3',
         exportedAt: new Date().toISOString(),
         career: loadUnifiedCareer(),
         hub: hubStats
@@ -3202,20 +4199,65 @@ function initGrandmasterHubApp(CLEAN_INITIAL_HTML) {
       el.careerJsonBox.style.display = 'block';
       el.careerJsonBox.readOnly = false;
       el.careerJsonBox.value = payload;
-      try {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(payload)
-            .then(() => showToast('Kariyer Pasaportu JSON kopyalandı!'))
-            .catch(() => showToast('Kariyer JSON kutuya aktarıldı.'));
-          return;
-        }
-      } catch (e) {}
-      showToast('Kariyer JSON kutuya aktarıldı.');
+      const url = URL.createObjectURL(new Blob([payload], {type:'application/json'}));
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'grandmaster-kariyer.json';
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
     });
   }
 
+  function validatePassport(parsed) {
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) throw Error('JSON');
+    const wrapped = Object.hasOwn(parsed, 'version') || Object.hasOwn(parsed, 'career');
+    if (wrapped && !['gm_passport_v2','gm_passport_v3'].includes(parsed.version)) throw Error('Sürüm');
+    const source = wrapped ? parsed.career : parsed;
+    const career = loadUnifiedCareer();
+    let count = 0;
+    for (const {id} of LABS) {
+      if (!Object.hasOwn(source, id)) continue;
+      const r = source[id];
+      if (!r || typeof r !== 'object' || !Number.isFinite(r.elo) || r.elo < 0) throw Error(id);
+      for (const key of ['matches','wins','marsWins','highRun3C']) {
+        if (key in r && (!Number.isSafeInteger(r[key]) || r[key] < 0)) throw Error(key);
+      }
+      if (r.wins > r.matches || r.bestAcc < 0 || r.bestAcc > 100 || r.bestPr < 0) throw Error(id);
+      for (const key of ['bestPr','bestAcc']) if (key in r && !Number.isFinite(r[key])) throw Error(key);
+      for (const key of ['badges','puzzlesSolved','recordedResults']) {
+        if (key in r && !(Array.isArray(r[key]) && r[key].every(item => typeof item === 'string'))) throw Error(key);
+      }
+      career[id] = normalizeGameCareer(r);
+      count++;
+    }
+    if (!count || (wrapped && count !== LABS.length)) throw Error('Eksik kayıt');
+    const hub = parsed.hub;
+    if (hub !== undefined) {
+      if (!hub || typeof hub.dayKey !== 'string') throw Error('Stüdyo');
+      for (const key of ['favs','plays','playedToday']) {
+        const map = hub[key];
+        if (!map || typeof map !== 'object' || Array.isArray(map)) throw Error(key);
+        for (const [id,value] of Object.entries(map)) {
+          if (!LABS.some(lab => lab.id === id) || (key === 'plays' ? !Number.isSafeInteger(value) || value < 0 : typeof value !== 'boolean')) throw Error(key);
+        }
+      }
+      if (hub.dayKey !== todayKey) { hub.dayKey = todayKey; hub.playedToday = {}; }
+    }
+    return {career, hub};
+  }
+  document.getElementById('careerFile').addEventListener('change', async event => {
+    const input = event.target;
+    const file = input.files[0];
+    if (!file) return;
+    try {
+      el.careerJsonBox.value = await file.text();
+      el.careerJsonBox.style.display = 'block';
+      btnImportCareer.click();
+    } catch { showToast('Dosya okunamadı.'); }
+    input.value = '';
+  });
   if (btnImportCareer) {
-    btnImportCareer.addEventListener('click', () => {
+    btnImportCareer.addEventListener('click', async () => {
       if (el.careerJsonBox.style.display === 'none' || !el.careerJsonBox.value.trim()) {
         el.careerJsonBox.style.display = 'block';
         el.careerJsonBox.readOnly = false;
@@ -3226,28 +4268,20 @@ function initGrandmasterHubApp(CLEAN_INITIAL_HTML) {
       }
       try {
         const parsed = JSON.parse(el.careerJsonBox.value.trim());
-        const srcCareer = (parsed && parsed.career && typeof parsed.career === 'object') ? parsed.career : parsed;
-        const merged = {};
-        let foundAny = false;
-        for (let i = 0; i < LABS.length; i++) {
-          const id = LABS[i].id;
-          if (srcCareer && srcCareer[id]) foundAny = true;
-          merged[id] = normalizeGameCareer(srcCareer ? srcCareer[id] : careerMap[id]);
-        }
-        if (!foundAny) {
-          showToast('Geçersiz Kariyer JSON formatı.');
-          return;
-        }
-        saveUnifiedCareer(merged);
-        if (parsed.hub && typeof parsed.hub === 'object') {
-          hubStats = {
-            favs: parsed.hub.favs || hubStats.favs,
-            plays: parsed.hub.plays || hubStats.plays,
-            playedToday: parsed.hub.playedToday || hubStats.playedToday,
-            dayKey: todayKey
-          };
-          saveHubStats();
-        }
+        await gmRuntime.careerLock(() => {
+          const {career, hub} = validatePassport(parsed);
+          const store = window.localStorage;
+          const careerKey = 'gm_career_v2', hubKey = 'gm_hub_stats_v1';
+          const previous = store.getItem(careerKey);
+          store.setItem(careerKey, JSON.stringify(career));
+          try { if (hub) store.setItem(hubKey, JSON.stringify(hub)); }
+          catch (err) {
+            if (previous === null) store.removeItem(careerKey);
+            else store.setItem(careerKey, previous);
+            throw err;
+          }
+          if (hub) hubStats = loadHubStats();
+        });
         careerMap = loadUnifiedCareer();
         updateCareerRibbonAndModal();
         renderCardsGrid();
@@ -3259,14 +4293,6 @@ function initGrandmasterHubApp(CLEAN_INITIAL_HTML) {
       }
     });
   }
-
-  document.getElementById('btnOpenRadar').addEventListener('click', () => {
-    updateMarathonUI();
-    openModal(el.modalRadar);
-    setTimeout(drawRadarChart, 30);
-  });
-  document.getElementById('btnOpenGlobal').addEventListener('click', () => openModal(el.modalGlobal));
-  document.getElementById('btnOpenInstall').addEventListener('click', () => openModal(el.modalInstall));
 
   // Offline Download & Base64 Export for index.html
   function utf8ToB64(str) {
@@ -3287,7 +4313,7 @@ function initGrandmasterHubApp(CLEAN_INITIAL_HTML) {
       const url = URL.createObjectURL(blob);
       a.href = url; document.body.appendChild(a); a.click(); document.body.removeChild(a);
       setTimeout(() => { try { URL.revokeObjectURL(url); } catch (e) {} }, 3000);
-      showToast('index.html (Ana Başlatıcı v2.0) indiriliyor!');
+      showToast('index.html (Ana Başlatıcı v4.0) indiriliyor!');
     } catch (e) {
       showToast('İndirme engellendi.');
     }
@@ -3310,6 +4336,8 @@ function initGrandmasterHubApp(CLEAN_INITIAL_HTML) {
   window.addEventListener('resize', () => {
     if (showcase.supported) showcase.resizeViewport();
     if (el.modalRadar.classList.contains('open')) drawRadarChart();
+    drawInlineDesktopRadar();
+    if (el.studioOverlay.classList.contains('open')) syncStudioUI();
   });
 
   if (showcase.supported) showcase.resizeViewport();
@@ -3317,6 +4345,8 @@ function initGrandmasterHubApp(CLEAN_INITIAL_HTML) {
   renderCardsGrid();
   selectLab(selectedIdx, false);
   updateMarathonUI();
+  drawInlineDesktopRadar();
+  syncDockActiveState();
 }
 
   if (document.readyState === 'loading') {

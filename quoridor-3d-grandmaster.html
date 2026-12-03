@@ -2,10 +2,14 @@
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>3B Büyükusta Quoridor Platinum v2.0 — En Kısa Yol &amp; Kaos Labirenti</title>
+<meta name="apple-mobile-web-app-title" content="Quoridor 3B">
+<meta name="theme-color" content="#080a11">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMwYjEwMWIiLz48cmVjdCB4PSI4IiB5PSI4IiB3aWR0aD0iNDgiIGhlaWdodD0iNDgiIHJ4PSI2IiBmaWxsPSIjMTExODI3IiBzdHJva2U9IiNlYWIzMDgiIHN0cm9rZS13aWR0aD0iMiIvPjxwYXRoIGQ9Ik0yMCAxMHY0NE0zMiAxMHY0NE00NCAxMHY0NE0xMCAyMGg0NE0xMCAzMmg0NE0xMCA0NGg0NCIgc3Ryb2tlPSJyZ2JhKDIzNCwxNzksOCwwLjI4KSIgc3Ryb2tlLXdpZHRoPSIxLjUiLz48cmVjdCB4PSIxOSIgeT0iMjkiIHdpZHRoPSIyNiIgaGVpZ2h0PSI1IiByeD0iMi41IiBmaWxsPSIjZWFiMzA4Ii8+PHJlY3QgeD0iNDEuNSIgeT0iMTMiIHdpZHRoPSI1IiBoZWlnaHQ9IjIyIiByeD0iMi41IiBmaWxsPSIjZWFiMzA4Ii8+PGNpcmNsZSBjeD0iMzIiIGN5PSI0OSIgcj0iNSIgZmlsbD0iI2ZhY2MxNSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjEuNCIvPjxjaXJjbGUgY3g9IjMyIiBjeT0iMTUiIHI9IjUiIGZpbGw9IiMzOGJkZjgiIHN0cm9rZT0iI2UyZThmMCIgc3Ryb2tlLXdpZHRoPSIxLjQiLz48L3N2Zz4=">
+<link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMwYjEwMWIiLz48cmVjdCB4PSI4IiB5PSI4IiB3aWR0aD0iNDgiIGhlaWdodD0iNDgiIHJ4PSI2IiBmaWxsPSIjMTExODI3IiBzdHJva2U9IiNlYWIzMDgiIHN0cm9rZS13aWR0aD0iMiIvPjxwYXRoIGQ9Ik0yMCAxMHY0NE0zMiAxMHY0NE00NCAxMHY0NE0xMCAyMGg0NE0xMCAzMmg0NE0xMCA0NGg0NCIgc3Ryb2tlPSJyZ2JhKDIzNCwxNzksOCwwLjI4KSIgc3Ryb2tlLXdpZHRoPSIxLjUiLz48cmVjdCB4PSIxOSIgeT0iMjkiIHdpZHRoPSIyNiIgaGVpZ2h0PSI1IiByeD0iMi41IiBmaWxsPSIjZWFiMzA4Ii8+PHJlY3QgeD0iNDEuNSIgeT0iMTMiIHdpZHRoPSI1IiBoZWlnaHQ9IjIyIiByeD0iMi41IiBmaWxsPSIjZWFiMzA4Ii8+PGNpcmNsZSBjeD0iMzIiIGN5PSI0OSIgcj0iNSIgZmlsbD0iI2ZhY2MxNSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjEuNCIvPjxjaXJjbGUgY3g9IjMyIiBjeT0iMTUiIHI9IjUiIGZpbGw9IiMzOGJkZjgiIHN0cm9rZT0iI2UyZThmMCIgc3Ryb2tlLXdpZHRoPSIxLjQiLz48L3N2Zz4=">
+<title>3B Büyükusta Quoridor Platinum v4.0 — Mobile-First En Kısa Yol &amp; Kaos Labirenti</title>
 <style>
   :root {
     --accent: #eab308;
@@ -257,10 +261,10 @@
     align-items: center;
     z-index: 15;
     pointer-events: none;
-    max-width: 92vw;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    width: max-content;
+    max-width: 92%;
+    text-align: center;
+    white-space: normal;
   }
   .ghost-pill.err {
     background: rgba(127, 29, 29, 0.94);
@@ -647,7 +651,7 @@
 
   .toast {
     position: fixed;
-    top: 56px;
+    top: calc(74px + env(safe-area-inset-top, 0px));
     left: 50%;
     transform: translateX(-50%) translateY(-10px);
     padding: 7px 14px;
@@ -680,6 +684,371 @@
     padding: 24px;
     z-index: 300;
   }
+
+  /* ============================================================================
+     MOBILE-FIRST v4.0 RESPONSIVE CASCADE (Telefon -> Yatay Telefon -> Tablet -> Masaüstü)
+     ============================================================================ */
+  .btn-txt-lbl { display: none; }
+  .sheet-drag-zone { display: flex; flex-direction: column; align-items: stretch; }
+  .sheet-pill { display: none; }
+  .desk-kbd-hint { display: none; }
+  #btnTabletop { display: none; }
+  #btnTabletop.visible { display: inline-flex; }
+  .p-card.opp-card { transition: transform 0.25s ease; }
+  .p-card.opp-card.tabletop-180 { transform: rotate(180deg); }
+
+  /* LAYER 1: BASE MOBILE PORTRAIT (320px - 767px) */
+  .top-bar {
+    height: auto;
+    min-height: 44px;
+    padding: 5px max(9px, env(safe-area-inset-right, 0px)) 5px max(9px, env(safe-area-inset-left, 0px));
+  }
+  .hud-pill {
+    height: auto;
+    min-height: 30px;
+    padding: 0 9px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .cam-bar {
+    top: 49px;
+    gap: 5px;
+    flex-wrap: wrap;
+  }
+  .ghost-pill, .ai-pill { top: 84px; }
+
+  .stage-controls {
+    bottom: 8px;
+    gap: 6px;
+  }
+  .wall-ori-btn, .wall-confirm-btn {
+    height: auto;
+    min-height: 40px;
+    padding: 0 13px;
+    font-size: 11.5px;
+  }
+  .nudge-group {
+    padding: 3px 5px;
+    gap: 4px;
+  }
+  .nudge-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    font-size: 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .wall-cancel-btn {
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    justify-content: center;
+    font-size: 13px;
+  }
+
+  .bottom-dock {
+    height: auto;
+    min-height: 170px;
+    max-height: 40dvh;
+    padding-left: env(safe-area-inset-left, 0px);
+    padding-right: env(safe-area-inset-right, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  .dock-toolbar {
+    height: auto;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 6px 8px;
+    gap: 6px;
+  }
+  .nav-group {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 5px;
+    width: 100%;
+    flex: none;
+    overflow: visible;
+  }
+  .mini-btn {
+    height: auto;
+    min-height: 42px;
+    min-width: 0;
+    padding: 0 4px;
+    font-size: 11.5px;
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .tab-group {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5px;
+    width: 100%;
+  }
+  .tab-btn {
+    height: auto;
+    min-height: 36px;
+    font-size: 11.5px;
+  }
+  .dock-pane {
+    padding: 7px 10px 8px;
+    gap: 5px;
+  }
+
+  @media (max-width: 767px) {
+    .modal-backdrop {
+      align-items: flex-end;
+      justify-content: center;
+      padding: 0;
+    }
+    .modal-card {
+      width: 100%;
+      max-width: 100%;
+      max-height: 88dvh;
+      border-radius: 22px 22px 0 0;
+      border-bottom: none;
+      padding: 8px 16px calc(18px + env(safe-area-inset-bottom, 0px));
+      transform: translateY(24px);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .modal-backdrop.open .modal-card { transform: translateY(0); }
+    .sheet-drag-zone { touch-action: none; cursor: grab; padding-top: 2px; }
+    .sheet-pill {
+      display: block;
+      width: 42px;
+      height: 4.5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.28);
+      margin: 2px auto 8px;
+    }
+    .modal-card .close-x { width: 38px; height: 38px; font-size: 15px; }
+    .modal-card .opt-btn, .modal-card .primary-btn, .modal-card .secondary-btn { min-height: 44px; }
+  }
+
+  @media (max-width: 390px) {
+    .p-card { padding: 4px 7px; gap: 5px; }
+    .p-name { font-size: 10.5px; }
+    .p-sub { font-size: 9px; }
+    .hud-pill { padding: 0 7px; font-size: 9.6px; }
+    .wall-ori-btn, .wall-confirm-btn { padding: 0 10px; font-size: 11px; }
+    .nudge-btn { width: 36px; height: 36px; }
+  }
+
+  @media (pointer: coarse) {
+    .icon-btn { min-width: 34px; min-height: 34px; touch-action: manipulation; }
+    .hud-pill, .mini-btn, .tab-btn, .nudge-btn, .wall-ori-btn, .wall-confirm-btn, .wall-cancel-btn {
+      touch-action: manipulation;
+    }
+  }
+
+  /* LAYER 2: PHONE LANDSCAPE SIDE-COCKPIT */
+  @media (max-height: 540px) and (orientation: landscape) {
+    .app-shell {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) clamp(265px, 37vw, 330px);
+      grid-template-rows: auto auto minmax(0, 1fr);
+    }
+    .top-bar {
+      grid-column: 1 / -1;
+      grid-row: 1;
+      min-height: 38px;
+      padding: 4px max(10px, env(safe-area-inset-right, 0px)) 4px max(10px, env(safe-area-inset-left, 0px));
+    }
+    .eval-strip {
+      grid-column: 1 / -1;
+      grid-row: 2;
+      height: 20px;
+    }
+    #stageWrap {
+      grid-column: 1;
+      grid-row: 3;
+      min-height: 0;
+    }
+    .bottom-dock {
+      grid-column: 2;
+      grid-row: 3;
+      height: 100%;
+      min-height: 0;
+      max-height: none;
+      border-top: none;
+      border-left: 1px solid var(--border);
+      padding: 6px max(8px, env(safe-area-inset-right, 0px)) max(6px, env(safe-area-inset-bottom, 0px)) 8px;
+      overflow-y: auto;
+    }
+    .score-hud { top: 5px; }
+    .p-card { padding: 3px 7px; }
+    .cam-bar { top: 42px; }
+    .hud-pill { min-height: 26px; font-size: 9.8px; }
+    .ghost-pill, .ai-pill { top: 72px; }
+    .stage-controls { bottom: 6px; }
+    .wall-ori-btn, .wall-confirm-btn { min-height: 34px; font-size: 10.8px; padding: 0 10px; }
+    .wall-cancel-btn { width: 34px; height: 34px; }
+    .nudge-btn { width: 32px; height: 32px; font-size: 12px; }
+    .dock-toolbar { padding: 0 0 6px; gap: 5px; }
+    .mini-btn { min-height: 34px; font-size: 10.5px; }
+    .tab-btn { min-height: 30px; font-size: 10.5px; }
+    .dock-pane { padding: 6px 2px 2px; }
+    .xai-body { -webkit-line-clamp: 4; }
+  }
+
+  /* LAYER 3A: PORTRAIT TABLET (>= 768px & tall) */
+  @media (min-width: 768px) and (min-height: 541px) {
+    .btn-txt-lbl { display: inline; margin-left: 4px; font-size: 11px; }
+    .icon-btn { height: 33px; min-width: 33px; padding: 0 9px; }
+    .modal-backdrop { align-items: center; justify-content: center; padding: 20px; }
+    .modal-card {
+      max-width: 560px;
+      max-height: 86dvh;
+      border-radius: 18px;
+      padding: 18px 20px;
+      transform: none;
+    }
+    .sheet-pill { display: none; }
+    .tab-group { display: none; }
+    .bottom-dock {
+      height: auto;
+      min-height: 175px;
+      max-height: 220px;
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      grid-template-rows: auto minmax(0, 1fr);
+      gap: 0 12px;
+      padding: 8px 14px calc(10px + env(safe-area-inset-bottom, 0px));
+    }
+    .dock-toolbar {
+      grid-column: 1 / -1;
+      grid-row: 1;
+      flex-direction: row;
+      align-items: center;
+      padding: 0 0 7px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .nav-group { width: auto; max-width: 440px; }
+    .mini-btn { min-height: 32px; }
+    #paneCoach, #paneGraph {
+      display: flex !important;
+      padding: 8px 0 0;
+    }
+    .xai-body { -webkit-line-clamp: 3; }
+    .momentum-box { height: 74px; }
+  }
+
+  /* LAYER 3B & 4: LANDSCAPE TABLET (>= 900px) & DESKTOP WORKSTATION (>= 1120px) */
+  @media (min-width: 900px) and (min-height: 541px) {
+    .app-shell {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) clamp(320px, 30vw, 400px);
+      grid-template-rows: auto auto minmax(0, 1fr);
+    }
+    .top-bar { grid-column: 1 / -1; grid-row: 1; padding: 6px 14px; }
+    .eval-strip { grid-column: 1 / -1; grid-row: 2; height: 22px; }
+    #stageWrap { grid-column: 1; grid-row: 3; min-height: 0; }
+    .bottom-dock {
+      grid-column: 2;
+      grid-row: 3;
+      height: 100%;
+      min-height: 0;
+      max-height: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      border-top: none;
+      border-left: 1px solid var(--border);
+      padding: 12px 14px;
+      overflow-y: auto;
+    }
+    .dock-toolbar { flex-direction: column; align-items: stretch; padding: 0 0 8px; }
+    .nav-group { max-width: none; }
+    .mini-btn { min-height: 34px; }
+    #paneCoach, #paneGraph {
+      flex: none;
+      padding: 0;
+      gap: 6px;
+    }
+    .xai-body { -webkit-line-clamp: unset; overflow: visible; }
+    .momentum-box { height: 96px; }
+    .desk-kbd-hint {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+      margin-top: auto;
+      padding-top: 9px;
+      border-top: 1px solid var(--border);
+      font-size: 10.5px;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+    .desk-kbd-hint kbd {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1px 5px;
+      border-radius: 5px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.08);
+      color: #f8fafc;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 10px;
+      font-weight: 700;
+    }
+  }
+
+  @media (min-width: 1120px) and (min-height: 541px) {
+    .app-shell {
+      grid-template-columns: minmax(0, 1fr) clamp(350px, 28vw, 430px);
+    }
+    .score-hud { left: 14px; right: 14px; top: 10px; }
+    .cam-bar { left: 14px; right: 14px; top: 54px; }
+    .ghost-pill, .ai-pill { top: 92px; }
+  }
+
+  /* DESKTOP POINTER-FINE HOVER POLISH */
+  @media (hover: hover) and (pointer: fine) {
+    .icon-btn:hover, .hud-pill:hover, .mini-btn:hover, .wall-ori-btn:hover, .nudge-btn:hover, .acad-item:hover {
+      border-color: rgba(234, 179, 8, 0.55);
+      background: rgba(255, 255, 255, 0.11);
+    }
+    .wall-confirm-btn:hover { filter: brightness(1.1); }
+    .mv-pill:hover { border-color: var(--accent); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+    }
+  }
+
+  :focus-visible { outline: 3px solid #facc15; outline-offset: 2px; }
+  .gm-resume { background:#17202e; color:white; border:1px solid #8493a5; border-radius:16px; padding:24px; }
+  .gm-resume::backdrop { background:rgba(8,12,18,.76); }
+  .gm-resume button { padding:10px 16px; margin:4px; border-radius:8px; cursor:pointer; }
+  @media (min-width:1200px) and (min-height:600px) {
+    .app-shell { display:grid; grid-template-columns:minmax(200px,18%) minmax(0,1fr) minmax(235px,21%); grid-template-rows:auto auto minmax(0,1fr) auto; }
+    .app-shell > .top-bar, .app-shell > .eval-strip {grid-column:1 / -1;}
+    .app-shell > #stageWrap {grid-column:2; grid-row:3 / 5;}
+    .app-shell > .bottom-dock {display:contents;}
+    .bottom-dock > .dock-toolbar {grid-column:1; grid-row:4; display:flex; flex-wrap:wrap;}
+    .bottom-dock > #paneCoach, .bottom-dock > #paneGraph {display:flex !important; overflow:auto; max-height:none; min-height:0; justify-content:flex-start;}
+    .bottom-dock > #paneCoach {grid-column:1; grid-row:3;}
+    .bottom-dock > #paneGraph {grid-column:3; grid-row:3;}
+    .bottom-dock > .desk-kbd-hint {grid-column:3; grid-row:4;}
+    .bottom-dock .nav-group {display:flex; flex-wrap:wrap;}
+  }
+  #paneCoach { overflow-y: auto; }
+  #paneCoach:has(.coach-details[open]) .xai-body { display: block; overflow: visible; }
+  .coach-details { flex: 0 0 auto; font-size: 12px; }
+  .coach-details > summary { cursor: pointer; padding: 5px 0; }
+  .coach-details[open] .factor-row { flex-wrap: wrap; overflow: visible; }
+  #retryLesson[hidden] {display:none;}
+  #keyboardMove {font-size:12px; flex:none;}
+  #keyboardMove summary {cursor:pointer;} #keyboardMove select, #keyboardMove button {padding:4px;}
+  #paneCoach:has(#keyboardMove[open]) {overflow-y:auto;}
 </style>
 </head>
 <body>
@@ -691,12 +1060,12 @@
       <div id="openingBadge" class="opening-pill">Başlangıç · Merkez Koridoru</div>
     </div>
     <div class="top-actions">
-      <button id="btnOpenAcademy" class="icon-btn gold-outline" type="button" title="Büyükusta Labirent Akademisi">🎯</button>
+      <button id="btnOpenAcademy" class="icon-btn gold-outline" type="button" title="Büyükusta Labirent Akademisi">🎯<span class="btn-txt-lbl">Akademi</span></button>
       <button id="btnThemeCycle" class="icon-btn" type="button" title="Mimari Labirent Teması">🎨</button>
       <button id="btnMute" class="icon-btn" type="button" title="3B Tapınak Reverb &amp; Akustik">🔊</button>
-      <button id="btnOpenReport" class="icon-btn" type="button" title="Rota &amp; Duvar Karnesi">📊</button>
-      <button id="btnOpenSettings" class="icon-btn" type="button" title="Mod (2K/4K), Saat ve Zorluk">⚙️</button>
-      <button id="btnOpenInstall" class="icon-btn accent-outline" type="button">? Kurulum</button>
+      <button id="btnOpenReport" class="icon-btn" type="button" title="Rota &amp; Duvar Karnesi">📊<span class="btn-txt-lbl">Karne</span></button>
+      <button id="btnOpenSettings" class="icon-btn" type="button" title="Mod (2K/4K), Saat ve Zorluk">⚙️<span class="btn-txt-lbl">Ayarlar</span></button>
+      <button id="btnOpenInstall" class="icon-btn accent-outline" type="button" title="Çevrimdışı Kurulum">📲<span class="btn-txt-lbl">Kurulum</span></button>
     </div>
   </header>
 
@@ -711,7 +1080,7 @@
   </div>
 
   <!-- 3. 3D WEBGL GROOVED LABYRINTH ARENA -->
-  <main class="stage-wrap">
+  <main id="stageWrap" class="stage-wrap">
     <canvas id="glCanvas"></canvas>
 
     <!-- Player & Wall Reserve / Shortest-Path HUD -->
@@ -724,7 +1093,7 @@
         </div>
         <span id="gClock" class="clock-pill">3:00</span>
       </div>
-      <div class="p-card">
+      <div id="oppCard" class="p-card opp-card">
         <span id="oClock" class="clock-pill">3:00</span>
         <div class="p-info" style="text-align:right;">
           <span id="oName" class="p-name">Usta Mimar</span>
@@ -740,6 +1109,7 @@
         <button id="camClub" class="hud-pill" type="button">45° Mimar</button>
         <button id="camLow" class="hud-pill" type="button">Alçak</button>
         <button id="camTop" class="hud-pill" type="button">90° Plan</button>
+        <button id="btnTabletop" class="hud-pill" type="button" title="Karşılıklı Masa 180°">⇅ Masa</button>
       </div>
       <div class="pill-group">
         <button id="btnXray" class="hud-pill" type="button">🔥 X-Ray Rota</button>
@@ -748,7 +1118,7 @@
     </div>
 
     <!-- Live Ghost Wall Path-Delta Pill & AI Thinking Pill -->
-    <div id="ghostInfoPill" class="ghost-pill"></div>
+    <div aria-live="polite" id="ghostInfoPill" class="ghost-pill"></div>
     <div id="aiThinkPill" class="ai-pill">
       <span>🏛️</span>
       <span id="aiThinkTxt">Mimar labirenti hesaplıyor</span>
@@ -788,10 +1158,15 @@
     <div id="paneCoach" class="dock-pane">
       <div class="xai-title-row">
         <span id="xaiBadge" class="quality-badge">★</span>
-        <span id="xaiHeadline" class="xai-headline">Quoridor Platinum v2.0 Labirenti Hazır</span>
+        <span id="xaiHeadline" aria-live="polite" class="xai-headline">Quoridor Platinum v4.0 Labirenti Hazır</span>
       </div>
+      <button id="retryLesson" class="mini-btn" type="button" hidden>Dersi yeniden dene</button>
+      <details id="keyboardMove"><summary>Hamle seç</summary><select aria-label="Yasal hamleler"></select> <button type="button">Oyna</button></details>
       <p id="xaiBody" class="xai-body"></p>
-      <div id="xaiChips" class="factor-row"></div>
+      <details class="coach-details">
+        <summary>Ayrıntılı analiz</summary>
+        <div id="xaiChips" class="factor-row"></div>
+      </details>
     </div>
 
     <div id="paneGraph" class="dock-pane" style="display:none;">
@@ -800,15 +1175,29 @@
       </div>
       <div id="moveStrip" class="move-strip"></div>
     </div>
+
+    <div class="desk-kbd-hint">
+      <span><kbd>R</kbd> Duvar &amp; Döndür</span>
+      <span><kbd>←↑↓→</kbd> Oluk / Geçmiş</span>
+      <span><kbd>Enter</kbd> Koy</span>
+      <span><kbd>X</kbd> X-Ray</span>
+      <span><kbd>H</kbd> İpucu</span>
+      <span><kbd>Z</kbd> Geri</span>
+      <span><kbd>1–3</kbd> Kamera</span>
+      <span><kbd>Esc</kbd> İptal</span>
+    </div>
   </section>
 </div>
 
 <!-- MODAL 0: 10-STAGE GRANDMASTER LABYRINTH ACADEMY -->
 <div id="modalAcademy" class="modal-backdrop">
   <div class="modal-card">
-    <div class="modal-header">
-      <span class="modal-title">🎯 Büyükusta Labirent Akademisi</span>
-      <button class="close-x" type="button" data-close-modal>✕</button>
+    <div class="sheet-drag-zone">
+      <div class="sheet-pill"></div>
+      <div class="modal-header">
+        <span class="modal-title">🎯 Büyükusta Labirent Akademisi</span>
+        <button class="close-x" type="button" data-close-modal>✕</button>
+      </div>
     </div>
     <p id="academyProgTxt" style="font-size:11.5px; color:#fef08a; font-weight:700;"></p>
     <div id="academyList" class="acad-list"></div>
@@ -819,9 +1208,12 @@
 <!-- MODAL 1: GAME MODE (2P & 4P CHAOS), CLOCK, ARCHITECT AI LEVEL & THEME SETTINGS -->
 <div id="modalSettings" class="modal-backdrop">
   <div class="modal-card">
-    <div class="modal-header">
-      <span class="modal-title">⚙️ Quoridor Platinum v2.0 Ayarları</span>
-      <button class="close-x" type="button" data-close-modal>✕</button>
+    <div class="sheet-drag-zone">
+      <div class="sheet-pill"></div>
+      <div class="modal-header">
+        <span class="modal-title">⚙️ Quoridor Platinum v4.0 Ayarları</span>
+        <button class="close-x" type="button" data-close-modal>✕</button>
+      </div>
     </div>
 
     <div class="field-label">Oyun Modu &amp; Oyuncu Sayısı</div>
@@ -869,9 +1261,12 @@
 <!-- MODAL 2: SCIENTIFIC SHORTEST-PATH & WALL ECONOMY REPORT CARD -->
 <div id="modalReport" class="modal-backdrop">
   <div class="modal-card">
-    <div class="modal-header">
-      <span id="repTitle" class="modal-title">📊 Bilimsel Rota &amp; Duvar Ekonomisi Karnesi</span>
-      <button class="close-x" type="button" data-close-modal>✕</button>
+    <div class="sheet-drag-zone">
+      <div class="sheet-pill"></div>
+      <div class="modal-header">
+        <span id="repTitle" class="modal-title">📊 Bilimsel Rota &amp; Duvar Ekonomisi Karnesi</span>
+        <button class="close-x" type="button" data-close-modal>✕</button>
+      </div>
     </div>
 
     <div class="report-cols">
@@ -903,9 +1298,12 @@
 <!-- MODAL 3: QGN (QUORIDOR GAME NOTATION) COPY & LOAD LAB -->
 <div id="modalQgn" class="modal-backdrop">
   <div class="modal-card">
-    <div class="modal-header">
-      <span class="modal-title">📋 QGN (Quoridor Notasyon) Araçları</span>
-      <button class="close-x" type="button" data-close-modal>✕</button>
+    <div class="sheet-drag-zone">
+      <div class="sheet-pill"></div>
+      <div class="modal-header">
+        <span class="modal-title">📋 QGN (Quoridor Notasyon) Araçları</span>
+        <button class="close-x" type="button" data-close-modal>✕</button>
+      </div>
     </div>
     <div class="field-label">QGN Maç Dizisi (Örn: 1. e2 e8 2. e3 e7 3. d7h e6)</div>
     <textarea id="qgnInput" class="code-input" spellcheck="false"></textarea>
@@ -919,13 +1317,16 @@
 <!-- MODAL 4: OFFLINE INSTALL & iOS SHORTCUTS BASE64 GENERATOR -->
 <div id="modalInstall" class="modal-backdrop">
   <div class="modal-card">
-    <div class="modal-header">
-      <span class="modal-title">📲 %100 Çevrimdışı Kurulum &amp; iOS</span>
-      <button class="close-x" type="button" data-close-modal>✕</button>
+    <div class="sheet-drag-zone">
+      <div class="sheet-pill"></div>
+      <div class="modal-header">
+        <span class="modal-title">📲 %100 Çevrimdışı Kurulum &amp; iOS</span>
+        <button class="close-x" type="button" data-close-modal>✕</button>
+      </div>
     </div>
 
     <p style="font-size:12px; color:#cbd5e1; line-height:1.45;">
-      Quoridor Platinum v2.0 <strong>sıfır dış kütüphane</strong> ile 3B koordinat kakmalarını, PCF duvar gölgelerini, düzlemsel yansımaları, 4 kişilik Kaos modunu ve 10 görevlik Akademiyi tek bir HTML5 dosyasında barındırır.
+      Quoridor Platinum v4.0 <strong>sıfır dış kütüphane</strong> ile 3B koordinat kakmalarını, PCF duvar gölgelerini, düzlemsel yansımaları, 4 kişilik Kaos modunu ve 10 görevlik Akademiyi tek bir HTML5 dosyasında barındırır.
     </p>
     <p id="engineModeInfo" style="font-size:11px; color:#6ee7b7; margin-top:6px; font-weight:700;"></p>
 
@@ -944,13 +1345,245 @@
   </div>
 </div>
 
-<div id="toastMsg" class="toast"></div>
+<div id="toastMsg" role="status" class="toast"></div>
 <div id="webglFallbackMsg">Cihazınızda WebGL grafik hızlandırma kapalı görünüyor. Lütfen tarayıcı ayarlarından WebGL'i etkinleştirin.</div>
 
 <script>
 (function () {
   'use strict';
   const CLEAN_INITIAL_HTML = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+// BEGIN OFFLINE RUNTIME
+// Inlined in each HTML document so downloads and data URLs remain self-contained.
+const gmRuntime = (() => {
+  function preference(key, fallback) {
+    try { return localStorage.getItem(key) || fallback; } catch { return fallback; }
+  }
+  const eco = preference('gm_quality', 'ultra') === 'eco';
+  const haptics = () => preference('gm_haptic', 'on') === 'on';
+  function registerOfflineUpdates() {
+    const workers = navigator.serviceWorker;
+    if (!workers) return;
+    let controller = workers.controller;
+    let updateShown = false;
+    workers.addEventListener('controllerchange', () => {
+      const previous = controller;
+      controller = workers.controller;
+      if (!previous || !controller || previous === controller || window.top !== window) return;
+      if (updateShown) return;
+      updateShown = true;
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = 'Yeni sürüm hazır · Yenile';
+      button.style.cssText = 'position:fixed;z-index:2147483647;right:max(1rem,env(safe-area-inset-right));bottom:max(1rem,env(safe-area-inset-bottom));padding:.75rem 1rem;border:1px solid #eab308;border-radius:.75rem;background:#121725;color:#fff;font:600 14px system-ui;cursor:pointer';
+      button.onclick = () => location.reload();
+      document.body.append(button);
+    });
+    workers.register('./sw.js', {updateViaCache:'none'}).then(registration => {
+      if (window.top !== window) return;
+      let lastCheck = -Infinity;
+      function check() {
+        if (document.hidden || navigator.onLine === false || performance.now() - lastCheck < 60000) return;
+        lastCheck = performance.now();
+        registration.update().catch(() => {});
+      }
+      // Registration already starts a first install when there is no active release.
+      if (registration.active) check();
+      document.addEventListener('visibilitychange', check);
+      window.addEventListener('online', check);
+      window.addEventListener('pageshow', check);
+      window.setInterval(check, 60 * 60 * 1000);
+    }).catch(() => {});
+  }
+  function setupControls() {
+    const panel = document.querySelector('#modalSettings .modal-card, #modalCareer .modal-card');
+    if (panel) {
+      const row = document.createElement('div');
+      row.className = 'opt-grid';
+      const quality = document.createElement('button');
+      quality.className = 'opt-btn';
+      quality.textContent = eco ? 'Eko 3B' : 'Ultra 3B';
+      quality.title = 'Çizim profilini değiştir';
+      quality.onclick = () => {
+        try { localStorage.setItem('gm_quality', eco ? 'ultra' : 'eco'); location.reload(); }
+        catch { quality.textContent = 'Tercih kaydedilemedi'; }
+      };
+      const vibration = document.createElement('button');
+      vibration.className = 'opt-btn';
+      const sync = () => vibration.textContent = 'Titreşim ' + (haptics() ? 'açık' : 'kapalı');
+      vibration.onclick = () => {
+        try { localStorage.setItem('gm_haptic', haptics() ? 'off' : 'on'); sync(); }
+        catch { vibration.textContent = 'Tercih kaydedilemedi'; }
+      };
+      sync();
+      row.append(quality, vibration);
+      panel.append(row);
+    }
+    let active = null, opener = null;
+    const modals = Array.from(document.querySelectorAll('.modal-backdrop'));
+    function buttons(modal) {
+      return Array.from(modal.querySelectorAll('button, input, textarea, select, [tabindex="0"]'))
+        .filter(el => !el.disabled && el.getClientRects().length);
+    }
+    const observer = new MutationObserver(() => {
+      const modal = modals.find(el => el.classList.contains('open'));
+      if (modal === active) return;
+      if (modal) {
+        if (!active) opener = document.activeElement;
+        buttons(modal)[0]?.focus();
+      } else if (opener) opener.focus();
+      active = modal;
+    });
+    modals.forEach(modal => {
+      modal.setAttribute('role', 'dialog');
+      modal.setAttribute('aria-modal', 'true');
+      modal.setAttribute('aria-label', modal.querySelector('.modal-title')?.textContent || 'Seçenekler');
+      observer.observe(modal, {attributes:true, attributeFilter:['class']});
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key !== 'Tab' || !active) return;
+      const items = buttons(active);
+      const end = event.shiftKey ? items[0] : items.at(-1);
+      if (end && (document.activeElement === end || !active.contains(document.activeElement))) {
+        event.preventDefault();
+        (event.shiftKey ? items.at(-1) : items[0]).focus();
+      }
+    });
+    if (location.protocol === 'https:' || (location.protocol === 'http:' && window.isSecureContext)) {
+      const manifest = document.createElement('link');
+      manifest.rel = 'manifest';
+      manifest.href = './manifest.webmanifest';
+      document.head.append(manifest);
+      registerOfflineUpdates();
+    }
+  }
+  document.addEventListener('DOMContentLoaded', setupControls);
+  function session(id, capture, restore, start, notice) {
+    const key = 'gm_session_' + id;
+    let previous = preference(key, ''), ready = false, failed = false;
+    let revision = 0;
+    function unavailable() {
+      if (!failed) notice('Maç kaydedilemedi. Depolama alanını kontrol edin.');
+      failed = true;
+    }
+    function save(event) {
+      if (!ready || failed) return;
+      try {
+        const state = capture();
+        if (!state) return;
+        const revisionToSave = ++revision;
+        const value = JSON.stringify({version:1, game:id, state}, (_, v) =>
+          ArrayBuffer.isView(v) || v instanceof Set ? Array.from(v) : v);
+        if (value === previous) return;
+        function commit() {
+          if (failed || revisionToSave !== revision) return;
+          if ((localStorage.getItem(key) || '') !== previous) {
+            failed = true;
+            notice('Başka sekme maçı kaydetti. Bu sekmede otomatik kayıt durdu.');
+            return;
+          }
+          localStorage.setItem(key, value);
+          previous = value;
+        }
+        // Flush synchronously when the document is about to be discarded.
+        if (event?.type === 'pagehide' || !navigator.locks) commit();
+        else navigator.locks.request(key, commit).catch(unavailable);
+      } catch { unavailable(); }
+    }
+    window.addEventListener('pagehide', save);
+    document.addEventListener('visibilitychange', () => { if (document.hidden) save(); });
+    function begin() { start(); ready = true; save(); }
+    let backup;
+    try { backup = JSON.parse(previous); } catch {}
+    if (!previous) begin();
+    else {
+      const dialog = document.createElement('dialog');
+      dialog.className = 'gm-resume';
+      const title = document.createElement('h2');
+      title.textContent = 'Kayıtlı maç';
+      const resume = document.createElement('button'), fresh = document.createElement('button');
+      resume.textContent = 'Maça devam et';
+      fresh.textContent = 'Yeni maç';
+      resume.disabled = backup?.version !== 1 || backup.game !== id;
+      if (resume.disabled) title.textContent = 'Kayıt okunamadı';
+      dialog.append(title, resume, fresh);
+      document.body.append(dialog);
+      dialog.addEventListener('cancel', e => e.preventDefault());
+      fresh.onclick = () => { dialog.remove(); begin(); };
+      resume.onclick = () => {
+        try { restore(backup.state); ready = true; dialog.remove(); save(); }
+        catch { title.textContent = 'Kayıt geri yüklenemedi'; resume.disabled = true; }
+      };
+      // Existing board shortcuts listen on window even when a native dialog has focus.
+      function guardShortcuts(event) {
+        if (!dialog.isConnected) { window.removeEventListener('keydown', guardShortcuts, true); return; }
+        event.stopImmediatePropagation();
+      }
+      window.addEventListener('keydown', guardShortcuts, true);
+      dialog.showModal();
+    }
+    return save;
+  }
+  function movePicker(group, choices, play) {
+    const select = group.querySelector('select');
+    const button = group.querySelector('button');
+    function refresh() {
+      if (!group.open) return;
+      const previous = select.value;
+      select.replaceChildren();
+      for (const item of choices()) select.add(new Option(item.label, item.value));
+      if (Array.from(select.options).some(option => option.value === previous)) select.value = previous;
+      button.disabled = !select.options.length;
+    }
+    group.addEventListener('toggle', refresh);
+    group.addEventListener('keydown', event => event.stopPropagation());
+    button.onclick = () => {
+      const item = choices().find(choice => String(choice.value) === select.value);
+      if (item) play(item.move);
+      refresh();
+    };
+    return refresh;
+  }
+  function newMatchId() {
+    const bytes = new Uint32Array(4);
+    crypto.getRandomValues(bytes);
+    return Array.from(bytes, n => n.toString(16).padStart(8, '0')).join('');
+  }
+  function careerLock(write) {
+    return navigator.locks ? navigator.locks.request('gm_career_v2', write) : Promise.resolve().then(write);
+  }
+  function updateCareer(id, resultId, change, notice) {
+    return careerLock(() => {
+      const key = 'gm_career_v2';
+      const root = JSON.parse(localStorage.getItem(key) || '{}');
+      const record = root[id] || {elo:1500, matches:0, wins:0, badges:[], puzzlesSolved:[]};
+      const results = record.recordedResults || [];
+      if (resultId && results.includes(resultId)) return;
+      change(record);
+      if (resultId) record.recordedResults = results.concat(resultId);
+      root[id] = record;
+      localStorage.setItem(key, JSON.stringify(root));
+      if (window.parent !== window) window.parent.postMessage({type:'gm_telemetry', game:id, career:record}, '*');
+    }).catch(() => notice('Kariyer kaydedilemedi. Depolama alanını kontrol edin.'));
+  }
+  function saveCareerChange(id, before, after, resultId, notice) {
+    const completed = after.matches > before.matches;
+    const solved = after.puzzlesSolved.filter(item => !before.puzzlesSolved.includes(item));
+    return updateCareer(id, completed ? resultId : null, record => {
+      const duplicateLesson = solved.length && solved.every(item => record.puzzlesSolved.includes(item));
+      if (!duplicateLesson) record.elo += after.elo - before.elo;
+      for (const key of ['matches','wins','marsWins']) {
+        if (key in after) record[key] = (record[key] || 0) + after[key] - (before[key] || 0);
+      }
+      for (const key of ['bestAcc','highRun3C']) if (key in after) record[key] = Math.max(record[key] || 0, after[key]);
+      if ('bestPr' in after) record.bestPr = Math.min(record.bestPr ?? 99, after.bestPr);
+      record.puzzlesSolved = Array.from(new Set(record.puzzlesSolved.concat(solved)));
+      record.badges = Array.from(new Set(record.badges.concat(after.badges)));
+    }, notice);
+  }
+  return {eco, haptics, session, movePicker, newMatchId, careerLock, updateCareer, saveCareerChange};
+})();
+// END OFFLINE RUNTIME
+
 
 // 3D Grandmaster Quoridor Platinum v2.0 Engine: 2P & 4P Chaos Graph BFS, Diagonal Bifurcation Jumps, 10-Stage Labyrinth Academy & Alpha-Beta AI
 function createQuoridorEngineModule() {
@@ -1311,12 +1944,13 @@ function createQuoridorEngineModule() {
 
     return {
       legal: true,
+      pathDeltas: newDists.map((n, i) => n - oldDists[i]),
       oldD0: oldDists[0], oldD1: oldDists[1],
       newD0: newDists[0], newD1: newDists[1],
       delta0: newDists[0] - oldDists[0],
       delta1: newDists[1] - oldDists[1],
       selfDelta,
-      oppDelta
+      oppDelta, opponent:bestOppIdx
     };
   }
 
@@ -2284,14 +2918,14 @@ self.onmessage = function(ev) {
 
 // Pure WebGL Platinum v2.0 Quoridor Renderer: 3D Coordinate Frame Inlays (a-i / 1-9), 1024x1024 PCF Wall Shadow Map, Planar Reflections, 4-Player Pawns & Self-Healing Context
 function createQuoridorWebGLModule(canvas, eng) {
-  let gl = canvas.getContext('webgl2', { antialias: true, alpha: false, depth: true, stencil: false, powerPreference: 'high-performance' })
-        || canvas.getContext('webgl', { antialias: true, alpha: false, depth: true, stencil: false })
-        || canvas.getContext('experimental-webgl', { antialias: true, alpha: false, depth: true });
+  let gl = canvas.getContext('webgl2', { antialias: !gmRuntime.eco, alpha: false, depth: true, stencil: false, powerPreference: gmRuntime.eco ? 'low-power' : 'high-performance' })
+        || canvas.getContext('webgl', { antialias: !gmRuntime.eco, alpha: false, depth: true, stencil: false })
+        || canvas.getContext('experimental-webgl', { antialias: !gmRuntime.eco, alpha: false, depth: true });
 
   if (!gl) return { supported: false };
 
   const TILE_TOP_Y = 0.07;
-  const SHADOW_SIZE = 1024;
+  const SHADOW_SIZE = gmRuntime.eco ? 512 : 1024;
 
   // ===================== 4x4 MATRIX & RAY MATH =====================
   function mat4Identity(out) {
@@ -2638,6 +3272,7 @@ function createQuoridorWebGLModule(canvas, eng) {
       float shObj = (uAlpha > 0.95) ? sampleShadowPCF(vShadowCoord) : 1.0;
       float diff = max(dot(N, L1), 0.0) * 0.72 * shObj + max(dot(N, L2), 0.0) * 0.24 + 0.30;
       float spec = pow(max(dot(N, H1), 0.0), shininess) * specStr * shObj;
+      if (uRole == 2) albedo *= mix(0.68, 1.0, smoothstep(0.0, 0.18, vLocalPos.y));
       float rim = pow(1.0 - max(dot(N, V), 0.0), 3.0) * 0.20;
       vec3 col = acesFilm((albedo * diff + vec3(spec + rim + softbox)) * 1.05);
       gl_FragColor = vec4(col, uAlpha);
@@ -2978,6 +3613,7 @@ function createQuoridorWebGLModule(canvas, eng) {
   };
 
   function spawnParticles(wx, wz, count) {
+    if (gmRuntime.eco || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const n = count || 16;
     for (let i = 0; i < n; i++) {
       const a = Math.random() * Math.PI * 2;
@@ -3022,7 +3658,7 @@ function createQuoridorWebGLModule(canvas, eng) {
   }
 
   function resizeViewport() {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = Math.min(window.devicePixelRatio || 1, gmRuntime.eco ? 1 : 2);
     const rect = canvas.getBoundingClientRect();
     const w = Math.max(1, Math.round(rect.width * dpr));
     const h = Math.max(1, Math.round(rect.height * dpr));
@@ -3187,7 +3823,7 @@ function createQuoridorWebGLModule(canvas, eng) {
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
 
     const aspect = w / Math.max(1, h);
-    const fovy = aspect < 1.0 ? (2.0 * Math.atan(Math.tan(0.41) / Math.max(0.46, aspect))) : 0.72;
+    const fovy = aspect < 1.16 ? (2.0 * Math.atan(0.44 / Math.max(0.44, aspect))) : 0.724;
     mat4Perspective(mProj, fovy, aspect, 0.25, 65.0);
     mat4LookAt(mView, cam.eye, cam.target, [0, 1, 0]);
     mat4Multiply(mVP, mProj, mView);
@@ -3580,20 +4216,45 @@ function createQuoridorWebGLModule(canvas, eng) {
 // 3D Spatial Labyrinth Acoustics v2.0 (Procedural Temple/Hall Convolver Reverb) & Platinum Quoridor UI Controller (2P, 4P Chaos & 10-Stage Academy)
 function createQuoridorAudioModule() {
   let ctx = null;
+  let outputBus = null;
+  let studioAudioHidden = false;
+  function stopAudio() {
+    if (!ctx) return;
+    outputBus?.disconnect();
+    ctx.close?.().catch(() => {});
+    ctx = null;
+    outputBus = null;
+    masterDry = null;
+    reverbSend = null;
+  }
+  function pauseBackgroundAudio() {
+    if (document.hidden || studioAudioHidden) stopAudio();
+  }
+  document.addEventListener('visibilitychange', pauseBackgroundAudio);
+  window.addEventListener('message', event => {
+    if (event.source === window.parent && event.data?.type === 'gm_visibility') {
+      studioAudioHidden = event.data.visible === false || Boolean(event.data.hidden);
+      pauseBackgroundAudio();
+    }
+  });
   let muted = false;
   let matIdx = 0;
   let masterDry = null;
   let reverbSend = null;
 
+  function wallReflection() {
+    return [0.11, 0.07, 0.16, 0.14][matIdx] ?? 0.11;
+  }
+
   function buildArchitecturalImpulse(ac) {
-    const dur = 1.15;
+    const dur = 0.21;
     const len = Math.floor(ac.sampleRate * dur);
     const ir = ac.createBuffer(2, len, ac.sampleRate);
     for (let ch = 0; ch < 2; ch++) {
       const d = ir.getChannelData(ch);
       for (let i = 0; i < len; i++) {
         const t = i / ac.sampleRate;
-        let env = Math.exp(-t * 3.8) * 0.42;
+        let env = Math.exp(-t * 25) * 0.42;
         if (Math.abs(t - 0.028) < 0.002) env += 0.32;
         if (Math.abs(t - 0.064) < 0.002) env += 0.20;
         d[i] = (Math.random() * 2 - 1) * env;
@@ -3603,22 +4264,30 @@ function createQuoridorAudioModule() {
   }
 
   function ensureAc() {
+    if (document.hidden || studioAudioHidden) return false;
     if (muted) return null;
     try {
       if (!ctx) {
         const AC = window.AudioContext || window.webkitAudioContext;
         if (!AC) return null;
         ctx = new AC();
+        outputBus = ctx.createDynamicsCompressor();
+        outputBus.threshold.value = -12;
+        outputBus.knee.value = 6;
+        outputBus.ratio.value = 8;
+        outputBus.attack.value = 0.003;
+        outputBus.release.value = 0.10;
+        outputBus.connect(ctx.destination);
         masterDry = ctx.createGain();
         masterDry.gain.value = 0.88;
-        masterDry.connect(ctx.destination);
+        masterDry.connect(outputBus);
 
         const conv = ctx.createConvolver();
         conv.buffer = buildArchitecturalImpulse(ctx);
         reverbSend = ctx.createGain();
-        reverbSend.gain.value = 0.26;
+        reverbSend.gain.value = wallReflection();
         reverbSend.connect(conv);
-        conv.connect(ctx.destination);
+        conv.connect(outputBus);
       }
       if (ctx.state === 'suspended') ctx.resume().catch(() => {});
       return ctx;
@@ -3628,6 +4297,7 @@ function createQuoridorAudioModule() {
   }
 
   function vibrate(pat) {
+    if (!gmRuntime.haptics()) return;
     try {
       if (!muted && typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
         navigator.vibrate(pat);
@@ -3671,11 +4341,11 @@ function createQuoridorAudioModule() {
 
   return {
     get muted() { return muted; },
-    setMuted(m) { muted = !!m; },
+    setMuted(m) { muted = !!m; if (muted) stopAudio(); },
     setMaterial(idx) {
       matIdx = idx;
       if (reverbSend) {
-        reverbSend.gain.value = (idx === 2 || idx === 3) ? 0.34 : (idx === 1 ? 0.16 : 0.26);
+        reverbSend.gain.value = wallReflection();
       }
     },
     unlock: ensureAc,
@@ -3732,7 +4402,7 @@ function createQuoridorAudioModule() {
         const g = ac.createGain();
         osc.type = i === 0 ? 'triangle' : 'sine';
         osc.frequency.setValueAtTime((i === 0 ? f0 * 0.85 : f1 * 0.92), t);
-        osc.frequency.exponentialRampToValueAtTime(f0 * 0.4, t + 0.085);
+        osc.frequency.exponentialRampToValueAtTime((i === 0 ? f0 : f1) * 0.70, t + 0.045);
         g.gain.setValueAtTime(i === 0 ? 0.24 : 0.34, t);
         g.gain.exponentialRampToValueAtTime(0.001, t + 0.09);
         osc.connect(g); g.connect(pan);
@@ -3747,7 +4417,7 @@ function createQuoridorAudioModule() {
       const now = ac.currentTime;
       const osc = ac.createOscillator();
       const g = ac.createGain();
-      osc.type = 'sawtooth';
+      osc.type = 'triangle';
       osc.frequency.setValueAtTime(145, now);
       osc.frequency.linearRampToValueAtTime(112, now + 0.16);
       g.gain.setValueAtTime(0.14, now);
@@ -3795,6 +4465,8 @@ function createQuoridorAudioModule() {
 
 // Platinum v2.0 Quoridor Application Controller
 function initQuoridorGrandmasterApp(CLEAN_INITIAL_HTML) {
+  let saveSession = () => {};
+
   function safeGet(k, def) {
     try { if (window.localStorage) { const v = window.localStorage.getItem(k); return v !== null ? v : def; } } catch (e) {}
     return def;
@@ -3805,10 +4477,7 @@ function initQuoridorGrandmasterApp(CLEAN_INITIAL_HTML) {
 
   // Unified Grandmaster Career Passport Bridge (`gm_career_v2` + `postMessage`!)
   function syncCareerTelemetry(eloUpdate, accUpdate, wonMatch, solvedPuzzleId, badgeName) {
-    try {
-      const raw = safeGet('gm_career_v2', '');
-      const doc = raw ? JSON.parse(raw) : {};
-      const rec = doc.quoridor || { elo: 1500, matches: 0, wins: 0, bestAcc: 0, puzzlesSolved: [], badges: [] };
+    gmRuntime.updateCareer('quoridor', eloUpdate == null ? null : game.resultId, rec => {
       if (eloUpdate !== null && eloUpdate !== undefined) {
         rec.elo = Math.round(rec.elo * 0.65 + eloUpdate * 0.35);
         rec.matches = (rec.matches || 0) + 1;
@@ -3823,12 +4492,7 @@ function initQuoridorGrandmasterApp(CLEAN_INITIAL_HTML) {
       if (badgeName && rec.badges.indexOf(badgeName) < 0) {
         rec.badges.push(badgeName);
       }
-      doc.quoridor = rec;
-      safeSet('gm_career_v2', JSON.stringify(doc));
-      if (window.parent && window.parent !== window) {
-        window.parent.postMessage({ type: 'gm_telemetry', game: 'quoridor', career: rec }, '*');
-      }
-    } catch (e) {}
+    }, showToast);
   }
 
   function getSolvedPuzzlesList() {
@@ -3893,19 +4557,45 @@ function initQuoridorGrandmasterApp(CLEAN_INITIAL_HTML) {
     records: [],
     viewIdx: 0,
     preferredOri: eng.ORI_H,
+    tabletop180: false,
     over: false,
     overReason: ''
   };
 
+  let wakeLockSentinel = null;
+  function syncWakeLock() {
+    try {
+      const wantLock = !document.hidden && !game.tabHidden && !game.over &&
+        (game.clockKey !== 'none' || (el.aiThinkPill && el.aiThinkPill.style.display !== 'none'));
+      if (wantLock) {
+        if (!wakeLockSentinel && navigator.wakeLock && navigator.wakeLock.request) {
+          navigator.wakeLock.request('screen').then((s) => {
+            wakeLockSentinel = s;
+            s.addEventListener('release', () => { if (wakeLockSentinel === s) wakeLockSentinel = null; });
+          }).catch(() => {});
+        }
+      } else if (wakeLockSentinel) {
+        const s = wakeLockSentinel;
+        wakeLockSentinel = null;
+        s.release().catch(() => {});
+      }
+    } catch (e) {}
+  }
+  document.addEventListener('visibilitychange', syncWakeLock);
+
   window.addEventListener('message', (ev) => {
     if (ev.data && ev.data.type === 'gm_visibility') {
-      game.tabHidden = !!ev.data.hidden;
+      game.tabHidden = (ev.data.visible === false) || !!ev.data.hidden;
       game.lastTickAt = performance.now();
+      syncWakeLock();
     }
   });
 
   // DOM References
   const el = {
+    stageWrap: document.getElementById('stageWrap'),
+    oppCard: document.getElementById('oppCard'),
+    btnTabletop: document.getElementById('btnTabletop'),
     openingBadge: document.getElementById('openingBadge'),
     gpuBadge: document.getElementById('gpuBadge'),
     winProbTxt: document.getElementById('winProbTxt'),
@@ -4051,6 +4741,9 @@ function initQuoridorGrandmasterApp(CLEAN_INITIAL_HTML) {
   }
 
   function syncBoardAndTelemetryUI() {
+    queueMicrotask(saveSession);
+    retryLesson.hidden = !(game.activePuzzle);
+    queueMicrotask(refreshMovePicker);
     const st = viewedState();
     const np = st.numPlayers || 2;
     renderer.scene.state = st;
@@ -4069,7 +4762,7 @@ function initQuoridorGrandmasterApp(CLEAN_INITIAL_HTML) {
 
     const pctGold = Math.round(tel.winProbGold * 1000) / 10;
     el.evalFillG.style.width = Math.max(4, Math.min(96, pctGold)) + '%';
-    el.winProbTxt.textContent = `Altın %${pctGold.toFixed(1)}`;
+    el.winProbTxt.textContent = `Tahmin · Altın %${pctGold.toFixed(1)}`;
 
     if (np === 4 && tel.dists) {
       el.pathLeadTxt.textContent = `Yol: 🟡${tel.dists[0]} ⚫${tel.dists[1]} 🔴${tel.dists[2]} 🔵${tel.dists[3]}`;
@@ -4123,7 +4816,9 @@ function initQuoridorGrandmasterApp(CLEAN_INITIAL_HTML) {
       el.btnConfirmWall.style.display = 'inline-flex';
       el.btnConfirmWall.textContent = `✓ ${nota} Koy`;
       el.ghostInfoPill.classList.remove('err');
-      el.ghostInfoPill.textContent = `🧱 ${nota} · Rakip ${gw.oppDelta >= 0 ? '+' : ''}${gw.oppDelta} · Siz ${gw.selfDelta >= 0 ? '+' : ''}${gw.selfDelta} Adım`;
+      const lengths = gw.pathDeltas.map((delta, i) =>
+        eng.PLAYER_NAMES_TR[i] + ' ' + (delta > 0 ? '+' : '') + delta);
+      el.ghostInfoPill.textContent = nota + ' · Yol değişimi (adım): ' + lengths.join(' · ');
     } else {
       el.btnConfirmWall.style.display = 'none';
       el.ghostInfoPill.classList.add('err');
@@ -4135,6 +4830,7 @@ function initQuoridorGrandmasterApp(CLEAN_INITIAL_HTML) {
     if (!isHumanTurn()) return;
     const st = currentLiveState();
     const chk = eng.checkWallPlacement(st, wr, wc, ori, st.turn);
+    const previous = renderer.scene.ghostWall;
     renderer.scene.ghostWall = {
       type: 'wall',
       wr, wc, ori,
@@ -4143,10 +4839,14 @@ function initQuoridorGrandmasterApp(CLEAN_INITIAL_HTML) {
       delta0: chk.delta0 || 0,
       delta1: chk.delta1 || 0,
       selfDelta: chk.selfDelta || 0,
+      pathDeltas: chk.pathDeltas,
+      opponent:chk.opponent,
       oppDelta: chk.oppDelta || 0
     };
     renderer.scene.hintMove = null;
-    if (!chk.legal) audio.playIllegalBuzz();
+    if (!chk.legal && (!previous || previous.legal || previous.reasonTr !== (chk.reasonTr || ''))) {
+      audio.playIllegalBuzz();
+    }
     syncGhostWallHud();
     renderer.requestRender();
   }
@@ -4247,15 +4947,25 @@ function initQuoridorGrandmasterApp(CLEAN_INITIAL_HTML) {
     }
   }
 
+  function syncTabletopUi() {
+    if (!el.btnTabletop || !el.oppCard) return;
+    const allow = !game.activePuzzle && game.opponent === '2p';
+    el.btnTabletop.classList.toggle('visible', allow);
+    if (!allow) game.tabletop180 = false;
+    el.btnTabletop.classList.toggle('active-pill', allow && game.tabletop180);
+    el.oppCard.classList.toggle('tabletop-180', allow && game.tabletop180);
+  }
+
   function finishMatch(winner, titleTr) {
     game.over = true;
     game.overReason = titleTr;
     aiRunner.cancel();
     el.aiThinkPill.style.display = 'none';
+    syncWakeLock();
     audio.playVictoryFanfare();
     showToast(titleTr);
     syncBoardAndTelemetryUI();
-    setTimeout(() => openReportModal(titleTr, true, winner), 950);
+    openReportModal(titleTr, true, winner);
   }
 
   function scheduleAiMove() {
@@ -4263,9 +4973,11 @@ function initQuoridorGrandmasterApp(CLEAN_INITIAL_HTML) {
     const st = currentLiveState();
     el.aiThinkPill.style.display = 'inline-flex';
     el.aiThinkTxt.textContent = `${eng.PLAYER_NAMES_TR[st.turn]} (${LEVEL_NAMES[game.level]}) hesaplıyor`;
+    syncWakeLock();
 
     aiRunner.search(st, game.level).then((res) => {
       el.aiThinkPill.style.display = 'none';
+      syncWakeLock();
       if (game.over || game.activePuzzle || currentLiveState() !== st) return;
       if (res && res.move) {
         setTimeout(() => {
@@ -4278,6 +4990,7 @@ function initQuoridorGrandmasterApp(CLEAN_INITIAL_HTML) {
   }
 
   function startNewMatch() {
+    game.resultId = gmRuntime.newMatchId();
     aiRunner.cancel();
     game.activePuzzle = null;
     game.opponent = prefs.opponent;
@@ -4305,7 +5018,7 @@ function initQuoridorGrandmasterApp(CLEAN_INITIAL_HTML) {
 
     const headTxt = numP === 4
       ? '4 Kişilik Kaos Labirenti Hazır (5\'er Duvar)'
-      : 'Quoridor Platinum v2.0 Labirenti Hazır';
+      : 'Quoridor Platinum v4.0 Labirenti Hazır';
 
     updateXaiPanel({
       badge: '★',
@@ -4316,6 +5029,8 @@ function initQuoridorGrandmasterApp(CLEAN_INITIAL_HTML) {
     renderMoveStripUI();
     drawMomentumGraph();
     startClockTicker();
+    syncTabletopUi();
+    syncWakeLock();
     syncBoardAndTelemetryUI();
 
     if (!isPlayerHumanControlled(initSt.turn)) {
@@ -4346,6 +5061,8 @@ function initQuoridorGrandmasterApp(CLEAN_INITIAL_HTML) {
     renderMoveStripUI();
     drawMomentumGraph();
     startClockTicker();
+    syncTabletopUi();
+    syncWakeLock();
     syncBoardAndTelemetryUI();
   }
 
@@ -4414,7 +5131,17 @@ function initQuoridorGrandmasterApp(CLEAN_INITIAL_HTML) {
   });
 
   canvas.addEventListener('pointermove', (ev) => {
-    if (!pointers.has(ev.pointerId)) return;
+    if (!pointers.has(ev.pointerId)) {
+      if (ev.pointerType === 'mouse') {
+        if (isHumanTurn()) {
+          const xz = renderer.screenToBoardXZ(ev.clientX, ev.clientY);
+          canvas.style.cursor = (xz && Math.abs(xz[0]) <= 4.55 && Math.abs(xz[1]) <= 4.55) ? 'pointer' : 'grab';
+        } else {
+          canvas.style.cursor = 'grab';
+        }
+      }
+      return;
+    }
     pointers.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
 
     if (gestureMode === 'pinch' && pointers.size >= 2) {
@@ -4533,6 +5260,15 @@ function initQuoridorGrandmasterApp(CLEAN_INITIAL_HTML) {
   document.getElementById('camClub').addEventListener('click', () => renderer.setCameraPreset('club', homeCamTheta(), false));
   document.getElementById('camLow').addEventListener('click', () => renderer.setCameraPreset('low', homeCamTheta(), false));
   document.getElementById('camTop').addEventListener('click', () => renderer.setCameraPreset('top', homeCamTheta(), false));
+  if (el.btnTabletop) {
+    el.btnTabletop.addEventListener('click', () => {
+      if (game.opponent !== '2p' || game.activePuzzle) return;
+      game.tabletop180 = !game.tabletop180;
+      syncTabletopUi();
+      if (game.tabletop180) renderer.setCameraPreset('top', homeCamTheta(), false);
+      showToast(game.tabletop180 ? 'Karşılıklı Masa 180° Açık (90° Plan)' : 'Karşılıklı Masa Kapatıldı');
+    });
+  }
 
   el.btnXray.addEventListener('click', () => {
     renderer.scene.xrayEnabled = !renderer.scene.xrayEnabled;
@@ -4750,7 +5486,7 @@ function initQuoridorGrandmasterApp(CLEAN_INITIAL_HTML) {
     if (!c) return;
     const rect = c.getBoundingClientRect();
     if (rect.width < 10 || rect.height < 10) return;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = Math.min(window.devicePixelRatio || 1, gmRuntime.eco ? 1 : 2);
     c.width = Math.round(rect.width * dpr);
     c.height = Math.round(rect.height * dpr);
     const ctx = c.getContext('2d');
@@ -4814,7 +5550,36 @@ function initQuoridorGrandmasterApp(CLEAN_INITIAL_HTML) {
   function openModal(m) { m.classList.add('open'); }
   function closeModal(m) { m.classList.remove('open'); }
   document.querySelectorAll('[data-close-modal]').forEach(b => b.addEventListener('click', () => closeModal(b.closest('.modal-backdrop'))));
-  document.querySelectorAll('.modal-backdrop').forEach(bd => bd.addEventListener('click', (ev) => { if (ev.target === bd) closeModal(bd); }));
+  document.querySelectorAll('.modal-backdrop').forEach(bd => {
+    bd.addEventListener('click', (ev) => { if (ev.target === bd) closeModal(bd); });
+    const zone = bd.querySelector('.sheet-drag-zone');
+    const card = bd.querySelector('.modal-card');
+    if (!zone || !card) return;
+    let dragY0 = 0, dragDy = 0, draggingSheet = false;
+    zone.addEventListener('touchstart', (ev) => {
+      if (window.innerWidth >= 768 || !ev.touches || ev.touches.length !== 1) return;
+      if (ev.target && ev.target.closest && ev.target.closest('[data-close-modal]')) return;
+      dragY0 = ev.touches[0].clientY;
+      dragDy = 0;
+      draggingSheet = true;
+      card.style.transition = 'none';
+    }, { passive: true });
+    zone.addEventListener('touchmove', (ev) => {
+      if (!draggingSheet || !ev.touches || ev.touches.length !== 1) return;
+      dragDy = Math.max(0, ev.touches[0].clientY - dragY0);
+      card.style.transform = 'translateY(' + dragDy + 'px)';
+    }, { passive: true });
+    function endSheetDrag() {
+      if (!draggingSheet) return;
+      draggingSheet = false;
+      card.style.transition = '';
+      card.style.transform = '';
+      if (dragDy > 68) closeModal(bd);
+      dragDy = 0;
+    }
+    zone.addEventListener('touchend', endSheetDrag, { passive: true });
+    zone.addEventListener('touchcancel', endSheetDrag, { passive: true });
+  });
 
   function renderAcademyModal() {
     const solved = getSolvedPuzzlesList();
@@ -5028,14 +5793,81 @@ function initQuoridorGrandmasterApp(CLEAN_INITIAL_HTML) {
     safeCopy(b64, 'iOS Kestirme Base64 URL panoya kopyalandı!');
   });
 
+  if (typeof ResizeObserver !== 'undefined' && el.stageWrap) {
+    const ro = new ResizeObserver(() => {
+      renderer.resizeViewport();
+      drawMomentumGraph();
+    });
+    ro.observe(el.stageWrap);
+  }
+
   window.addEventListener('resize', () => {
     renderer.resizeViewport();
     drawMomentumGraph();
   });
 
+  document.addEventListener('keydown', (ev) => {
+    if (ev.ctrlKey || ev.metaKey || ev.altKey) return;
+    const tgt = ev.target;
+    const isTyping = tgt && (tgt.tagName === 'INPUT' || tgt.tagName === 'TEXTAREA' || tgt.tagName === 'SELECT' || tgt.isContentEditable);
+
+    if (ev.key === 'Escape') {
+      const openBd = document.querySelector('.modal-backdrop.open');
+      if (openBd) {
+        closeModal(openBd);
+        return;
+      }
+      if (renderer.scene.ghostWall) {
+        el.btnCancelWall.click();
+      }
+      return;
+    }
+    if (isTyping || document.querySelector('.modal-backdrop.open')) return;
+
+    const k = ev.key;
+    const kl = k.length === 1 ? k.toLowerCase() : k;
+
+    if (renderer.scene.ghostWall && isHumanTurn()) {
+      if (k === 'ArrowLeft' || kl === 'a') { ev.preventDefault(); nudgeGhostWall(0, -1); return; }
+      if (k === 'ArrowRight' || kl === 'd') { ev.preventDefault(); nudgeGhostWall(0, 1); return; }
+      if (k === 'ArrowUp' || kl === 'w') { ev.preventDefault(); nudgeGhostWall(-1, 0); return; }
+      if (k === 'ArrowDown' || kl === 's') { ev.preventDefault(); nudgeGhostWall(1, 0); return; }
+      if (k === 'Enter' || k === ' ') { ev.preventDefault(); el.btnConfirmWall.click(); return; }
+    } else {
+      if (k === 'ArrowLeft') { ev.preventDefault(); jumpToViewIdx(game.viewIdx - 1); return; }
+      if (k === 'ArrowRight') { ev.preventDefault(); jumpToViewIdx(game.viewIdx + 1); return; }
+      if (k === 'Home') { ev.preventDefault(); jumpToViewIdx(0); return; }
+      if (k === 'End') { ev.preventDefault(); jumpToViewIdx(game.states.length - 1); return; }
+    }
+
+    if (kl === 'r') { ev.preventDefault(); el.btnRotateWall.click(); }
+    else if (kl === 'x') { ev.preventDefault(); el.btnXray.click(); }
+    else if (kl === 'h') { ev.preventDefault(); el.btnHint.click(); }
+    else if (kl === 'z') { ev.preventDefault(); document.getElementById('btnUndo').click(); }
+    else if (k === '1') { ev.preventDefault(); document.getElementById('camClub').click(); }
+    else if (k === '2') { ev.preventDefault(); document.getElementById('camLow').click(); }
+    else if (k === '3') { ev.preventDefault(); document.getElementById('camTop').click(); }
+  });
+
   applyTheme(prefs.theme);
   renderer.resizeViewport();
-  startNewMatch();
+  const retryLesson = document.getElementById('retryLesson');
+  retryLesson.onclick = () => { if (game.activePuzzle) loadAcademyPuzzle(game.activePuzzle); };
+  const refreshMovePicker = gmRuntime.movePicker(document.getElementById('keyboardMove'), () => {
+    if (!isHumanTurn()) return [];
+    return eng.generatePawnMoves(currentLiveState()).map(move => ({move,value:move.to,label:eng.sqToNotation(move.to)}));
+  }, move => commitMove(move,null));
+  saveSession = gmRuntime.session('quoridor', () => game.activePuzzle ? null : game, saved => {
+    const states = saved.states.map(eng.cloneState);
+    Object.assign(game, saved, {states, tabHidden:false, lastTickAt:performance.now()});
+    renderer.setCameraPreset('club', homeCamTheta(), true);
+    startClockTicker();
+    syncTabletopUi();
+    syncBoardAndTelemetryUI();
+    renderMoveStripUI();
+    drawMomentumGraph();
+    if (!game.over && !isPlayerHumanControlled(currentLiveState().turn)) scheduleAiMove();
+  }, startNewMatch, showToast);
 }
 
   if (document.readyState === 'loading') {

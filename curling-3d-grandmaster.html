@@ -2,10 +2,14 @@
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#070b12">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>3B Büyükusta Curling Platinum v2.0 — Buz &amp; Taktik Laboratuvarı</title>
+<meta name="apple-mobile-web-app-title" content="3B Curling">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4Ij48cmVjdCB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCIgcng9IjI4IiBmaWxsPSIjMDcwYjEyIi8+PGNpcmNsZSBjeD0iNjQiIGN5PSI2NCIgcj0iNTAiIGZpbGw9IiMxZDRlZDgiLz48Y2lyY2xlIGN4PSI2NCIgY3k9IjY0IiByPSIzNSIgZmlsbD0iI2Y4ZmFmYyIvPjxjaXJjbGUgY3g9IjY0IiBjeT0iNjQiIHI9IjIxIiBmaWxsPSIjZGMyNjI2Ii8+PGNpcmNsZSBjeD0iNjQiIGN5PSI2NCIgcj0iOCIgZmlsbD0iI2ZmZmZmZiIvPjwvc3ZnPg==">
+<link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4Ij48cmVjdCB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCIgcng9IjI4IiBmaWxsPSIjMDcwYjEyIi8+PGNpcmNsZSBjeD0iNjQiIGN5PSI2NCIgcj0iNTAiIGZpbGw9IiMxZDRlZDgiLz48Y2lyY2xlIGN4PSI2NCIgY3k9IjY0IiByPSIzNSIgZmlsbD0iI2Y4ZmFmYyIvPjxjaXJjbGUgY3g9IjY0IiBjeT0iNjQiIHI9IjIxIiBmaWxsPSIjZGMyNjI2Ii8+PGNpcmNsZSBjeD0iNjQiIGN5PSI2NCIgcj0iOCIgZmlsbD0iI2ZmZmZmZiIvPjwvc3ZnPg==">
+<title>3B Büyükusta Curling — Buz &amp; Taktik Laboratuvarı — Mobile-First v4.0</title>
 <style>
   :root {
     --accent: #38bdf8;
@@ -666,7 +670,7 @@
 
   .toast {
     position: fixed;
-    top: 56px;
+    top: calc(74px + env(safe-area-inset-top, 0px));
     left: 50%;
     transform: translateX(-50%) translateY(-10px);
     padding: 7px 14px;
@@ -699,6 +703,260 @@
     padding: 24px;
     z-index: 300;
   }
+
+  /* ==========================================================================
+     MOBILE-FIRST v4.0 — LAYER 1: PORTRAIT PHONE (Base, One-Thumb Ergonomics)
+     ========================================================================== */
+  html, body { overscroll-behavior: none; }
+  .app-shell {
+    padding-left: env(safe-area-inset-left, 0px);
+    padding-right: env(safe-area-inset-right, 0px);
+  }
+  .top-bar { height: 48px; padding: 0 9px; gap: 6px; }
+  .house-mark { width: 28px; height: 28px; }
+  .end-pill { font-size: clamp(11.5px, 3.3vw, 13px); }
+  .icon-btn { height: 36px; min-width: 36px; padding: 0 7px; border-radius: 10px; font-size: 14px; gap: 5px; }
+  .btn-txt-lbl { display: none; }
+
+  .cam-bar { top: 50px; gap: 6px; }
+  .cam-bar .pill-group:first-child {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .cam-bar .pill-group:first-child::-webkit-scrollbar { display: none; }
+  .cam-bar .pill-group:last-child { flex-shrink: 0; }
+  .hud-pill { height: 32px; padding: 0 10px; font-size: 11px; flex-shrink: 0; }
+  .sweep-meter, .ai-pill { top: 88px; }
+
+  /* Thumb-Zone Delivery & Sweep Controls */
+  .weight-rail-wrap { right: 8px; top: 88px; bottom: 58px; width: 46px; }
+  .weight-track { width: 42px; border-radius: 21px; max-height: 230px; }
+  .weight-handle { height: 36px; border-radius: 17px; font-size: 10px; }
+  .stage-controls { bottom: 10px; left: 10px; right: 62px; }
+  .curl-btn { min-height: 40px; padding: 0 14px; font-size: 12px; }
+  .sweep-cta { min-height: 44px; padding: 0 18px; font-size: 13px; }
+
+  /* Bottom Thumb-Zone Dock */
+  .bottom-dock { height: auto; min-height: 0; flex-shrink: 0; }
+  .dock-toolbar { display: contents; }
+  .tab-group {
+    order: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: 6px 8px 0;
+    padding: 3px;
+    border-radius: 10px;
+  }
+  .tab-btn { height: 30px; font-size: 11.5px; border-radius: 8px; }
+  #paneCoach, #paneGraph { order: 1; height: 114px; flex: 0 0 auto; padding: 6px 11px; }
+  .nav-group {
+    order: 2;
+    display: grid;
+    grid-template-columns: 44px 44px minmax(0, 1fr) minmax(0, 1fr) 44px;
+    gap: 5px;
+    padding: 4px 8px 6px;
+    border-top: 1px solid rgba(255,255,255,0.07);
+    overflow: visible;
+  }
+  .mini-btn { height: 42px; min-width: 0; padding: 0 6px; border-radius: 10px; font-size: 12px; font-weight: 700; }
+  .move-strip { height: 38px; }
+  .mv-pill { min-height: 30px; padding: 0 9px; font-size: 11.4px; }
+  .desk-kbd-hint { display: none; }
+
+  /* Mobile Bottom Sheet Modals (< 768px) */
+  .modal-backdrop { align-items: flex-end; padding: 0; }
+  .modal-card {
+    max-width: 100%;
+    border-radius: 22px 22px 0 0;
+    border-bottom: none;
+    padding: 8px 15px calc(18px + env(safe-area-inset-bottom, 0px));
+    box-shadow: 0 -14px 44px rgba(0,0,0,0.72);
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .sheet-drag-zone { cursor: grab; touch-action: none; padding-top: 2px; }
+  .sheet-pill { width: 40px; height: 4.5px; border-radius: 99px; background: rgba(255,255,255,0.24); margin: 2px auto 10px; }
+  .close-x { width: 36px; height: 36px; border-radius: 10px; }
+  .opt-btn { min-height: 44px; font-size: 12px; }
+  .acad-item { min-height: 54px; }
+  .primary-btn, .secondary-btn { min-height: 44px; }
+
+  @media (pointer: coarse) {
+    .hud-pill, .mv-pill { position: relative; }
+    .hud-pill::after, .mv-pill::after {
+      content: '';
+      position: absolute;
+      inset: -6px -2px;
+    }
+  }
+
+  @media (max-width: 359px) {
+    #btnThemeCycle { display: none; }
+    .hud-pill { padding: 0 8px; font-size: 10.4px; }
+  }
+
+  /* ==========================================================================
+     LAYER 2 + 4: SIDE-COCKPIT GRID — Landscape Phone, Landscape Tablet & Desktop
+     ========================================================================== */
+  @media (orientation: landscape) and (max-height: 540px), (min-width: 900px) and (orientation: landscape) and (min-height: 541px) {
+    .app-shell {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) clamp(270px, 33vw, 396px);
+      grid-template-rows: auto auto minmax(0, 1fr);
+    }
+    .top-bar, .eval-strip { grid-column: 1 / -1; }
+    .stage-wrap { grid-column: 1; grid-row: 3; min-height: 0; height: 100%; }
+    .bottom-dock {
+      grid-column: 2;
+      grid-row: 3;
+      height: 100%;
+      min-height: 0;
+      border-top: none;
+      border-left: 1px solid var(--border);
+    }
+    #paneCoach, #paneGraph { flex: 1 1 auto; height: auto; min-height: 0; overflow-y: auto; justify-content: flex-start; gap: 7px; }
+    .xai-body { -webkit-line-clamp: 8; }
+    .momentum-box { flex: 0 0 auto; height: 88px; }
+    .move-strip {
+      flex: 1 1 auto;
+      height: auto;
+      min-height: 0;
+      flex-wrap: wrap;
+      align-content: flex-start;
+      white-space: normal;
+      overflow-x: hidden;
+      overflow-y: auto;
+    }
+  }
+
+  /* Phone Landscape Compaction (max-height 540px) */
+  @media (orientation: landscape) and (max-height: 540px) {
+    .top-bar { height: 38px; }
+    .icon-btn { height: 32px; min-width: 32px; }
+    .cam-bar { top: 44px; }
+    .hud-pill { height: 28px; }
+    .weight-rail-wrap { top: 76px; bottom: 52px; }
+    .weight-track { max-height: 175px; }
+    .nav-group { grid-template-columns: 38px 38px minmax(0, 1fr) minmax(0, 1fr) 38px; }
+    .mini-btn { height: 36px; font-size: 11px; }
+  }
+
+  /* ==========================================================================
+     LAYER 3: PORTRAIT TABLET (min-width: 768px) — Wide Dual-Pane Bottom Console
+     ========================================================================== */
+  @media (min-width: 768px) and (orientation: portrait) {
+    .top-bar { height: 54px; padding: 0 18px; }
+    .btn-txt-lbl { display: inline; font-size: 12px; }
+    .icon-btn { height: 38px; padding: 0 11px; }
+    .bottom-dock {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      grid-template-rows: auto minmax(0, 1fr);
+      height: 248px;
+    }
+    .dock-toolbar { display: flex; grid-column: 1 / -1; height: 50px; padding: 0 12px; gap: 10px; }
+    .nav-group { flex: 1; grid-template-columns: 48px 48px minmax(0, 1fr) minmax(0, 1fr) 48px; padding: 0; border-top: none; }
+    .tab-group { display: none; }
+    #paneCoach, #paneGraph { display: flex !important; height: auto; min-height: 0; padding: 10px 15px; }
+    #paneGraph { border-left: 1px solid rgba(255,255,255,0.08); }
+    .momentum-box { height: 94px; }
+    .move-strip { flex-wrap: wrap; align-content: flex-start; white-space: normal; height: auto; flex: 1; overflow-y: auto; overflow-x: hidden; }
+  }
+
+  /* Tablet & Desktop Floating Glass Dialogs */
+  @media (min-width: 768px) and (min-height: 541px) {
+    .modal-backdrop { align-items: center; padding: 20px; }
+    .modal-card {
+      max-width: 480px;
+      border-radius: 18px;
+      border-bottom: 1px solid rgba(255,255,255,0.15);
+      padding: 18px;
+      box-shadow: 0 24px 56px rgba(0,0,0,0.72);
+    }
+    .sheet-pill { display: none; }
+    .sheet-drag-zone { cursor: default; }
+  }
+
+  /* Landscape Tablet & Desktop Dual-Stack Sidebar */
+  @media (min-width: 900px) and (orientation: landscape) and (min-height: 541px) {
+    .top-bar { height: 54px; padding: 0 16px; }
+    .btn-txt-lbl { display: inline; font-size: 12px; }
+    .icon-btn { height: 38px; padding: 0 11px; }
+    .tab-group { display: none; }
+    #paneCoach { display: flex !important; flex: 0 0 auto; max-height: 48%; border-bottom: 1px solid rgba(255,255,255,0.08); padding: 12px 15px; }
+    #paneGraph { display: flex !important; flex: 1 1 auto; padding: 12px 15px; }
+    .xai-headline { white-space: normal; }
+    .momentum-box { height: 102px; }
+  }
+
+  /* LAYER 4: Pointer-Fine Desktop Workstation */
+  @media (min-width: 1120px) and (hover: hover) and (pointer: fine) {
+    .desk-kbd-hint {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+      order: 3;
+      margin: 0 10px 10px;
+      padding: 7px 10px;
+      border-radius: 9px;
+      font-size: 10.5px;
+      line-height: 1.5;
+      color: var(--muted);
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.07);
+    }
+    .desk-kbd-hint kbd {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1px 5px;
+      border-radius: 5px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.08);
+      color: #f8fafc;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 10px;
+      font-weight: 700;
+    }
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .icon-btn:hover, .hud-pill:hover, .mini-btn:hover:not(:disabled), .curl-btn:hover, .mv-pill:hover {
+      border-color: var(--accent);
+      background: rgba(255,255,255,0.09);
+    }
+    .acad-item:hover, .opt-btn:hover { border-color: var(--accent); }
+    #glCanvas { cursor: grab; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+  }
+
+  :focus-visible { outline: 3px solid #facc15; outline-offset: 2px; }
+  .gm-resume { background:#17202e; color:white; border:1px solid #8493a5; border-radius:16px; padding:24px; }
+  .gm-resume::backdrop { background:rgba(8,12,18,.76); }
+  .gm-resume button { padding:10px 16px; margin:4px; border-radius:8px; cursor:pointer; }
+  @media (min-width:1200px) and (min-height:600px) {
+    .app-shell { display:grid; grid-template-columns:minmax(200px,18%) minmax(0,1fr) minmax(235px,21%); grid-template-rows:auto auto minmax(0,1fr) auto; }
+    .app-shell > .top-bar, .app-shell > .eval-strip {grid-column:1 / -1;}
+    .app-shell > #stageWrap {grid-column:2; grid-row:3 / 5;}
+    .app-shell > .bottom-dock {display:contents;}
+    .bottom-dock > .dock-toolbar {grid-column:1; grid-row:4; display:flex; flex-wrap:wrap;}
+    .bottom-dock > #paneCoach, .bottom-dock > #paneGraph {display:flex !important; overflow:auto; max-height:none; min-height:0; justify-content:flex-start;}
+    .bottom-dock > #paneCoach {grid-column:1; grid-row:3;}
+    .bottom-dock > #paneGraph {grid-column:3; grid-row:3;}
+    .bottom-dock > .desk-kbd-hint {grid-column:3; grid-row:4;}
+    .bottom-dock .nav-group {display:flex; flex-wrap:wrap;}
+  }
+  #paneCoach { overflow-y: auto; }
+  #paneCoach:has(.coach-details[open]) .xai-body { display: block; overflow: visible; }
+  .coach-details { flex: 0 0 auto; font-size: 12px; }
+  .coach-details > summary { cursor: pointer; padding: 5px 0; }
+  .coach-details[open] .factor-row { flex-wrap: wrap; overflow: visible; }
+  #retryLesson[hidden] {display:none;}
+  #sweepPreview {font-size:11px;line-height:1.35;}
 </style>
 </head>
 <body>
@@ -710,12 +968,12 @@
       <div id="endBadge" class="end-pill">End 1/3 · Taş 1/8</div>
     </div>
     <div class="top-actions">
-      <button id="btnOpenAcademy" class="icon-btn gold-outline" type="button" title="Olimpik Skip Görev Akademisi">🎯</button>
+      <button id="btnOpenAcademy" class="icon-btn gold-outline" type="button" title="Olimpik Skip Görev Akademisi"><span>🎯</span><span class="btn-txt-lbl">Akademi</span></button>
       <button id="btnThemeCycle" class="icon-btn" type="button" title="Buz Stadyumu Teması">🎨</button>
       <button id="btnMute" class="icon-btn" type="button" title="3B Stadyum Reverb &amp; Buz Akustiği">🔊</button>
-      <button id="btnOpenReport" class="icon-btn" type="button" title="Olimpik WCF Şut Karnesi">📊</button>
-      <button id="btnOpenSettings" class="icon-btn" type="button" title="Mod, End ve Zorluk">⚙️</button>
-      <button id="btnOpenInstall" class="icon-btn accent-outline" type="button">? Kurulum</button>
+      <button id="btnOpenReport" class="icon-btn" type="button" title="Olimpik WCF Şut Karnesi"><span>📊</span><span class="btn-txt-lbl">Karne</span></button>
+      <button id="btnOpenSettings" class="icon-btn" type="button" title="Mod, End ve Zorluk"><span>⚙️</span><span class="btn-txt-lbl">Ayarlar</span></button>
+      <button id="btnOpenInstall" class="icon-btn accent-outline" type="button" title="Çevrimdışı Kurulum"><span>📲</span><span class="btn-txt-lbl">Kurulum</span></button>
     </div>
   </header>
 
@@ -730,7 +988,7 @@
   </div>
 
   <!-- 3. 3D WEBGL PEBBLED ICE ARENA -->
-  <main class="stage-wrap">
+  <main id="stageWrap" class="stage-wrap">
     <canvas id="glCanvas"></canvas>
 
     <!-- Team Red vs Team Gold Scoreboard & Hammer HUD -->
@@ -761,7 +1019,7 @@
         <button id="camHouse" class="hud-pill" type="button">90° House</button>
       </div>
       <div class="pill-group">
-        <button id="btnXray" class="hud-pill" type="button">🔥 X-Ray</button>
+        <button id="btnXray" aria-pressed="true" class="hud-pill active-pill" type="button">🔥 X-Ray</button>
         <button id="btnHint" class="hud-pill" type="button">💡 Skip Önerisi</button>
       </div>
     </div>
@@ -813,10 +1071,15 @@
     <div id="paneCoach" class="dock-pane">
       <div class="xai-title-row">
         <span id="xaiBadge" class="quality-badge">★</span>
-        <span id="xaiHeadline" class="xai-headline">Platinum v2.0 Curling Laboratuvarı Hazır</span>
+        <span id="xaiHeadline" aria-live="polite" class="xai-headline">Mobile-First v4.0 Curling Laboratuvarı Hazır</span>
       </div>
+      <button id="retryLesson" class="mini-btn" type="button" hidden>Dersi yeniden dene</button>
+      <output id="sweepPreview" aria-live="off" hidden></output>
       <p id="xaiBody" class="xai-body"></p>
-      <div id="xaiChips" class="factor-row"></div>
+      <details class="coach-details">
+        <summary>Ayrıntılı analiz</summary>
+        <div id="xaiChips" class="factor-row"></div>
+      </details>
     </div>
 
     <div id="paneGraph" class="dock-pane" style="display:none;">
@@ -825,15 +1088,20 @@
       </div>
       <div id="shotStrip" class="move-strip"></div>
     </div>
+
+    <div class="desk-kbd-hint"><span><kbd>←</kbd><kbd>→</kbd> Nişan</span><span><kbd>↑</kbd><kbd>↓</kbd> Güç</span><span><kbd>C</kbd> Curl</span><span><kbd>Boşluk</kbd> At / Süpür</span><span><kbd>X</kbd> X-Ray</span><span><kbd>H</kbd> Öneri</span><span><kbd>Z</kbd> Geri</span><span><kbd>R</kbd> Tekrar</span><span><kbd>1–3</kbd> Kamera</span></div>
   </section>
 </div>
 
 <!-- MODAL 0: 10-STAGE OLYMPIC SKIP ACADEMY -->
 <div id="modalAcademy" class="modal-backdrop">
   <div class="modal-card">
-    <div class="modal-header">
-      <span class="modal-title">🎯 Olimpik Skip Görev Akademisi</span>
-      <button class="close-x" type="button" data-close-modal>✕</button>
+    <div class="sheet-drag-zone">
+      <div class="sheet-pill"></div>
+      <div class="modal-header">
+        <span class="modal-title">🎯 Olimpik Skip Görev Akademisi</span>
+        <button class="close-x" type="button" data-close-modal>✕</button>
+      </div>
     </div>
     <p id="academyProgTxt" style="font-size:11.5px; color:#7dd3fc; font-weight:700;"></p>
     <div id="academyList" class="acad-list"></div>
@@ -844,9 +1112,12 @@
 <!-- MODAL 1: VARIANT (MIXED DOUBLES / POWER PLAY), HAMMER, SKIP AI LEVEL & THEME -->
 <div id="modalSettings" class="modal-backdrop">
   <div class="modal-card">
-    <div class="modal-header">
-      <span class="modal-title">⚙️ Olimpik Curling v2.0 Ayarları</span>
-      <button class="close-x" type="button" data-close-modal>✕</button>
+    <div class="sheet-drag-zone">
+      <div class="sheet-pill"></div>
+      <div class="modal-header">
+        <span class="modal-title">⚙️ Olimpik Curling v4.0 Ayarları</span>
+        <button class="close-x" type="button" data-close-modal>✕</button>
+      </div>
     </div>
 
     <div class="field-label">Olimpik Oyun Disiplini</div>
@@ -904,9 +1175,12 @@
 <!-- MODAL 2: OLYMPIC WCF SHOT PERCENTAGE REPORT CARD -->
 <div id="modalReport" class="modal-backdrop">
   <div class="modal-card">
-    <div class="modal-header">
-      <span id="repTitle" class="modal-title">📊 Olimpik WCF Şut Yüzdesi Karnesi</span>
-      <button class="close-x" type="button" data-close-modal>✕</button>
+    <div class="sheet-drag-zone">
+      <div class="sheet-pill"></div>
+      <div class="modal-header">
+        <span id="repTitle" class="modal-title">📊 Olimpik WCF Şut Yüzdesi Karnesi</span>
+        <button class="close-x" type="button" data-close-modal>✕</button>
+      </div>
     </div>
 
     <div class="report-cols">
@@ -938,9 +1212,12 @@
 <!-- MODAL 3: OFFLINE INSTALL & iOS SHORTCUTS BASE64 GENERATOR -->
 <div id="modalInstall" class="modal-backdrop">
   <div class="modal-card">
-    <div class="modal-header">
-      <span class="modal-title">📲 %100 Çevrimdışı Kurulum &amp; iOS</span>
-      <button class="close-x" type="button" data-close-modal>✕</button>
+    <div class="sheet-drag-zone">
+      <div class="sheet-pill"></div>
+      <div class="modal-header">
+        <span class="modal-title">📲 %100 Çevrimdışı Kurulum &amp; iOS</span>
+        <button class="close-x" type="button" data-close-modal>✕</button>
+      </div>
     </div>
 
     <p style="font-size:12px; color:#cbd5e1; line-height:1.45;">
@@ -963,13 +1240,245 @@
   </div>
 </div>
 
-<div id="toastMsg" class="toast"></div>
+<div id="toastMsg" role="status" class="toast"></div>
 <div id="webglFallbackMsg">Cihazınızda WebGL grafik hızlandırma kapalı görünüyor. Lütfen tarayıcı ayarlarından WebGL'i etkinleştirin.</div>
 
 <script>
 (function () {
   'use strict';
   const CLEAN_INITIAL_HTML = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+// BEGIN OFFLINE RUNTIME
+// Inlined in each HTML document so downloads and data URLs remain self-contained.
+const gmRuntime = (() => {
+  function preference(key, fallback) {
+    try { return localStorage.getItem(key) || fallback; } catch { return fallback; }
+  }
+  const eco = preference('gm_quality', 'ultra') === 'eco';
+  const haptics = () => preference('gm_haptic', 'on') === 'on';
+  function registerOfflineUpdates() {
+    const workers = navigator.serviceWorker;
+    if (!workers) return;
+    let controller = workers.controller;
+    let updateShown = false;
+    workers.addEventListener('controllerchange', () => {
+      const previous = controller;
+      controller = workers.controller;
+      if (!previous || !controller || previous === controller || window.top !== window) return;
+      if (updateShown) return;
+      updateShown = true;
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = 'Yeni sürüm hazır · Yenile';
+      button.style.cssText = 'position:fixed;z-index:2147483647;right:max(1rem,env(safe-area-inset-right));bottom:max(1rem,env(safe-area-inset-bottom));padding:.75rem 1rem;border:1px solid #eab308;border-radius:.75rem;background:#121725;color:#fff;font:600 14px system-ui;cursor:pointer';
+      button.onclick = () => location.reload();
+      document.body.append(button);
+    });
+    workers.register('./sw.js', {updateViaCache:'none'}).then(registration => {
+      if (window.top !== window) return;
+      let lastCheck = -Infinity;
+      function check() {
+        if (document.hidden || navigator.onLine === false || performance.now() - lastCheck < 60000) return;
+        lastCheck = performance.now();
+        registration.update().catch(() => {});
+      }
+      // Registration already starts a first install when there is no active release.
+      if (registration.active) check();
+      document.addEventListener('visibilitychange', check);
+      window.addEventListener('online', check);
+      window.addEventListener('pageshow', check);
+      window.setInterval(check, 60 * 60 * 1000);
+    }).catch(() => {});
+  }
+  function setupControls() {
+    const panel = document.querySelector('#modalSettings .modal-card, #modalCareer .modal-card');
+    if (panel) {
+      const row = document.createElement('div');
+      row.className = 'opt-grid';
+      const quality = document.createElement('button');
+      quality.className = 'opt-btn';
+      quality.textContent = eco ? 'Eko 3B' : 'Ultra 3B';
+      quality.title = 'Çizim profilini değiştir';
+      quality.onclick = () => {
+        try { localStorage.setItem('gm_quality', eco ? 'ultra' : 'eco'); location.reload(); }
+        catch { quality.textContent = 'Tercih kaydedilemedi'; }
+      };
+      const vibration = document.createElement('button');
+      vibration.className = 'opt-btn';
+      const sync = () => vibration.textContent = 'Titreşim ' + (haptics() ? 'açık' : 'kapalı');
+      vibration.onclick = () => {
+        try { localStorage.setItem('gm_haptic', haptics() ? 'off' : 'on'); sync(); }
+        catch { vibration.textContent = 'Tercih kaydedilemedi'; }
+      };
+      sync();
+      row.append(quality, vibration);
+      panel.append(row);
+    }
+    let active = null, opener = null;
+    const modals = Array.from(document.querySelectorAll('.modal-backdrop'));
+    function buttons(modal) {
+      return Array.from(modal.querySelectorAll('button, input, textarea, select, [tabindex="0"]'))
+        .filter(el => !el.disabled && el.getClientRects().length);
+    }
+    const observer = new MutationObserver(() => {
+      const modal = modals.find(el => el.classList.contains('open'));
+      if (modal === active) return;
+      if (modal) {
+        if (!active) opener = document.activeElement;
+        buttons(modal)[0]?.focus();
+      } else if (opener) opener.focus();
+      active = modal;
+    });
+    modals.forEach(modal => {
+      modal.setAttribute('role', 'dialog');
+      modal.setAttribute('aria-modal', 'true');
+      modal.setAttribute('aria-label', modal.querySelector('.modal-title')?.textContent || 'Seçenekler');
+      observer.observe(modal, {attributes:true, attributeFilter:['class']});
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key !== 'Tab' || !active) return;
+      const items = buttons(active);
+      const end = event.shiftKey ? items[0] : items.at(-1);
+      if (end && (document.activeElement === end || !active.contains(document.activeElement))) {
+        event.preventDefault();
+        (event.shiftKey ? items.at(-1) : items[0]).focus();
+      }
+    });
+    if (location.protocol === 'https:' || (location.protocol === 'http:' && window.isSecureContext)) {
+      const manifest = document.createElement('link');
+      manifest.rel = 'manifest';
+      manifest.href = './manifest.webmanifest';
+      document.head.append(manifest);
+      registerOfflineUpdates();
+    }
+  }
+  document.addEventListener('DOMContentLoaded', setupControls);
+  function session(id, capture, restore, start, notice) {
+    const key = 'gm_session_' + id;
+    let previous = preference(key, ''), ready = false, failed = false;
+    let revision = 0;
+    function unavailable() {
+      if (!failed) notice('Maç kaydedilemedi. Depolama alanını kontrol edin.');
+      failed = true;
+    }
+    function save(event) {
+      if (!ready || failed) return;
+      try {
+        const state = capture();
+        if (!state) return;
+        const revisionToSave = ++revision;
+        const value = JSON.stringify({version:1, game:id, state}, (_, v) =>
+          ArrayBuffer.isView(v) || v instanceof Set ? Array.from(v) : v);
+        if (value === previous) return;
+        function commit() {
+          if (failed || revisionToSave !== revision) return;
+          if ((localStorage.getItem(key) || '') !== previous) {
+            failed = true;
+            notice('Başka sekme maçı kaydetti. Bu sekmede otomatik kayıt durdu.');
+            return;
+          }
+          localStorage.setItem(key, value);
+          previous = value;
+        }
+        // Flush synchronously when the document is about to be discarded.
+        if (event?.type === 'pagehide' || !navigator.locks) commit();
+        else navigator.locks.request(key, commit).catch(unavailable);
+      } catch { unavailable(); }
+    }
+    window.addEventListener('pagehide', save);
+    document.addEventListener('visibilitychange', () => { if (document.hidden) save(); });
+    function begin() { start(); ready = true; save(); }
+    let backup;
+    try { backup = JSON.parse(previous); } catch {}
+    if (!previous) begin();
+    else {
+      const dialog = document.createElement('dialog');
+      dialog.className = 'gm-resume';
+      const title = document.createElement('h2');
+      title.textContent = 'Kayıtlı maç';
+      const resume = document.createElement('button'), fresh = document.createElement('button');
+      resume.textContent = 'Maça devam et';
+      fresh.textContent = 'Yeni maç';
+      resume.disabled = backup?.version !== 1 || backup.game !== id;
+      if (resume.disabled) title.textContent = 'Kayıt okunamadı';
+      dialog.append(title, resume, fresh);
+      document.body.append(dialog);
+      dialog.addEventListener('cancel', e => e.preventDefault());
+      fresh.onclick = () => { dialog.remove(); begin(); };
+      resume.onclick = () => {
+        try { restore(backup.state); ready = true; dialog.remove(); save(); }
+        catch { title.textContent = 'Kayıt geri yüklenemedi'; resume.disabled = true; }
+      };
+      // Existing board shortcuts listen on window even when a native dialog has focus.
+      function guardShortcuts(event) {
+        if (!dialog.isConnected) { window.removeEventListener('keydown', guardShortcuts, true); return; }
+        event.stopImmediatePropagation();
+      }
+      window.addEventListener('keydown', guardShortcuts, true);
+      dialog.showModal();
+    }
+    return save;
+  }
+  function movePicker(group, choices, play) {
+    const select = group.querySelector('select');
+    const button = group.querySelector('button');
+    function refresh() {
+      if (!group.open) return;
+      const previous = select.value;
+      select.replaceChildren();
+      for (const item of choices()) select.add(new Option(item.label, item.value));
+      if (Array.from(select.options).some(option => option.value === previous)) select.value = previous;
+      button.disabled = !select.options.length;
+    }
+    group.addEventListener('toggle', refresh);
+    group.addEventListener('keydown', event => event.stopPropagation());
+    button.onclick = () => {
+      const item = choices().find(choice => String(choice.value) === select.value);
+      if (item) play(item.move);
+      refresh();
+    };
+    return refresh;
+  }
+  function newMatchId() {
+    const bytes = new Uint32Array(4);
+    crypto.getRandomValues(bytes);
+    return Array.from(bytes, n => n.toString(16).padStart(8, '0')).join('');
+  }
+  function careerLock(write) {
+    return navigator.locks ? navigator.locks.request('gm_career_v2', write) : Promise.resolve().then(write);
+  }
+  function updateCareer(id, resultId, change, notice) {
+    return careerLock(() => {
+      const key = 'gm_career_v2';
+      const root = JSON.parse(localStorage.getItem(key) || '{}');
+      const record = root[id] || {elo:1500, matches:0, wins:0, badges:[], puzzlesSolved:[]};
+      const results = record.recordedResults || [];
+      if (resultId && results.includes(resultId)) return;
+      change(record);
+      if (resultId) record.recordedResults = results.concat(resultId);
+      root[id] = record;
+      localStorage.setItem(key, JSON.stringify(root));
+      if (window.parent !== window) window.parent.postMessage({type:'gm_telemetry', game:id, career:record}, '*');
+    }).catch(() => notice('Kariyer kaydedilemedi. Depolama alanını kontrol edin.'));
+  }
+  function saveCareerChange(id, before, after, resultId, notice) {
+    const completed = after.matches > before.matches;
+    const solved = after.puzzlesSolved.filter(item => !before.puzzlesSolved.includes(item));
+    return updateCareer(id, completed ? resultId : null, record => {
+      const duplicateLesson = solved.length && solved.every(item => record.puzzlesSolved.includes(item));
+      if (!duplicateLesson) record.elo += after.elo - before.elo;
+      for (const key of ['matches','wins','marsWins']) {
+        if (key in after) record[key] = (record[key] || 0) + after[key] - (before[key] || 0);
+      }
+      for (const key of ['bestAcc','highRun3C']) if (key in after) record[key] = Math.max(record[key] || 0, after[key]);
+      if ('bestPr' in after) record.bestPr = Math.min(record.bestPr ?? 99, after.bestPr);
+      record.puzzlesSolved = Array.from(new Set(record.puzzlesSolved.concat(solved)));
+      record.badges = Array.from(new Set(record.badges.concat(after.badges)));
+    }, notice);
+  }
+  return {eco, haptics, session, movePicker, newMatchId, careerLock, updateCareer, saveCareerChange};
+})();
+// END OFFLINE RUNTIME
+
 
 // 3D Olympic Curling Platinum v2.0 Engine: Asymmetric Curl Physics, Mixed Doubles Power Play, 10-Stage Skip Academy & Tactical AI
 function createCurlingEngineModule() {
@@ -1234,12 +1743,10 @@ function createCurlingEngineModule() {
     }
 
     const bestTeam = inHouse[0].team;
-    let pts = 0;
-    for (let i = 0; i < inHouse.length; i++) {
-      if (inHouse[i].team === bestTeam) pts++;
-      else break;
-    }
-    return { scoringTeam: bestTeam, points: pts, rankedInHouse: inHouse, shotRock: inHouse[0] };
+    const opponent = inHouse.find(stone => stone.team !== bestTeam);
+    const cutoff = opponent ? opponent.dist - 1e-9 : Infinity;
+    const pts = inHouse.filter(stone => stone.team === bestTeam && stone.dist < cutoff).length;
+    return {scoringTeam:pts ? bestTeam : -1, points:pts, rankedInHouse:inHouse, shotRock:pts ? inHouse[0] : null};
   }
 
   function simulateCurlingXRay(existingStones, shotParams) {
@@ -1251,8 +1758,8 @@ function createCurlingEngineModule() {
 
       const path = [[newStone.x, newStone.z]];
       const hitPaths = new Map();
-      const dt = 1 / 120;
-      for (let step = 0; step < 1800; step++) {
+      const dt = 1 / 200;
+      for (let step = 0; step < 3000; step++) {
         const moving = stepCurlingSubstep(sim, dt, sweepVal, 999, null);
         if (step % 6 === 0) {
           if (newStone.inPlay) path.push([newStone.x, newStone.z]);
@@ -1268,7 +1775,7 @@ function createCurlingEngineModule() {
       }
       return {
         path,
-        endPos: newStone.inPlay ? [newStone.x, newStone.z] : path[path.length - 1],
+        endPos: newStone.inPlay ? [newStone.x, newStone.z] : null,
         hitPaths: Array.from(hitPaths.values()),
         settledStones: sim
       };
@@ -1808,9 +2315,9 @@ self.onmessage = function(ev) {
 
 // Pure WebGL Platinum v2.0 Curling Renderer: Planar Ice Reflections, 1024x1024 PCF Shadow Map, ACES Tone Mapping, 3D Laser Caliper, Particles & Self-Healing Context
 function createCurlingWebGLModule(canvas, engineRef) {
-  let gl = canvas.getContext('webgl2', { antialias: true, alpha: false, depth: true, stencil: false, powerPreference: 'high-performance' })
-        || canvas.getContext('webgl', { antialias: true, alpha: false, depth: true, stencil: false })
-        || canvas.getContext('experimental-webgl', { antialias: true, alpha: false, depth: true });
+  let gl = canvas.getContext('webgl2', { antialias: !gmRuntime.eco, alpha: false, depth: true, stencil: false, powerPreference: gmRuntime.eco ? 'low-power' : 'high-performance' })
+        || canvas.getContext('webgl', { antialias: !gmRuntime.eco, alpha: false, depth: true, stencil: false })
+        || canvas.getContext('experimental-webgl', { antialias: !gmRuntime.eco, alpha: false, depth: true });
 
   if (!gl) return { supported: false };
 
@@ -2059,7 +2566,7 @@ function createCurlingWebGLModule(canvas, engineRef) {
       vec3 R = reflect(-V, N);
 
       // Analytical Arena Overhead Softbox IBL
-      float softbox = smoothstep(0.35, 0.92, R.y) * smoothstep(0.65, 0.10, abs(R.x) * 0.4);
+      float softbox = smoothstep(0.35, 0.92, R.y) * (1.0 - smoothstep(0.10, 0.65, abs(R.x) * 0.4));
 
       if (uRole == 0) {
         // OLYMPIC PEBBLED ICE + SUB-SURFACE 12/8/4-FT HOUSE + REAL-TIME 3D PCF SHADOWS!
@@ -2120,7 +2627,7 @@ function createCurlingWebGLModule(canvas, engineRef) {
         bool isBand = vUv.x < 0.5;
         vec3 granPolished = mix(vec3(0.27, 0.30, 0.35), vec3(0.58, 0.61, 0.65), spk);
         vec3 granBand = mix(vec3(0.58, 0.60, 0.64), vec3(0.76, 0.78, 0.81), spk);
-        vec3 albedo = isBand ? granBand : granPolished;
+        vec3 albedo = (isBand ? granBand : granPolished) * mix(0.74, 1.0, smoothstep(0.0, 0.12, vLocalPos.y));
 
         float diff = max(dot(N, L1), 0.0) * 0.74 + max(dot(N, L2), 0.0) * 0.25 + 0.28;
         float spec = pow(max(dot(N, H1), 0.0), isBand ? 24.0 : 120.0) * (isBand ? 0.22 : 0.88);
@@ -2193,7 +2700,7 @@ function createCurlingWebGLModule(canvas, engineRef) {
   let stoneMeshes = null, arenaMeshes = null;
   let shadowFbo = null, shadowTex = null;
   let dynPos = null, dynUv = null, dynIdx = null;
-  const SHADOW_SIZE = 1024;
+  const SHADOW_SIZE = gmRuntime.eco ? 512 : 1024;
 
   function compileProg(vsSrc, fsSrc) {
     const vs = gl.createShader(gl.VERTEX_SHADER);
@@ -2407,7 +2914,7 @@ function createCurlingWebGLModule(canvas, engineRef) {
     weight: 0.45,
     curlSign: 1,
     showAimHud: true,
-    xrayEnabled: false,
+    xrayEnabled: true,
     xrayPreview: null,
     hintPreview: null,
     shotRock: null,       // { x, z, team, distCm } for Golden Crown Halo + Laser Caliper!
@@ -2416,6 +2923,7 @@ function createCurlingWebGLModule(canvas, engineRef) {
   };
 
   function spawnImpactParticles(wx, wz, relSpeed) {
+    if (gmRuntime.eco || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const count = Math.min(26, Math.max(8, Math.round(relSpeed * 11)));
     for (let i = 0; i < count; i++) {
       const ang = Math.random() * Math.PI * 2;
@@ -2454,7 +2962,7 @@ function createCurlingWebGLModule(canvas, engineRef) {
     if (contextLost) return;
     needsRender = true;
     if (rafId === null) {
-      lastTime = performance.now();
+      if (!activeFps) lastTime = performance.now();
       rafId = requestAnimationFrame(frameLoop);
       if (!activeFps) {
         activeFps = true;
@@ -2464,7 +2972,7 @@ function createCurlingWebGLModule(canvas, engineRef) {
   }
 
   function resizeViewport() {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = Math.min(window.devicePixelRatio || 1, gmRuntime.eco ? 1 : 2);
     const rect = canvas.getBoundingClientRect();
     const w = Math.max(1, Math.round(rect.width * dpr));
     const h = Math.max(1, Math.round(rect.height * dpr));
@@ -2587,7 +3095,7 @@ function createCurlingWebGLModule(canvas, engineRef) {
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
 
     const aspect = w / Math.max(1, h);
-    const fovy = aspect < 1.0 ? (2.0 * Math.atan(Math.tan(0.39) / Math.max(0.46, aspect))) : 0.72;
+    const fovy = aspect < 1.12 ? (2.0 * Math.atan(0.415 / Math.max(0.44, aspect))) : 0.715;
     mat4Perspective(mProj, fovy, aspect, 0.20, 60.0);
 
     const shakeX = cam.shakeAmp > 0.001 ? (Math.sin(now * 0.09) * cam.shakeAmp) : 0;
@@ -2694,7 +3202,7 @@ function createCurlingWebGLModule(canvas, engineRef) {
       gl.drawElements(gl.TRIANGLES, arenaMeshes.diskMesh.count, gl.UNSIGNED_SHORT, 0);
     }
 
-    const prev = scene.hintPreview || (scene.showAimHud && scene.xrayEnabled ? scene.xrayPreview : null);
+    const prev = scene.replayPreview || scene.hintPreview || (scene.showAimHud && scene.xrayEnabled ? scene.xrayPreview : null);
     if (prev) {
       if (prev.maxSweepPath) drawRibbon(prev.maxSweepPath, 0.024, 0.22, 0.86, 1.0, 0.50);
       if (prev.noSweepPath) drawRibbon(prev.noSweepPath, 0.032, 0.18, 0.96, 0.62, 0.88);
@@ -2792,11 +3300,12 @@ function createCurlingWebGLModule(canvas, engineRef) {
   function frameLoop(now) {
     rafId = null;
     if (contextLost) return;
-    const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) * 0.001));
+    const elapsed = Math.max(0, (now - lastTime) * 0.001);
+    const dt = Math.min(0.05, elapsed);
     lastTime = now;
     let keepAlive = false;
 
-    if (onPhysicsStep && onPhysicsStep(dt)) keepAlive = true;
+    if (onPhysicsStep && onPhysicsStep(elapsed)) keepAlive = true;
 
     // Step 3D Ice Crystal Particles
     if (scene.particles.length > 0) {
@@ -2859,6 +3368,8 @@ function createCurlingWebGLModule(canvas, engineRef) {
       renderScene(now);
     }
 
+    // A physics callback can already have requested the next frame.
+    if (rafId !== null) return;
     if (keepAlive || needsRender) {
       rafId = requestAnimationFrame(frameLoop);
     } else if (activeFps) {
@@ -2940,26 +3451,45 @@ function createCurlingWebGLModule(canvas, engineRef) {
   };
 }
 
-// 3D Spatial Ice Arena Acoustics v2.0 (Procedural Convolver Reverb + Continuous Velocity-Coupled Pebble Roar) & Platinum Curling UI Controller
+// 3D Spatial Ice Arena Acoustics v2.0 (Short Rink Reverb and Stone Contacts) & Platinum Curling UI Controller
 function createCurlingAudioModule() {
   let ctx = null;
+  let outputBus = null;
+  let studioAudioHidden = false;
+  function stopAudio() {
+    if (!ctx) return;
+    outputBus?.disconnect();
+    ctx.close?.().catch(() => {});
+    ctx = null;
+    outputBus = null;
+    masterDry = null;
+    reverbSend = null;
+  }
+  function pauseBackgroundAudio() {
+    if (document.hidden || studioAudioHidden) stopAudio();
+  }
+  document.addEventListener('visibilitychange', pauseBackgroundAudio);
+  window.addEventListener('message', event => {
+    if (event.source === window.parent && event.data?.type === 'gm_visibility') {
+      studioAudioHidden = event.data.visible === false || Boolean(event.data.hidden);
+      pauseBackgroundAudio();
+    }
+  });
   let muted = false;
   let burstBuf = null;
   let masterDry = null;
   let reverbSend = null;
-  let roarGain = null;
-  let roarFilter = null;
-  let lastBrushMs = 0;
+  let lastBrushMs = -Infinity;
 
   function buildArenaImpulse(ac) {
-    const dur = 1.25;
+    const dur = 0.32;
     const len = Math.floor(ac.sampleRate * dur);
     const ir = ac.createBuffer(2, len, ac.sampleRate);
     for (let ch = 0; ch < 2; ch++) {
       const d = ir.getChannelData(ch);
       for (let i = 0; i < len; i++) {
         const t = i / ac.sampleRate;
-        let env = Math.exp(-t * 3.4) * 0.45;
+        let env = Math.exp(-t * 16) * 0.45;
         // Early stadium rink glass slapback reflections at 38ms & 84ms
         if (Math.abs(t - 0.038) < 0.002) env += 0.35;
         if (Math.abs(t - 0.084) < 0.002) env += 0.22;
@@ -2970,24 +3500,36 @@ function createCurlingAudioModule() {
   }
 
   function ensureAc() {
+    if (document.hidden || studioAudioHidden) return false;
     if (muted) return null;
     try {
       if (!ctx) {
         const AC = window.AudioContext || window.webkitAudioContext;
         if (!AC) return null;
         ctx = new AC();
+        outputBus = ctx.createDynamicsCompressor();
+        outputBus.threshold.value = -12;
+        outputBus.knee.value = 6;
+        outputBus.ratio.value = 12;
+        outputBus.attack.value = 0.003;
+        outputBus.release.value = 0.12;
+        // Leave headroom for simultaneous impacts during the compressor attack.
+        const masterLevel = ctx.createGain();
+        masterLevel.gain.value = 0.70;
+        outputBus.connect(masterLevel);
+        masterLevel.connect(ctx.destination);
 
         masterDry = ctx.createGain();
         masterDry.gain.value = 0.88;
-        masterDry.connect(ctx.destination);
+        masterDry.connect(outputBus);
 
         // Procedural Stereo Ice Arena Convolver Reverb
         const conv = ctx.createConvolver();
         conv.buffer = buildArenaImpulse(ctx);
         reverbSend = ctx.createGain();
-        reverbSend.gain.value = 0.28;
+        reverbSend.gain.value = 0.12;
         reverbSend.connect(conv);
-        conv.connect(ctx.destination);
+        conv.connect(outputBus);
 
         // Short burst buffer for broom scrub
         const bLen = Math.floor(ctx.sampleRate * 0.16);
@@ -2995,28 +3537,7 @@ function createCurlingAudioModule() {
         const bd = burstBuf.getChannelData(0);
         for (let i = 0; i < bLen; i++) bd[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bLen * 0.45));
 
-        // Continuous Velocity-Modulated Granite-on-Pebble Roar Loop (2-second seamless low-freq noise loop)
-        const rLen = Math.floor(ctx.sampleRate * 2.0);
-        const rBuf = ctx.createBuffer(1, rLen, ctx.sampleRate);
-        const rd = rBuf.getChannelData(0);
-        let brown = 0;
-        for (let i = 0; i < rLen; i++) {
-          const white = Math.random() * 2 - 1;
-          brown = (brown + 0.045 * white) / 1.045;
-          rd[i] = brown * 3.2;
-        }
-        const roarSrc = ctx.createBufferSource();
-        roarSrc.buffer = rBuf;
-        roarSrc.loop = true;
-        roarFilter = ctx.createBiquadFilter();
-        roarFilter.type = 'lowpass';
-        roarFilter.frequency.value = 120;
-        roarGain = ctx.createGain();
-        roarGain.gain.value = 0.0;
-        roarSrc.connect(roarFilter);
-        roarFilter.connect(roarGain);
-        roarGain.connect(masterDry);
-        roarSrc.start(0);
+
       }
       if (ctx.state === 'suspended') ctx.resume().catch(() => {});
       return ctx;
@@ -3026,6 +3547,7 @@ function createCurlingAudioModule() {
   }
 
   function vibrate(pat) {
+    if (!gmRuntime.haptics()) return;
     try {
       if (!muted && typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
         navigator.vibrate(pat);
@@ -3062,28 +3584,8 @@ function createCurlingAudioModule() {
 
   return {
     get muted() { return muted; },
-    setMuted(m) {
-      muted = !!m;
-      if (muted && roarGain && ctx) {
-        try { roarGain.gain.setTargetAtTime(0.0, ctx.currentTime, 0.03); } catch (e) {}
-      }
-    },
+    setMuted(m) { muted = !!m; if (muted) stopAudio(); },
     unlock: ensureAc,
-
-    updateContinuousGlideRoar(maxSpeed, sweepHeat) {
-      if (muted || !ctx || !roarGain || !roarFilter) return;
-      try {
-        const now = ctx.currentTime;
-        if (maxSpeed <= 0.04) {
-          roarGain.gain.setTargetAtTime(0.0, now, 0.04);
-        } else {
-          const targetGain = Math.min(0.20, maxSpeed * 0.065) * (1.0 + sweepHeat * 0.25);
-          const targetFreq = Math.min(580, 95 + maxSpeed * 135 + sweepHeat * 95);
-          roarGain.gain.setTargetAtTime(targetGain, now, 0.04);
-          roarFilter.frequency.setTargetAtTime(targetFreq, now, 0.05);
-        }
-      } catch (e) {}
-    },
 
     playReleaseGlide(wx, wz, weight, cam) {
       vibrate(14);
@@ -3094,8 +3596,8 @@ function createCurlingAudioModule() {
       const ns = ac.createBufferSource();
       ns.buffer = burstBuf;
       const lp = ac.createBiquadFilter();
-      lp.type = 'lowpass';
-      lp.frequency.setValueAtTime(300 + weight * 240, now);
+      lp.type = 'bandpass';
+      lp.frequency.setValueAtTime(700 + weight * 420, now);
       const g = ac.createGain();
       g.gain.setValueAtTime(0.26, now);
       g.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
@@ -3103,23 +3605,24 @@ function createCurlingAudioModule() {
       ns.start(now); ns.stop(now + 0.16);
     },
 
-    playSweepScrub(wx, wz, cam) {
+    playSweepScrub(wx, wz, cam, intensity = 0.5) {
       const ms = performance.now();
       if (ms - lastBrushMs < 92) return;
-      lastBrushMs = ms;
-      vibrate(6);
       const ac = ensureAc();
       if (!ac || !burstBuf) return;
+      lastBrushMs = ms;
+      vibrate(6);
+      const pressure = Math.min(1, Math.max(0, intensity));
       const pan = makePanner(ac, wx, wz, cam);
       const now = ac.currentTime;
       const ns = ac.createBufferSource();
       ns.buffer = burstBuf;
       const bp = ac.createBiquadFilter();
       bp.type = 'bandpass';
-      bp.frequency.setValueAtTime(1480 + Math.random() * 440, now);
+      bp.frequency.setValueAtTime(1250 + pressure * 600 + Math.random() * 180, now);
       bp.Q.setValueAtTime(2.7, now);
       const g = ac.createGain();
-      g.gain.setValueAtTime(0.24, now);
+      g.gain.setValueAtTime(0.10 + 0.14 * pressure, now);
       g.gain.exponentialRampToValueAtTime(0.001, now + 0.085);
       ns.connect(bp); bp.connect(g); g.connect(pan);
       ns.start(now); ns.stop(now + 0.09);
@@ -3135,7 +3638,7 @@ function createCurlingAudioModule() {
 
       const freqs = [285, 1610, 2980];
       const gains = [0.64, 0.38, 0.20];
-      const durs = [0.12, 0.09, 0.055];
+      const durs = [0.12, 0.09, 0.055].map(seconds => seconds * (0.7 + 0.6 * amp));
       for (let i = 0; i < 3; i++) {
         const osc = ac.createOscillator();
         const g = ac.createGain();
@@ -3174,6 +3677,8 @@ function createCurlingAudioModule() {
 
 // Platinum v2.0 Curling Application Controller
 function initCurlingGrandmasterApp(CLEAN_INITIAL_HTML) {
+  let saveSession = () => {};
+
   function safeGet(k, def) {
     try { if (window.localStorage) { const v = window.localStorage.getItem(k); return v !== null ? v : def; } } catch (e) {}
     return def;
@@ -3184,10 +3689,7 @@ function initCurlingGrandmasterApp(CLEAN_INITIAL_HTML) {
 
   // Unified Grandmaster Career Passport Bridge (`gm_career_v2` + `postMessage` to index.html!)
   function syncCareerTelemetry(eloUpdate, accUpdate, wonMatch, solvedPuzzleId, badgeName) {
-    try {
-      const raw = safeGet('gm_career_v2', '');
-      const doc = raw ? JSON.parse(raw) : {};
-      const rec = doc.curling || { elo: 1500, matches: 0, wins: 0, bestAcc: 0, puzzlesSolved: [], badges: [] };
+    gmRuntime.updateCareer('curling', eloUpdate == null ? null : match.resultId, rec => {
       if (eloUpdate !== null && eloUpdate !== undefined) {
         rec.elo = Math.round(rec.elo * 0.65 + eloUpdate * 0.35);
         rec.matches = (rec.matches || 0) + 1;
@@ -3202,12 +3704,7 @@ function initCurlingGrandmasterApp(CLEAN_INITIAL_HTML) {
       if (badgeName && rec.badges.indexOf(badgeName) < 0) {
         rec.badges.push(badgeName);
       }
-      doc.curling = rec;
-      safeSet('gm_career_v2', JSON.stringify(doc));
-      if (window.parent && window.parent !== window) {
-        window.parent.postMessage({ type: 'gm_telemetry', game: 'curling', career: rec }, '*');
-      }
-    } catch (e) {}
+    }, showToast);
   }
 
   function getSolvedPuzzlesList() {
@@ -3233,9 +3730,13 @@ function initCurlingGrandmasterApp(CLEAN_INITIAL_HTML) {
   }
 
   // Listen for Studio Tab Visibility messages from index.html
+  let tabHidden = false;
   window.addEventListener('message', (ev) => {
-    if (ev.data && ev.data.type === 'gm_visibility' && ev.data.hidden) {
-      audio.updateContinuousGlideRoar(0, 0);
+    if (ev.data && ev.data.type === 'gm_visibility') {
+      tabHidden = (ev.data.visible === false) || !!ev.data.hidden;
+      if (tabHidden) {
+        syncWakeLock();
+      }
     }
   });
 
@@ -3248,8 +3749,12 @@ function initCurlingGrandmasterApp(CLEAN_INITIAL_HTML) {
 
   const LEVEL_NAMES = ['', 'Çırak', 'Kulüp', 'Usta Skip', 'Olimpiyat Şampiyonu'];
 
+  const initialGmode = safeGet('cu_gmode', '');
+  const rawVar = safeGet('cu_var', '');
+  const resolvedVariant = rawVar || (initialGmode === 'md' ? 'mixed' : 'standard');
+
   const prefs = {
-    variant: safeGet('cu_var', 'standard'),             // 'standard' | 'mixed' | 'powerplay'
+    variant: resolvedVariant,                           // 'standard' | 'mixed' | 'powerplay'
     opponent: safeGet('cu_opp', 'ai'),                  // 'ai' | '2p'
     firstHammer: safeGet('cu_ham', 'gold'),             // 'gold' | 'red'
     level: parseInt(safeGet('cu_lvl', '3'), 10) || 3,
@@ -3392,6 +3897,9 @@ function initCurlingGrandmasterApp(CLEAN_INITIAL_HTML) {
   }
 
   function refreshAimXRay() {
+    if (match.phase !== 'replay') renderer.scene.replayPreview = null;
+    const sweepPreview = document.getElementById("sweepPreview");
+    sweepPreview.hidden = true;
     const hs = eng.computeHouseScore(renderer.scene.stones);
     renderer.scene.shotRock = hs.shotRock;
     renderer.scene.showAimHud = isHumanTurn();
@@ -3406,6 +3914,11 @@ function initCurlingGrandmasterApp(CLEAN_INITIAL_HTML) {
         weight: renderer.scene.weight,
         curlSign: renderer.scene.curlSign
       });
+      const estimate = renderer.scene.xrayPreview;
+      const fmt = point => point ? Math.round(Math.hypot(point[0], point[1] - eng.BUTTON_Z) * 100) + ' cm' : 'oyun dışında';
+      sweepPreview.textContent = 'Merkeze tahmini uzaklık · süpürmesiz ' + fmt(estimate.noSweepEnd)
+        + ' / tam süpürme ' + fmt(estimate.maxSweepEnd);
+      sweepPreview.hidden = false;
     } else {
       renderer.scene.xrayPreview = null;
     }
@@ -3413,6 +3926,8 @@ function initCurlingGrandmasterApp(CLEAN_INITIAL_HTML) {
   }
 
   function updateScoreboardAndHud() {
+    queueMicrotask(saveSession);
+    retryLesson.hidden = !(match.activePuzzle);
     const activeTeam = getActiveTeam();
     const hs = eng.computeHouseScore(renderer.scene.stones);
     renderer.scene.shotRock = hs.shotRock;
@@ -3443,7 +3958,7 @@ function initCurlingGrandmasterApp(CLEAN_INITIAL_HTML) {
     const wpRed = eng.computeWinExpectancyRed(match.scores[0], match.scores[1], renderer.scene.stones, match.hammerTeam);
     const pct = Math.round(wpRed * 1000) / 10;
     el.evalFillR.style.width = Math.max(4, Math.min(96, pct)) + '%';
-    el.winProbTxt.textContent = `Kırmızı %${pct.toFixed(1)}`;
+    el.winProbTxt.textContent = `Tahmin · Kırmızı %${pct.toFixed(1)}`;
 
     if (hs.scoringTeam === eng.TEAM_RED && hs.shotRock) {
       el.houseInfoTxt.textContent = `Kırmızı +${hs.points} (${hs.shotRock.distCm} cm)`;
@@ -3463,6 +3978,7 @@ function initCurlingGrandmasterApp(CLEAN_INITIAL_HTML) {
   // Deliver a stone down the ice sheet
   function deliverStone(params) {
     if (match.over || match.phase === 'gliding' || match.phase === 'replay') return;
+    saveSession();
     const team = getActiveTeam();
 
     // Push Undo snapshot if human shot (or 2P)
@@ -3486,6 +4002,8 @@ function initCurlingGrandmasterApp(CLEAN_INITIAL_HTML) {
 
     match.deliveredStoneId = id;
     match.lastShotParams = Object.assign({ team }, params);
+    physAccum = 0;
+    match.sweepTrace = [];
     match.phase = 'gliding';
     match.bulletTimeRem = 0;
     match.sweepAccum = 0;
@@ -3497,6 +4015,7 @@ function initCurlingGrandmasterApp(CLEAN_INITIAL_HTML) {
 
     audio.playReleaseGlide(0, eng.RELEASE_Z, params.weight, renderer.cam);
     updateScoreboardAndHud();
+    syncWakeLock();
     renderer.requestRender();
   }
 
@@ -3509,12 +4028,16 @@ function initCurlingGrandmasterApp(CLEAN_INITIAL_HTML) {
 
     renderer.scene.stones = eng.cloneStones(match.lastReplaySpec.beforeStones);
     renderer.scene.thermalTrail = [];
-    const id = 9990;
+    renderer.scene.replayPreview = renderer.scene.xrayEnabled
+      ? eng.simulateCurlingXRay(match.lastReplaySpec.beforeStones, match.lastReplaySpec.params) : null;
+    const id = match.lastReplaySpec.deliveredId ?? 9990;
     const stone = eng.makeStone(id, match.lastReplaySpec.params.team, 0, eng.RELEASE_Z, false);
     eng.launchStone(stone, match.lastReplaySpec.params);
     renderer.scene.stones.push(stone);
 
     match.deliveredStoneId = id;
+    physAccum = 0;
+    replayTick = 0;
     match.phase = 'replay';
     match.bulletTimeRem = 0;
     renderer.scene.deliveredId = id;
@@ -3525,44 +4048,48 @@ function initCurlingGrandmasterApp(CLEAN_INITIAL_HTML) {
     renderer.requestRender();
   }
 
-  // 200Hz Sub-Stepped Ice Physics + Bullet-Time Impact Slow-Mo + Continuous Roar Audio
+  // 200Hz Sub-Stepped Ice Physics + Bullet-Time Impact Slow-Mo
   let physAccum = 0;
   const baseSimTimeScale = 1.95;
   const stepEvents = [];
 
-  renderer.setOnPhysicsStep((frameDt) => {
-    if (match.phase !== 'gliding' && match.phase !== 'replay') {
-      audio.updateContinuousGlideRoar(0, 0);
-      return false;
-    }
-
+  let replayTick = 0;
+  function advanceSweep(dt) {
     if (match.phase === 'replay') {
-      renderer.scene.sweepIntensity = match.lastReplaySpec ? match.lastReplaySpec.avgSweep : 0;
+      renderer.scene.sweepIntensity = match.lastReplaySpec?.sweepTrace?.[replayTick++] ?? match.lastReplaySpec?.avgSweep ?? 0;
     } else if (match.sweepButtonHeld) {
-      renderer.scene.sweepIntensity = Math.min(1.0, renderer.scene.sweepIntensity + frameDt * 5.5);
+      renderer.scene.sweepIntensity = Math.min(1.0, renderer.scene.sweepIntensity + dt * 5.5);
     } else if (match.opponent === 'ai' && !match.activePuzzle && getActiveTeam() === eng.TEAM_GOLD) {
       const ds = renderer.scene.stones.find(s => s.id === match.deliveredStoneId && s.inPlay);
       if (ds && ds.z > eng.BUTTON_Z + 0.6 && Math.hypot(ds.vx, ds.vz) < 0.95) {
         renderer.scene.sweepIntensity = 0.72;
       } else {
-        renderer.scene.sweepIntensity = Math.max(0, renderer.scene.sweepIntensity - frameDt * 3.5);
+        renderer.scene.sweepIntensity = Math.max(0, renderer.scene.sweepIntensity - dt * 3.5);
       }
     } else {
-      renderer.scene.sweepIntensity = Math.max(0, renderer.scene.sweepIntensity - frameDt * 3.2);
+      renderer.scene.sweepIntensity = Math.max(0, renderer.scene.sweepIntensity - dt * 3.2);
+    }
+
+    const value = renderer.scene.sweepIntensity;
+    if (match.phase === 'gliding') {
+      match.sweepTrace.push(value);
+      match.sweepAccum += value;
+      match.sweepFrames++;
+    }
+    return value;
+  }
+  renderer.setOnPhysicsStep((frameDt) => {
+    if (match.phase !== 'gliding' && match.phase !== 'replay') {
+      return false;
     }
 
     const sw = renderer.scene.sweepIntensity;
-    if (match.phase === 'gliding') {
-      match.sweepAccum += sw;
-      match.sweepFrames++;
-    }
-
     if (sw > 0.12) {
       el.sweepMeterPill.style.display = 'inline-flex';
       el.sweepMeterPill.textContent = (match.phase === 'replay' ? '🎬 Tekrar · ' : '') + `🧹 Süpürme Isısı %${Math.round(sw * 100)}`;
       const ds = renderer.scene.stones.find(s => s.id === match.deliveredStoneId && s.inPlay);
       if (ds) {
-        audio.playSweepScrub(ds.x, ds.z, renderer.cam);
+        audio.playSweepScrub(ds.x, ds.z, renderer.cam, sw);
         if (match.sweepFrames % 4 === 0) {
           renderer.scene.thermalTrail.push({ x: ds.x, z: ds.z - 0.12, heat: sw });
           if (renderer.scene.thermalTrail.length > 90) renderer.scene.thermalTrail.shift();
@@ -3582,14 +4109,16 @@ function initCurlingGrandmasterApp(CLEAN_INITIAL_HTML) {
       effScale = 0.38;
     }
 
-    physAccum += Math.min(0.05, frameDt) * effScale;
+    physAccum += Math.min(0.25, frameDt) * effScale;
     const fixedDt = 1 / 200;
-    let moving = false;
+    // Identical elapsed time can sum just below an exact tick at some refresh rates.
+    const epsilon = 1e-10;
+    let moving = physAccum + epsilon < fixedDt;
 
-    while (physAccum >= fixedDt) {
-      physAccum -= fixedDt;
+    while (physAccum + epsilon >= fixedDt) {
+      physAccum = Math.max(0, physAccum - fixedDt);
       stepEvents.length = 0;
-      if (eng.stepCurlingSubstep(renderer.scene.stones, fixedDt, sw, match.deliveredStoneId, stepEvents)) {
+      if (eng.stepCurlingSubstep(renderer.scene.stones, fixedDt, advanceSweep(fixedDt / baseSimTimeScale), match.deliveredStoneId, stepEvents)) {
         moving = true;
       }
       for (let i = 0; i < stepEvents.length; i++) {
@@ -3604,19 +4133,15 @@ function initCurlingGrandmasterApp(CLEAN_INITIAL_HTML) {
       }
     }
 
-    let maxSpd = 0;
     for (let i = 0; i < renderer.scene.stones.length; i++) {
       const s = renderer.scene.stones[i];
       if (s.active && s.inPlay) {
         const sp = Math.hypot(s.vx, s.vz);
-        if (sp > maxSpd) maxSpd = sp;
         if (sp > 0.006) moving = true;
       }
     }
-    audio.updateContinuousGlideRoar(maxSpd, sw);
 
     if (!moving) {
-      audio.updateContinuousGlideRoar(0, 0);
       if (match.phase === 'replay') {
         finishShotReplay();
       } else {
@@ -3628,6 +4153,7 @@ function initCurlingGrandmasterApp(CLEAN_INITIAL_HTML) {
   });
 
   function finishShotReplay() {
+    renderer.scene.replayPreview = null;
     el.sweepMeterPill.style.display = 'none';
     renderer.scene.sweepIntensity = 0;
     renderer.scene.deliveredId = -1;
@@ -3662,10 +4188,12 @@ function initCurlingGrandmasterApp(CLEAN_INITIAL_HTML) {
     renderer.scene.deliveredId = -1;
 
     match.lastReplaySpec = {
+      deliveredId: match.deliveredStoneId,
       beforeStones: eng.cloneStones(match.snapshotBeforeShot),
       params: Object.assign({}, match.lastShotParams),
-      avgSweep
+      avgSweep, sweepTrace:match.sweepTrace
     };
+    match.sweepTrace = [];
 
     const hs = eng.computeHouseScore(renderer.scene.stones);
 
@@ -3728,6 +4256,14 @@ function initCurlingGrandmasterApp(CLEAN_INITIAL_HTML) {
     const wpRed = eng.computeWinExpectancyRed(match.scores[0], match.scores[1], renderer.scene.stones, match.hammerTeam);
     const badge = shotPts4 === 4 ? '!!' : (shotPts4 === 3 ? '!' : '??');
 
+    const delivered = adj.finalStones.find(s => s.id === match.deliveredStoneId);
+    if (delivered?.inPlay) {
+      const distance = Math.hypot(delivered.x, delivered.z - eng.BUTTON_Z);
+      const projection = eng.simulateCurlingXRay(match.snapshotBeforeShot, match.lastShotParams);
+      const distanceText = point => point ? Math.round(Math.hypot(point[0], point[1] - eng.BUTTON_Z) * 100) + ' cm' : 'oyun dışında';
+      xai.chips.push('Tahmin · süpürmesiz ' + distanceText(projection.noSweepEnd) + ' / tam süpürme ' + distanceText(projection.maxSweepEnd));
+      xai.chips.push('Duruş · merkezden ' + Math.round(distance * 100) + ' cm');
+    } else xai.chips.push('Duruş · oyun dışında');
     match.shotHistory.push({
       end: match.currentEnd,
       stoneNum: match.stonesThrown + 1,
@@ -3787,29 +4323,27 @@ function initCurlingGrandmasterApp(CLEAN_INITIAL_HTML) {
 
     showToast(endMsg);
     updateScoreboardAndHud();
+    syncWakeLock();
 
     if (match.currentEnd >= match.totalEnds) {
       match.over = true;
       match.phase = 'over';
       const r = match.scores[0], g = match.scores[1];
       const summary = r > g ? `Kırmızı Takım ${r}-${g} Kazandı!` : (g > r ? `Altın Takım ${g}-${r} Kazandı!` : `Maç ${r}-${g} Berabere Tamamlandı!`);
-      setTimeout(() => openReportModal(summary, true), 1050);
+      openReportModal(summary, true);
       return;
     }
 
-    setTimeout(() => {
-      if (match.over) return;
-      match.currentEnd++;
-      match.stonesThrown = 0;
-      renderer.scene.stones = buildInitialEndStones();
-      renderer.scene.thermalTrail = [];
-      match.phase = 'aiming';
-      updateScoreboardAndHud();
-      refreshAimXRay();
-      if (match.opponent === 'ai' && getActiveTeam() === eng.TEAM_GOLD) {
-        scheduleSkipAiShot();
-      }
-    }, 1450);
+    match.currentEnd++;
+    match.stonesThrown = 0;
+    renderer.scene.stones = buildInitialEndStones();
+    renderer.scene.thermalTrail = [];
+    match.phase = 'aiming';
+    updateScoreboardAndHud();
+    refreshAimXRay();
+    if (match.opponent === 'ai' && getActiveTeam() === eng.TEAM_GOLD) {
+      scheduleSkipAiShot();
+    }
   }
 
   function scheduleSkipAiShot() {
@@ -3837,8 +4371,8 @@ function initCurlingGrandmasterApp(CLEAN_INITIAL_HTML) {
   }
 
   function startNewCurlingMatch() {
+    match.resultId = gmRuntime.newMatchId();
     aiRunner.cancel();
-    audio.updateContinuousGlideRoar(0, 0);
     match.activePuzzle = null;
     match.variant = prefs.variant;
     match.opponent = prefs.opponent;
@@ -3871,7 +4405,7 @@ function initCurlingGrandmasterApp(CLEAN_INITIAL_HTML) {
 
     const modeHeadline = match.variant === 'powerplay'
       ? 'Karışık Çiftler · Power Play Aktif!'
-      : (match.variant === 'mixed' ? 'Olimpik Karışık Çiftler Modu Hazır' : 'Platinum v2.0 Curling Laboratuvarı Hazır');
+      : (match.variant === 'mixed' ? 'Olimpik Karışık Çiftler Modu Hazır' : 'Mobile-First v4.0 Curling Laboratuvarı Hazır');
 
     updateXaiPanel({
       badge: '★',
@@ -3893,7 +4427,6 @@ function initCurlingGrandmasterApp(CLEAN_INITIAL_HTML) {
   // Launch a specific Olympic Skip Academy Challenge!
   function loadAcademyChallenge(puz) {
     aiRunner.cancel();
-    audio.updateContinuousGlideRoar(0, 0);
     match.activePuzzle = puz;
     match.over = false;
     match.phase = 'aiming';
@@ -3970,7 +4503,19 @@ function initCurlingGrandmasterApp(CLEAN_INITIAL_HTML) {
   });
 
   canvas.addEventListener('pointermove', (ev) => {
-    if (!pointers.has(ev.pointerId)) return;
+    if (!pointers.has(ev.pointerId)) {
+      if (ev.pointerType === 'mouse' && pointers.size === 0) {
+        let onIce = false;
+        if (isHumanTurn()) {
+          const xz = renderer.screenToIceXZ(ev.clientX, ev.clientY);
+          if (xz && Math.abs(xz[0]) <= 1.98 && xz[1] >= -6.25 && xz[1] <= 5.65) {
+            onIce = true;
+          }
+        }
+        canvas.style.cursor = onIce ? 'crosshair' : 'grab';
+      }
+      return;
+    }
     pointers.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
 
     if (gestureKind === 'pinch' && pointers.size >= 2) {
@@ -4148,6 +4693,7 @@ function initCurlingGrandmasterApp(CLEAN_INITIAL_HTML) {
   el.btnXray.addEventListener('click', () => {
     renderer.scene.xrayEnabled = !renderer.scene.xrayEnabled;
     el.btnXray.classList.toggle('active-pill', renderer.scene.xrayEnabled);
+    el.btnXray.setAttribute('aria-pressed', String(renderer.scene.xrayEnabled));
     refreshAimXRay();
     showToast(renderer.scene.xrayEnabled ? 'X-Ray Kıvrılma & Süpürme Zarfı Açık' : 'X-Ray Kapatıldı');
   });
@@ -4223,7 +4769,7 @@ function initCurlingGrandmasterApp(CLEAN_INITIAL_HTML) {
     if (!c) return;
     const rect = c.getBoundingClientRect();
     if (rect.width < 10 || rect.height < 10) return;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = Math.min(window.devicePixelRatio || 1, gmRuntime.eco ? 1 : 2);
     c.width = Math.round(rect.width * dpr);
     c.height = Math.round(rect.height * dpr);
     const ctx = c.getContext('2d');
@@ -4269,11 +4815,63 @@ function initCurlingGrandmasterApp(CLEAN_INITIAL_HTML) {
     drawMomentumGraph();
   });
 
-  // Modals & Academy UI
-  function openModal(m) { m.classList.add('open'); }
-  function closeModal(m) { m.classList.remove('open'); }
+  // Modals, Touch Swipe-Down Bottom Sheets & Academy UI
+  const ALL_CURLING_MODALS = [el.modalAcademy, el.modalSettings, el.modalReport, el.modalInstall];
+
+  function openModal(m) {
+    if (!m) return;
+    m.classList.add('open');
+    const mc = m.querySelector('.modal-card');
+    if (mc) mc.style.transform = '';
+  }
+  function closeModal(m) {
+    if (!m) return;
+    m.classList.remove('open');
+    const mc = m.querySelector('.modal-card');
+    if (mc) mc.style.transform = '';
+  }
   document.querySelectorAll('[data-close-modal]').forEach(b => b.addEventListener('click', () => closeModal(b.closest('.modal-backdrop'))));
   document.querySelectorAll('.modal-backdrop').forEach(bd => bd.addEventListener('click', (ev) => { if (ev.target === bd) closeModal(bd); }));
+
+  // Native-Feel Touch Swipe-Down-to-Dismiss on Mobile Bottom Sheets (< 768px)
+  document.querySelectorAll('.modal-card').forEach((card) => {
+    const grabZone = card.querySelector('.sheet-drag-zone');
+    if (!grabZone) return;
+    let draggingSheet = false;
+    let startY = 0;
+    let curDy = 0;
+
+    grabZone.addEventListener('pointerdown', (ev) => {
+      if (window.innerWidth >= 768) return;
+      if (ev.target.closest('button')) return;
+      draggingSheet = true;
+      startY = ev.clientY;
+      curDy = 0;
+      card.style.transition = 'none';
+      try { grabZone.setPointerCapture(ev.pointerId); } catch (e) {}
+    });
+
+    grabZone.addEventListener('pointermove', (ev) => {
+      if (!draggingSheet) return;
+      curDy = Math.max(0, ev.clientY - startY);
+      card.style.transform = 'translateY(' + curDy + 'px)';
+    });
+
+    function finishSheetDrag() {
+      if (!draggingSheet) return;
+      draggingSheet = false;
+      card.style.transition = 'transform 0.22s cubic-bezier(0.22, 1, 0.36, 1)';
+      if (curDy > 68) {
+        closeModal(card.closest('.modal-backdrop'));
+      } else {
+        card.style.transform = '';
+      }
+      curDy = 0;
+    }
+
+    grabZone.addEventListener('pointerup', finishSheetDrag);
+    grabZone.addEventListener('pointercancel', finishSheetDrag);
+  });
 
   function renderAcademyModal() {
     const solved = getSolvedPuzzlesList();
@@ -4354,7 +4952,7 @@ function initCurlingGrandmasterApp(CLEAN_INITIAL_HTML) {
     });
   }
 
-  bindOpt('optVariant', v => { prefs.variant = v; safeSet('cu_var', v); });
+  bindOpt('optVariant', v => { prefs.variant = v; safeSet('cu_var', v); safeSet('cu_gmode', v === 'standard' ? 'std' : 'md'); });
   bindOpt('optOpponent', v => { prefs.opponent = v; safeSet('cu_opp', v); });
   bindOpt('optHammer', v => { prefs.firstHammer = v; safeSet('cu_ham', v); });
   bindOpt('optLevel', v => { prefs.level = parseInt(v, 10); safeSet('cu_lvl', v); });
@@ -4488,6 +5086,95 @@ function initCurlingGrandmasterApp(CLEAN_INITIAL_HTML) {
     safeCopy(b64, 'iOS Kestirme Base64 URL panoya kopyalandı!');
   });
 
+  // Screen WakeLock (prevents phone/tablet screen dimming during glides, replays or AI calculations)
+  let wakeSentinel = null;
+  async function syncWakeLock() {
+    try {
+      if (!navigator.wakeLock) return;
+      const shouldLock = !document.hidden && !tabHidden && (match.phase === 'gliding' || match.phase === 'replay' || match.phase === 'ai_thinking');
+      if (shouldLock && !wakeSentinel) {
+        wakeSentinel = await navigator.wakeLock.request('screen');
+        wakeSentinel.addEventListener('release', () => { wakeSentinel = null; });
+      } else if (!shouldLock && wakeSentinel) {
+        await wakeSentinel.release();
+        wakeSentinel = null;
+      }
+    } catch (e) {
+      wakeSentinel = null;
+    }
+  }
+  document.addEventListener('visibilitychange', syncWakeLock);
+  setInterval(syncWakeLock, 2500);
+
+  // Instant ResizeObserver for Phone Portrait <-> Landscape <-> Tablet <-> Desktop
+  const stageWrapEl = document.getElementById('stageWrap');
+  if (typeof ResizeObserver !== 'undefined' && stageWrapEl) {
+    const stageRo = new ResizeObserver(() => {
+      renderer.resizeViewport();
+      drawMomentumGraph();
+    });
+    stageRo.observe(stageWrapEl);
+  }
+
+  // Desktop Pro Keyboard Shortcuts (<-/->/A/D Aim, Up/Down/W/S Weight, C Curl, Space/Enter Deliver & Sweep, X/H/Z/R/1-3/Esc)
+  window.addEventListener('keydown', (ev) => {
+    const tag = (ev.target && ev.target.tagName) ? ev.target.tagName.toUpperCase() : '';
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+    if (ev.metaKey || ev.ctrlKey || ev.altKey) return;
+
+    const openMod = ALL_CURLING_MODALS.find(m => m && m.classList.contains('open'));
+    if (ev.key === 'Escape') {
+      if (openMod) { closeModal(openMod); ev.preventDefault(); }
+      return;
+    }
+    if (openMod) return;
+
+    if (ev.key === 'ArrowLeft' || ev.key === 'a' || ev.key === 'A') { nudgeAim(-0.025); ev.preventDefault(); }
+    else if (ev.key === 'ArrowRight' || ev.key === 'd' || ev.key === 'D') { nudgeAim(0.025); ev.preventDefault(); }
+    else if (ev.key === 'ArrowUp' || ev.key === 'w' || ev.key === 'W') {
+      if (isHumanTurn()) {
+        const w = Math.min(1, renderer.scene.weight + 0.04);
+        updateWeightPullUI(w, true);
+      }
+      ev.preventDefault();
+    } else if (ev.key === 'ArrowDown' || ev.key === 's' || ev.key === 'S') {
+      if (isHumanTurn()) {
+        const w = Math.max(0.12, renderer.scene.weight - 0.04);
+        updateWeightPullUI(w, true);
+      }
+      ev.preventDefault();
+    } else if (ev.key === 'c' || ev.key === 'C') {
+      if (isHumanTurn()) el.btnCurlToggle.click();
+      ev.preventDefault();
+    } else if (ev.key === ' ' || ev.key === 'Enter') {
+      if (canHumanSweepGlidingStone()) {
+        audio.unlock();
+        match.sweepButtonHeld = true;
+        renderer.requestRender();
+      } else if (isHumanTurn() && !ev.repeat) {
+        audio.unlock();
+        deliverStone({
+          aimX: renderer.scene.aimX,
+          weight: renderer.scene.weight,
+          curlSign: renderer.scene.curlSign
+        });
+      }
+      ev.preventDefault();
+    } else if (ev.key === 'x' || ev.key === 'X') { el.btnXray.click(); ev.preventDefault(); }
+    else if (ev.key === 'h' || ev.key === 'H') { el.btnHint.click(); ev.preventDefault(); }
+    else if (ev.key === 'z' || ev.key === 'Z') { el.btnUndoShot.click(); ev.preventDefault(); }
+    else if (ev.key === 'r' || ev.key === 'R') { el.btnReplayShot.click(); ev.preventDefault(); }
+    else if (ev.key === '1') { renderer.setCameraPreset('skip', false); ev.preventDefault(); }
+    else if (ev.key === '2') { renderer.setCameraPreset('follow', false); ev.preventDefault(); }
+    else if (ev.key === '3') { renderer.setCameraPreset('house2d', false); ev.preventDefault(); }
+  });
+
+  window.addEventListener('keyup', (ev) => {
+    if (ev.key === ' ' || ev.key === 'Enter') {
+      match.sweepButtonHeld = false;
+    }
+  });
+
   window.addEventListener('resize', () => {
     renderer.resizeViewport();
     drawMomentumGraph();
@@ -4495,7 +5182,20 @@ function initCurlingGrandmasterApp(CLEAN_INITIAL_HTML) {
 
   applyTheme(prefs.theme);
   renderer.resizeViewport();
-  startNewCurlingMatch();
+  const retryLesson = document.getElementById('retryLesson');
+  retryLesson.onclick = () => { if (match.activePuzzle) loadAcademyChallenge(match.activePuzzle); };
+  saveSession = gmRuntime.session('curling', () => match.activePuzzle || ['gliding','replay'].includes(match.phase) ? null : {
+      match, stones:renderer.scene.stones, aimX:renderer.scene.aimX, weight:renderer.scene.weight, curlSign:renderer.scene.curlSign
+    }, saved => {
+    Object.assign(match, saved.match, {phase:saved.match.over ? 'over' : 'aiming', sweepButtonHeld:false});
+    Object.assign(renderer.scene, {stones:eng.cloneStones(saved.stones), aimX:saved.aimX, weight:saved.weight, curlSign:saved.curlSign});
+    syncCurlBtnUI();
+    updateScoreboardAndHud();
+    refreshAimXRay();
+    renderShotStripUI();
+    drawMomentumGraph();
+    if (!match.over && match.opponent === 'ai' && getActiveTeam() === eng.TEAM_GOLD) scheduleSkipAiShot();
+  }, startNewCurlingMatch, showToast);
 }
 
   if (document.readyState === 'loading') {
