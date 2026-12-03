@@ -1686,6 +1686,8 @@ function createBackgammonEngineModule() {
     const hitRiskW = new Uint8Array(25);
     const hitRiskB = new Uint8Array(25);
     const buildPower = new Uint8Array(25);
+    const hitRollsW = Array.from({length:25}, () => []);
+    const hitRollsB = Array.from({length:25}, () => []);
 
     for (const attacker of [WHITE, BLACK]) {
       const risks = attacker === WHITE ? hitRiskB : hitRiskW;
@@ -1702,11 +1704,14 @@ function createBackgammonEngineModule() {
             }
           }
         }
-        for (const point of hits) risks[point] += weight;
+        for (const point of hits) {
+          risks[point] += weight;
+          (attacker === WHITE ? hitRollsB : hitRollsW)[point].push(d1 + '–' + d2);
+        }
         for (const point of builds) buildPower[point] += weight;
       }
     }
-    return { hitRiskW, hitRiskB, buildPower };
+    return { hitRiskW, hitRiskB, buildPower, hitRollsW, hitRollsB };
   }
 
   // ===================== STRATEGIC EVALUATION, KEITH RACE & MARS (%) TELEMETRY =====================
@@ -5495,7 +5500,10 @@ function initBgGrandmasterApp(CLEAN_INITIAL_HTML) {
         const risk = side === eng.WHITE ? map.hitRiskW : map.hitRiskB;
         const blots = [], gates = [];
         for (let p = 1; p <= 24; p++) {
-          if (state.pts[p] === side) blots.push(p + ' (' + risk[p] + '/36)');
+          if (state.pts[p] === side && risk[p]) {
+            const rolls = (side === eng.WHITE ? map.hitRollsW : map.hitRollsB)[p];
+            blots.push(p + ' (%' + Math.round(100 * risk[p] / 36) + ' · ' + risk[p] + '/36 · zarlar ' + rolls.join(', ') + ')');
+          }
           if (state.pts[p] * side >= 2 && game.workingState.pts[p] * side < 2) gates.push(p);
         }
         return eng.formatSequenceNotation(candidate.steps.slice(game.playedSteps.length), side)

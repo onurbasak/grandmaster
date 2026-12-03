@@ -8154,7 +8154,12 @@ function initGrandmasterApp(CLEAN_INITIAL_HTML) {
     renderer.scene.hintArrows = [];
 
     if (match.viewPly > 0) {
-      const lastM = match.moves[match.viewPly - 1].move;
+      const record = match.moves[match.viewPly - 1];
+      const lastM = record.move;
+      if (record.cpLoss >= 100 && record.replyUci) {
+        const reply = viewBoard.parseMoveString(record.replyUci);
+        if (reply) renderer.scene.hintArrows = [{from:eng.mFrom(reply), to:eng.mTo(reply), color:[1,.64,.15,.88]}];
+      }
       renderer.scene.lastFrom = eng.mFrom(lastM);
       renderer.scene.lastTo = eng.mTo(lastM);
     } else {
@@ -8640,6 +8645,7 @@ function initGrandmasterApp(CLEAN_INITIAL_HTML) {
       rec.xaiExplanation += ' Değerlendirme kaybı: ' + (cpLoss / 100).toFixed(2) + ' piyon.';
     }
     rec.xaiDeltas = refinedCoach.deltas;
+    rec.replyUci = searchRes.pvUci?.[0] || '';
     rec.analysisComplete = true;
 
     if (searchRes.bestMove) {
@@ -8652,6 +8658,10 @@ function initGrandmasterApp(CLEAN_INITIAL_HTML) {
     }
 
     if (match.viewPly === match.moves.length) {
+      if (cpLoss >= 100 && searchRes.bestMove) {
+        renderer.scene.hintArrows = [{from:eng.mFrom(searchRes.bestMove), to:eng.mTo(searchRes.bestMove), color:[1,.64,.15,.88]}];
+        renderer.requestRender();
+      }
       updateEvalBarUI(afterWhiteCp);
       updateXaiPanelForCurrentPly();
     }

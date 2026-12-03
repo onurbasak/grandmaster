@@ -1622,7 +1622,7 @@ function createGoEngineModule() {
       return libs;
     }
 
-    function inspectMove(idx, forSide) {
+    function inspectMove(idx, forSide, showGroup = false) {
       const s = forSide || side;
       if (idx === PASS_MOVE) return { legal: true, capturedStones: [], newLiberties: 99 };
       if (!Number.isInteger(idx) || idx < 0 || idx >= total) return { legal: false, reason: 'outside' };
@@ -1648,7 +1648,8 @@ function createGoEngineModule() {
         }
       }
 
-      const selfLibs = countLibertiesFast(idx);
+      const group = showGroup ? getChainAndLiberties(idx) : null;
+      const selfLibs = group ? group.liberties.length : countLibertiesFast(idx);
       if (selfLibs === 0 && captured.length === 0) {
         grid[idx] = EMPTY;
         return { legal: false, reason: 'suicide' };
@@ -1673,7 +1674,7 @@ function createGoEngineModule() {
         return { legal: false, reason: 'superko' };
       }
 
-      return { legal: true, capturedStones: captured, newLiberties: selfLibs, nextHi: hi, nextLo: lo, nextKey: hKey };
+      return { legal: true, capturedStones: captured, group, newLiberties: selfLibs, nextHi: hi, nextLo: lo, nextKey: hKey };
     }
 
     function playMove(idx) {
@@ -1946,6 +1947,35 @@ function createGoEngineModule() {
   }
 
   // ===================== RAVE (AMAF) ACCELERATED HYBRID PUCT-MCTS =====================
+  // Read forcing ataris locally. The defender can extend or capture a surrounding chain.
+  function canForceCapture(board, target, attacker, depth, budget) {
+    if (board.grid[target] === EMPTY) return true;
+    if (!depth || --budget.left <= 0) return false;
+    const chain = board.getChainAndLiberties(target);
+    if (chain.liberties.length > 2) return false;
+    const attackTurn = board.side === attacker;
+    const replies = new Set(chain.liberties);
+    if (!attackTurn) {
+      for (const stone of chain.stones) for (const next of board.ortho[stone]) {
+        if (board.grid[next] === attacker && board.countLibertiesFast(next) === 1) {
+          replies.add(board.getChainAndLiberties(next).liberties[0]);
+        }
+      }
+    }
+    for (const move of replies) {
+      if (!board.playMove(move).ok) continue;
+      const captured = canForceCapture(board, target, attacker, depth - 1, budget);
+      board.undoMove();
+      if (captured === attackTurn) return attackTurn;
+    }
+    // A defender with no local reply can pass. The final capture still has to be legal.
+    if (attackTurn) return false;
+    board.playMove(PASS_MOVE);
+    const captured = canForceCapture(board, target, attacker, depth - 1, budget);
+    board.undoMove();
+    return captured;
+  }
+
   function scoreCandidatePriors(board, lastMoveIdx) {
     const N = board.size;
     const us = board.side;
@@ -1980,22 +2010,35 @@ function createGoEngineModule() {
       } else {
         const nb = board.ortho[idx];
         let atariTargets = 0;
+        const attacked = new Set();
+        const rescued = new Set();
         for (let k = 0; k < nb.length; k++) {
           const ni = nb[k];
           if (board.grid[ni] === us && board.countLibertiesFast(ni) === 1 && check.newLiberties >= 2) {
-            prior += 34.0;
+            if (!rescued.has(ni)) {
+              const group = board.getChainAndLiberties(ni);
+              for (const stone of group.stones) rescued.add(stone);
+              prior += 32 * group.stones.length;
+            }
           } else if (board.grid[ni] === opp) {
             const oppLibs = board.countLibertiesFast(ni);
             if (oppLibs === 2) {
-              prior += 13.5;
-              atariTargets++;
+              if (!attacked.has(ni)) {
+                const group = board.getChainAndLiberties(ni);
+                atariTargets++;
+                const variation = board.clone();
+                variation.playMove(idx);
+                if (canForceCapture(variation, ni, us, 5, {left:28})) prior += 32 * group.stones.length;
+                for (const stone of group.stones) attacked.add(stone);
+                prior += 12 + group.stones.length * 2;
+              }
             } else {
               prior += 3.4;
             }
           }
         }
         // Double Atari bonus!
-        if (atariTargets >= 2) prior += 22.0;
+        if (atariTargets >= 2) prior += 46;
       }
 
       if (lastMoveIdx >= 0) {
@@ -4727,6 +4770,20 @@ function initGoGrandmasterApp(CLEAN_INITIAL_HTML) {
       }
     }
 
+    // Mark the selected chain and its open intersections, including newly captured points.
+    if (chk?.group) {
+      ctx.strokeStyle = '#2563eb';
+      ctx.lineWidth = 2 * dpr;
+      for (const point of chk.group.stones.concat(chk.group.liberties)) {
+        const x = centerPx + (point % N - cxCol) * cellPx;
+        const y = centerPx + (Math.floor(point / N) - cyRow) * cellPx;
+        ctx.beginPath();
+        if (chk.group.stones.includes(point)) ctx.arc(x, y, stoneR * .68, 0, Math.PI * 2);
+        else ctx.rect(x - cellPx * .13, y - cellPx * .13, cellPx * .26, cellPx * .26);
+        ctx.stroke();
+      }
+    }
+
     // Translucent Ghost Stone at exact target intersection
     const isB = liveBoard.side === eng.BLACK;
     ctx.fillStyle = chk && chk.legal
@@ -5310,7 +5367,7 @@ function initGoGrandmasterApp(CLEAN_INITIAL_HTML) {
       clearTarget();
       return;
     }
-    const chk = liveBoard.inspectMove(idx, liveBoard.side);
+    const chk = liveBoard.inspectMove(idx, liveBoard.side, true);
     renderer.scene.hoverIdx = idx;
     renderer.scene.hoverSide = liveBoard.side;
     renderer.requestRender();

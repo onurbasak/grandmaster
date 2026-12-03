@@ -2629,7 +2629,16 @@ function createBilliardsEngineModule() {
     }
 
     candidates.sort((a, b) => (b.clearDirect ? 1 : 0) - (a.clearDirect ? 1 : 0));
-    return candidates;
+    // Include small aiming corrections for collision throw and jaw deflections.
+    const corrected = [];
+    for (const shot of candidates) {
+      if (shot.clearDirect && shot.spinY === 0) {
+        for (const delta of [-0.008, 0.008, -0.016, 0.016]) {
+          corrected.push({...shot, angle:shot.angle + delta});
+        }
+      }
+    }
+    return candidates.concat(corrected);
   }
 
   function evaluateSimulatedCandidate(ballsBefore, cueBallId, cand, gameMode, myGroup) {
@@ -4185,7 +4194,7 @@ function createPoolWebGLModule(canvas, engineRef) {
     for (let i = 0; i < scene.balls.length; i++) {
       const b = scene.balls[i];
       if (!b.active) continue;
-      gl.uniform4f(ovLoc.uColor, 0, 0, 0, 0.44);
+      gl.uniform4f(ovLoc.uColor, 0.015, 0.023, 0.029, 0.56);
       mat4FromQuatTransScale(mModel, 0, 0, 0, 1, b.x, 0.004, b.z, BALL_R * 1.08);
       gl.uniformMatrix4fv(ovLoc.uModel, false, mModel);
       gl.drawElements(gl.TRIANGLES, diskMesh.count, gl.UNSIGNED_SHORT, 0);

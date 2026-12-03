@@ -4818,7 +4818,12 @@ function initQuoridorGrandmasterApp(CLEAN_INITIAL_HTML) {
       el.ghostInfoPill.classList.remove('err');
       const lengths = gw.pathDeltas.map((delta, i) =>
         eng.PLAYER_NAMES_TR[i] + ' ' + (delta > 0 ? '+' : '') + delta);
-      el.ghostInfoPill.textContent = nota + ' · Yol değişimi (adım): ' + lengths.join(' · ');
+      const corner = eng.rcToSq(gw.wr, gw.wc);
+      const across = gw.ori === eng.ORI_H ? 9 : 1;
+      const along = gw.ori === eng.ORI_H ? 1 : 9;
+      const passage = sq => eng.sqToNotation(sq) + '–' + eng.sqToNotation(sq + across);
+      el.ghostInfoPill.textContent = nota + ' · Kapanan geçitler: ' + passage(corner) + ', ' +
+        passage(corner + along) + ' · Yol değişimi (adım): ' + lengths.join(' · ');
     } else {
       el.btnConfirmWall.style.display = 'none';
       el.ghostInfoPill.classList.add('err');

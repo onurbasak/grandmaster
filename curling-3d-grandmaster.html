@@ -1078,6 +1078,7 @@
       <p id="xaiBody" class="xai-body"></p>
       <details class="coach-details">
         <summary>Ayrıntılı analiz</summary>
+        <p>Buz sürtünmesi, dönüş ve süpürme katsayıları simülasyon varsayımlarıdır.</p>
         <div id="xaiChips" class="factor-row"></div>
       </details>
     </div>
@@ -2019,12 +2020,14 @@ function createCurlingEngineModule() {
         }
       }
     }
+    // Keeping an opponent in the rings leaves a scoring threat on the next shot.
+    scoreVal -= hs.rankedInHouse.filter(s => s.team !== team).length * 0.28;
     return scoreVal;
   }
 
   function buildAiCandidateList(stones, team, rem) {
     const candidates = [];
-    const drawTargetsX = [-1.25, -0.92, -0.64, -0.36, -0.12, 0.12, 0.36, 0.64, 0.92, 1.25];
+    const drawTargetsX = [-0.12, 0.12, -0.36, 0.36, -0.64, 0.64, -0.92, 0.92, -1.25, 1.25];
     const drawWeights = [0.41, 0.45, 0.50];
     for (let xi = 0; xi < drawTargetsX.length; xi++) {
       for (let wi = 0; wi < drawWeights.length; wi++) {
@@ -2033,6 +2036,7 @@ function createCurlingEngineModule() {
       }
     }
 
+    const draws = candidates.splice(0);
     if (rem >= 4) {
       candidates.push({ aimX: -0.35, weight: 0.25, curlSign: 1, shotType: 'Merkez Koruma (Center Guard)' });
       candidates.push({ aimX:  0.35, weight: 0.25, curlSign: -1, shotType: 'Merkez Koruma (Center Guard)' });
@@ -2044,6 +2048,9 @@ function createCurlingEngineModule() {
       const st = stones[i];
       if (!st.active || !st.inPlay) continue;
       if (st.team !== team) {
+        for (const sign of [-1, 1]) {
+          candidates.push({aimX:st.x - sign * 0.10, weight:0.93, curlSign:sign, shotType:'Merkezden vur-çıkar'});
+        }
         candidates.push({ aimX: st.x - 0.23, weight: 0.85, curlSign: 1, shotType: 'Takeout (Vur-Çıkar)' });
         candidates.push({ aimX: st.x + 0.23, weight: 0.85, curlSign: -1, shotType: 'Takeout (Vur-Çıkar)' });
         candidates.push({ aimX: st.x - 0.35, weight: 0.67, curlSign: 1, shotType: 'Hit & Roll (Vur-Saklan)' });
@@ -2054,7 +2061,12 @@ function createCurlingEngineModule() {
         candidates.push({ aimX: st.x + 0.28, weight: 0.60, curlSign: -1, shotType: 'Raise (Kendi Taşını Yükselt)' });
       }
     }
-    return candidates;
+    const ordered = [];
+    for (let i = 0; i < Math.max(draws.length, candidates.length); i++) {
+      if (i < draws.length) ordered.push(draws[i]);
+      if (i < candidates.length) ordered.push(candidates[i]);
+    }
+    return ordered;
   }
 
   function solveBestCurlingShotSync(opts) {
@@ -2078,8 +2090,8 @@ function createCurlingEngineModule() {
       launchStone(ns, c);
       sim.push(ns);
 
-      const dt = 1 / 95;
-      for (let s = 0; s < 1350; s++) {
+      const dt = 1 / 200;
+      for (let s = 0; s < 3000; s++) {
         if (!stepCurlingSubstep(sim, dt, 0.35, 888, null)) break;
       }
 
@@ -2131,8 +2143,8 @@ function createCurlingEngineModule() {
         launchStone(ns, c);
         sim.push(ns);
 
-        const dt = 1 / 85;
-        for (let s = 0; s < 1200; s++) {
+        const dt = 1 / 200;
+        for (let s = 0; s < 3000; s++) {
           if (!stepCurlingSubstep(sim, dt, 0.35, 888, null)) break;
         }
         const adj = adjudicateSettledShot(stones, sim, 888, thrownIdx, fgzLimit);
@@ -3232,7 +3244,7 @@ function createCurlingWebGLModule(canvas, engineRef) {
 
     // Tight Contact Ambient Occlusion Ring directly beneath each stone's running band
     gl.uniform1i(ovLoc.uMode, 1);
-    gl.uniform4f(ovLoc.uColor, 0, 0, 0, 0.42);
+    gl.uniform4f(ovLoc.uColor, 0.03, 0.05, 0.09, 0.54);
     for (let i = 0; i < scene.stones.length; i++) {
       const s = scene.stones[i];
       if (!s.active || !s.inPlay) continue;
