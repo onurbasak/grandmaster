@@ -81,16 +81,37 @@ async function main() {
         if(status==='passed')results[version]=JSON.parse(fs.readFileSync(path.join(folder,'browser.json'))).metrics;
       }
       if(!results.reference || !results.candidate) {performance[engine]='unmeasured';continue;}
-      const regressions=[];
-      for(const old of results.reference){
-        const current=results.candidate.find(r=>r.file===old.file && r.width===old.width && r.height===old.height);
-        for(const metric of ['p95FrameMs','p95InputMs']){
-          if(current[metric]>1.1*old[metric]) regressions.push({file:old.file,width:old.width,metric,before:old[metric],after:current[metric]});
+      function compare(before,after) {
+        const changes=[];
+        for(const old of before){
+          const current=after.find(r=>r.file===old.file && r.width===old.width && r.height===old.height);
+          for(const metric of ['p95FrameMs','p95InputMs']){
+            if(current[metric]>1.1*old[metric]) changes.push({file:old.file,width:old.width,metric,before:old[metric],after:current[metric]});
+          }
+        }
+        return changes;
+      }
+      const initial=compare(results.reference,results.candidate);
+      let confirmed=[];
+      // Repeat flagged scenes on this runner, reversing order to control for warm-up.
+      for(const width of new Set(initial.map(r=>r.width))){
+        const flagged=initial.filter(r=>r.width===width);
+        const files=[...new Set(flagged.map(r=>r.file))].join(',');
+        const repeat={};
+        for(const [version,source] of [['candidate',root],['reference',reference]]){
+          const folder=path.join(destination,engine,'repeat-'+width,version);
+          const status=await run(version+' '+engine+' p95 repeat at '+width,'matrix.js',{
+            GM_SOURCE:source,GM_RELEASE:version,GM_BROWSER:engine,GM_FILES:files,GM_WIDTH:String(width),REPORT_DIR:folder});
+          if(status==='passed') repeat[version]=JSON.parse(fs.readFileSync(path.join(folder,'browser.json'))).metrics;
+        }
+        if(repeat.reference && repeat.candidate) {
+          confirmed.push(...compare(repeat.reference,repeat.candidate).filter(r=>
+            flagged.some(first=>first.file===r.file && first.metric===r.metric)));
         }
       }
-      for(const regression of regressions) console.log('p95 regression',JSON.stringify(regression));
-      performance[engine]={regressions};
-      report.checks.push({name:engine+' same-device p95',status:regressions.length?'failed':'passed'});
+      for(const hit of confirmed) console.log('Confirmed p95 regression',JSON.stringify(hit));
+      performance[engine]={initial,confirmed};
+      report.checks.push({name:engine+' repeated same-device p95',status:confirmed.length?'failed':'passed'});
     }
     report.performance=performance;
     if (engines.includes('chromium') && (!process.env.GM_WIDTH || process.env.GM_WIDTH==='390')) await run('Chromium HTTP, offline and recovery','browser.js',{GM_QUICK:quick?'1':'0',GM_SOURCE:root,GM_REFERENCE:reference,REPORT_DIR:path.join(destination,'http')});

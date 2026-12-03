@@ -8,7 +8,9 @@ const engine = process.env.GM_BROWSER;
 const root = process.env.GM_SOURCE;
 const out = process.env.REPORT_DIR;
 const seed = Number(process.env.GM_SEED || 3201);
-const files = fs.readdirSync(root).filter(f=>f.endsWith('.html')).sort();
+const selectedFiles = process.env.GM_FILES?.split(',');
+const files = fs.readdirSync(root).filter(f=>f.endsWith('.html') && (!selectedFiles || selectedFiles.includes(f))).sort();
+assert(files.length,'No matrix files selected');
 const quick = process.env.GM_QUICK === '1';
 const repetitions = quick ? 1 : 5;
 const sizes = quick ? [[390,844]] : [[360,640],[390,844],[844,390],[820,1180],[1024,768],[1440,900]];
@@ -233,12 +235,28 @@ async function trial(browser,file,width,height,iteration) {
         assert.deepEqual(errors,[]);
         if(game==='satranc' && width===390 && process.env.GM_RELEASE==='candidate'){
           // Interrupt after the trusted move handler. Pagehide must flush the pending analysis.
+          // Delay delivery of the real search result in this one document. Fast workers
+          // can otherwise finish before WebKit dispatches pagehide for the navigation.
+          const marker='const runner = createResilientEngineRunner(createChessEngineModule, eng);';
+          const source=fs.readFileSync(path.join(root,file),'utf8');
+          assert(source.includes(marker),'Chess search runner changed');
+          await page.route('https://grandmaster.test/'+file,route=>route.fulfill({
+            contentType:'text/html; charset=utf-8',
+            body:source.replace(marker,marker+`
+              const searchBeforeReload = runner.search.bind(runner);
+              runner.search = async opts => {
+                const result = await searchBeforeReload(opts);
+                if (window.holdCoachResult) await new Promise(resolve => setTimeout(resolve, 10000));
+                return result;
+              };`)
+          }),{times:1});
           await page.reload();
           await page.getByRole('button',{name:'Yeni maç',exact:true}).click();
           const picker=page.locator('#keyboardMove');
           if(!await picker.evaluate(el=>el.open)) await picker.locator('summary').click();
           await picker.locator('option').first().waitFor({state:'attached'});
           await picker.locator('button').evaluate(button=>{
+            window.holdCoachResult=true;
             button.addEventListener('click',()=>location.reload(),{once:true});
           });
           await Promise.all([

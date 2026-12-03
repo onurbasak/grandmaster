@@ -2639,14 +2639,13 @@ function createLauncherAudio() {
     const sr = ac.sampleRate || 44100;
     const len = Math.floor(sr * 0.27);
     const buf = ac.createBuffer(2, len, sr);
-    for (let ch = 0; ch < 2; ch++) {
-      const d = buf.getChannelData(ch);
-      for (let i = 0; i < len; i++) {
-        const t = i / len;
-        const env = Math.pow(1 - t, 2.65);
-        const early = (i === Math.floor(sr * 0.018) || i === Math.floor(sr * 0.041)) ? 0.35 : 0.0;
-        d[i] = ((Math.random() * 2 - 1) * 0.48 + early) * env;
-      }
+    const left = buf.getChannelData(0), right = buf.getChannelData(1);
+    const firstReflection = Math.floor(sr * .018), secondReflection = Math.floor(sr * .041);
+    for (let i = 0; i < len; i++) {
+      const envelope = Math.pow(1 - i / len, 2.65);
+      const early = i === firstReflection || i === secondReflection ? .35 : 0;
+      left[i] = ((Math.random() * 2 - 1) * .48 + early) * envelope;
+      right[i] = ((Math.random() * 2 - 1) * .48 + early) * envelope;
     }
     return buf;
   }
@@ -3430,7 +3429,7 @@ function initGrandmasterHubApp(CLEAN_INITIAL_HTML) {
     document.querySelectorAll('.lab-card').forEach((card) => {
       card.classList.toggle('selected', parseInt(card.getAttribute('data-idx'), 10) === idx);
     });
-    drawRadarChart();
+    if (el.modalRadar.classList.contains('open')) drawRadarChart();
     drawInlineDesktopRadar();
   }
 
