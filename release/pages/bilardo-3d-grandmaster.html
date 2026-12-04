@@ -3615,6 +3615,7 @@ function createPoolWebGLModule(canvas, engineRef) {
     uniform int uTheme;
     uniform int uRole; // 0: Cloth, 1: Cushion, 2: FrameWood, 3: DiamondGoldTrim, 4: Ball, 5: CueStick
     uniform int uHasShadow;
+    uniform sampler2D uClothTex;
     uniform sampler2D uBallTex;
     uniform sampler2D uShadowTex;
     uniform vec2 uTileOff;
@@ -3710,7 +3711,7 @@ function createPoolWebGLModule(canvas, engineRef) {
       }
 
       if (uRole == 0 || uRole == 1) {
-        float weave = noise2(vWorldPos.xz * 65.0) * 0.06 + noise2(vWorldPos.xz * 18.0) * 0.04;
+        float weave = texture2D(uClothTex, vWorldPos.xz * 0.25).r * 0.10;
         vec3 base = (uRole == 0 ? clothCol : cushionCol) * (0.95 + weave);
 
         float spot = 1.12 - 0.15 * smoothstep(1.2, 5.2, length(vWorldPos.xz * vec2(0.72, 1.05)));
@@ -3806,7 +3807,43 @@ function createPoolWebGLModule(canvas, engineRef) {
   let shadowTarget = null;
   let tablePocket = null, tableCarom = null;
   let sphereMesh = null, cueMesh = null, diskMesh = null, diamondPlatesMesh = null;
-  let ballAtlasTex = null, diamondAtlasTex = null;
+  let ballAtlasTex = null, diamondAtlasTex = null, clothTexture = null;
+
+  // Bake two periodic noise bands once per WebGL context. Camera motion only
+  // changes the sampling coordinates and mip level of this world-space fabric.
+  function createClothTexture() {
+    const size = 512;
+    const pixels = new Uint8Array(size * size);
+    let seed = 318419;
+    function addBand(cells, weight) {
+      const values = new Float32Array(cells * cells);
+      for (let i = 0; i < values.length; i++) {
+        seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+        values[i] = seed / 4294967296;
+      }
+      for (let y = 0; y < size; y++) {
+        const v = (y + 0.5) * cells / size;
+        const row = Math.floor(v), next = (row + 1) % cells;
+        const fy = v - row, sy = fy * fy * (3 - 2 * fy);
+        for (let x = 0; x < size; x++) {
+          const u = (x + 0.5) * cells / size, col = Math.floor(u), right = (col + 1) % cells;
+          const fx = u - col, sx = fx * fx * (3 - 2 * fx);
+          const top = values[row*cells+col] * (1-sx) + values[row*cells+right] * sx;
+          const bottom = values[next*cells+col] * (1-sx) + values[next*cells+right] * sx;
+          pixels[y*size+x] += Math.round(weight * (top * (1-sy) + bottom * sy));
+        }
+      }
+    }
+    addBand(260, 153);
+    addBand(72, 102);
+    const texture = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, texture);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.LUMINANCE, size, size, 0, gl.LUMINANCE, gl.UNSIGNED_BYTE, pixels);
+    gl.generateMipmap(gl.TEXTURE_2D);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    return texture;
+  }
   let dynRibbonPos = null, dynRibbonUv = null, dynRibbonIdx = null;
 
   function initGpuResources() {
@@ -3825,6 +3862,7 @@ function createPoolWebGLModule(canvas, engineRef) {
       uTheme: gl.getUniformLocation(mainProg, 'uTheme'),
       uRole: gl.getUniformLocation(mainProg, 'uRole'),
       uHasShadow: gl.getUniformLocation(mainProg, 'uHasShadow'),
+      uClothTex: gl.getUniformLocation(mainProg, 'uClothTex'),
       uBallTex: gl.getUniformLocation(mainProg, 'uBallTex'),
       uShadowTex: gl.getUniformLocation(mainProg, 'uShadowTex'),
       uTileOff: gl.getUniformLocation(mainProg, 'uTileOff'),
@@ -3853,6 +3891,7 @@ function createPoolWebGLModule(canvas, engineRef) {
     cueMesh = buildCueStickMesh();
     diskMesh = buildDiskMesh(28);
     diamondPlatesMesh = buildDiamondNumberPlatesMesh();
+    clothTexture = createClothTexture();
     ballAtlasTex = createAramithBallAtlas();
     diamondAtlasTex = createDiamondNumberAtlas();
     shadowTarget = createShadowMapFbo();
@@ -4195,6 +4234,9 @@ function createPoolWebGLModule(canvas, engineRef) {
     mat4Identity(mModel);
     gl.uniformMatrix4fv(mainLoc.uModel, false, mModel);
 
+    gl.activeTexture(gl.TEXTURE2);
+    gl.bindTexture(gl.TEXTURE_2D, clothTexture);
+    gl.uniform1i(mainLoc.uClothTex, 2);
     bindMainMesh(tbl.clothMesh);
     gl.uniform1i(mainLoc.uRole, 0);
     gl.drawElements(gl.TRIANGLES, tbl.clothMesh.count, gl.UNSIGNED_SHORT, 0);
