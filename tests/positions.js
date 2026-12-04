@@ -3,7 +3,9 @@ const fs = require('node:fs');
 const path = require('node:path');
 const assert = require('node:assert/strict');
 const crypto = require('node:crypto');
-const positions = require('./fixtures/positions.json');
+const premium = process.argv.includes('--premium');
+const fixturePath = require.resolve(premium ? './fixtures/premium/positions.json' : './fixtures/positions.json');
+const positions = require(fixturePath);
 
 function engine(root, game) {
   const html = fs.readFileSync(path.join(root, game + '-3d-grandmaster.html'), 'utf8');
@@ -20,6 +22,7 @@ const probes = {
     for (const uci of result.pvUci) assert(board.makeMove(board.parseMoveString(uci)), uci);
     board.loadFEN(p.fen);
     assert(board.makeMove(board.parseMoveString(result.bestUci)));
+    if (p.accepted) return [result.bestUci, p.accepted.includes(result.bestUci)];
     return [result.bestUci, board.inCheck() && board.genLegalMoves().length === 0];
   },
   go(e, p, think) {
@@ -28,6 +31,12 @@ const probes = {
   },
   tavla(e, p, think) {
     const state = e.createCustomState(p);
+    if (p.decision) {
+      const match = {matchTarget: 9, matchScores: p.away.map(n => 9 - n), cubeValue: p.cube};
+      const decision = think(() => e.evaluateDoublingDecision(state, p.side, undefined, match));
+      const move = p.decision === 'take' ? (decision.opponentShouldTake ? 'take' : 'drop') : (decision.shouldDouble ? 'double' : 'hold');
+      return [move, move === p.decision];
+    }
     const result = think(() => e.solveBestTurnSync({state,level:2,side:e.WHITE,d1:p.dice[0],d2:p.dice[1],allowNoise:false}));
     return [e.formatSequenceNotation(result.bestSeq.steps,e.WHITE), result.bestSeq.endState.offW === p.target];
   },
@@ -36,6 +45,7 @@ const probes = {
     state.pawns = p.pawns.slice();
     state.wallsLeft.fill(p.walls);
     const result = think(() => e.searchBestMoveSync(state, 2, 180));
+    if (p.accepted) return [e.moveToNotation(result.move), p.accepted.includes(e.moveToNotation(result.move))];
     return [e.moveToNotation(result.move), Math.floor(e.applyMove(state,result.move).pawns[0]/9) === p.targetRow];
   },
   bilardo(e, p, think) {
@@ -62,7 +72,7 @@ const probes = {
     return [shot,scored && (p.target!=='remove-and-score' || removed)];
   }
 };
-const report={fixtureHash:crypto.createHash('sha256').update(fs.readFileSync(require.resolve('./fixtures/positions.json'))).digest('hex'),games:{}};
+const report={fixtureHash:crypto.createHash('sha256').update(fs.readFileSync(fixturePath)).digest('hex'),games:{}};
 for(const [game, rows] of Object.entries(positions)){
   const versions={};
   for(const [version,root] of Object.entries({reference:process.env.GM_REFERENCE,candidate:process.cwd()})){
@@ -80,9 +90,9 @@ for(const [game, rows] of Object.entries(positions)){
   }
   const score=rows=>rows.filter(p=>p.split==='acceptance' && p.ok).length;
   const before=score(versions.reference), after=score(versions.candidate);
-  const pass=['go','bilardo','curling'].includes(game)?after>before:after>=before;
+  const pass=premium ? after>=before && versions.candidate.some((p,i)=>p.split==='acceptance' && p.ok && !versions.reference[i].ok) : ['go','bilardo','curling'].includes(game)?after>before:after>=before;
   report.games[game]={before,after,pass,...versions};
   console.log(game,before,'→',after,' / '+rows.filter(p=>p.split==='acceptance').length,pass?'PASS':'FAIL');
   if(!pass)process.exitCode=1;
 }
-fs.writeFileSync(path.join(process.env.REPORT_DIR,'positions.json'),JSON.stringify(report,null,2)+'\n');
+fs.writeFileSync(path.join(process.env.REPORT_DIR,premium ? 'premium.json' : 'positions.json'),JSON.stringify(report,null,2)+'\n');
