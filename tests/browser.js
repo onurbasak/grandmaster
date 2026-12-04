@@ -30,6 +30,7 @@ for (const m of MODULES) {
   for (const sc of scripts) new Function(sc[1]);
 
   assert(/<meta\s+name="theme-color"\s+content="#/i.test(s), `Missing theme-color in ${m.file}`);
+  assert(/<link\b[^>]*rel="icon"[^>]*href="data:image\//i.test(s), `Missing offline tab icon in ${m.file}`);
   assert(/rel="apple-touch-icon"/i.test(s), `Missing apple-touch-icon in ${m.file}`);
   assert(s.includes('prefers-reduced-motion'), `Missing prefers-reduced-motion in ${m.file}`);
   assert(s.includes('btn-txt-lbl'), `Missing .btn-txt-lbl in ${m.file}`);
@@ -77,7 +78,7 @@ async function runAll7Live() {
     const metrics = [];
     let exceptions = [], consoleErrors = [];
     page.on('pageerror', error => exceptions.push(error.message));
-    page.on('console', message => { if(message.type()==='error') consoleErrors.push(message.text()); });
+    page.on('console', message => { if(message.type()==='error') consoleErrors.push(message.text() + ' ' + message.location().url.split('?')[0].slice(0,180)); });
 
     async function setViewport(width, height, mobile, scale = 2) {
       await send('Emulation.setTouchEmulationEnabled', { enabled: mobile });
