@@ -4831,6 +4831,7 @@ function initGoGrandmasterApp(CLEAN_INITIAL_HTML) {
   function describeTarget(chk) {
     if (chk?.legal) return chk.newLiberties + ' nefes · ' + chk.capturedStones.length + ' esir';
     const reasons = { occupied: 'Dolu kesişim', ko: 'Ko · hemen geri alınamaz', superko: 'Süperko · konum tekrarı', suicide: 'İntihar · nefes kalmıyor' };
+    if (chk?.reason === 'occupied' && chk.group) return 'Dolu kesişim · ' + chk.group.stones.length + ' taş · ' + chk.group.liberties.length + ' nefes';
     return reasons[chk?.reason] || 'Tahta dışında';
   }
 
@@ -5396,12 +5397,14 @@ function initGoGrandmasterApp(CLEAN_INITIAL_HTML) {
       return;
     }
     const chk = liveBoard.inspectMove(idx, liveBoard.side, true);
-    if (chk.legal && chk.group && renderer.scene.xrayEnabled) {
-      const variation = liveBoard.clone();
-      variation.playMove(idx);
+    if (chk.reason === 'occupied') chk.group = liveBoard.getChainAndLiberties(idx);
+    if (chk.group && renderer.scene.xrayEnabled) {
+      const variation = chk.legal ? liveBoard.clone() : liveBoard;
+      if (chk.legal) variation.playMove(idx);
+      const opponent = -variation.grid[idx];
       let best = -Infinity;
       for (const liberty of chk.group.liberties) {
-        const reply = variation.inspectMove(liberty, variation.side, true);
+        const reply = variation.inspectMove(liberty, opponent);
         if (!reply.legal) continue;
         const value = 16 * reply.capturedStones.length + Math.min(5, reply.newLiberties);
         if (value > best) { best = value; chk.localReply = liberty; }

@@ -44,6 +44,8 @@ jobs:
             node tests/verify_all.js --quick
           fi
       - if: always()
+        run: node tests/comparison-gallery.js
+      - if: always()
         uses: actions/upload-artifact@v4
         with:
           name: evidence-${{ matrix.browser }}-${{ matrix.width }}

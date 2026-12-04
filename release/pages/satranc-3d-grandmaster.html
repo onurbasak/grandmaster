@@ -7993,7 +7993,7 @@ function initGrandmasterApp(CLEAN_INITIAL_HTML) {
     setRichCoachText(el.xaiBody, rec.xaiExplanation || 'Konumsal değerlendirme güncelleniyor.');
     const pvTxt = (rec.pvSanList && rec.pvSanList.length)
       ? ('Aday cevap: ' + rec.pvSanList.slice(0, 4).join(' '))
-      : 'PV hesaplanıyor';
+      : rec.analysisDepth === 0 ? 'Analizi yinele' : 'PV hesaplanıyor';
     el.xaiPvBtn.textContent = pvTxt;
     renderFactorChips(rec.xaiDeltas || { material: 0, center: 0, kingSafety: 0, mobility: 0, pawnStructure: 0, threats: 0 });
   }
@@ -8673,9 +8673,15 @@ function initGrandmasterApp(CLEAN_INITIAL_HTML) {
 
   function finalizeMoveTelemetry(rec, searchRes) {
     if (searchRes.depth === 0) {
-      rec.analysisComplete = false;
+      rec.analysisComplete = true;
+      rec.analysisDepth = 0;
+      rec.pvSanList = [];
       rec.xaiExplanation = 'Arama süresi ilk derinlik tamamlanmadan doldu.';
+      match.baselineBestMove = 0;
+      match.baselineBestSanTr = '';
+      match.baselinePvUci = [];
       if (match.viewPly === match.moves.length) updateXaiPanelForCurrentPly();
+      saveSession();
       return;
     }
     const afterWhiteCp = searchRes.scoreWhiteCp;
