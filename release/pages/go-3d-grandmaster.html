@@ -3784,11 +3784,6 @@ function createGoWebGLModule(canvas, engineRef) {
     mat4Identity(mModel);
     gl.uniformMatrix4fv(mainLoc.uModel, false, mModel);
 
-    // 1A. 3D Tatami / Imperial Lacquer Floor Slab (y = -1.32)
-    bindMainMesh(meshes.tatamiMesh);
-    gl.uniform1i(mainLoc.uRole, 6);
-    gl.drawElements(gl.TRIANGLES, meshes.tatamiMesh.count, gl.UNSIGNED_SHORT, 0);
-
     // 1B. Kaya Goban Top Deck & Side Block
     bindMainMesh(meshes.topDeckMesh);
     gl.uniform1i(mainLoc.uRole, 0);
@@ -3839,6 +3834,13 @@ function createGoWebGLModule(canvas, engineRef) {
         gl.drawElements(gl.TRIANGLES, stoneMesh.count, gl.UNSIGNED_SHORT, 0);
       }
     }
+
+    // Opaque board and bowls already occupy the depth buffer. Shade only visible floor.
+    mat4Identity(mModel);
+    gl.uniformMatrix4fv(mainLoc.uModel, false, mModel);
+    bindMainMesh(meshes.tatamiMesh);
+    gl.uniform1i(mainLoc.uRole, 6);
+    gl.drawElements(gl.TRIANGLES, meshes.tatamiMesh.count, gl.UNSIGNED_SHORT, 0);
 
     // 2. X-RAY BOUZY INFLUENCE & TERRITORY HEATMAP + CROSSHAIR + ATARI HALOS + TOP-3 MCTS RINGS
     const N = scene.size;
