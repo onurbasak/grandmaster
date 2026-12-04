@@ -4078,8 +4078,16 @@ function createPoolWebGLModule(canvas, engineRef) {
     gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, m.ibo);
   }
 
+  let lastCasterKey, lastShadowTarget;
   function renderShadowPass(tbl) {
     if (!shadowTarget) return;
+    const cueVisible = scene.showCue && !scene.ballInHandActive && !scene.sandboxActive;
+    const cue = cueVisible ? [scene.cueBallId, scene.aimAngle, scene.elevationDeg, scene.pullPower, scene.spinX, scene.spinY].join(',') : '';
+    const balls = scene.balls.filter(b => b.active).map(b => [b.id,b.x,b.z,b.qx,b.qy,b.qz,b.qw].join(','));
+    const key = [scene.gameMode, cue, ...balls].join('|');
+    if (lastShadowTarget === shadowTarget && lastCasterKey === key) return;
+    lastCasterKey = key;
+    lastShadowTarget = shadowTarget;
     gl.bindFramebuffer(gl.FRAMEBUFFER, shadowTarget.fbo);
     gl.viewport(0, 0, SHADOW_SIZE, SHADOW_SIZE);
     gl.clearColor(1.0, 1.0, 1.0, 1.0);

@@ -3767,6 +3767,7 @@ function createQuoridorWebGLModule(canvas, eng) {
     return 6;
   }
 
+  let lastShadowState, lastShadowBuffer;
   function renderScene(now) {
     if (contextLost) return;
     const st = scene.state;
@@ -3788,58 +3789,68 @@ function createQuoridorWebGLModule(canvas, eng) {
       pPositions[p] = [px, py, pz];
     }
 
-    // PASS 1: 1024x1024 DIRECTIONAL 3D WALL & PAWN SHADOW MAP!
-    gl.bindFramebuffer(gl.FRAMEBUFFER, shadowFbo);
-    gl.viewport(0, 0, SHADOW_SIZE, SHADOW_SIZE);
-    gl.clearColor(1, 1, 1, 1);
-    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-    gl.enable(gl.DEPTH_TEST);
-    gl.depthFunc(gl.LEQUAL);
-    gl.disable(gl.BLEND);
-
-    gl.useProgram(shadowProg);
-    gl.uniformMatrix4fv(shadowLoc.uLightVP, false, mLightVP);
-
-    // Shadow: Placed Walls
-    bindShadow(meshes.wallMesh);
-    for (let i = 0; i < st.placedWalls.length; i++) {
-      const pw = st.placedWalls[i];
-      const [wx, wz] = wallToWorldXZ(pw.wr, pw.wc);
-      let wy = 0.00;
-      if (scene.wallAnim && scene.wallAnim.index === i) {
-        const u = Math.min(1, (now - scene.wallAnim.t0) / scene.wallAnim.dur);
-        wy = Math.pow(1 - u, 3) * 0.95;
-      }
-      mat4ComposeYRot(mModel, wx, wy, wz, pw.ori === eng.ORI_H ? 0 : (Math.PI * 0.5), 1, 1, 1);
-      gl.uniformMatrix4fv(shadowLoc.uModel, false, mModel);
-      gl.drawElements(gl.TRIANGLES, meshes.wallMesh.count, gl.UNSIGNED_SHORT, 0);
-    }
-
-    // Shadow: Reserve Rack Walls
-    bindShadow(meshes.rackWallMesh);
     const nearCount = np === 4 ? (st.wallsLeft[0] + st.wallsLeft[2]) : st.wallsLeft[0];
     const farCount = np === 4 ? (st.wallsLeft[1] + st.wallsLeft[3]) : st.wallsLeft[1];
-    for (let i = 0; i < Math.min(10, nearCount); i++) {
-      mat4ComposeYRot(mModel, -4.05 + i * 0.90, 0.01, 5.14, 0, 1, 1, 1);
-      gl.uniformMatrix4fv(shadowLoc.uModel, false, mModel);
-      gl.drawElements(gl.TRIANGLES, meshes.rackWallMesh.count, gl.UNSIGNED_SHORT, 0);
-    }
-    for (let i = 0; i < Math.min(10, farCount); i++) {
-      mat4ComposeYRot(mModel, -4.05 + i * 0.90, 0.01, -5.14, 0, 1, 1, 1);
-      gl.uniformMatrix4fv(shadowLoc.uModel, false, mModel);
-      gl.drawElements(gl.TRIANGLES, meshes.rackWallMesh.count, gl.UNSIGNED_SHORT, 0);
-    }
+    const animating = scene.pawnAnim || scene.wallAnim;
+    if (animating || lastShadowState !== st || lastShadowBuffer !== shadowFbo) {
+      // Each committed or restored position has its own state. Animations also change geometry.
+      lastShadowState = animating ? null : st;
+      lastShadowBuffer = shadowFbo;
+      // PASS 1: 1024x1024 DIRECTIONAL 3D WALL & PAWN SHADOW MAP!
+      gl.bindFramebuffer(gl.FRAMEBUFFER, shadowFbo);
+      gl.viewport(0, 0, SHADOW_SIZE, SHADOW_SIZE);
+      gl.clearColor(1, 1, 1, 1);
+      gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+      gl.enable(gl.DEPTH_TEST);
+      gl.depthFunc(gl.LEQUAL);
+      gl.disable(gl.BLEND);
 
-    // Shadow: All Pawns
-    bindShadow(meshes.pawnMesh);
-    for (let p = 0; p < np; p++) {
-      const [px, py, pz] = pPositions[p];
-      mat4ComposeYRot(mModel, px, py, pz, 0, 1, 1, 1);
-      gl.uniformMatrix4fv(shadowLoc.uModel, false, mModel);
-      gl.drawElements(gl.TRIANGLES, meshes.pawnMesh.count, gl.UNSIGNED_SHORT, 0);
+      gl.useProgram(shadowProg);
+      gl.uniformMatrix4fv(shadowLoc.uLightVP, false, mLightVP);
+
+      // Shadow: Placed Walls
+      bindShadow(meshes.wallMesh);
+      for (let i = 0; i < st.placedWalls.length; i++) {
+        const pw = st.placedWalls[i];
+        const [wx, wz] = wallToWorldXZ(pw.wr, pw.wc);
+        let wy = 0.00;
+        if (scene.wallAnim && scene.wallAnim.index === i) {
+          const u = Math.min(1, (now - scene.wallAnim.t0) / scene.wallAnim.dur);
+          wy = Math.pow(1 - u, 3) * 0.95;
+        }
+        mat4ComposeYRot(mModel, wx, wy, wz, pw.ori === eng.ORI_H ? 0 : (Math.PI * 0.5), 1, 1, 1);
+        gl.uniformMatrix4fv(shadowLoc.uModel, false, mModel);
+        gl.drawElements(gl.TRIANGLES, meshes.wallMesh.count, gl.UNSIGNED_SHORT, 0);
+      }
+
+      // Shadow: Reserve Rack Walls
+      bindShadow(meshes.rackWallMesh);
+      for (let i = 0; i < Math.min(10, nearCount); i++) {
+        mat4ComposeYRot(mModel, -4.05 + i * 0.90, 0.01, 5.14, 0, 1, 1, 1);
+        gl.uniformMatrix4fv(shadowLoc.uModel, false, mModel);
+        gl.drawElements(gl.TRIANGLES, meshes.rackWallMesh.count, gl.UNSIGNED_SHORT, 0);
+      }
+      for (let i = 0; i < Math.min(10, farCount); i++) {
+        mat4ComposeYRot(mModel, -4.05 + i * 0.90, 0.01, -5.14, 0, 1, 1, 1);
+        gl.uniformMatrix4fv(shadowLoc.uModel, false, mModel);
+        gl.drawElements(gl.TRIANGLES, meshes.rackWallMesh.count, gl.UNSIGNED_SHORT, 0);
+      }
+
+      // Shadow: All Pawns
+      bindShadow(meshes.pawnMesh);
+      for (let p = 0; p < np; p++) {
+        const [px, py, pz] = pPositions[p];
+        mat4ComposeYRot(mModel, px, py, pz, 0, 1, 1, 1);
+        gl.uniformMatrix4fv(shadowLoc.uModel, false, mModel);
+        gl.drawElements(gl.TRIANGLES, meshes.pawnMesh.count, gl.UNSIGNED_SHORT, 0);
+      }
+
     }
 
     // PASS 2: MAIN VIEWPORT
+    gl.enable(gl.DEPTH_TEST);
+    gl.depthFunc(gl.LEQUAL);
+    gl.disable(gl.BLEND);
     gl.bindFramebuffer(gl.FRAMEBUFFER, null);
     const w = canvas.width, h = canvas.height;
     gl.viewport(0, 0, w, h);

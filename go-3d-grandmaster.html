@@ -3667,8 +3667,15 @@ function createGoWebGLModule(canvas, engineRef) {
 
   const LEG_POS = [[-3.3, -3.3], [3.3, -3.3], [-3.3, 3.3], [3.3, 3.3]];
 
+  let shadowGrid, shadowTexture, shadowDead;
   function renderShadowPass(now, animMap) {
     if (!shadowTarget) return;
+    const dead = scene.deadStones ? Array.from(scene.deadStones).join(',') : '';
+    // Board synchronization replaces the grid. The light stays fixed during camera motion.
+    if (!animMap.size && shadowGrid === scene.grid && shadowTexture === shadowTarget && shadowDead === dead) return;
+    shadowGrid = animMap.size ? null : scene.grid;
+    shadowTexture = shadowTarget;
+    shadowDead = dead;
     gl.bindFramebuffer(gl.FRAMEBUFFER, shadowTarget.fbo);
     gl.viewport(0, 0, SHADOW_RES, SHADOW_RES);
     gl.clearColor(1.0, 1.0, 1.0, 1.0);

@@ -44,6 +44,7 @@ async function runAll7Live() {
   let upgradeRoot=process.env.GM_REFERENCE || workspaceDir;
   const server = http.createServer((req, res) => {
     const cleanUrl = decodeURIComponent((req.url || '/').split('?')[0]);
+    if (cleanUrl === '/favicon.ico') { res.writeHead(204); res.end(); return; }
     const upgrade=cleanUrl.startsWith('/upgrade/');
     const rel=(upgrade ? cleanUrl.slice(9) : cleanUrl.slice(1)) || 'index.html';
     const full=path.join(upgrade ? upgradeRoot : workspaceDir,rel);
@@ -228,7 +229,7 @@ async function runAll7Live() {
           assert(lost,'Context loss extension unavailable');await wait(800);await assertScene(m);
           await evalJs("navigator.serviceWorker.ready.then(()=>true)");
           await browserContext.setOffline(true);
-          await send('Page.reload',{ignoreCache:false});await wait(900);
+          await page.reload({waitUntil:'load'});
           // Read the snapshot flushed by pagehide, before accepting the resume dialog.
           const stateBefore = m.isLobby ? null : await evalJs(`JSON.parse(localStorage.getItem('gm_session_${m.prefix}')).state`);
           await chooseResume();await wait(150);await assertScene(m);
@@ -282,9 +283,11 @@ async function runAll7Live() {
         return !keys.includes(previous) && keys.some(k=>k.startsWith('grandmaster:'+new URL('.',location.href).href+':'));
       },oldCache);
       await browserContext.setOffline(true);
-      await send('Page.reload',{ignoreCache:false});await wait(900);
-      const deployedHash = require('node:crypto').createHash('sha256').update(fs.readFileSync(path.join(workspaceDir,'index.html'))).digest('hex');
-      const offlineHash = await evalJs(`fetch(location.href).then(r=>r.arrayBuffer()).then(b=>crypto.subtle.digest('SHA-256',b)).then(b=>Array.from(new Uint8Array(b),n=>n.toString(16).padStart(2,'0')).join(''))`);
+      const response=await page.reload({waitUntil:'load'});
+      assert(response && response.fromServiceWorker(),'Offline navigation must be served by the worker');
+      const hash=bytes=>require('node:crypto').createHash('sha256').update(bytes).digest('hex');
+      const deployedHash=hash(fs.readFileSync(path.join(workspaceDir,'index.html')));
+      const offlineHash=hash(await response.body());
       assert.equal(offlineHash,deployedHash,'Updated offline page bytes');
       assert.equal(await evalJs("localStorage.getItem('gm_upgrade_fixture')"),'saved');
       record({flow:'reference to candidate offline cache upgrade',status:'passed'});
