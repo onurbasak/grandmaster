@@ -1,6 +1,6 @@
 {
   "version": "candidate",
-  "time": "2026-12-04T15:48:02.526Z",
+  "time": "2026-12-04T16:09:57.784Z",
   "node": "v26.14.0",
   "platform": "darwin",
   "architecture": "arm64",
@@ -8,7 +8,7 @@
   "hashes": {
     "bilardo-3d-grandmaster.html": "d6cd0aeb4ea4141ffc9dff9cbff0852035e0d87e3ef1b374288659c2d27d2289",
     "curling-3d-grandmaster.html": "a795e923462941567f5f3d87aed89424b457ba5b836cc350ede8da7dc1a5a05a",
-    "go-3d-grandmaster.html": "72731d0586bfe6614ef8ec541f858b38b0774237001a817cf525425913307e13",
+    "go-3d-grandmaster.html": "64284e9b0fc104d0c66f88f299538d2034db2142b1db81175064b906f5a18caf",
     "index.html": "f336bdfdce428fa60c5e5141de1217cce0800a5cdd87e175ed3257508ffcecfb",
     "quoridor-3d-grandmaster.html": "835630bc802d6818ca7ce65dbb88eea7b644ac0bca17f87bb3348a9f5b787f83",
     "satranc-3d-grandmaster.html": "70ab7df9b357ec20fd63cf65ac6c189667243d1d600407ea61246dbfaae6263d",
