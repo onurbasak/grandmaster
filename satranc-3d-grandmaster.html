@@ -1201,7 +1201,12 @@
   #keyboardMove {font-size:12px; flex:none;}
   #keyboardMove summary {cursor:pointer;} #keyboardMove select, #keyboardMove button {padding:4px;}
   #paneCoach:has(#keyboardMove[open]) {overflow-y:auto;}
-</style>
+#lineBoard {display:grid;grid-template-columns:repeat(8,1fr);width:min(100%,15rem);aspect-ratio:1;margin:.4rem 0}
+    #lineBoard span {display:grid;place-items:center;color:#131820;font:clamp(14px,4vw,25px) Georgia,serif;background:#ddcfb6}
+    #lineBoard .dark {background:#859785}
+    #lineBoard .from {outline:2px dashed #663800;outline-offset:-3px}
+    #lineBoard .to {outline:3px solid #663800;outline-offset:-3px}
+  </style>
 </head>
 <body>
 <div class="app-shell">
@@ -1352,6 +1357,12 @@
       <p id="xaiBody" class="xai-body"></p>
       <details class="coach-details">
         <summary>Ayrıntılı analiz</summary>
+        <div id="lineReview" hidden>
+          <p id="lineCaption" aria-live="polite"></p>
+          <div id="lineBoard" role="img" aria-labelledby="lineCaption"></div>
+          <button id="linePrevious" type="button" class="mini-btn">Önceki adım</button>
+          <button id="lineNext" type="button" class="mini-btn">Sonraki adım</button>
+        </div>
         <div id="xaiFactors" class="factor-row"></div>
       </details>
     </div>
@@ -3610,7 +3621,7 @@ function createChessEngineModule() {
           let reduction = 0;
           const isQuiet = mCap(m) === 0 && mPromo(m) === 0;
           const givesChk = state.inCheck();
-          if (depth >= 3 && legalCount >= 4 && isQuiet && !inChk && !givesChk) {
+          if (!isPv && depth >= 3 && legalCount >= 4 && isQuiet && !inChk && !givesChk) {
             reduction = 1;
             if (depth >= 6 && legalCount >= 10) reduction = 2;
             const hVal = history[histIdx(-state.side, mFrom(m), mTo(m))];
@@ -3761,19 +3772,15 @@ function createChessEngineModule() {
           }
           if (validBook.length > 0) {
             const pick = validBook[(Math.random() * validBook.length) | 0];
-            // Quick depth 4 eval for telemetry & PV
-            deadline = performance.now() + 80;
-            stopSearch = false;
-            nodes = 0;
-            const sc = negamax(4, -INF, INF, 0, true);
-            const wCp = state.side === WHITE ? sc : -sc;
-            const pv = extractPvArray().map(moveToUci);
+            const quick = searchSync({...opts, allowBook:false, allowNoise:false,
+              maxDepth:Math.min(4,maxDepth), timeMs:Math.min(80,timeMs)});
+            const pv = quick.pvUci.slice();
             if (pv[0] !== moveToUci(pick)) pv.splice(0, pv.length, moveToUci(pick));
             return {
               bestMove: pick,
               bestUci: moveToUci(pick),
-              scoreWhiteCp: wCp,
-              depth: 4,
+              scoreWhiteCp: quick.scoreWhiteCp,
+              depth: quick.depth,
               pvUci: pv.slice(0, 6),
               nodes,
               fromBook: true
@@ -3792,7 +3799,7 @@ function createChessEngineModule() {
 
       let bestMove = legal[0];
       let bestScore = 0;
-      let completedDepth = 1;
+      let completedDepth = 0;
       let bestPv = [moveToUci(bestMove)];
 
       for (let d = 1; d <= maxDepth; d++) {
@@ -3805,7 +3812,7 @@ function createChessEngineModule() {
         if (!stopSearch && (sc <= alpha || sc >= beta)) {
           sc = negamax(d, -INF, INF, 0, true);
         }
-        if (stopSearch && d > 1) break;
+        if (stopSearch || performance.now() >= deadline) break;
 
         completedDepth = d;
         bestScore = sc;
@@ -3837,6 +3844,7 @@ function createChessEngineModule() {
           const chosen = pool[(Math.random() * pool.length) | 0];
           bestMove = chosen.m;
           bestScore = chosen.s;
+          if (bestPv[0] !== moveToUci(bestMove)) bestPv = [moveToUci(bestMove)];
         }
       }
 
@@ -3884,14 +3892,14 @@ function createChessEngineModule() {
           if (validBook.length > 0) {
             const pick = validBook[(Math.random() * validBook.length) | 0];
             setTimeout(() => {
-              const quick = searchSync({ startFen: opts.startFen, uciHistory, maxDepth: 3, timeMs: 35 });
+              const quick = searchSync({ startFen: opts.startFen, uciHistory, maxDepth: Math.min(3,maxDepth), timeMs: Math.min(35,timeMs) });
               const pv = quick.pvUci || [];
               if (pv[0] !== moveToUci(pick)) pv.splice(0, pv.length, moveToUci(pick));
               onDone({
                 bestMove: pick,
                 bestUci: moveToUci(pick),
                 scoreWhiteCp: quick.scoreWhiteCp,
-                depth: 3,
+                depth: quick.depth,
                 pvUci: pv.slice(0, 6),
                 nodes: quick.nodes,
                 fromBook: true
@@ -3919,10 +3927,11 @@ function createChessEngineModule() {
 
       let finalMove = rootLegal[0];
       let finalScore = 0;
-      let finalDepth = 1;
+      let finalDepth = 0;
       let finalPv = [moveToUci(rootLegal[0])];
 
       const rootScores = new Int32Array(rootLegal.length);
+      let completedScores = [];
 
       function orderRootMoves() {
         const pairs = rootLegal.map((m, idx) => ({ m, s: m === finalMove ? 9999999 : rootScores[idx] }));
@@ -3935,16 +3944,17 @@ function createChessEngineModule() {
 
       function finishSearch() {
         if (cancelled) return;
-        if (spec.noiseCp > 0 && rootLegal.length > 1 && opts.allowNoise) {
-          const topS = rootScores[0];
+        if (spec.noiseCp > 0 && completedScores.length > 1 && opts.allowNoise) {
+          const topS = finalScore;
           const pool = [];
           for (let i = 0; i < rootLegal.length; i++) {
-            if (topS - rootScores[i] <= spec.noiseCp) pool.push(i);
+            if (topS - completedScores[i].score <= spec.noiseCp) pool.push(i);
           }
           if (pool.length > 1) {
             const pickI = pool[(Math.random() * pool.length) | 0];
-            finalMove = rootLegal[pickI];
-            finalScore = rootScores[pickI];
+            finalMove = completedScores[pickI].move;
+            finalScore = completedScores[pickI].score;
+            if (finalPv[0] !== moveToUci(finalMove)) finalPv = [moveToUci(finalMove)];
           }
         }
         const scoreWhiteCp = state.side === WHITE ? finalScore : -finalScore;
@@ -3962,7 +3972,7 @@ function createChessEngineModule() {
       function stepSlice() {
         if (cancelled) return;
         const sliceStart = performance.now();
-        if (sliceStart >= hardEnd && curDepth > 1) {
+        if (sliceStart >= hardEnd) {
           finishSearch();
           return;
         }
@@ -3979,7 +3989,7 @@ function createChessEngineModule() {
           while (rootIdx < rootLegal.length) {
             const m = rootLegal[rootIdx];
             stopSearch = false;
-            deadline = Math.max(hardEnd, performance.now() + 25);
+            deadline = hardEnd;
 
             state.makeMove(m);
             let sc;
@@ -3993,7 +4003,7 @@ function createChessEngineModule() {
             }
             state.unmakeMove();
 
-            if (stopSearch && curDepth > 1) {
+            if (stopSearch || performance.now() >= hardEnd) {
               finishSearch();
               return;
             }
@@ -4025,6 +4035,7 @@ function createChessEngineModule() {
           finalScore = depthBestScore;
           finalDepth = curDepth;
           finalPv = depthPv;
+          if (opts.allowNoise) completedScores = rootLegal.map((move,i) => ({move, score:rootScores[i]}));
 
           if (Math.abs(finalScore) > MATE_BOUND) {
             finishSearch();
@@ -5790,7 +5801,7 @@ function createWebGLRendererModule(canvas, engineRef) {
         : 1.0;
 
       float fresnel = pow(1.0 - max(dot(N, V), 0.0), 3.2);
-      vec3 rimTerm = rimTint * fresnel * (effRole <= 1 ? 0.58 : 0.18);
+      vec3 rimTerm = rimTint * fresnel * (effRole <= 1 ? 0.74 : 0.18);
 
       vec3 baseDiffuse = albedo * (1.0 - metallic * 0.35);
       vec3 lit = baseDiffuse * (ambColor * contactAO + (diffKey * shadow * 0.82) + diffFill)
@@ -7893,7 +7904,55 @@ function initGrandmasterApp(CLEAN_INITIAL_HTML) {
     }
   }
 
+  const review = document.getElementById('lineReview');
+  const reviewPrev = document.getElementById('linePrevious');
+  const reviewNext = document.getElementById('lineNext');
+  let reviewFrames = [], reviewStep = 0;
+  function drawReview() {
+    const frame = reviewFrames[reviewStep];
+    if (!frame) return;
+    const squares = document.getElementById('lineBoard');
+    squares.textContent = '';
+    for (let i = 0; i < 64; i++) {
+      const sq = i ^ 56;
+      const cell = document.createElement('span');
+      const piece = frame.board[sq];
+      if (piece) cell.textContent = (piece > 0 ? ' ♙♘♗♖♕♔' : ' ♟♞♝♜♛♚')[Math.abs(piece)];
+      cell.className = ((i + (i >> 3)) % 2 ? 'dark ' : '') + (sq === frame.from ? 'from' : sq === frame.to ? 'to' : '');
+      squares.appendChild(cell);
+    }
+    document.getElementById('lineCaption').textContent = frame.label;
+    reviewPrev.disabled = reviewStep === 0;
+    reviewNext.disabled = reviewStep === reviewFrames.length - 1;
+  }
+  reviewPrev.onclick = () => { if (reviewStep > 0) { reviewStep--; drawReview(); } };
+  reviewNext.onclick = () => { if (reviewStep + 1 < reviewFrames.length) { reviewStep++; drawReview(); } };
+  function prepareReview(record) {
+    reviewFrames = [];
+    reviewStep = 0;
+    review.hidden = true;
+    if (!record?.playedLine || !record.fenBefore) return;
+    const board = eng.createBoard();
+    if (!board.loadFEN(record.fenBefore)) return;
+    const threat = record.threatUci;
+    reviewFrames.push({board:board.board.slice(), label:threat ? 'Hamleden önce · rakibin tehdidi ' + threat : 'Hamleden önce',
+      from:threat ? eng.algToSq(threat.slice(0,2)) : -1, to:threat ? eng.algToSq(threat.slice(2,4)) : -1});
+    for (const [label,line] of [['Oynanan', record.playedLine], ['Motorun seçimi', record.candidateUci || []]]) {
+      board.loadFEN(record.fenBefore);
+      let moves = '';
+      for (const uci of line) {
+        const m = board.parseMoveString(uci);
+        if (!m) break;
+        moves += ' ' + board.moveToSan(m,true);
+        if (!board.makeMove(m)) break;
+        reviewFrames.push({board:board.board.slice(), from:eng.mFrom(m), to:eng.mTo(m), label:label + ' ·' + moves});
+      }
+    }
+    review.hidden = false;
+    drawReview();
+  }
   function updateXaiPanelForCurrentPly() {
+    prepareReview(match.moves[match.viewPly - 1]);
     if (match.academyStage && match.viewPly === 0) {
       const st = match.academyStage;
       el.xaiBadge.textContent = '🎯';
@@ -8520,6 +8579,7 @@ function initGrandmasterApp(CLEAN_INITIAL_HTML) {
       badge: match.academyStage ? '!!' : '!',
       badgeLabel: match.academyStage ? 'Muhteşem' : 'İyi',
       badgeColor: match.academyStage ? '#22d3ee' : '#34d399',
+      candidateUci: (match.baselinePvUci || []).slice(0,3),
       candidateLine: formatPvToTurkishSan(fenBefore, match.baselinePvUci).slice(0, 3),
       bestSanTr: match.baselineBestSanTr || sanTr,
       pvSanList: [],
@@ -8612,6 +8672,12 @@ function initGrandmasterApp(CLEAN_INITIAL_HTML) {
   }
 
   function finalizeMoveTelemetry(rec, searchRes) {
+    if (searchRes.depth === 0) {
+      rec.analysisComplete = false;
+      rec.xaiExplanation = 'Arama süresi ilk derinlik tamamlanmadan doldu.';
+      if (match.viewPly === match.moves.length) updateXaiPanelForCurrentPly();
+      return;
+    }
     const afterWhiteCp = searchRes.scoreWhiteCp;
     rec.evalAfterWhiteCp = afterWhiteCp;
     rec.winProbWhiteAfter = eng.cpToWinProb(afterWhiteCp);
@@ -8650,6 +8716,8 @@ function initGrandmasterApp(CLEAN_INITIAL_HTML) {
     rec.xaiExplanation = refinedCoach.explanation;
     if (cpLoss >= 100 && rec.fenBefore && rec.pvSanList.length) {
       const threat = eng.findOpponentThreat(rec.fenBefore);
+      rec.threatUci = threat?.uci;
+      rec.playedLine = [rec.uci, ...searchRes.pvUci.slice(0,2)];
       if (threat?.sanTr) rec.xaiExplanation += ' Önceki konumda rakibin tehdidi: **' + threat.sanTr + '**.';
       rec.xaiExplanation += ' Oynanan: **' + rec.sanTr + ' ' + rec.pvSanList.slice(0, 2).join(' ') + '**.';
       if (rec.candidateLine?.length && rec.bestSanTr !== rec.sanTr) {

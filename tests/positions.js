@@ -79,6 +79,10 @@ const probes = {
   }
 };
 const report={fixtureHash:crypto.createHash('sha256').update(fs.readFileSync(fixturePath)).digest('hex'),games:{}};
+if (premium) {
+  const frozen = fs.readFileSync(path.join(__dirname,'fixtures/premium/SHA256SUMS'),'utf8').split(/\s+/)[0];
+  assert.equal(report.fixtureHash, frozen, 'Premium fixture digest');
+}
 for(const [game, rows] of Object.entries(positions)){
   const versions={};
   for(const [version,root] of Object.entries({reference:process.env.GM_REFERENCE,candidate:process.cwd()})){
@@ -98,7 +102,7 @@ for(const [game, rows] of Object.entries(positions)){
   }
   const score=rows=>rows.filter(p=>p.split==='acceptance' && p.ok).length;
   const before=score(versions.reference), after=score(versions.candidate);
-  const pass=premium ? after>=before && versions.candidate.some((p,i)=>p.split==='acceptance' && p.ok && !versions.reference[i].ok) : ['go','bilardo','curling'].includes(game)?after>before:after>=before;
+  const pass=premium ? after>=before && versions.candidate.some((p,i)=>p.split==='acceptance' && p.ok && !versions.reference[i].ok) : after === rows.filter(p => p.split === 'acceptance').length;
   report.games[game]={before,after,pass,...versions};
   console.log(game,before,'→',after,' / '+rows.filter(p=>p.split==='acceptance').length,pass?'PASS':'FAIL');
   if(!pass)process.exitCode=1;

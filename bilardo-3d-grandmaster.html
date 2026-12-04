@@ -1823,12 +1823,13 @@ function createBilliardsEngineModule() {
           const dx = b.x - pk[0], dz = b.z - pk[1];
           const dist = Math.hypot(dx, dz);
           if (dist < pk[2]) {
+            const vEntry = Math.hypot(b.vx, b.vz);
             b.active = false;
             b.vx = 0; b.vz = 0; b.wx = 0; b.wy = 0; b.wz = 0;
             if (shotTracker) {
               shotTracker.pocketed.push({ id: b.id, pocketIdx: p, x: pk[0], z: pk[1] });
               if (shotTracker.events) {
-                shotTracker.events.push({ type: 'pocket', id: b.id, x: pk[0], z: pk[1], speed: 2.5 });
+                shotTracker.events.push({ type: 'pocket', id: b.id, x: pk[0], z: pk[1], speed: vEntry });
               }
             }
             break;
@@ -2082,7 +2083,7 @@ function createBilliardsEngineModule() {
     const diamondSummary = formatDiamondSummary(tracker.cueRailHits, cueStartPos);
 
     return {
-      cuePath,
+      cuePath, sampleStride:isElevatedCurve ? 2 : 4,
       ghostPos, objectExitAngle,
       objPath,
       finalCue,
@@ -2657,7 +2658,35 @@ function createBilliardsEngineModule() {
         }
       }
     }
-    return candidates.concat(corrected);
+    // Try a reflected object-ball path when the direct pocket line is blocked.
+    const banks = [];
+    for (const ob of legalTargets) for (let p = 0; p < POCKETS.length; p++) {
+      const [px, pz] = POCKETS[p];
+      for (const [axis, rail] of [['x', BALL_R-HALF_L], ['x', HALF_L-BALL_R],
+                                   ['z', BALL_R-HALF_W], ['z', HALF_W-BALL_R]]) {
+        const xRail = axis === 'x';
+        const start = xRail ? ob.x : ob.z, end = xRail ? px : pz;
+        if ((start-rail)*(end-rail) <= 0) continue;
+        const normal = rail-start + (rail-end) * .92 / RESTITUTION_RAIL;
+        const dx = xRail ? normal : px-ob.x, dz = xRail ? pz-ob.z : normal;
+        const t = (rail-start)/normal;
+        const bx = ob.x+t*dx, bz = ob.z+t*dz;
+        if (Math.abs(bx)>HALF_L || Math.abs(bz)>HALF_W ||
+            !isPathClear(balls, ob.x, ob.z, bx, bz, ob.id, cueBallId) ||
+            !isPathClear(balls, bx, bz, px, pz, ob.id, cueBallId)) continue;
+        const length = Math.hypot(dx, dz);
+        const gx = ob.x - 2 * BALL_R * dx / length, gz = ob.z - 2 * BALL_R * dz / length;
+        if ((gx - cb.x) * dx + (gz - cb.z) * dz <= 0) continue;
+        banks.push({cutCos:((gx-cb.x)*dx+(gz-cb.z)*dz)/(length*Math.hypot(gx-cb.x,gz-cb.z)), angle:Math.atan2(gz - cb.z, gx - cb.x), power:.76, spinX:0, spinY:0,
+          elevationDeg:4, targetId:ob.id, pocketIdx:p, clearDirect:false});
+      }
+    }
+    banks.sort((a,b) => b.cutCos - a.cutCos);
+    const direct = candidates.filter(c => c.clearDirect);
+    // Speed changes the cut and the rebound near a pocket jaw.
+    const speeds = direct.filter(c => c.spinY === 0).flatMap(c =>
+      [.38, .72, .92].map(power => ({...c, power})));
+    return direct.concat(banks, corrected, speeds, candidates.filter(c => !c.clearDirect));
   }
 
   function evaluateSimulatedCandidate(ballsBefore, cueBallId, cand, gameMode, myGroup) {
@@ -3672,7 +3701,7 @@ function createPoolWebGLModule(canvas, engineRef) {
 
         vec3 R = reflect(-V, N);
         float softbox = smoothstep(0.76, 0.86, R.y) * (1.0 - smoothstep(0.42, 0.68, abs(R.x * 0.45))) * (1.0 - smoothstep(0.32, 0.55, abs(R.z * 0.75)));
-        float specSharp = pow(max(dot(N, H1), 0.0), 170.0) * 1.15 * sh + pow(max(dot(N, H2), 0.0), 120.0) * 0.48;
+        float specSharp = pow(max(dot(N, H1), 0.0), 148.0) * 0.98 * sh + pow(max(dot(N, H2), 0.0), 120.0) * 0.48;
         float fresnel = pow(1.0 - max(dot(N, V), 0.0), 3.5);
 
         vec3 hdr = baseCol * (amb * ao + diff) + vec3(1.0, 0.99, 0.96) * (specSharp + softbox * 0.62) + clothCol * fresnel * 0.38;
@@ -4257,6 +4286,15 @@ function createPoolWebGLModule(canvas, engineRef) {
       drawPolylineRibbon(scene.lastTrace.prediction, 0.014, BALL_R, 0.94, 0.74, 0.22, 0.55);
       drawPolylineRibbon(scene.lastTrace.actual, 0.007, BALL_R + 0.005, 0.33, 0.93, 0.83, 0.9);
     }
+    if (scene.xrayEnabled && scene.lastTrace?.divergence) {
+      const [x,z] = scene.lastTrace.divergence;
+      gl.uniform1i(ovLoc.uMode, 3);
+      gl.uniform4f(ovLoc.uColor, 1.0, 0.42, 0.18, 0.95);
+      mat4FromQuatTransScale(mModel, 0, 0, 0, 1, x, 0.018, z, BALL_R);
+      gl.uniformMatrix4fv(ovLoc.uModel, false, mModel);
+      bindOvMesh(diskMesh);
+      gl.drawElements(gl.TRIANGLES, diskMesh.count, gl.UNSIGNED_SHORT, 0);
+    }
     const activePrev = scene.hintPreview || ((scene.showCue && !scene.sandboxActive) ? scene.xrayPreview : null);
     if (activePrev) {
       const isHint = !!scene.hintPreview;
@@ -4699,10 +4737,11 @@ function createPoolAudioModule() {
       playContact('rail', wx, wz, Math.min(.55, .025 + speed * .066), cam);
     },
 
-    playPocketDrop(wx, wz, cam) {
-      vibrate([20, 28, 30]);
-      playContact('pocket', wx, wz, .40, cam);
-      playContact('pocket', wx, wz, .14, cam, .88, .047);
+    playPocketDrop(wx, wz, cam, speed = 2.5) {
+      const impact = Math.min(.62, .23 + speed * .07);
+      vibrate(Math.round(8 + 22 * impact));
+      playContact('pocket', wx, wz, impact, cam);
+      playContact('pocket', wx, wz, impact * .32, cam, .88, .047);
     },
 
     playCaromOrVictory(isMatchWin) {
@@ -5332,7 +5371,7 @@ function initPoolGrandmasterApp(CLEAN_INITIAL_HTML) {
       if (eng.stepPhysicsSubstep(renderer.scene.balls, fixedDt, match.mode, tr, true)) {
         stillMoving = true;
       }
-      if (!replayState.active && lastReplayRecord && ++lastReplayRecord.ticks % 8 === 0) {
+      if (!replayState.active && lastReplayRecord && lastReplayRecord.ticks++ % lastReplayRecord.prediction.sampleStride === 0) {
         const cue = renderer.scene.balls.find(b => b.id === lastReplayRecord.cueBallId);
         if (cue?.active) lastReplayRecord.actualPath.push([cue.x, cue.z]);
       }
@@ -5348,7 +5387,7 @@ function initPoolGrandmasterApp(CLEAN_INITIAL_HTML) {
           if (ev.type === 'ball') audio.playBallCollision(ev.x, ev.z, ev.speed, renderer.cam);
           else if (ev.type === 'rail') audio.playRailHit(ev.x, ev.z, ev.speed, renderer.cam);
           else if (ev.type === 'pocket') {
-            audio.playPocketDrop(ev.x, ev.z, renderer.cam);
+            audio.playPocketDrop(ev.x, ev.z, renderer.cam, ev.speed);
             renderer.spawnPocketBurst(ev.x, ev.z, ev.id);
           }
         }
@@ -5525,6 +5564,12 @@ function initPoolGrandmasterApp(CLEAN_INITIAL_HTML) {
       const predicted = lastReplayRecord.prediction;
       xai.chips.push('X-Ray · kalın iz tahmin, ince iz gerçek');
       renderer.scene.lastTrace = {prediction:predicted.cuePath, actual:lastReplayRecord.actualPath};
+      const actual = lastReplayRecord.actualPath;
+      const diverged = predicted.cuePath.findIndex(([x,z], i) => i < actual.length && Math.hypot(x-actual[i][0], z-actual[i][1]) > .027);
+      if (diverged > 0) {
+        renderer.scene.lastTrace.divergence = actual[diverged];
+        xai.chips.push('İlk iz ayrımı · ' + (((diverged - 1) * predicted.sampleStride + 1) / 240).toFixed(2) + ' sn');
+      } else xai.chips.push('Ortak iz boyunca sapma 0,027 masa biriminin altında.');
       if (predicted.ghostPos && lastReplayRecord.contact) {
         const delta = Math.hypot(predicted.ghostPos[0] - lastReplayRecord.contact[0], predicted.ghostPos[1] - lastReplayRecord.contact[1]);
         xai.chips.push('Temas sapması · masa boyunun %' + (100 * delta / (2 * eng.HALF_L)).toFixed(2));

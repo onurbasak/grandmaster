@@ -2476,6 +2476,15 @@ function createQuoridorEngineModule() {
     for (let i = 0; i < pawnMoves.length; i++) ordered.push(pawnMoves[i]);
     while (wIdx < keptWalls.length) ordered.push(keptWalls[wIdx++]);
 
+    // If the next player can finish immediately, search the legal evasions first.
+    const next = (p + 1) % np;
+    if (generatePawnMoves(st, next).some(m => isGoalSquareForPlayer(m.to, next))) {
+      const defenses = ordered.filter(m => {
+        const after = applyMove(st, m);
+        return !generatePawnMoves(after, next).some(reply => isGoalSquareForPlayer(reply.to, next));
+      });
+      if (defenses.length) return defenses;
+    }
     return ordered;
   }
 
@@ -3298,7 +3307,7 @@ function createQuoridorWebGLModule(canvas, eng) {
       float diff = max(dot(N, L1), 0.0) * 0.72 * shObj + max(dot(N, L2), 0.0) * 0.24 + 0.30;
       float spec = pow(max(dot(N, H1), 0.0), shininess) * specStr * shObj;
       if (uRole == 2) albedo *= mix(0.68, 1.0, smoothstep(0.0, 0.18, vLocalPos.y));
-      float rim = pow(1.0 - max(dot(N, V), 0.0), 3.0) * 0.20;
+      float rim = pow(1.0 - max(dot(N, V), 0.0), 3.0) * 0.27;
       vec3 col = acesFilm((albedo * diff + vec3(spec + rim + softbox)) * 1.05);
       gl_FragColor = vec4(col, uAlpha);
     }
@@ -4859,7 +4868,7 @@ function initQuoridorGrandmasterApp(CLEAN_INITIAL_HTML) {
       const along = gw.ori === eng.ORI_H ? 1 : 9;
       const passage = sq => eng.sqToNotation(sq) + '–' + eng.sqToNotation(sq + across);
       el.ghostInfoPill.textContent = nota + ' · Kapanan geçitler: ' + passage(corner) + ', ' +
-        passage(corner + along) + ' · Yol değişimi (adım): ' + lengths.join(' · ');
+        passage(corner + along) + ' · Yol değişimi (adım): ' + lengths.join(' · ') + (gw.reply ? ' · Rakip yanıtı ' + gw.reply : '');
     } else {
       el.btnConfirmWall.style.display = 'none';
       el.ghostInfoPill.classList.add('err');
@@ -4884,6 +4893,15 @@ function initQuoridorGrandmasterApp(CLEAN_INITIAL_HTML) {
       opponent:chk.opponent,
       oppDelta: chk.oppDelta || 0
     };
+    if (chk.legal) {
+      const preview = renderer.scene.ghostWall;
+      const after = eng.applyMove(st, preview);
+      aiRunner.search(after, 2, 90).then(result => {
+        if (renderer.scene.ghostWall !== preview || !result?.move) return;
+        preview.reply = eng.moveToNotation(result.move);
+        syncGhostWallHud();
+      });
+    }
     renderer.scene.hintMove = null;
     if (!chk.legal && (!previous || previous.legal || previous.reasonTr !== (chk.reasonTr || ''))) {
       audio.playIllegalBuzz();

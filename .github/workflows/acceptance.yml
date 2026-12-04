@@ -15,7 +15,7 @@ jobs:
       fail-fast: false
       matrix:
         browser: [chromium, webkit]
-        width: ${{ fromJSON((github.ref == 'refs/heads/codex/grandmaster-acceptance' || startsWith(github.ref, 'refs/tags/') || github.event_name == 'workflow_dispatch') && '[390,360,844,820,1024,1440]' || '[390]') }}
+        width: ${{ fromJSON((github.ref == 'refs/heads/acceptance/premium-six-games' || startsWith(github.ref, 'refs/tags/') || github.event_name == 'workflow_dispatch') && '[390,360,844,820,1024,1440]' || '[390]') }}
     env:
       GM_MATRIX_ONLY: 1
       GM_WIDTH: ${{ matrix.width }}
@@ -26,7 +26,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
         with:
-          ref: 95bb930365c59c7fae59d6d66c45adb673baac4e
+          ref: c8ba447b7f7f8b8c88d39c444a6bc5c173852690
           path: reference-pages
       - uses: actions/setup-node@v4
         with:
@@ -38,7 +38,7 @@ jobs:
       - run: node scripts/package-pages.js
       - name: Test candidate
         run: |
-          if [[ "$GITHUB_REF" == refs/heads/codex/grandmaster-acceptance || "$GITHUB_REF" == refs/tags/* || "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then
+          if [[ "$GITHUB_REF" == refs/heads/acceptance/premium-six-games || "$GITHUB_REF" == refs/tags/* || "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then
             node tests/verify_all.js
           else
             node tests/verify_all.js --quick
@@ -60,7 +60,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        width: ${{ fromJSON((github.ref == 'refs/heads/codex/grandmaster-acceptance' || startsWith(github.ref, 'refs/tags/') || github.event_name == 'workflow_dispatch') && '[390,360,844,820,1024,1440]' || '[390]') }}
+        width: ${{ fromJSON((github.ref == 'refs/heads/acceptance/premium-six-games' || startsWith(github.ref, 'refs/tags/') || github.event_name == 'workflow_dispatch') && '[390,360,844,820,1024,1440]' || '[390]') }}
     env:
       GM_WIDTH: ${{ matrix.width }}
       GM_REFERENCE: ${{ github.workspace }}/reference-pages
@@ -69,7 +69,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
         with:
-          ref: 95bb930365c59c7fae59d6d66c45adb673baac4e
+          ref: c8ba447b7f7f8b8c88d39c444a6bc5c173852690
           path: reference-pages
       - uses: actions/setup-node@v4
         with:

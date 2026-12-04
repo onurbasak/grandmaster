@@ -2042,7 +2042,7 @@ function createGoEngineModule() {
                 atariTargets++;
                 const variation = board.clone();
                 variation.playMove(idx);
-                if (canForceCapture(variation, ni, us, 5, {left:28})) prior += 14 * group.stones.length;
+                if (canForceCapture(variation, ni, us, Math.min(2 * N, 24), {left:72})) prior += 14 * group.stones.length;
                 for (const stone of group.stones) attacked.add(stone);
                 prior += 12 + group.stones.length * 2;
               }
@@ -2063,9 +2063,9 @@ function createGoEngineModule() {
         else if (mDist === 3) prior += 3.0;
       }
 
-      if (minEdge === 0 && stoneCount < N * N * 0.40) {
+      if (minEdge === 0 && !check.capturedStones.length && stoneCount < N * N * 0.40) {
         prior *= 0.22;
-      } else if (minEdge === 1 && stoneCount < N * N * 0.20) {
+      } else if (minEdge === 1 && !check.capturedStones.length && stoneCount < N * N * 0.20) {
         prior *= 0.58;
       } else if (N >= 13 && (edgeDistX === 2 || edgeDistX === 3) && (edgeDistY === 2 || edgeDistY === 3)) {
         prior += 7.0;
@@ -3363,7 +3363,7 @@ function createGoWebGLModule(canvas, engineRef) {
         float diff = max(dot(N, L1), 0.0) * 0.74 * shDeck + max(dot(N, L2), 0.0) * 0.24 + 0.30;
         float specPower = (uTheme == 1 || uTheme == 3) ? 92.0 : 64.0;
         float specAmt = (uTheme == 1 || uTheme == 3) ? 0.52 : 0.32;
-        float spec = pow(max(dot(N, H1), 0.0), specPower) * specAmt * sh * (1.0 - gridSample.a * 0.6);
+        float spec = pow(max(dot(N, H1), 0.0), specPower) * specAmt * sh * (1.0 - gridSample.a * 0.9);
         gl_FragColor = vec4(acesFilm((surf * diff + vec3(spec)) * 1.12), 1.0);
         return;
       }
@@ -4805,6 +4805,13 @@ function initGoGrandmasterApp(CLEAN_INITIAL_HTML) {
       }
     }
 
+    if (chk?.localReply != null) {
+      const x = centerPx + (chk.localReply % N - cxCol) * cellPx;
+      const y = centerPx + (Math.floor(chk.localReply / N) - cyRow) * cellPx;
+      ctx.beginPath(); ctx.moveTo(x, y - stoneR / 2);
+      ctx.lineTo(x + stoneR / 2, y + stoneR / 2); ctx.lineTo(x - stoneR / 2, y + stoneR / 2);
+      ctx.closePath(); ctx.strokeStyle = '#9a3412'; ctx.stroke();
+    }
     // Translucent Ghost Stone at exact target intersection
     const isB = liveBoard.side === eng.BLACK;
     ctx.fillStyle = chk && chk.legal
@@ -4818,7 +4825,7 @@ function initGoGrandmasterApp(CLEAN_INITIAL_HTML) {
     ctx.restore();
 
     const coord = eng.idxToCoord(hoverIdx, N);
-    if (el.loupeLabel) el.loupeLabel.textContent = coord + ' · ' + describeTarget(chk);
+    if (el.loupeLabel) el.loupeLabel.textContent = coord + ' · ' + describeTarget(chk) + (chk.localReply != null ? ' · Yerel yanıt ' + eng.idxToCoord(chk.localReply, match.size) : '');
   }
 
   function describeTarget(chk) {
@@ -5389,6 +5396,17 @@ function initGoGrandmasterApp(CLEAN_INITIAL_HTML) {
       return;
     }
     const chk = liveBoard.inspectMove(idx, liveBoard.side, true);
+    if (chk.legal && chk.group && renderer.scene.xrayEnabled) {
+      const variation = liveBoard.clone();
+      variation.playMove(idx);
+      let best = -Infinity;
+      for (const liberty of chk.group.liberties) {
+        const reply = variation.inspectMove(liberty, variation.side, true);
+        if (!reply.legal) continue;
+        const value = 16 * reply.capturedStones.length + Math.min(5, reply.newLiberties);
+        if (value > best) { best = value; chk.localReply = liberty; }
+      }
+    }
     renderer.scene.hoverIdx = idx;
     renderer.scene.hoverSide = liveBoard.side;
     renderer.requestRender();
@@ -5404,7 +5422,7 @@ function initGoGrandmasterApp(CLEAN_INITIAL_HTML) {
     announceCoordinate(idx, coord);
     el.btnConfirmPlace.disabled = !chk.legal;
     el.btnConfirmPlace.style.display = 'inline-flex';
-    el.btnConfirmPlace.textContent = (chk.legal ? '✓ Taşı koy · ' : '') + coord + ' · ' + describeTarget(chk);
+    el.btnConfirmPlace.textContent = (chk.legal ? '✓ Taşı koy · ' : '') + coord + ' · ' + describeTarget(chk) + (chk.localReply != null ? ' · Yerel yanıt ' + eng.idxToCoord(chk.localReply, match.size) : '');
     el.btnConfirmPlace.dataset.valid = chk.legal ? '1' : '0';
   }
 

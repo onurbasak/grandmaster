@@ -2050,6 +2050,14 @@ function createCurlingEngineModule() {
     }
 
     const draws = candidates.splice(0);
+    // Alternate hammer draws around both sides of a centre guard at the same weight.
+    if (stones.some(s => s.active && s.inPlay && s.z > BUTTON_Z + 1.8)) {
+      const around = [];
+      for (const weight of [.343, .352, .36]) for (const sign of [-1, 1]) {
+        around.push({aimX:-sign * .73, weight, curlSign:sign, shotType:'Koruma arkasına yerleşme'});
+      }
+      draws.unshift(...around);
+    }
     if (rem >= 4) {
       candidates.push({ aimX: -0.35, weight: 0.25, curlSign: 1, shotType: 'Merkez Koruma (Center Guard)' });
       candidates.push({ aimX:  0.35, weight: 0.25, curlSign: -1, shotType: 'Merkez Koruma (Center Guard)' });
@@ -2639,7 +2647,7 @@ function createCurlingWebGLModule(canvas, engineRef) {
 
         float sh = sampleShadowPCF(vShadowCoord);
         vec3 nPerturb = normalize(N + vec3((pebble - 0.5) * 0.085, 0.0, (pebble - 0.5) * 0.085));
-        float specIce = pow(max(dot(nPerturb, H1), 0.0), 108.0) * 0.68 * sh;
+        float specIce = pow(max(dot(nPerturb, H1), 0.0), 126.0) * 0.54 * sh;
         float fresIce = pow(1.0 - max(dot(N, V), 0.0), 3.4) * 0.24;
         vec3 rawCol = mix(paint, iceBase, 0.16) * (0.94 + 0.08 * pebble) * (0.68 + 0.32 * sh) + vec3(specIce + fresIce + softbox * 0.08);
         gl_FragColor = vec4(acesFilm(rawCol * 1.06), 1.0);
@@ -3654,7 +3662,7 @@ function createCurlingAudioModule() {
     },
 
     playGraniteCollision(wx, wz, relSpeed, cam) {
-      vibrate([22, 24, 32]);
+      vibrate(Math.round(5 + 18 * Math.min(1, relSpeed / 2.5)));
       const ac = ensureAc();
       if (!ac) return;
       const pan = makePanner(ac, wx, wz, cam);
@@ -4308,6 +4316,8 @@ function initCurlingGrandmasterApp(CLEAN_INITIAL_HTML) {
     const wpRed = eng.computeWinExpectancyRed(match.scores[0], match.scores[1], renderer.scene.stones, match.hammerTeam);
     const badge = shotPts4 === 4 ? '!!' : (shotPts4 === 3 ? '!' : '??');
 
+    const teamLabel = hs.scoringTeam === eng.TEAM_RED ? 'Kırmızı' : 'Altın';
+    xai.chips.push('End ' + match.currentEnd + ' · ' + (hs.points ? teamLabel + ' şu anda ' + hs.points + ' sayı alıyor' : 'ev boş veya eşit') + ' · Maç ' + match.scores.join('–'));
     const delivered = adj.finalStones.find(s => s.id === match.deliveredStoneId);
     if (delivered?.inPlay) {
       const distance = Math.hypot(delivered.x, delivered.z - eng.BUTTON_Z);

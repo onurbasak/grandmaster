@@ -2073,7 +2073,7 @@ function createBackgammonEngineModule() {
   }
 
   // ===================== JANOWSKI LIVE-CUBE DOUBLING & %21.5 TAKE-POINT ENGINE =====================
-  function evaluateDoublingDecision(state, offerSide, ev = evaluatePositionDetailed(state)) {
+  function evaluateDoublingDecision(state, offerSide, ev = evaluatePositionDetailed(state), match) {
     const moverWinP = offerSide === WHITE ? ev.winProbWhite : (1 - ev.winProbWhite);
     const oppWinP = 1 - moverWinP;
     const moverGammonP = offerSide === WHITE ? ev.gammonWhite : ev.gammonBlack;
@@ -2081,16 +2081,19 @@ function createBackgammonEngineModule() {
 
     // Janowski Live-Cube Efficiency (x ~ 0.72 -> Live Take-Point = 21.5% in pure gammonless game, rises when doubler has Mars threat!)
     const baseLiveTakePoint = 0.215;
-    const effectiveTakePoint = Math.min(0.34, baseLiveTakePoint + moverGammonP * 0.26 - oppGammonP * 0.12);
+    const moverIndex = offerSide === WHITE ? 0 : 1;
+    const away = match && match.matchTarget - match.matchScores[moverIndex];
+    const cubeWinsMatch = match && away <= match.cubeValue;
+    const effectiveTakePoint = cubeWinsMatch ? 0 : Math.min(0.34, baseLiveTakePoint + moverGammonP * 0.26 - oppGammonP * 0.12);
 
     const cubelessMoverEq = (2 * moverWinP - 1) + (moverGammonP - oppGammonP);
     // Too Good to Double: Cubeless equity > +1.06 with significant Mars threat (> 0.26)!
     const tooGoodToDouble = cubelessMoverEq > 1.06 && moverGammonP >= 0.24;
     const opponentShouldTake = oppWinP >= effectiveTakePoint;
-    const shouldDouble = !tooGoodToDouble && (moverWinP >= 0.66 || cubelessMoverEq >= 0.42);
+    const shouldDouble = !cubeWinsMatch && !tooGoodToDouble && (moverWinP >= 0.66 || cubelessMoverEq >= 0.42);
 
     return {
-      shouldDouble,
+      shouldDouble, cubeWinsMatch,
       tooGoodToDouble,
       opponentShouldTake,
       moverWinProb: moverWinP,
@@ -3098,7 +3101,7 @@ function createBgWebGLModule(canvas, engineRef) {
         shininess = 104.0; specAmt = 0.82;
       }
 
-      if (uRole == 4 || uRole == 5) albedo *= 0.69 + 0.31 * smoothstep(-0.1, 0.7, N.y);
+      if (uRole == 4 || uRole == 5) albedo *= 0.60 + 0.40 * smoothstep(-0.1, 0.7, N.y);
       albedo += vec3(0.35, 0.85, 0.65) * uHighlight * 0.38;
 
       float diff = max(dot(N, L1), 0.0) * 0.78 * sh + max(dot(N, L2), 0.0) * 0.25 + 0.28;
@@ -4504,7 +4507,7 @@ function initBgGrandmasterApp(CLEAN_INITIAL_HTML) {
     syncSeats();
     syncScreenLock();
     const offerSide = game.phase === 'acad_cube_resp' ? eng.BLACK : game.turnSide;
-    const cube = eng.evaluateDoublingDecision(s, offerSide, ev);
+    const cube = eng.evaluateDoublingDecision(s, offerSide, ev, academyState.active ? null : game);
     document.getElementById('liveTakePoint').textContent = '%' + cube.takePointPct.toFixed(1);
     document.getElementById('liveDefense').textContent = '%' + (cube.oppWinProb * 100).toFixed(1);
     el.btnOfferCube.textContent = (game.cubeValue * 2) + '× Vido Çek';
@@ -4922,7 +4925,7 @@ function initBgGrandmasterApp(CLEAN_INITIAL_HTML) {
 
     if (game.opponent === 'ai' && game.turnSide === eng.BLACK && !game.over) {
       if (canPlayerOfferDouble(eng.BLACK)) {
-        const cubeDec = eng.evaluateDoublingDecision(renderer.scene.state, eng.BLACK);
+        const cubeDec = eng.evaluateDoublingDecision(renderer.scene.state, eng.BLACK, undefined, academyState.active ? null : game);
         if (cubeDec.shouldDouble) {
           promptCubeResponse(cubeDec);
           return;
@@ -5066,7 +5069,7 @@ function initBgGrandmasterApp(CLEAN_INITIAL_HTML) {
     const st = eng.BG_ACADEMY[academyState.index];
     if (!st) return;
     const offerSide = st.type === 'cube_response' ? eng.BLACK : eng.WHITE;
-    const dec = eng.evaluateDoublingDecision(renderer.scene.state, offerSide);
+    const dec = eng.evaluateDoublingDecision(renderer.scene.state, offerSide, undefined, academyState.active ? null : game);
 
     if (choice === st.expectedAction) {
       let explain = '';
@@ -5150,17 +5153,18 @@ function initBgGrandmasterApp(CLEAN_INITIAL_HTML) {
     const offerSide = (academyState.active && eng.BG_ACADEMY[academyState.index].type === 'cube_response')
       ? eng.BLACK
       : game.turnSide;
-    const dec = eng.evaluateDoublingDecision(renderer.scene.state, offerSide);
+    const dec = eng.evaluateDoublingDecision(renderer.scene.state, offerSide, undefined, academyState.active ? null : game);
     const sideLbl = offerSide === eng.WHITE ? 'Beyaz' : 'Siyah';
     let verdictLbl = 'Henüz Vido İçin Erken';
-    if (dec.tooGoodToDouble) verdictLbl = 'Vido Çekilemeyecek Kadar İyi (Mars Avı!)';
+    if (dec.cubeWinsMatch) verdictLbl = 'Küpü tut · tek galibiyet maçı bitirir';
+    else if (dec.tooGoodToDouble) verdictLbl = 'Vido Çekilemeyecek Kadar İyi (Mars Avı!)';
     else if (dec.shouldDouble && dec.opponentShouldTake) verdictLbl = '2× Vido Çek / Rakip Kabul Etmeli (Take)';
     else if (dec.shouldDouble && !dec.opponentShouldTake) verdictLbl = '2× Vido Çek / Rakip Pas Geçmeli (Drop!)';
 
     updateXaiCoachUI({
       badge: '📐',
       headline: `Vido tahmini · ${canPlayerOfferDouble(offerSide) ? verdictLbl : "Bu tur vido verilemez"}`,
-      body: `Küp ${game.cubeValue}× · ${game.cubeOwner === 0 ? "ortada" : game.cubeOwner === eng.WHITE ? "Beyazda" : "Siyahta"} · Maç ${game.matchScores.join("–")}/${game.matchTarget}. **${sideLbl} Kazanma: %${(dec.moverWinProb * 100).toFixed(1)}** (Mars: **%${(dec.moverGammonProb * 100).toFixed(1)}**) · Savunan Şansı: **%${(dec.oppWinProb * 100).toFixed(1)}** · **Canlı Take-Point Eşiği: %${dec.takePointPct}** (Baz %21.5 + Mars düzeltmesi).`,
+      body: `Küp ${game.cubeValue}× · ${game.cubeOwner === 0 ? "ortada" : game.cubeOwner === eng.WHITE ? "Beyazda" : "Siyahta"} · Maç ${game.matchScores.join("–")}/${game.matchTarget}. **${sideLbl} Kazanma: %${(dec.moverWinProb * 100).toFixed(1)}** (Mars: **%${(dec.moverGammonProb * 100).toFixed(1)}**) · Savunan Şansı: **%${(dec.oppWinProb * 100).toFixed(1)}** · **Canlı Take-Point Eşiği: %${dec.takePointPct}** ${dec.cubeWinsMatch ? 'Pas maç kaybettirir. Kabul, savunana kazanma şansı verir.' : '(Mars olasılığına göre düzeltilmiş eşik).'}`,
       deltas: { race: dec.moverEquity * 0.25, primes: 0, homeBoard: 0, safety: 0, barPressure: 0 }
     });
     showToast(`Take-Point Eşiği: %${dec.takePointPct} · ${verdictLbl}`);
@@ -5399,7 +5403,7 @@ function initBgGrandmasterApp(CLEAN_INITIAL_HTML) {
     }
     const nextCube = game.cubeValue * 2;
     if (game.opponent === 'ai') {
-      const dec = eng.evaluateDoublingDecision(renderer.scene.state, game.turnSide);
+      const dec = eng.evaluateDoublingDecision(renderer.scene.state, game.turnSide, undefined, academyState.active ? null : game);
       if (dec.opponentShouldTake) {
         game.cubeValue = nextCube;
         game.cubeOwner = eng.BLACK;
@@ -5412,7 +5416,7 @@ function initBgGrandmasterApp(CLEAN_INITIAL_HTML) {
         handleGameWon(game.turnSide, game.cubeValue, 1);
       }
     } else {
-      promptCubeResponse(eng.evaluateDoublingDecision(renderer.scene.state, game.turnSide));
+      promptCubeResponse(eng.evaluateDoublingDecision(renderer.scene.state, game.turnSide, undefined, academyState.active ? null : game));
     }
   });
 
@@ -5874,7 +5878,7 @@ function initBgGrandmasterApp(CLEAN_INITIAL_HTML) {
         }
       }
     } else if (game.phase === 'cube_prompt') {
-      promptCubeResponse(eng.evaluateDoublingDecision(renderer.scene.state, game.turnSide));
+      promptCubeResponse(eng.evaluateDoublingDecision(renderer.scene.state, game.turnSide, undefined, academyState.active ? null : game));
     } else if (game.over && Math.max(...game.matchScores) < game.matchTarget) startNextGameInMatch();
     else if (!game.over && game.opponent === 'ai' && game.turnSide === eng.BLACK) afterHandDelay(rollDiceAndBeginTurn, 450);
     refreshTelemetryAndHud();

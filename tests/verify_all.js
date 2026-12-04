@@ -17,9 +17,9 @@ const digest = data => crypto.createHash('sha256').update(data).digest('hex');
 const hashes = Object.fromEntries(fs.readdirSync('.').filter(f=>f.endsWith('.html')).map(f=>[f,digest(fs.readFileSync(f))]));
 const report = {version:'candidate',time:new Date().toISOString(),node:process.version,platform:process.platform,
   architecture:process.arch,seed,hashes,checks:[],physicalDevice:'unmeasured',performance:'unmeasured'};
-async function run(name,file,env={}) {
+async function run(name,file,env={},args=[]) {
   console.log('RUNNING',name);
-  const child=spawn(process.execPath,[path.join(__dirname,file)],{env:{...process.env,GM_SEED:seed,...env},stdio:['ignore','pipe','pipe']});
+  const child=spawn(process.execPath,[path.join(__dirname,file),...args],{env:{...process.env,GM_SEED:seed,...env},stdio:['ignore','pipe','pipe']});
   let log='', timer;
   const armWatchdog = () => {
     clearTimeout(timer);
@@ -51,26 +51,21 @@ async function main() {
   const baseline = fs.mkdtempSync(path.join(os.tmpdir(),'gm-baseline-'));
   try {
     const deployed = process.env.GM_DEPLOYED_REFERENCE;
-    const reference = deployed ? path.resolve(deployed) : path.join(baseline,'v4');
+    const reference = deployed ? path.resolve(deployed) : baseline;
     if (!deployed) {
-      fs.mkdirSync(reference);
-      for (const [archive,dir] of [['v3.2.tar.gz',baseline],['v4/source.tar.gz',reference]]) {
-        const result = spawnSync('tar',['-xzf',path.join(__dirname,'baseline',archive),'-C',dir]);
-        assert.equal(result.status,0);
-      }
+      const unpack = spawnSync('tar',['-xzf',path.join(__dirname,'baseline/c8ba447/pages.tar.gz'),'-C',reference]);
+      assert.equal(unpack.status,0);
     }
-    for(const [dir,manifest] of [[reference,'v4/SHA256SUMS'], ...(!deployed ? [[baseline,'v3.2.sha256']] : [])]){
-      for(const line of fs.readFileSync(path.join(__dirname,'baseline',manifest),'utf8').trim().split('\n')){
-        const [hash,file]=line.split(/\s+/);
-        // Pages ships the runtime inline in each verified HTML document.
-        if(deployed && file==='scripts/offline-runtime.js') continue;
-        assert.equal(digest(fs.readFileSync(path.join(dir,file))),hash,file);
-      }
+    const manifest = fs.readFileSync(path.join(__dirname,'baseline/c8ba447/SHA256SUMS'),'utf8');
+    for (const line of manifest.trim().split('\n')) {
+      const [hash,file] = line.split(/\s+/);
+      assert.equal(digest(fs.readFileSync(path.join(reference,file))),hash,file);
     }
-    const legacy=deployed ? reference : baseline;
+    const legacy = reference;
     for (const file of ['engines.js','audio.cjs','billiards.cjs','backgammon.cjs','go.cjs','matches.js','recovery.js']) await run(file,file,{GM_REFERENCE:legacy});
-    await run('Fixed-budget Academy comparison','strength.js',{GM_REFERENCE:legacy,GM_REFERENCE_LABEL:deployed?'deployed':'3.2',REPORT_DIR:destination});
+    await run('Fixed-budget Academy comparison','strength.js',{GM_REFERENCE:legacy,GM_REFERENCE_LABEL:'c8ba447',REPORT_DIR:destination});
     await run('Frozen tactical positions','positions.js',{GM_REFERENCE:reference,REPORT_DIR:destination});
+    await run('New tactical positions','positions.js',{GM_REFERENCE:reference,REPORT_DIR:destination},['--premium']);
     const performance = {};
     for (const engine of engines) {
       const results = {};
@@ -107,7 +102,7 @@ async function main() {
         if(repeat.reference && repeat.candidate) {
           confirmed.push(...compare(repeat.reference,repeat.candidate).filter(r=>
             flagged.some(first=>first.file===r.file && first.metric===r.metric)));
-        }
+        } else report.checks.push({name:engine+' reverse-order repeat '+width,status:'unavailable'});
       }
       for(const hit of confirmed) console.log('Confirmed p95 regression',JSON.stringify(hit));
       performance[engine]={initial,confirmed};
