@@ -4786,7 +4786,12 @@ function initCurlingGrandmasterApp(CLEAN_INITIAL_HTML) {
       renderer.requestRender();
 
       const coach = eng.generateTurkishCurlingXai(Object.assign({}, sol, { isSuggestion: true }));
-      updateXaiPanel({ badge: '💡', headline: coach.headline, body: coach.body, chips: coach.chips });
+      const team = getActiveTeam(), house = eng.computeHouseScore(renderer.scene.stones);
+      const stonesLeft = match.stonesPerEnd - match.stonesThrown;
+      const standing = house.points ? (house.scoringTeam === team ? 'Sizin' : 'Rakibin') + ' ' + house.points + ' sayısı var.' : 'Evde henüz sayı yok.';
+      const aim = sol.weight > .6 ? 'Rakip taşı evden uzaklaştırma' : sol.weight < .3 ? 'Sonraki atışın önünü kapatma' : 'Merkeze daha yakın durma';
+      coach.chips.push('End ' + match.currentEnd + ' · ' + standing + ' Kalan taş ' + stonesLeft);
+      updateXaiPanel({ badge: '💡', headline: coach.headline, body: coach.body + ' ' + aim + ' hedefleniyor.', chips: coach.chips });
       showToast(`Öneri Hizalandı — Sağ çubuğu %${Math.round(sol.weight * 100)} seviyesine çekin!`);
     });
   });

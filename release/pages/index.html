@@ -1,0 +1,4372 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#060910">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Büyükusta 3B">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4Ij48ZGVmcz48cmFkaWFsR3JhZGllbnQgaWQ9ImciIGN4PSIzMCUiIGN5PSIyNSUiIHI9Ijc1JSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2ZlZjA4YSIvPjxzdG9wIG9mZnNldD0iNDglIiBzdG9wLWNvbG9yPSIjZWFiMzA4Ii8+PHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjMGYxNzJhIi8+PC9yYWRpYWxHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjEyOCIgaGVpZ2h0PSIxMjgiIHJ4PSIyOCIgZmlsbD0iIzA2MDkxMCIvPjxyZWN0IHg9IjYiIHk9IjYiIHdpZHRoPSIxMTYiIGhlaWdodD0iMTE2IiByeD0iMjQiIGZpbGw9InVybCgjZykiIHN0cm9rZT0iI2VhYjMwOCIgc3Ryb2tlLXdpZHRoPSI0Ii8+PHRleHQgeD0iNjQiIHk9Ijg2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjcyIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZmlsbD0iIzA5MGQxNiI+JiM5ODE5OzwvdGV4dD48L3N2Zz4=">
+<link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4Ij48ZGVmcz48cmFkaWFsR3JhZGllbnQgaWQ9ImciIGN4PSIzMCUiIGN5PSIyNSUiIHI9Ijc1JSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2ZlZjA4YSIvPjxzdG9wIG9mZnNldD0iNDglIiBzdG9wLWNvbG9yPSIjZWFiMzA4Ii8+PHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjMGYxNzJhIi8+PC9yYWRpYWxHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjEyOCIgaGVpZ2h0PSIxMjgiIHJ4PSIyOCIgZmlsbD0iIzA2MDkxMCIvPjxyZWN0IHg9IjYiIHk9IjYiIHdpZHRoPSIxMTYiIGhlaWdodD0iMTE2IiByeD0iMjQiIGZpbGw9InVybCgjZykiIHN0cm9rZT0iI2VhYjMwOCIgc3Ryb2tlLXdpZHRoPSI0Ii8+PHRleHQgeD0iNjQiIHk9Ijg2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjcyIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZmlsbD0iIzA5MGQxNiI+JiM5ODE5OzwvdGV4dD48L3N2Zz4=">
+<title>3B Büyükusta Strateji &amp; Fizik Laboratuvarları — Mobile-First v4.0 Stüdyo</title>
+<style>
+  /* ==========================================================================
+     1. BASE LAYER: MOBILE-FIRST PORTRAIT PHONE (320px–767px, One-Thumb UX)
+     ========================================================================== */
+  :root {
+    --accent: #eab308;
+    --accent-soft: rgba(234, 179, 8, 0.22);
+    --bg-deep: #060910;
+    --glass: rgba(13, 18, 29, 0.84);
+    --glass-strong: rgba(9, 13, 23, 0.96);
+    --border: rgba(255, 255, 255, 0.11);
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --safe-t: env(safe-area-inset-top, 0px);
+    --safe-r: env(safe-area-inset-right, 0px);
+    --safe-b: env(safe-area-inset-bottom, 0px);
+    --safe-l: env(safe-area-inset-left, 0px);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  html, body {
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    overflow-x: clip;
+    overscroll-behavior: none;
+    background: var(--bg-deep);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, system-ui, sans-serif;
+  }
+
+  .app-shell {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    overflow: clip;
+    padding-top: var(--safe-t);
+    padding-left: var(--safe-l);
+    padding-right: var(--safe-r);
+  }
+
+  /* TOP HEADER (Minimalist on Portrait Phone; Full Bar on Landscape/Tablet/Desktop) */
+  .top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    height: 48px;
+    padding: 0 12px;
+    background: var(--glass-strong);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--border);
+    flex-shrink: 0;
+    z-index: 20;
+  }
+  .brand-wrap { display: flex; align-items: center; gap: 9px; min-width: 0; flex: 1; }
+  .crest-mark {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: radial-gradient(circle at 30% 25%, #fef08a 0%, var(--accent) 45%, #111827 95%);
+    border: 1.5px solid var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    font-weight: 900;
+    color: #090d16;
+    flex-shrink: 0;
+    box-shadow: 0 0 14px var(--accent-soft);
+    cursor: pointer;
+  }
+  .crest-mark:active { transform: scale(0.94); }
+  .brand-col { display: flex; flex-direction: column; min-width: 0; overflow: hidden; }
+  .brand-title {
+    font-size: clamp(13px, 3.6vw, 15px);
+    font-weight: 800;
+    letter-spacing: 0.12px;
+    color: #f8fafc;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .brand-sub {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 10px;
+    color: var(--muted);
+    white-space: nowrap;
+    overflow: hidden;
+  }
+  .gpu-badge {
+    font-size: 9.2px;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 99px;
+    background: rgba(16, 185, 129, 0.16);
+    color: #6ee7b7;
+    border: 1px solid rgba(16, 185, 129, 0.35);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .gpu-badge.active-fps {
+    background: var(--accent-soft);
+    color: #fef08a;
+    border-color: var(--accent);
+  }
+
+  .top-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+  .icon-btn {
+    height: 38px;
+    min-width: 38px;
+    padding: 0 10px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    cursor: pointer;
+  }
+  .icon-btn:active { transform: scale(0.95); }
+  .icon-btn.gold-btn {
+    border-color: rgba(234, 179, 8, 0.55);
+    background: linear-gradient(135deg, rgba(234, 179, 8, 0.24), rgba(250, 204, 21, 0.08));
+    color: #fef08a;
+  }
+  .icon-btn.accent-outline {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    color: #fef9c3;
+  }
+  /* Hidden on Portrait Phone because they live in the Bottom Thumb-Zone Dock! */
+  .desk-only-btn { display: none; }
+  .btn-txt-lbl { display: none; }
+
+  /* MAIN LOBBY WORKSPACE (Flex Column on Portrait Phone) */
+  .lobby-workspace {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-height: 0;
+    width: 100%;
+    overflow: hidden;
+    overflow: clip;
+  }
+  .showcase-pane {
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    min-width: 0;
+  }
+  .catalog-pane {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-height: 0;
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  /* 3D WEBGL KINETIC MUSEUM SHOWCASE STAGE */
+  .hero-stage {
+    position: relative;
+    height: clamp(164px, 22.5dvh, 194px);
+    width: 100%;
+    border-bottom: 1px solid var(--border);
+    overflow: hidden;
+    flex-shrink: 0;
+    display: flex;
+    align-items: stretch;
+  }
+
+  #heroCanvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    touch-action: pan-y;
+    cursor: grab;
+  }
+
+  .hero-scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(6,9,16,0.92) 0%, rgba(6,9,16,0.58) 56%, rgba(6,9,16,0.10) 100%);
+    pointer-events: none;
+  }
+
+  .hero-spotlight {
+    position: relative;
+    z-index: 5;
+    width: 70%;
+    max-width: 460px;
+    padding: 10px 12px 11px 13px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    pointer-events: none;
+  }
+  .spot-top { display: flex; flex-direction: column; gap: 2px; }
+  .spot-badge-row { display: flex; align-items: center; gap: 6px; }
+  .spot-ico { font-size: 16px; }
+  .spot-cat {
+    font-size: 10px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.45px;
+    color: var(--accent);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .spot-title {
+    font-size: clamp(14.5px, 4.1vw, 17px);
+    font-weight: 900;
+    line-height: 1.18;
+    color: #ffffff;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.82);
+  }
+  .spot-status {
+    font-size: 11px;
+    font-weight: 600;
+    color: #e2e8f0;
+    margin-top: 1px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .spot-engine {
+    font-size: 9.8px;
+    color: #94a3b8;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .spot-cta-row {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    pointer-events: auto;
+  }
+  .spot-btn-primary {
+    min-height: 38px;
+    padding: 0 14px;
+    border-radius: 10px;
+    border: 1px solid var(--accent);
+    background: linear-gradient(135deg, var(--accent-soft), rgba(255,255,255,0.09));
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .spot-btn-secondary {
+    min-height: 38px;
+    padding: 0 11px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: rgba(15, 23, 42, 0.80);
+    color: #cbd5e1;
+    font-size: 11.2px;
+    font-weight: 700;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    white-space: nowrap;
+  }
+
+  .hero-spin-hint {
+    position: absolute;
+    right: 9px;
+    bottom: 8px;
+    font-size: 9.2px;
+    font-weight: 600;
+    color: rgba(226, 232, 240, 0.72);
+    padding: 2px 7px;
+    border-radius: 99px;
+    background: rgba(8, 12, 22, 0.70);
+    border: 1px solid rgba(255,255,255,0.10);
+    pointer-events: none;
+    z-index: 5;
+  }
+
+  /* UNIFIED CAREER PASSPORT TELEMETRY RIBBON */
+  .career-ribbon {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    min-height: 36px;
+    width: 100%;
+    padding: 0 12px;
+    border: none;
+    border-bottom: 1px solid var(--border);
+    background: linear-gradient(90deg, rgba(234, 179, 8, 0.14) 0%, rgba(15, 23, 42, 0.92) 55%, rgba(16, 185, 129, 0.12) 100%);
+    color: var(--text);
+    cursor: pointer;
+    flex-shrink: 0;
+    text-align: left;
+  }
+  .career-ribbon:active { opacity: 0.88; }
+  .rib-left, .rib-right {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+  }
+  .rib-rank {
+    font-size: 10px;
+    font-weight: 800;
+    padding: 2px 6px;
+    border-radius: 6px;
+    background: rgba(234, 179, 8, 0.20);
+    border: 1px solid rgba(234, 179, 8, 0.45);
+    color: #fef08a;
+    white-space: nowrap;
+  }
+  .rib-elo {
+    font-size: 11.8px;
+    font-weight: 900;
+    color: #ffffff;
+    white-space: nowrap;
+  }
+  .rib-sub {
+    font-size: 10.2px;
+    font-weight: 600;
+    color: #cbd5e1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .rib-pill {
+    font-size: 10.2px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 99px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    color: #e2e8f0;
+    white-space: nowrap;
+  }
+  .rib-pill.gold {
+    background: rgba(250, 204, 21, 0.14);
+    border-color: rgba(250, 204, 21, 0.40);
+    color: #fef08a;
+  }
+
+  /* Desktop Inline Radar Dock (Hidden on Mobile & Tablet) */
+  .desk-radar-box { display: none; }
+
+  /* CATEGORY FILTER & RESUME BAR */
+  .filter-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    min-height: 42px;
+    padding: 0 11px;
+    background: rgba(10, 14, 24, 0.94);
+    border-bottom: 1px solid var(--border);
+    flex-shrink: 0;
+  }
+  .filter-pills {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    flex: 1;
+    min-width: 0;
+    padding: 4px 0;
+  }
+  .filter-pills::-webkit-scrollbar { display: none; }
+  .f-pill {
+    position: relative;
+    min-height: 30px;
+    padding: 0 11px;
+    border-radius: 99px;
+    border: 1px solid var(--border);
+    background: rgba(255,255,255,0.04);
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .f-pill.active {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    color: #ffffff;
+  }
+
+  .resume-pill {
+    display: none;
+    min-height: 30px;
+    padding: 0 11px;
+    border-radius: 99px;
+    border: 1px solid #10b981;
+    background: rgba(6, 78, 59, 0.90);
+    color: #d1fae5;
+    font-size: 10.8px;
+    font-weight: 800;
+    white-space: nowrap;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  /* SCROLLABLE 6-LAB LUXURY GRID (1-Column on Phone) */
+  .cards-scroll {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 10px 11px 16px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .cards-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    max-width: 1280px;
+    margin: 0 auto;
+  }
+
+  .lab-card {
+    background: linear-gradient(160deg, rgba(18, 25, 40, 0.90), rgba(10, 15, 25, 0.96));
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    border-radius: 15px;
+    padding: 12px 13px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    transition: border-color 0.18s, box-shadow 0.18s, transform 0.16s;
+    cursor: pointer;
+    min-width: 0;
+    overflow: hidden;
+  }
+  .lab-card.selected {
+    border-color: var(--card-accent, var(--accent));
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45), inset 0 0 0 1px rgba(255,255,255,0.06);
+  }
+
+  .card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .card-title-wrap { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
+  .card-ico {
+    width: 40px;
+    height: 40px;
+    border-radius: 11px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.12);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+  .card-tcol { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+  .card-title { font-size: clamp(13.5px, 3.7vw, 14.5px); font-weight: 800; color: #f8fafc; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .card-meta { font-size: 10.4px; font-weight: 600; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  .fav-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    border: 1px solid transparent;
+    background: rgba(255,255,255,0.04);
+    color: #64748b;
+    font-size: 17px;
+    cursor: pointer;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .fav-btn.on { color: #facc15; background: rgba(250, 204, 21, 0.14); border-color: rgba(250, 204, 21, 0.38); }
+
+  .card-desc {
+    font-size: 11.4px;
+    line-height: 1.40;
+    color: #cbd5e1;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .card-status {
+    font-size: 10.6px;
+    font-weight: 700;
+    color: #93c5fd;
+    padding: 5px 9px;
+    border-radius: 8px;
+    background: rgba(15, 23, 42, 0.68);
+    border: 1px solid rgba(255,255,255,0.06);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .preset-row {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 2px 0;
+  }
+  .preset-row::-webkit-scrollbar { display: none; }
+  .preset-chip {
+    min-height: 30px;
+    padding: 0 10px;
+    border-radius: 8px;
+    border: 1px solid rgba(255,255,255,0.12);
+    background: rgba(255,255,255,0.045);
+    color: #e2e8f0;
+    font-size: 10.8px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  .card-actions { display: flex; align-items: center; gap: 7px; margin-top: 2px; }
+  .card-play-btn {
+    flex: 1;
+    min-height: 42px;
+    border-radius: 10px;
+    border: 1px solid var(--card-accent, var(--accent));
+    background: rgba(255, 255, 255, 0.07);
+    color: #ffffff;
+    font-size: 12.4px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .card-play-btn:active { transform: scale(0.98); }
+  .card-direct-link {
+    min-height: 42px;
+    padding: 0 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: rgba(255,255,255,0.04);
+    color: #cbd5e1;
+    font-size: 11.5px;
+    font-weight: 700;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+  }
+
+  .empty-filter {
+    padding: 28px 16px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  /* MOBILE THUMB-ZONE BOTTOM NAVIGATION DOCK (Portrait Phone Primary Navigation!) */
+  .mobile-dock {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    min-height: calc(54px + var(--safe-b));
+    padding: 4px 6px calc(4px + var(--safe-b));
+    background: var(--glass-strong);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-top: 1px solid rgba(255, 255, 255, 0.13);
+    flex-shrink: 0;
+    z-index: 40;
+  }
+  .dock-btn {
+    min-height: 46px;
+    border: none;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--muted);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    cursor: pointer;
+    min-width: 0;
+  }
+  .dock-btn:active { transform: scale(0.94); }
+  .dock-btn.active {
+    color: #fef08a;
+    background: rgba(234, 179, 8, 0.12);
+  }
+  .dock-btn.live-tables {
+    color: #6ee7b7;
+  }
+  .dock-ico-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .dock-ico { font-size: 17px; line-height: 1; }
+  .dock-badge {
+    position: absolute;
+    top: -4px;
+    right: -12px;
+    min-width: 15px;
+    height: 14px;
+    padding: 0 3px;
+    border-radius: 99px;
+    background: #eab308;
+    color: #090d16;
+    font-size: 8.8px;
+    font-weight: 900;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .dock-lbl {
+    font-size: 10px;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+  }
+
+  /* MULTI-TABLE LIVE STUDIO OVERLAY (100dvh ZERO-OVERLAP WORKSPACE) */
+  .studio-overlay {
+    position: fixed;
+    inset: 0;
+    background: #05070c;
+    display: none;
+    flex-direction: column;
+    z-index: 120;
+    padding-top: var(--safe-t);
+    padding-left: var(--safe-l);
+    padding-right: var(--safe-r);
+  }
+  .studio-overlay.open { display: flex; }
+
+  .studio-bar {
+    min-height: 36px;
+    padding: 0 8px;
+    background: #090d16;
+    border-bottom: 1px solid rgba(255,255,255,0.14);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .st-back-btn {
+    min-height: 28px;
+    padding: 0 10px;
+    border-radius: 7px;
+    border: 1px solid var(--accent);
+    background: var(--accent-soft);
+    color: #fef9c3;
+    font-size: 11px;
+    font-weight: 800;
+    white-space: nowrap;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .studio-tabs {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    flex: 1;
+    min-width: 0;
+  }
+  .studio-tabs::-webkit-scrollbar { display: none; }
+  .st-tab {
+    display: inline-flex;
+    align-items: center;
+    height: 28px;
+    border-radius: 7px;
+    border: 1px solid rgba(255,255,255,0.12);
+    background: rgba(255,255,255,0.04);
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+  .st-tab.active {
+    border-color: #34d399;
+    background: rgba(16, 185, 129, 0.24);
+  }
+  .st-tab.secondary-active {
+    border-color: #38bdf8;
+    background: rgba(56, 189, 248, 0.18);
+  }
+  .st-tab-btn {
+    height: 100%;
+    padding: 0 8px;
+    border: none;
+    background: transparent;
+    color: #f1f5f9;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .st-tab-close {
+    height: 100%;
+    padding: 0 7px;
+    border: none;
+    border-left: 1px solid rgba(255,255,255,0.10);
+    background: transparent;
+    color: #94a3b8;
+    font-size: 11px;
+    cursor: pointer;
+  }
+  .st-split-btn {
+    display: none;
+    min-height: 28px;
+    padding: 0 9px;
+    border-radius: 7px;
+    border: 1px solid rgba(56, 189, 248, 0.45);
+    background: rgba(56, 189, 248, 0.12);
+    color: #bae6fd;
+    font-size: 10.8px;
+    font-weight: 800;
+    white-space: nowrap;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .st-split-btn.active {
+    border-color: #38bdf8;
+    background: rgba(56, 189, 248, 0.28);
+    color: #ffffff;
+  }
+  .st-direct-btn {
+    min-height: 28px;
+    padding: 0 8px;
+    border-radius: 7px;
+    border: 1px solid var(--border);
+    background: rgba(255,255,255,0.05);
+    color: #cbd5e1;
+    font-size: 10.6px;
+    font-weight: 700;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .studio-frames {
+    flex: 1 1 auto;
+    min-height: 0;
+    width: 100%;
+    position: relative;
+    background: #03050a;
+  }
+  .studio-frames.split-two {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2px;
+    background: rgba(255,255,255,0.16);
+  }
+  .studio-iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+    background: #060910;
+  }
+  .studio-iframe.split-primary {
+    outline: 2px solid rgba(52, 211, 153, 0.65);
+    outline-offset: -2px;
+  }
+
+  /* MODALS: NATIVE MOBILE BOTTOM SHEETS ON PHONE (< 768px) */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(3, 6, 14, 0.80);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 0;
+    z-index: 150;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-card {
+    width: 100%;
+    max-width: 100%;
+    max-height: 88dvh;
+    overflow-y: auto;
+    background: rgba(12, 17, 29, 0.99);
+    border-top: 1px solid rgba(255,255,255,0.18);
+    border-radius: 22px 22px 0 0;
+    padding: 8px 15px calc(18px + var(--safe-b));
+    box-shadow: 0 -14px 44px rgba(0,0,0,0.72);
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .sheet-drag-zone {
+    cursor: grab;
+    touch-action: none;
+    padding-top: 2px;
+  }
+  .sheet-pill {
+    width: 40px;
+    height: 4.5px;
+    border-radius: 99px;
+    background: rgba(255, 255, 255, 0.24);
+    margin: 2px auto 10px;
+  }
+  .modal-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 11px; }
+  .modal-title { font-size: 15px; font-weight: 800; }
+  .close-x {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    border: 1px solid var(--border);
+    background: rgba(255,255,255,0.06);
+    color: #cbd5e1;
+    font-size: 14px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .field-label { font-size: 10.8px; font-weight: 800; color: var(--muted); text-transform: uppercase; margin: 12px 0 6px; letter-spacing: 0.3px; }
+  .opt-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+  .opt-btn {
+    min-height: 42px;
+    padding: 9px 8px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: rgba(255,255,255,0.045);
+    color: #e2e8f0;
+    font-size: 11.8px;
+    font-weight: 700;
+    text-align: center;
+    cursor: pointer;
+  }
+  .opt-btn:active { transform: scale(0.97); background: var(--accent-soft); border-color: var(--accent); }
+
+  /* CAREER PASSPORT & TROPHY CABINET STYLES */
+  .career-hero-box {
+    padding: 12px;
+    border-radius: 13px;
+    background: linear-gradient(135deg, rgba(234, 179, 8, 0.16), rgba(15, 23, 42, 0.90));
+    border: 1px solid rgba(234, 179, 8, 0.38);
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .career-hero-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .career-big-elo {
+    font-size: 21px;
+    font-weight: 900;
+    color: #fef08a;
+    letter-spacing: 0.3px;
+  }
+  .career-rank-pill {
+    font-size: 10.8px;
+    font-weight: 800;
+    padding: 3px 9px;
+    border-radius: 99px;
+    background: rgba(250, 204, 21, 0.18);
+    border: 1px solid rgba(250, 204, 21, 0.45);
+    color: #ffffff;
+  }
+  .career-sub-line {
+    font-size: 11.2px;
+    font-weight: 600;
+    color: #cbd5e1;
+  }
+
+  .car-game-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .car-game-cell {
+    min-height: 48px;
+    padding: 8px 9px;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.10);
+    background: rgba(255,255,255,0.035);
+    color: #f8fafc;
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+    overflow: hidden;
+  }
+  .car-game-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+    font-size: 11.5px;
+    font-weight: 800;
+    min-width: 0;
+  }
+  .car-game-sub {
+    font-size: 9.8px;
+    font-weight: 600;
+    color: #94a3b8;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .trophy-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    max-height: 224px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding-right: 2px;
+  }
+  @media (max-width: 359px) {
+    .trophy-grid { grid-template-columns: minmax(0, 1fr); }
+  }
+  .trophy-chip {
+    padding: 8px 9px;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.08);
+    background: rgba(255,255,255,0.025);
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+    overflow: hidden;
+  }
+  .trophy-chip.unlocked {
+    border-color: rgba(250, 204, 21, 0.48);
+    background: linear-gradient(145deg, rgba(234, 179, 8, 0.16), rgba(15, 23, 42, 0.85));
+  }
+  .trophy-chip.locked { opacity: 0.58; }
+  .trophy-head { display: flex; align-items: center; gap: 5px; min-width: 0; }
+  .trophy-ico { font-size: 13px; flex-shrink: 0; }
+  .trophy-ttl {
+    font-size: 10.8px;
+    font-weight: 800;
+    color: #fef9c3;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .trophy-chip.locked .trophy-ttl { color: #cbd5e1; }
+  .trophy-dsc { font-size: 9.6px; line-height: 1.32; color: #94a3b8; }
+
+  .radar-wrap {
+    width: 100%;
+    height: 215px;
+    border-radius: 12px;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  #radarCanvas { width: 100%; height: 100%; display: block; }
+
+  .marathon-bar {
+    width: 100%;
+    height: 8px;
+    border-radius: 99px;
+    background: rgba(255,255,255,0.08);
+    overflow: hidden;
+    margin: 6px 0 8px;
+  }
+  .marathon-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #10b981, #eab308);
+    transition: width 0.3s ease;
+  }
+  .marathon-chips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .mar-chip {
+    min-height: 40px;
+    padding: 8px 9px;
+    border-radius: 9px;
+    border: 1px solid var(--border);
+    background: rgba(255,255,255,0.03);
+    color: #cbd5e1;
+    font-size: 11.2px;
+    font-weight: 700;
+    text-align: left;
+    cursor: pointer;
+  }
+  .mar-chip.done {
+    border-color: rgba(16, 185, 129, 0.45);
+    background: rgba(16, 185, 129, 0.14);
+    color: #a7f3d0;
+  }
+
+  .primary-btn {
+    width: 100%;
+    min-height: 44px;
+    padding: 11px 14px;
+    margin-top: 12px;
+    border-radius: 11px;
+    border: 1px solid var(--accent);
+    background: linear-gradient(135deg, var(--accent-soft), rgba(234,179,8,0.14));
+    color: #fef9c3;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .secondary-btn {
+    width: 100%;
+    min-height: 42px;
+    padding: 10px 12px;
+    margin-top: 8px;
+    border-radius: 11px;
+    border: 1px solid rgba(56, 189, 248, 0.45);
+    background: rgba(56, 189, 248, 0.14);
+    color: #bae6fd;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .code-input {
+    width: 100%;
+    min-height: 68px;
+    margin-top: 8px;
+    padding: 8px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: rgba(0,0,0,0.45);
+    color: #f1f5f9;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11px;
+    user-select: text;
+    -webkit-user-select: text;
+  }
+  .dl-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-top: 6px; }
+  .dl-link {
+    min-height: 40px;
+    padding: 8px;
+    border-radius: 9px;
+    border: 1px solid var(--border);
+    background: rgba(255,255,255,0.04);
+    color: #e2e8f0;
+    font-size: 11.2px;
+    font-weight: 700;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .toast {
+    position: fixed;
+    top: calc(74px + var(--safe-t));
+    left: 50%;
+    transform: translateX(-50%) translateY(-10px);
+    padding: 8px 15px;
+    border-radius: 99px;
+    background: rgba(12, 18, 32, 0.96);
+    border: 1px solid var(--accent);
+    color: #fef9c3;
+    font-size: 11.8px;
+    font-weight: 700;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s, transform 0.2s;
+    z-index: 220;
+    white-space: nowrap;
+    max-width: 92vw;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .toast.visible { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* Invisible Hit-Slop Expansion on Coarse Touch Screens (Phones & Tablets) */
+  @media (pointer: coarse) {
+    .f-pill, .preset-chip, .st-back-btn, .st-tab-btn { position: relative; }
+    .f-pill::after, .preset-chip::after, .st-back-btn::after, .st-tab-btn::after {
+      content: '';
+      position: absolute;
+      inset: -6px 0;
+    }
+  }
+
+  /* ==========================================================================
+     2. PHONE LANDSCAPE LAYER: 2-PANE HORIZONTAL SPLIT-DECK
+        (Sol: Tam Boy 3B Vitrin + Kariyer | Sağ: Filtre + Kaydırılabilir Kartlar)
+     ========================================================================== */
+  @media (orientation: landscape) and (max-height: 540px) {
+    .top-bar { height: 40px; padding: 0 10px; }
+    .crest-mark { width: 30px; height: 30px; font-size: 14px; }
+    .icon-btn { height: 32px; min-width: 32px; padding: 0 8px; }
+    .desk-only-btn { display: inline-flex; }
+    .mobile-dock { display: none; }
+
+    .lobby-workspace {
+      display: grid;
+      grid-template-columns: 42% 58%;
+      flex: 1 1 auto;
+      min-height: 0;
+    }
+    .showcase-pane {
+      height: 100%;
+      min-height: 0;
+      border-right: 1px solid var(--border);
+    }
+    .hero-stage {
+      flex: 1 1 auto;
+      height: auto;
+      min-height: 0;
+    }
+    .hero-scrim {
+      background: linear-gradient(180deg, rgba(6,9,16,0.18) 0%, rgba(6,9,16,0.58) 52%, rgba(6,9,16,0.94) 100%);
+    }
+    .hero-spotlight {
+      width: 100%;
+      max-width: none;
+      justify-content: flex-end;
+      gap: 7px;
+      padding: 10px 11px;
+    }
+    .hero-spin-hint { top: 8px; bottom: auto; }
+    .filter-strip { min-height: 36px; }
+    .cards-scroll { padding: 8px 10px calc(12px + var(--safe-b)); }
+    .studio-bar { min-height: 30px; }
+  }
+
+  /* ==========================================================================
+     3. TABLET LAYER (min-width: 768px): 2-COLUMN MATRIX, LABELED TOP BAR,
+        FLOATING GLASS DIALOGS & 50%/50% DUAL-TABLE SPLIT-VIEW STUDIO
+     ========================================================================== */
+  @media (min-width: 768px) and (min-height: 541px) {
+    .top-bar { height: 54px; padding: 0 18px; }
+    .desk-only-btn { display: inline-flex; }
+    .btn-txt-lbl { display: inline; font-size: 11.8px; }
+    .mobile-dock { display: none; }
+
+    .hero-stage { height: 232px; }
+    .hero-spotlight { width: 62%; max-width: 520px; padding: 16px 20px; }
+    .spot-title { font-size: 20px; }
+
+    .career-ribbon { min-height: 40px; padding: 0 18px; }
+    .filter-strip { min-height: 46px; padding: 0 18px; }
+
+    .cards-scroll { padding: 14px 18px 24px; }
+    .cards-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 13px;
+    }
+
+    .modal-backdrop {
+      align-items: center;
+      padding: 20px;
+    }
+    .modal-card {
+      max-width: 500px;
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: 0 24px 56px rgba(0,0,0,0.72);
+    }
+    .sheet-pill { display: none; }
+    .sheet-drag-zone { cursor: default; }
+  }
+
+  /* ==========================================================================
+     4. DESKTOP PRO WORKSTATION LAYER (min-width: 1120px):
+        3-ZONE PERSISTENT LEFT 3D STAGE + LIVE RADAR DOCK + MULTI-COLUMN MATRIX
+     ========================================================================== */
+  @media (min-width: 1120px) and (min-height: 541px) {
+    .lobby-workspace {
+      display: grid;
+      grid-template-columns: 396px minmax(0, 1fr);
+      flex: 1 1 auto;
+      min-height: 0;
+    }
+    .showcase-pane {
+      height: 100%;
+      min-height: 0;
+      border-right: 1px solid var(--border);
+      background: rgba(8, 12, 21, 0.72);
+    }
+    .hero-stage {
+      height: 274px;
+    }
+    .hero-scrim {
+      background: linear-gradient(180deg, rgba(6,9,16,0.16) 0%, rgba(6,9,16,0.56) 54%, rgba(6,9,16,0.95) 100%);
+    }
+    .hero-spotlight {
+      width: 100%;
+      max-width: none;
+      justify-content: flex-end;
+      gap: 9px;
+      padding: 14px 16px;
+    }
+    .hero-spin-hint { top: 10px; bottom: auto; }
+    .spot-title { font-size: 18.5px; }
+
+    .desk-radar-box {
+      display: flex;
+      flex-direction: column;
+      flex: 1 1 auto;
+      min-height: 0;
+      padding: 12px 16px 14px;
+      gap: 8px;
+      justify-content: space-between;
+    }
+    .desk-radar-ttl {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: #fef08a;
+    }
+    .desk-radar-canvas-wrap {
+      flex: 1 1 auto;
+      min-height: 165px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.025);
+      border: 1px solid rgba(255,255,255,0.08);
+      position: relative;
+      overflow: hidden;
+    }
+    #deskInlineRadar {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .desk-shortcut-hint {
+      font-size: 10.2px;
+      line-height: 1.38;
+      color: var(--muted);
+      padding: 6px 9px;
+      border-radius: 8px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .cards-scroll { padding: 16px 20px 26px; }
+    .cards-grid {
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 14px;
+    }
+  }
+
+  /* Pointer-Fine Desktop Hover Polish */
+  @media (hover: hover) and (pointer: fine) {
+    .lab-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--card-accent, var(--accent));
+    }
+    .preset-chip:hover {
+      border-color: var(--card-accent, var(--accent));
+      background: rgba(255,255,255,0.09);
+    }
+    .card-play-btn:hover, .spot-btn-primary:hover {
+      filter: brightness(1.12);
+    }
+    .car-game-cell:hover {
+      border-color: var(--cell-accent, var(--accent));
+      background: rgba(255,255,255,0.06);
+    }
+  }
+
+  /* Design System v4.0 Shared Keyboard Pill & Reduced Motion Parity */
+  .desk-kbd-hint { display: none; }
+  @media (min-width: 1120px) and (min-height: 541px) and (hover: hover) and (pointer: fine) {
+    .desk-kbd-hint { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+    .desk-kbd-hint kbd {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1px 5px;
+      border-radius: 5px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.08);
+      color: #f8fafc;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 10px;
+      font-weight: 700;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+  }
+
+  :focus-visible { outline: 3px solid #facc15; outline-offset: 2px; }
+  .gm-resume { background:#17202e; color:white; border:1px solid #8493a5; border-radius:16px; padding:24px; }
+  .gm-resume::backdrop { background:rgba(8,12,18,.76); }
+  .gm-resume button { padding:10px 16px; margin:4px; border-radius:8px; cursor:pointer; }
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <!-- 1. TOP ADAPTIVE HEADER -->
+  <header class="top-bar">
+    <div class="brand-wrap">
+      <button id="crestBtn" class="crest-mark" type="button" title="3B Platin Büyükusta Kupasını Göster">♛</button>
+      <div class="brand-col">
+        <span class="brand-title">3B Büyükusta Stüdyo</span>
+        <div class="brand-sub">
+          <span>v4.0 Mobil</span>
+          <span id="gpuBadge" class="gpu-badge">GPU %0 Uyku</span>
+        </div>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button id="btnMute" class="icon-btn" type="button" title="Müze Fuaye Akustiği (M)">🔊</button>
+      <button id="btnOpenCareer" class="icon-btn gold-btn desk-only-btn" type="button" title="Kariyer Pasaportu &amp; Kupalar (K)"><span>🏆</span><span class="btn-txt-lbl">Kariyer</span></button>
+      <button id="btnOpenRadar" class="icon-btn desk-only-btn" type="button" title="Disiplin Radarı &amp; Günlük Seri (R)"><span>📊</span><span class="btn-txt-lbl">Radar</span></button>
+      <button id="btnOpenGlobal" class="icon-btn desk-only-btn" type="button" title="Evrensel Stüdyo Konsolu (G)"><span>⚙️</span><span class="btn-txt-lbl">Konsol</span></button>
+      <button id="btnOpenInstall" class="icon-btn accent-outline desk-only-btn" type="button" title="Çevrimdışı Kurulum &amp; Modüller"><span>📲</span><span class="btn-txt-lbl">Kurulum</span></button>
+    </div>
+  </header>
+
+  <!-- 2. PROGRESSIVE LOBBY WORKSPACE (Phone Column ➔ Landscape Split ➔ Tablet 2-Col ➔ Desktop 3-Zone) -->
+  <div class="lobby-workspace">
+    <aside class="showcase-pane">
+      <section class="hero-stage">
+        <canvas id="heroCanvas"></canvas>
+        <div class="hero-scrim"></div>
+
+        <div class="hero-spotlight">
+          <div class="spot-top">
+            <div class="spot-badge-row">
+              <span id="spotIcon" class="spot-ico">♟️</span>
+              <span id="spotCat" class="spot-cat">Saf Strateji · 359 KiB · 1500 ELO</span>
+            </div>
+            <h2 id="spotTitle" class="spot-title">3B Satranç &amp; Analiz Laboratuvarı</h2>
+            <div id="spotStatus" class="spot-status">3+2 Blitz · Usta · Oniks &amp; Altın · 🎯 0/12 Akademi</div>
+            <div id="spotEngine" class="spot-engine">Chess960 · PeSTO Engine 2.0 · 12 Mat Akademisi</div>
+          </div>
+
+          <div class="spot-cta-row">
+            <button id="btnSpotStudio" class="spot-btn-primary" type="button">▶ Stüdyoda Başlat</button>
+            <a id="btnSpotDirect" class="spot-btn-secondary" href="./satranc-3d-grandmaster.html">↗ Tam Sayfa</a>
+          </div>
+        </div>
+
+        <div class="hero-spin-hint">↻ 3B Ayna Kaideyi Çevir</div>
+      </section>
+
+      <button id="careerRibbon" class="career-ribbon" type="button" title="Kariyer Pasaportu ve Platin Kupa Dolabını Aç">
+        <div class="rib-left">
+          <span id="ribRankTxt" class="rib-rank">🌱 Aday</span>
+          <strong id="ribEloTxt" class="rib-elo">1500 ELO</strong>
+          <span class="rib-sub">Pasaport</span>
+        </div>
+        <div class="rib-right">
+          <span id="ribAcadTxt" class="rib-pill">🎯 0/62</span>
+          <span id="ribTrophyTxt" class="rib-pill gold">🏆 0/25</span>
+        </div>
+      </button>
+
+      <!-- Desktop Workstation Persistent Live 6-Axis Radar Panel (>= 1120px) -->
+      <div class="desk-radar-box">
+        <div id="deskRadarTitle" class="desk-radar-ttl">♟️ Satranç · 6 Eksen Disiplin Radarı</div>
+        <div class="desk-radar-canvas-wrap">
+          <canvas id="deskInlineRadar"></canvas>
+        </div>
+        <div class="desk-shortcut-hint desk-kbd-hint"><span><kbd>1–6</kbd> Oyun Seç</span><span><kbd>Enter</kbd> Başlat</span><span><kbd>K</kbd> Kariyer</span><span><kbd>R</kbd> Radar</span><span><kbd>G</kbd> Konsol</span><span><kbd>M</kbd> Ses</span><span><kbd>Esc</kbd> Kapat</span></div>
+      </div>
+    </aside>
+
+    <section class="catalog-pane">
+      <nav class="filter-strip">
+        <div id="filterBar" class="filter-pills">
+          <button class="f-pill active" type="button" data-filter="all">Tümü (6)</button>
+          <button class="f-pill" type="button" data-filter="strategy">Saf Strateji (3)</button>
+          <button class="f-pill" type="button" data-filter="physics">Fizik &amp; Spor (2)</button>
+          <button class="f-pill" type="button" data-filter="prob">Olasılık (1)</button>
+          <button class="f-pill" type="button" data-filter="fav">★ Favoriler</button>
+        </div>
+        <button id="btnResumeStudio" class="resume-pill" type="button">🟢 Açık Masalar (1)</button>
+      </nav>
+
+      <main id="cardsScroll" class="cards-scroll">
+        <div id="cardsGrid" class="cards-grid"></div>
+      </main>
+    </section>
+  </div>
+
+  <!-- 3. PORTRAIT PHONE BOTTOM THUMB-ZONE DOCK (< 768px) -->
+  <nav id="mobileDock" class="mobile-dock" aria-label="Alt Başparmak Menüsü">
+    <button id="dockHome" class="dock-btn active" type="button">
+      <span class="dock-ico">🏛️</span>
+      <span class="dock-lbl">Vitrin</span>
+    </button>
+    <button id="dockCareer" class="dock-btn" type="button">
+      <span class="dock-ico-wrap">
+        <span class="dock-ico">🏆</span>
+        <span id="dockTrophyBadge" class="dock-badge">0</span>
+      </span>
+      <span class="dock-lbl">Kariyer</span>
+    </button>
+    <button id="dockRadar" class="dock-btn" type="button">
+      <span class="dock-ico">📊</span>
+      <span class="dock-lbl">Radar</span>
+    </button>
+    <button id="dockGlobal" class="dock-btn" type="button">
+      <span class="dock-ico">⚙️</span>
+      <span class="dock-lbl">Konsol</span>
+    </button>
+    <button id="dockStudioOrInstall" class="dock-btn" type="button">
+      <span id="dockStudioIco" class="dock-ico">📲</span>
+      <span id="dockStudioLbl" class="dock-lbl">Kurulum</span>
+    </button>
+  </nav>
+</div>
+
+<!-- 4. MULTI-TABLE LIVE STUDIO WORKSPACE (WITH TABLET/DESKTOP 50%/50% SPLIT-VIEW) -->
+<div id="studioOverlay" class="studio-overlay">
+  <div class="studio-bar">
+    <button id="btnStudioBack" class="st-back-btn" type="button">⊞ Lobi</button>
+    <div id="studioTabs" class="studio-tabs"></div>
+    <button id="btnStudioSplit" class="st-split-btn" type="button" title="Tablet ve Masaüstünde İki Oyunu Yan Yana Göster (S)">⊞ Yan Yana</button>
+    <a id="btnStudioDirect" class="st-direct-btn" href="./satranc-3d-grandmaster.html">↗ Tam Ekran</a>
+  </div>
+  <div id="studioFrames" class="studio-frames"></div>
+</div>
+
+<!-- MODAL 0: UNIFIED CAREER PASSPORT & TROPHY CABINET (Bottom Sheet on Phone ➔ Glass Dialog on Tablet/Desktop) -->
+<div id="modalCareer" class="modal-backdrop">
+  <div class="modal-card">
+    <div class="sheet-drag-zone">
+      <div class="sheet-pill"></div>
+      <div class="modal-header">
+        <span class="modal-title">🏆 Büyükusta Kariyer Pasaportu &amp; Kupalar</span>
+        <button class="close-x" type="button" data-close-modal>✕</button>
+      </div>
+    </div>
+
+    <div class="career-hero-box">
+      <div class="career-hero-top">
+        <span id="carAvgElo" class="career-big-elo">1500 ELO</span>
+        <span id="carRankBadge" class="career-rank-pill">🌱 Aday · Stüdyo Aday Ustası</span>
+      </div>
+      <div id="carMatchSummary" class="career-sub-line">Kayıtlı Maç: 0 · Galibiyet: 0</div>
+      <div id="carAcadSummary" class="career-sub-line" style="color:#fef08a;">Büyükusta Akademi İlerlemesi: 0 / 62 Görev (%0)</div>
+      <div class="marathon-bar" style="margin:4px 0 0;">
+        <div id="carAcadFill" class="marathon-fill"></div>
+      </div>
+    </div>
+
+    <div class="field-label">6 Disiplin Canlı ELO &amp; Akademi Karnesi (Masaya Gitmek İçin Dokun)</div>
+    <div id="carPerGameGrid" class="car-game-grid"></div>
+
+    <div id="carTrophyCount" class="field-label">Platin Kupa &amp; Rozet Dolabı (0 / 25 Açıldı)</div>
+    <div id="carTrophyGrid" class="trophy-grid"></div>
+
+    <div class="field-label">Çevrimdışı Kariyer Yedeği (JSON Dışa / İçe Aktar)</div>
+    <div class="opt-grid">
+      <button id="btnExportCareer" class="opt-btn" type="button">Kariyeri indir (.json)</button>
+      <button id="btnImportCareer" class="opt-btn" type="button">JSON metnini yükle</button>
+    </div>
+    <label class="opt-btn">Yedek dosyasını aç <input id="careerFile" type="file" accept=".json,application/json"></label>
+    <textarea aria-label="Kariyer yedeği" id="careerJsonBox" class="code-input" style="display:none;"></textarea>
+  </div>
+</div>
+
+<!-- MODAL 1: 6-AXIS RADAR & DAILY GRANDMASTER MARATHON -->
+<div id="modalRadar" class="modal-backdrop">
+  <div class="modal-card">
+    <div class="sheet-drag-zone">
+      <div class="sheet-pill"></div>
+      <div class="modal-header">
+        <span class="modal-title">📊 Büyükusta Disiplin Radarı &amp; Seri</span>
+        <button class="close-x" type="button" data-close-modal>✕</button>
+      </div>
+    </div>
+
+    <div id="radarLabTitle" class="field-label" style="margin-top:0; color:#fef08a;">♟️ Satranç · Bilimsel Disiplin Profili</div>
+    <div class="radar-wrap">
+      <canvas id="radarCanvas"></canvas>
+    </div>
+
+    <div class="field-label" id="marathonTxt">Günlük 6'lı Büyükusta Serisi: 0/6 Tamamlandı</div>
+    <div class="marathon-bar">
+      <div id="marathonBarFill" class="marathon-fill"></div>
+    </div>
+    <div id="marathonChips" class="marathon-chips"></div>
+    <p id="totalPlaysTxt" style="font-size:11px; color:#94a3b8; margin-top:10px; text-align:right;"></p>
+  </div>
+</div>
+
+<!-- MODAL 2: UNIVERSAL STUDIO CONSOLE -->
+<div id="modalGlobal" class="modal-backdrop">
+  <div class="modal-card">
+    <div class="sheet-drag-zone">
+      <div class="sheet-pill"></div>
+      <div class="modal-header">
+        <span class="modal-title">⚙️ Evrensel Stüdyo Konsolu (6 Oyun Birden)</span>
+        <button class="close-x" type="button" data-close-modal>✕</button>
+      </div>
+    </div>
+
+    <p style="font-size:11.6px; color:#cbd5e1; line-height:1.44;">
+      Aşağıdaki toplu komutlar 6 laboratuvarın tamamındaki <code>localStorage</code> tercihlerini tek dokunuşla senkronlar:
+    </p>
+
+    <div class="field-label">Tüm Oyunlarda Yapay Zeka Zorluğunu Eşitle</div>
+    <div class="opt-grid">
+      <button class="opt-btn" type="button" data-global-lvl="1">🌱 1 · Çırak Modu</button>
+      <button class="opt-btn" type="button" data-global-lvl="2">⚔️ 2 · Kulüp Seviyesi</button>
+      <button class="opt-btn" type="button" data-global-lvl="3">🏅 3 · Usta Seviyesi</button>
+      <button class="opt-btn" type="button" data-global-lvl="4">👑 4 · Büyükusta</button>
+    </div>
+
+    <div class="field-label">Tüm Oyunlarda Masa / Rakip Modu</div>
+    <div class="opt-grid">
+      <button class="opt-btn" type="button" data-global-opp="ai">🤖 Yapay Zekaya Karşı</button>
+      <button class="opt-btn" type="button" data-global-opp="2p">👥 2 Kişilik Masa Modu</button>
+    </div>
+
+    <div class="field-label">Tüm Koleksiyonda 3B Uzamsal Akustik</div>
+    <div class="opt-grid">
+      <button class="opt-btn" type="button" data-global-mute="0">🔊 Tüm Sesleri Aç</button>
+      <button class="opt-btn" type="button" data-global-mute="1">🔇 Tüm Sesleri Kapat</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL 3: OFFLINE SUITE ARCHITECTURE & DIRECT MODULE DOWNLOADS -->
+<div id="modalInstall" class="modal-backdrop">
+  <div class="modal-card">
+    <div class="sheet-drag-zone">
+      <div class="sheet-pill"></div>
+      <div class="modal-header">
+        <span class="modal-title">📲 Çevrimdışı Koleksiyon &amp; Kurulum</span>
+        <button class="close-x" type="button" data-close-modal>✕</button>
+      </div>
+    </div>
+
+    <p style="font-size:11.6px; color:#cbd5e1; line-height:1.46;">
+      Bu 7 dosyalık koleksiyon <strong>sıfır dış kütüphane, sıfır CDN ve sıfır sunucu</strong> gerektirir. Safari veya Chrome üzerinden <strong>Ana Ekrana Ekle</strong> seçildiğinde gömülü vektör ikonla yerel uygulama gibi tam ekran çalışır.
+    </p>
+
+    <div class="field-label">Bağımsız Laboratuvar Dosyalarına Doğrudan Erişim</div>
+    <div class="dl-list">
+      <a class="dl-link" href="./satranc-3d-grandmaster.html" download="satranc-3d-grandmaster.html">♟️ Satranç (316 KB)</a>
+      <a class="dl-link" href="./bilardo-3d-grandmaster.html" download="bilardo-3d-grandmaster.html">🎱 Bilardo (216 KB)</a>
+      <a class="dl-link" href="./tavla-3d-grandmaster.html" download="tavla-3d-grandmaster.html">🎲 Tavla (191 KB)</a>
+      <a class="dl-link" href="./go-3d-grandmaster.html" download="go-3d-grandmaster.html">⚫ Go Baduk (193 KB)</a>
+      <a class="dl-link" href="./curling-3d-grandmaster.html" download="curling-3d-grandmaster.html">🥌 Curling (165 KB)</a>
+      <a class="dl-link" href="./quoridor-3d-grandmaster.html" download="quoridor-3d-grandmaster.html">🏛️ Quoridor (184 KB)</a>
+    </div>
+
+    <button id="btnDownloadHub" class="primary-btn" type="button">⬇ Ana Başlatıcıyı İndir (index.html)</button>
+    <button id="btnCopyHubB64" class="secondary-btn" type="button">📋 Başlatıcı Base64 URL Kopyala</button>
+    <textarea id="hubBase64Preview" class="code-input" readonly style="display:none;"></textarea>
+  </div>
+</div>
+
+<div id="toastMsg" role="status" class="toast"></div>
+
+<script>
+(function () {
+  'use strict';
+  const CLEAN_INITIAL_HTML = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+// BEGIN OFFLINE RUNTIME
+// Inlined in each HTML document so downloads and data URLs remain self-contained.
+const gmRuntime = (() => {
+  function connectAudioOutput(ctx, source) {
+    // Preserve quiet transients and leave at least 1 dBFS of sample headroom at the output.
+    const guard = ctx.createWaveShaper();
+    const curve = new Float32Array(2049);
+    for (let i = 0; i < curve.length; i++) {
+      const x = 2 * i / (curve.length - 1) - 1;
+      const level = Math.abs(x);
+      curve[i] = level <= .72 ? x : Math.sign(x) * (.72 + .16 * Math.tanh((level - .72) / .16));
+    }
+    guard.curve = curve;
+    source.connect(guard);
+    guard.connect(ctx.destination);
+  }
+  function preference(key, fallback) {
+    try { return localStorage.getItem(key) || fallback; } catch { return fallback; }
+  }
+  const eco = preference('gm_quality', 'ultra') === 'eco';
+  const haptics = () => preference('gm_haptic', 'on') === 'on';
+  function registerOfflineUpdates() {
+    const workers = navigator.serviceWorker;
+    if (!workers) return;
+    let controller = workers.controller;
+    let updateShown = false;
+    workers.addEventListener('controllerchange', () => {
+      const previous = controller;
+      controller = workers.controller;
+      if (!previous || !controller || previous === controller || window.top !== window) return;
+      if (updateShown) return;
+      updateShown = true;
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = 'Yeni sürüm hazır · Yenile';
+      button.style.cssText = 'position:fixed;z-index:2147483647;right:max(1rem,env(safe-area-inset-right));bottom:max(1rem,env(safe-area-inset-bottom));padding:.75rem 1rem;border:1px solid #eab308;border-radius:.75rem;background:#121725;color:#fff;font:600 14px system-ui;cursor:pointer';
+      button.onclick = () => location.reload();
+      document.body.append(button);
+    });
+    workers.register('./sw.js', {updateViaCache:'none'}).then(registration => {
+      if (window.top !== window) return;
+      let lastCheck = -Infinity;
+      function check() {
+        if (document.hidden || navigator.onLine === false || performance.now() - lastCheck < 60000) return;
+        lastCheck = performance.now();
+        registration.update().catch(() => {});
+      }
+      // Registration already starts a first install when there is no active release.
+      if (registration.active) check();
+      document.addEventListener('visibilitychange', check);
+      window.addEventListener('online', check);
+      window.addEventListener('pageshow', check);
+      window.setInterval(check, 60 * 60 * 1000);
+    }).catch(() => {});
+  }
+  function setupControls() {
+    const panel = document.querySelector('#modalSettings .modal-card, #modalCareer .modal-card');
+    if (panel) {
+      const row = document.createElement('div');
+      row.className = 'opt-grid';
+      const quality = document.createElement('button');
+      quality.className = 'opt-btn';
+      quality.textContent = eco ? 'Eko 3B' : 'Ultra 3B';
+      quality.title = 'Çizim profilini değiştir';
+      quality.onclick = () => {
+        try { localStorage.setItem('gm_quality', eco ? 'ultra' : 'eco'); location.reload(); }
+        catch { quality.textContent = 'Tercih kaydedilemedi'; }
+      };
+      const vibration = document.createElement('button');
+      vibration.className = 'opt-btn';
+      const sync = () => vibration.textContent = 'Titreşim ' + (haptics() ? 'açık' : 'kapalı');
+      vibration.onclick = () => {
+        try { localStorage.setItem('gm_haptic', haptics() ? 'off' : 'on'); sync(); }
+        catch { vibration.textContent = 'Tercih kaydedilemedi'; }
+      };
+      sync();
+      row.append(quality, vibration);
+      panel.append(row);
+    }
+    let active = null, opener = null;
+    const modals = Array.from(document.querySelectorAll('.modal-backdrop'));
+    function buttons(modal) {
+      return Array.from(modal.querySelectorAll('button, input, textarea, select, [tabindex="0"]'))
+        .filter(el => !el.disabled && el.getClientRects().length);
+    }
+    const observer = new MutationObserver(() => {
+      const modal = modals.find(el => el.classList.contains('open'));
+      if (modal === active) return;
+      if (modal) {
+        if (!active) opener = document.activeElement;
+        buttons(modal)[0]?.focus();
+      } else if (opener) opener.focus();
+      active = modal;
+    });
+    modals.forEach(modal => {
+      modal.setAttribute('role', 'dialog');
+      modal.setAttribute('aria-modal', 'true');
+      modal.setAttribute('aria-label', modal.querySelector('.modal-title')?.textContent || 'Seçenekler');
+      observer.observe(modal, {attributes:true, attributeFilter:['class']});
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key !== 'Tab' || !active) return;
+      const items = buttons(active);
+      const end = event.shiftKey ? items[0] : items.at(-1);
+      if (end && (document.activeElement === end || !active.contains(document.activeElement))) {
+        event.preventDefault();
+        (event.shiftKey ? items.at(-1) : items[0]).focus();
+      }
+    });
+    if (location.protocol === 'https:' || (location.protocol === 'http:' && window.isSecureContext)) {
+      const manifest = document.createElement('link');
+      manifest.rel = 'manifest';
+      manifest.href = './manifest.webmanifest';
+      document.head.append(manifest);
+      registerOfflineUpdates();
+    }
+  }
+  document.addEventListener('DOMContentLoaded', setupControls);
+  function session(id, capture, restore, start, notice) {
+    const key = 'gm_session_' + id;
+    let previous = preference(key, ''), ready = false, failed = false;
+    let revision = 0;
+    function unavailable() {
+      if (!failed) notice('Maç kaydedilemedi. Depolama alanını kontrol edin.');
+      failed = true;
+    }
+    function save(event) {
+      if (!ready || failed) return;
+      try {
+        const state = capture();
+        if (!state) return;
+        const revisionToSave = ++revision;
+        const value = JSON.stringify({version:1, game:id, state}, (_, v) =>
+          ArrayBuffer.isView(v) || v instanceof Set ? Array.from(v) : v);
+        if (value === previous) return;
+        function commit() {
+          if (failed || revisionToSave !== revision) return;
+          if ((localStorage.getItem(key) || '') !== previous) {
+            failed = true;
+            notice('Başka sekme maçı kaydetti. Bu sekmede otomatik kayıt durdu.');
+            return;
+          }
+          localStorage.setItem(key, value);
+          previous = value;
+        }
+        // Flush synchronously when the document is about to be discarded.
+        if (event?.type === 'pagehide' || !navigator.locks) commit();
+        else navigator.locks.request(key, commit).catch(unavailable);
+      } catch { unavailable(); }
+    }
+    window.addEventListener('pagehide', save);
+    document.addEventListener('visibilitychange', () => { if (document.hidden) save(); });
+    function begin() { start(); ready = true; save(); }
+    let backup;
+    try { backup = JSON.parse(previous); } catch {}
+    if (!previous) begin();
+    else {
+      const dialog = document.createElement('dialog');
+      dialog.className = 'gm-resume';
+      const title = document.createElement('h2');
+      title.textContent = 'Kayıtlı maç';
+      const resume = document.createElement('button'), fresh = document.createElement('button');
+      resume.textContent = 'Maça devam et';
+      fresh.textContent = 'Yeni maç';
+      resume.disabled = backup?.version !== 1 || backup.game !== id;
+      if (resume.disabled) title.textContent = 'Kayıt okunamadı';
+      dialog.append(title, resume, fresh);
+      document.body.append(dialog);
+      dialog.addEventListener('cancel', e => e.preventDefault());
+      fresh.onclick = () => { dialog.remove(); begin(); };
+      resume.onclick = () => {
+        try { restore(backup.state); ready = true; dialog.remove(); save(); }
+        catch { title.textContent = 'Kayıt geri yüklenemedi'; resume.disabled = true; }
+      };
+      // Existing board shortcuts listen on window even when a native dialog has focus.
+      function guardShortcuts(event) {
+        if (!dialog.isConnected) { window.removeEventListener('keydown', guardShortcuts, true); return; }
+        event.stopImmediatePropagation();
+      }
+      window.addEventListener('keydown', guardShortcuts, true);
+      dialog.showModal();
+    }
+    return save;
+  }
+  function movePicker(group, choices, play) {
+    const select = group.querySelector('select');
+    const button = group.querySelector('button');
+    function refresh() {
+      if (!group.open) return;
+      const previous = select.value;
+      select.replaceChildren();
+      for (const item of choices()) select.add(new Option(item.label, item.value));
+      if (Array.from(select.options).some(option => option.value === previous)) select.value = previous;
+      button.disabled = !select.options.length;
+    }
+    group.addEventListener('toggle', refresh);
+    group.addEventListener('keydown', event => event.stopPropagation());
+    button.onclick = () => {
+      const item = choices().find(choice => String(choice.value) === select.value);
+      if (item) play(item.move);
+      refresh();
+    };
+    return refresh;
+  }
+  function newMatchId() {
+    const bytes = new Uint32Array(4);
+    crypto.getRandomValues(bytes);
+    return Array.from(bytes, n => n.toString(16).padStart(8, '0')).join('');
+  }
+  function careerLock(write) {
+    return navigator.locks ? navigator.locks.request('gm_career_v2', write) : Promise.resolve().then(write);
+  }
+  function updateCareer(id, resultId, change, notice) {
+    return careerLock(() => {
+      const key = 'gm_career_v2';
+      const root = JSON.parse(localStorage.getItem(key) || '{}');
+      const record = root[id] || {elo:1500, matches:0, wins:0, badges:[], puzzlesSolved:[]};
+      const results = record.recordedResults || [];
+      if (resultId && results.includes(resultId)) return;
+      change(record);
+      if (resultId) record.recordedResults = results.concat(resultId);
+      root[id] = record;
+      localStorage.setItem(key, JSON.stringify(root));
+      if (window.parent !== window) window.parent.postMessage({type:'gm_telemetry', game:id, career:record}, '*');
+    }).catch(() => notice('Kariyer kaydedilemedi. Depolama alanını kontrol edin.'));
+  }
+  function saveCareerChange(id, before, after, resultId, notice) {
+    const completed = after.matches > before.matches;
+    const solved = after.puzzlesSolved.filter(item => !before.puzzlesSolved.includes(item));
+    return updateCareer(id, completed ? resultId : null, record => {
+      const duplicateLesson = solved.length && solved.every(item => record.puzzlesSolved.includes(item));
+      if (!duplicateLesson) record.elo += after.elo - before.elo;
+      for (const key of ['matches','wins','marsWins']) {
+        if (key in after) record[key] = (record[key] || 0) + after[key] - (before[key] || 0);
+      }
+      for (const key of ['bestAcc','highRun3C']) if (key in after) record[key] = Math.max(record[key] || 0, after[key]);
+      if ('bestPr' in after) record.bestPr = Math.min(record.bestPr ?? 99, after.bestPr);
+      record.puzzlesSolved = Array.from(new Set(record.puzzlesSolved.concat(solved)));
+      record.badges = Array.from(new Set(record.badges.concat(after.badges)));
+    }, notice);
+  }
+  return {eco, haptics, connectAudioOutput, session, movePicker, newMatchId, careerLock, updateCareer, saveCareerChange};
+})();
+// END OFFLINE RUNTIME
+
+
+// Pure WebGL (WebGL2 + WebGL1) 3D Kinetic Grandmaster Museum Showcase — Platinum v2.0
+// Features: 6 Bespoke Lab Dioramas + 7th Platinum Trophy Chalice, Exact Ray-Clipped Planar Mirror Reflections,
+// ACES Filmic Tone Mapping, Self-Healing WebGL Context Recovery & Strict 0% GPU Idle Loop
+function createLauncherShowcaseWebGL(canvas) {
+  const gl = canvas.getContext('webgl2', { antialias: !gmRuntime.eco, alpha: false, depth: true, stencil: false, powerPreference: gmRuntime.eco ? 'low-power' : 'high-performance' })
+          || canvas.getContext('webgl', { antialias: !gmRuntime.eco, alpha: false, depth: true, stencil: false })
+          || canvas.getContext('experimental-webgl', { antialias: !gmRuntime.eco, alpha: false, depth: true });
+
+  if (!gl) return { supported: false };
+
+  function mat4Identity(out) {
+    const m = out || new Float32Array(16);
+    m.fill(0);
+    m[0] = 1; m[5] = 1; m[10] = 1; m[15] = 1;
+    return m;
+  }
+
+  function mat4Multiply(out, a, b) {
+    const a00=a[0],a01=a[1],a02=a[2],a03=a[3], a10=a[4],a11=a[5],a12=a[6],a13=a[7];
+    const a20=a[8],a21=a[9],a22=a[10],a23=a[11], a30=a[12],a31=a[13],a32=a[14],a33=a[15];
+    for (let c = 0; c < 4; c++) {
+      const i = c * 4;
+      const b0=b[i], b1=b[i+1], b2=b[i+2], b3=b[i+3];
+      out[i]   = b0*a00 + b1*a10 + b2*a20 + b3*a30;
+      out[i+1] = b0*a01 + b1*a11 + b2*a21 + b3*a31;
+      out[i+2] = b0*a02 + b1*a12 + b2*a22 + b3*a32;
+      out[i+3] = b0*a03 + b1*a13 + b2*a23 + b3*a33;
+    }
+    return out;
+  }
+
+  function mat4Perspective(out, fovy, aspect, near, far) {
+    const f = 1.0 / Math.tan(fovy * 0.5);
+    out.fill(0);
+    out[0] = f / aspect;
+    out[5] = f;
+    out[10] = (far + near) / (near - far);
+    out[11] = -1;
+    out[14] = (2 * far * near) / (near - far);
+    return out;
+  }
+
+  function mat4LookAt(out, eye, center, up) {
+    let z0 = eye[0] - center[0], z1 = eye[1] - center[1], z2 = eye[2] - center[2];
+    let len = Math.hypot(z0, z1, z2) || 1;
+    z0 /= len; z1 /= len; z2 /= len;
+    let x0 = up[1]*z2 - up[2]*z1, x1 = up[2]*z0 - up[0]*z2, x2 = up[0]*z1 - up[1]*z0;
+    len = Math.hypot(x0, x1, x2);
+    if (len < 1e-6) { x0 = 1; x1 = 0; x2 = 0; } else { x0 /= len; x1 /= len; x2 /= len; }
+    const y0 = z1*x2 - z2*x1, y1 = z2*x0 - z0*x2, y2 = z0*x1 - z1*x0;
+    out[0]=x0; out[1]=y0; out[2]=z0; out[3]=0;
+    out[4]=x1; out[5]=y1; out[6]=z1; out[7]=0;
+    out[8]=x2; out[9]=y2; out[10]=z2; out[11]=0;
+    out[12]=-(x0*eye[0]+x1*eye[1]+x2*eye[2]);
+    out[13]=-(y0*eye[0]+y1*eye[1]+y2*eye[2]);
+    out[14]=-(z0*eye[0]+z1*eye[1]+z2*eye[2]);
+    out[15]=1;
+    return out;
+  }
+
+  // Compose Translation + Y-Rot + Z-Tilt + Scale (supports negative sy for Planar Mirror Reflection!)
+  function mat4ComposeTRS(out, tx, ty, tz, ry, rz, sx, sy, sz) {
+    const cy = Math.cos(ry), sy0 = Math.sin(ry);
+    const cz = Math.cos(rz), sz0 = Math.sin(rz);
+    out.fill(0);
+    out[0]  = (cy * cz) * sx;
+    out[1]  = (sz0) * sx;
+    out[2]  = (-sy0 * cz) * sx;
+    out[4]  = (-cy * sz0) * sy;
+    out[5]  = (cz) * sy;
+    out[6]  = (sy0 * sz0) * sy;
+    out[8]  = (sy0) * sz;
+    out[9]  = 0;
+    out[10] = (cy) * sz;
+    out[12] = tx;
+    out[13] = ty;
+    out[14] = tz;
+    out[15] = 1;
+    return out;
+  }
+
+  function computeNormals(pos, idx) {
+    const norms = new Float32Array(pos.length);
+    for (let i = 0; i < idx.length; i += 3) {
+      const i0 = idx[i]*3, i1 = idx[i+1]*3, i2 = idx[i+2]*3;
+      const ax = pos[i1]-pos[i0], ay = pos[i1+1]-pos[i0+1], az = pos[i1+2]-pos[i0+2];
+      const bx = pos[i2]-pos[i0], by = pos[i2+1]-pos[i0+1], bz = pos[i2+2]-pos[i0+2];
+      const nx = ay*bz - az*by, ny = az*bx - ax*bz, nz = ax*by - ay*bx;
+      norms[i0]+=nx; norms[i0+1]+=ny; norms[i0+2]+=nz;
+      norms[i1]+=nx; norms[i1+1]+=ny; norms[i1+2]+=nz;
+      norms[i2]+=nx; norms[i2+1]+=ny; norms[i2+2]+=nz;
+    }
+    for (let i = 0; i < norms.length; i += 3) {
+      const l = Math.hypot(norms[i], norms[i+1], norms[i+2]) || 1;
+      norms[i]/=l; norms[i+1]/=l; norms[i+2]/=l;
+    }
+    return norms;
+  }
+
+  function uploadMesh(posArr, uvArr, idxArr) {
+    const pos = new Float32Array(posArr);
+    const idx = new Uint16Array(idxArr);
+    const norm = computeNormals(pos, idx);
+    const uv = uvArr ? new Float32Array(uvArr) : new Float32Array((pos.length / 3) * 2);
+
+    const vboPos = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, vboPos); gl.bufferData(gl.ARRAY_BUFFER, pos, gl.STATIC_DRAW);
+    const vboNorm = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, vboNorm); gl.bufferData(gl.ARRAY_BUFFER, norm, gl.STATIC_DRAW);
+    const vboUv = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, vboUv); gl.bufferData(gl.ARRAY_BUFFER, uv, gl.STATIC_DRAW);
+    const ibo = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ibo); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, idx, gl.STATIC_DRAW);
+    return { vboPos, vboNorm, vboUv, ibo, count: idx.length };
+  }
+
+  function buildLathe(profile, segs) {
+    const cols = segs + 1;
+    const pos = [], uv = [], idx = [];
+    for (let j = 0; j < profile.length; j++) {
+      const [r, y, tag] = profile[j];
+      const ut = tag !== undefined ? tag : 0.5;
+      for (let i = 0; i <= segs; i++) {
+        const th = (i / segs) * Math.PI * 2;
+        pos.push(Math.cos(th) * r, y, Math.sin(th) * r);
+        uv.push(ut, i / segs);
+      }
+    }
+    for (let j = 0; j < profile.length - 1; j++) {
+      for (let i = 0; i < segs; i++) {
+        const a = j * cols + i, b = a + 1, c = (j + 1) * cols + i, d = c + 1;
+        idx.push(a, c, b, b, c, d);
+      }
+    }
+    return uploadMesh(pos, uv, idx);
+  }
+
+  function appendBox(pos, uv, idx, x0, x1, y0, y1, z0, z1, uTag) {
+    const ut = uTag !== undefined ? uTag : 0.5;
+    const faces = [
+      [[x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1]],
+      [[x1,y0,z0],[x0,y0,z0],[x0,y1,z0],[x1,y1,z0]],
+      [[x1,y0,z1],[x1,y0,z0],[x1,y1,z0],[x1,y1,z1]],
+      [[x0,y0,z0],[x0,y0,z1],[x0,y1,z1],[x0,y1,z0]],
+      [[x0,y1,z1],[x1,y1,z1],[x1,y1,z0],[x0,y1,z0]],
+      [[x0,y0,z0],[x1,y0,z0],[x1,y0,z1],[x0,y0,z1]]
+    ];
+    for (let f = 0; f < 6; f++) {
+      const b = pos.length / 3;
+      const fv = faces[f];
+      for (let k = 0; k < 4; k++) {
+        pos.push(fv[k][0], fv[k][1], fv[k][2]);
+        uv.push(ut, k >= 2 ? 1 : 0);
+      }
+      idx.push(b, b + 1, b + 2, b, b + 2, b + 3);
+    }
+  }
+
+  function buildBoxMesh(x0, x1, y0, y1, z0, z1, uTag) {
+    const pos = [], uv = [], idx = [];
+    appendBox(pos, uv, idx, x0, x1, y0, y1, z0, z1, uTag);
+    return uploadMesh(pos, uv, idx);
+  }
+
+  // Build All Procedural 3D Primitives for the 6 Lab Dioramas + 7th Platinum Championship Trophy!
+  function buildMuseumMeshes() {
+    // Shared Luxury Museum Plinth Base (Y = 0.00 top mirror plane, R = 1.98)
+    const plinth = buildLathe([
+      [0.00, -0.34, 0.2],
+      [2.16, -0.34, 0.2],
+      [2.24, -0.22, 0.85], // Gold/Accent trim ring
+      [2.11, -0.08, 0.2],
+      [1.98,  0.00, 0.5],  // Top mirror surface
+      [0.00,  0.00, 0.5]
+    ], 56);
+
+    // 0. CHESS: Staunton King + Cross + Queen Lathe Models
+    const chessKing = buildLathe([
+      [0.00,0.00],[0.38,0.00],[0.39,0.08],[0.31,0.14],[0.26,0.34],[0.19,0.78],
+      [0.29,0.84],[0.29,0.89],[0.20,0.93],[0.28,1.18],[0.18,1.24],[0.08,1.28],[0.08,1.46],[0.00,1.46]
+    ], 32);
+    const kingCross = (function () {
+      const p = [], u = [], x = [];
+      appendBox(p, u, x, -0.04, 0.04, 1.24, 1.54, -0.04, 0.04, 0.8);
+      appendBox(p, u, x, -0.13, 0.13, 1.35, 1.43, -0.04, 0.04, 0.8);
+      return uploadMesh(p, u, x);
+    })();
+    const chessQueen = buildLathe([
+      [0.00,0.00],[0.35,0.00],[0.36,0.07],[0.28,0.13],[0.23,0.32],[0.17,0.72],
+      [0.26,0.78],[0.18,0.83],[0.27,1.08],[0.16,1.14],[0.09,1.22],[0.00,1.24]
+    ], 32);
+
+    // 1. BILLIARDS: Sphere + Tapered Cue Stick
+    const spProf = [];
+    for (let i = 0; i <= 18; i++) {
+      const a = (i / 18) * Math.PI - Math.PI * 0.5;
+      spProf.push([Math.cos(a) * 0.28, 0.28 + Math.sin(a) * 0.28, 0.5]);
+    }
+    const ball = buildLathe(spProf, 32);
+    const cueStick = buildLathe([[0.00, -1.5, 0.2], [0.055, -1.5, 0.2], [0.032, 0.6, 0.7], [0.022, 1.4, 0.9], [0.00, 1.4, 0.9]], 18);
+
+    // 2. BACKGAMMON: Lathe Checker + Beveled Die Cube
+    const checker = buildLathe([
+      [0.00,0.00],[0.32,0.00],[0.34,0.04],[0.34,0.11],[0.30,0.14],[0.22,0.12],[0.00,0.11]
+    ], 28);
+    const dieCube = buildBoxMesh(-0.20, 0.20, 0.00, 0.40, -0.20, 0.20, 0.8);
+
+    // 3. GO (BADUK): Biconvex Lenticular Go Stone
+    const goProf = [];
+    for (let i = 0; i <= 14; i++) {
+      const a = (i / 14) * Math.PI - Math.PI * 0.5;
+      goProf.push([Math.cos(a) * 0.30, 0.11 + Math.sin(a) * 0.11, 0.5]);
+    }
+    const goStone = buildLathe(goProf, 28);
+
+    // 4. CURLING: Speckled Ailsa Craig Granite Stone + Gooseneck Handle
+    const curlStone = buildLathe([
+      [0.00,0.00,0.7],[0.42,0.00,0.7],[0.56,0.06,0.7],[0.62,0.15,0.2],[0.62,0.28,0.2],[0.54,0.38,0.7],[0.38,0.44,0.7],[0.00,0.45,0.7]
+    ], 36);
+    const curlHandle = (function () {
+      const p = [], u = [], x = [];
+      appendBox(p, u, x, -0.26, 0.26, 0.45, 0.49, -0.26, 0.26, 0.8);
+      appendBox(p, u, x, -0.06, 0.06, 0.48, 0.63,  0.10, 0.22, 0.8);
+      appendBox(p, u, x, -0.06, 0.06, 0.56, 0.64, -0.24, 0.22, 0.9);
+      return uploadMesh(p, u, x);
+    })();
+
+    // 5. QUORIDOR: Lathe Pawn + Beveled Architectural Wall
+    const quoPawn = buildLathe([
+      [0.00,0.00],[0.30,0.00],[0.31,0.06],[0.23,0.14],[0.17,0.52],[0.24,0.57],[0.17,0.62],[0.20,0.76],[0.10,0.86],[0.00,0.88]
+    ], 28);
+    const quoWall = (function () {
+      const p = [], u = [], x = [];
+      appendBox(p, u, x, -0.82, 0.82, 0.00, 0.54, -0.07, 0.07, 0.4);
+      appendBox(p, u, x, -0.79, 0.79, 0.54, 0.62, -0.05, 0.05, 0.9);
+      return uploadMesh(p, u, x);
+    })();
+
+    // 6. PLATINUM GRANDMASTER TROPHY CHALICE (for Career & Trophy Cabinet Spotlight!)
+    const trophyCup = buildLathe([
+      [0.00, 0.00, 0.2], [0.46, 0.00, 0.2], [0.48, 0.12, 0.85], [0.36, 0.18, 0.2],
+      [0.16, 0.28, 0.9], [0.13, 0.58, 0.9], [0.24, 0.66, 0.85], [0.44, 0.86, 0.9],
+      [0.56, 1.18, 0.9], [0.60, 1.38, 0.85], [0.53, 1.38, 0.9], [0.40, 1.08, 0.9],
+      [0.18, 0.78, 0.9], [0.00, 0.75, 0.9]
+    ], 40);
+    const trophyStar = (function () {
+      const p = [], u = [], x = [];
+      appendBox(p, u, x, -0.72, -0.52, 0.86, 1.28, -0.05, 0.05, 0.85);
+      appendBox(p, u, x, -0.58, -0.40, 1.22, 1.30, -0.05, 0.05, 0.85);
+      appendBox(p, u, x, -0.58, -0.34, 0.84, 0.92, -0.05, 0.05, 0.85);
+      appendBox(p, u, x,  0.52,  0.72, 0.86, 1.28, -0.05, 0.05, 0.85);
+      appendBox(p, u, x,  0.40,  0.58, 1.22, 1.30, -0.05, 0.05, 0.85);
+      appendBox(p, u, x,  0.34,  0.58, 0.84, 0.92, -0.05, 0.05, 0.85);
+      return uploadMesh(p, u, x);
+    })();
+
+    return {
+      plinth, chessKing, kingCross, chessQueen, ball, cueStick, checker, dieCube,
+      goStone, curlStone, curlHandle, quoPawn, quoWall, trophyCup, trophyStar
+    };
+  }
+
+  function compileProg(vsSrc, fsSrc) {
+    const vs = gl.createShader(gl.VERTEX_SHADER);
+    gl.shaderSource(vs, vsSrc); gl.compileShader(vs);
+    if (!gl.getShaderParameter(vs, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(vs));
+    const fs = gl.createShader(gl.FRAGMENT_SHADER);
+    gl.shaderSource(fs, fsSrc); gl.compileShader(fs);
+    if (!gl.getShaderParameter(fs, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(fs));
+    const p = gl.createProgram();
+    gl.attachShader(p, vs); gl.attachShader(p, fs); gl.linkProgram(p);
+    if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
+    return p;
+  }
+
+  const VS = `
+    attribute vec3 aPos;
+    attribute vec3 aNorm;
+    attribute vec2 aUv;
+    uniform mat4 uVP;
+    uniform mat4 uModel;
+    uniform float uReflection;
+    varying vec3 vWorldPos;
+    varying vec3 vWorldNorm;
+    varying vec2 vUv;
+    void main() {
+      vec4 wp = uModel * vec4(aPos, 1.0);
+      vWorldPos = wp.xyz;
+      vec3 wn = mat3(uModel[0].xyz, uModel[1].xyz, uModel[2].xyz) * aNorm;
+      if (uReflection > 0.5) {
+        wn.y = -wn.y;
+      }
+      vWorldNorm = normalize(wn);
+      vUv = aUv;
+      gl_Position = uVP * wp;
+    }
+  `;
+
+  // Procedural Surface Shader with Ray-Clipped Planar Mirror Reflections, Contact AO & ACES Filmic Tone Mapping
+  const FS = `
+    precision highp float;
+    varying vec3 vWorldPos;
+    varying vec3 vWorldNorm;
+    varying vec2 vUv;
+
+    uniform vec3 uCamPos;
+    uniform int uDiorama; // 0:Chess, 1:Pool, 2:Tavla, 3:Go, 4:Curling, 5:Quoridor, 6:PlatinumTrophy
+    uniform int uMat;     // 0:PlinthTop, 1:Gold/Ivory, 2:Onyx/Dark, 3:Crimson, 4:Granite, 5:WoodCue, 6:PlatinumSilver
+    uniform vec3 uAccent;
+    uniform float uReflection;
+    uniform float uReflStrength;
+
+    float hash2(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+    float noise2(vec2 p) {
+      vec2 i = floor(p), f = fract(p);
+      f = f * f * (3.0 - 2.0 * f);
+      return mix(mix(hash2(i), hash2(i + vec2(1.0, 0.0)), f.x),
+                 mix(hash2(i + vec2(0.0, 1.0)), hash2(i + vec2(1.0, 1.0)), f.x), f.y);
+    }
+
+    vec3 acesFilm(vec3 x) {
+      float a = 2.51;
+      float b = 0.03;
+      float c = 2.43;
+      float d = 0.59;
+      float e = 0.14;
+      return clamp((x * (a * x + b)) / (x * (c * x + d) + e), 0.0, 1.0);
+    }
+
+    void main() {
+      if (uReflection > 0.5) {
+        // Exact ray-plane intersection against the circular museum mirror top (Y = 0.0, R = 1.92)
+        if (vWorldPos.y > 0.003) discard;
+        float denom = max(0.001, uCamPos.y - vWorldPos.y);
+        float tHit = uCamPos.y / denom;
+        vec2 hitXZ = uCamPos.xz + tHit * (vWorldPos.xz - uCamPos.xz);
+        if (length(hitXZ) > 1.92) discard;
+      }
+
+      vec3 N = normalize(vWorldNorm);
+      if (uReflection > 0.5) {
+        N = normalize(vec3(N.x, -N.y, N.z));
+      }
+      vec3 V = normalize(uCamPos - vWorldPos);
+      vec3 L1 = normalize(vec3(0.36, 0.86, 0.42));
+      vec3 L2 = normalize(vec3(-0.48, 0.65, -0.35));
+      vec3 H1 = normalize(L1 + V);
+
+      vec3 albedo = vec3(0.2);
+      float shininess = 76.0;
+      float specStr = 0.58;
+
+      if (uMat == 0) {
+        bool isTop = N.y > 0.85 && vWorldPos.y > -0.02;
+        bool isRim = vUv.x > 0.7;
+        if (!isTop) {
+          albedo = isRim ? uAccent * 0.92 : vec3(0.07, 0.09, 0.15);
+          shininess = isRim ? 120.0 : 54.0;
+          specStr = isRim ? 0.88 : 0.40;
+        } else if (uDiorama == 0) {
+          // 4x4 Checkered Onyx & Gold Carrara Marble
+          float chk = mod(floor(vWorldPos.x * 1.6) + floor(vWorldPos.z * 1.6), 2.0);
+          float vein = noise2(vWorldPos.xz * 5.5) * 0.08;
+          albedo = chk < 0.5 ? (vec3(0.08, 0.10, 0.15) + vein * 0.5) : (vec3(0.86, 0.74, 0.40) + vein);
+          shininess = 115.0; specStr = 0.78;
+        } else if (uDiorama == 1) {
+          // Simonis Tournament Emerald Baize + Subtle Diamond Sight Dot
+          float felt = noise2(vWorldPos.xz * 42.0) * 0.06;
+          albedo = vec3(0.05, 0.46, 0.31) + felt;
+          shininess = 20.0; specStr = 0.14;
+        } else if (uDiorama == 2) {
+          // Walnut & Mother-of-Pearl Backgammon Points
+          float stripe = mod(floor((vWorldPos.x + 2.0) * 2.2), 2.0);
+          float tri = step(abs(fract((vWorldPos.x + 2.0) * 2.2) - 0.5) * 2.0, clamp(1.0 - abs(vWorldPos.z) * 0.55, 0.0, 1.0));
+          vec3 wood = vec3(0.29, 0.16, 0.08);
+          vec3 ptCol = stripe < 0.5 ? vec3(0.90, 0.86, 0.76) : vec3(0.74, 0.18, 0.16);
+          albedo = mix(wood, ptCol, tri * 0.88);
+          shininess = 84.0; specStr = 0.52;
+        } else if (uDiorama == 3) {
+          // Japanese Kaya Wood Goban + Crisp Ink Intersections
+          float wg = noise2(vec2(vWorldPos.x * 14.0, vWorldPos.z * 2.5)) * 0.08;
+          vec3 kaya = vec3(0.81, 0.59, 0.27) + wg;
+          float gx = smoothstep(0.035, 0.012, abs(fract(vWorldPos.x * 1.5) - 0.5));
+          float gz = smoothstep(0.035, 0.012, abs(fract(vWorldPos.z * 1.5) - 0.5));
+          albedo = mix(kaya, vec3(0.08, 0.07, 0.06), clamp(gx + gz, 0.0, 0.88));
+          shininess = 78.0; specStr = 0.48;
+        } else if (uDiorama == 4) {
+          // Olympic Pebbled Ice + 12/8/4-Ft House Rings
+          float r = length(vWorldPos.xz);
+          float peb = noise2(vWorldPos.xz * 55.0) * 0.035;
+          albedo = vec3(0.90, 0.95, 0.99) + peb;
+          if (r < 1.65) albedo = vec3(0.10, 0.40, 0.84) + peb;
+          if (r < 1.10) albedo = vec3(0.94, 0.97, 1.00) + peb;
+          if (r < 0.56) albedo = vec3(0.86, 0.15, 0.20) + peb;
+          if (r < 0.18) albedo = vec3(0.96, 0.98, 1.00) + peb;
+          shininess = 128.0; specStr = 0.86;
+        } else if (uDiorama == 5) {
+          // Grooved Quoridor Onyx & Gold Grid
+          float gx = abs(fract(vWorldPos.x * 1.25 + 0.5) - 0.5);
+          float gz = abs(fract(vWorldPos.z * 1.25 + 0.5) - 0.5);
+          bool groove = gx > 0.41 || gz > 0.41;
+          albedo = groove ? vec3(0.03, 0.04, 0.06) : vec3(0.14, 0.17, 0.25);
+          shininess = 98.0; specStr = 0.68;
+        } else {
+          // 6: Platinum & Gold Radial Sunburst Honor Pedestal
+          float r = length(vWorldPos.xz);
+          float ang = atan(vWorldPos.z, vWorldPos.x);
+          float rays = 0.5 + 0.5 * cos(ang * 12.0);
+          float ring = smoothstep(0.05, 0.01, abs(r - 1.35)) + smoothstep(0.04, 0.01, abs(r - 0.72));
+          albedo = mix(vec3(0.10, 0.13, 0.20), vec3(0.18, 0.22, 0.32), rays * 0.55);
+          albedo = mix(albedo, vec3(0.96, 0.80, 0.32), clamp(ring, 0.0, 0.85));
+          shininess = 132.0; specStr = 0.90;
+        }
+        // Subtle radial spotlight falloff + center contact occlusion on plinth top
+        if (isTop) {
+          float rr = length(vWorldPos.xz);
+          float spot = 1.06 - smoothstep(0.4, 2.0, rr) * 0.22;
+          albedo *= spot;
+        }
+      } else if (uMat == 1) {
+        // Gold / Ivory / Clamshell White
+        albedo = uDiorama == 3 ? vec3(0.96, 0.96, 0.94) : vec3(0.96, 0.80, 0.28);
+        shininess = 108.0; specStr = 0.88;
+      } else if (uMat == 2) {
+        // Polished Onyx / Slate Black
+        albedo = vec3(0.11, 0.14, 0.21);
+        shininess = 96.0; specStr = 0.78;
+      } else if (uMat == 3) {
+        // Rich Crimson
+        albedo = vec3(0.89, 0.14, 0.18);
+        shininess = 102.0; specStr = 0.82;
+      } else if (uMat == 4) {
+        // Speckled Scottish Ailsa Craig Granite
+        float spk = noise2(vWorldPos.xz * 26.0 + abs(vWorldPos.y) * 18.0);
+        bool band = vUv.x < 0.4;
+        albedo = band ? mix(vec3(0.58), vec3(0.76), spk) : mix(vec3(0.28,0.31,0.36), vec3(0.55,0.59,0.64), spk);
+        shininess = band ? 26.0 : 108.0; specStr = band ? 0.24 : 0.80;
+      } else if (uMat == 5) {
+        // Warm Maple / Walnut Cue Wood
+        albedo = vUv.x > 0.6 ? vec3(0.89, 0.77, 0.57) : vec3(0.37, 0.19, 0.09);
+      } else {
+        // 6: Brushed Platinum & Gold Trim (Championship Chalice)
+        bool goldBand = vUv.x < 0.87 && vUv.x > 0.80;
+        bool darkBase = vUv.x < 0.35;
+        albedo = darkBase ? vec3(0.09, 0.11, 0.16) : (goldBand ? vec3(0.98, 0.82, 0.30) : vec3(0.88, 0.92, 0.98));
+        shininess = 140.0; specStr = 0.98;
+      }
+
+      float diff = max(dot(N, L1), 0.0) * 0.82 + max(dot(N, L2), 0.0) * 0.26 + 0.26;
+      float spec = pow(max(dot(N, H1), 0.0), shininess) * specStr;
+      float rim = pow(1.0 - max(dot(N, V), 0.0), 3.0) * 0.26;
+      vec3 linearCol = albedo * diff + vec3(spec) + uAccent * rim;
+      vec3 mapped = acesFilm(linearCol * 1.08);
+
+      if (uReflection > 0.5) {
+        float depthFade = exp(vWorldPos.y * 1.85);
+        float alpha = clamp(uReflStrength * depthFade, 0.0, 0.55);
+        gl_FragColor = vec4(mapped * 0.92, alpha);
+      } else {
+        gl_FragColor = vec4(mapped, 1.0);
+      }
+    }
+  `;
+
+  let prog = null;
+  let loc = null;
+  let m = null;
+  let contextLost = false;
+
+  function initGpuResources() {
+    prog = compileProg(VS, FS);
+    loc = {
+      aPos: gl.getAttribLocation(prog, 'aPos'),
+      aNorm: gl.getAttribLocation(prog, 'aNorm'),
+      aUv: gl.getAttribLocation(prog, 'aUv'),
+      uVP: gl.getUniformLocation(prog, 'uVP'),
+      uModel: gl.getUniformLocation(prog, 'uModel'),
+      uCamPos: gl.getUniformLocation(prog, 'uCamPos'),
+      uDiorama: gl.getUniformLocation(prog, 'uDiorama'),
+      uMat: gl.getUniformLocation(prog, 'uMat'),
+      uAccent: gl.getUniformLocation(prog, 'uAccent'),
+      uReflection: gl.getUniformLocation(prog, 'uReflection'),
+      uReflStrength: gl.getUniformLocation(prog, 'uReflStrength')
+    };
+    m = buildMuseumMeshes();
+  }
+
+  initGpuResources();
+
+  const mProj = mat4Identity(), mView = mat4Identity(), mVP = mat4Identity(), mModel = mat4Identity();
+
+  const ACCENTS = [
+    [0.92, 0.70, 0.03], // 0: Satranç Gold
+    [0.06, 0.73, 0.51], // 1: Bilardo Emerald
+    [0.85, 0.47, 0.02], // 2: Tavla Amber-Walnut
+    [0.90, 0.68, 0.18], // 3: Go Kaya Gold
+    [0.22, 0.74, 0.97], // 4: Curling Glacier Cyan
+    [0.66, 0.53, 0.98], // 5: Quoridor Violet-Gold
+    [0.96, 0.82, 0.34]  // 6: Platinum Trophy Honor Gold
+  ];
+
+  // Surface mirror reflectivity per diorama top material
+  const REFL_STRENGTHS = [0.30, 0.07, 0.20, 0.18, 0.36, 0.28, 0.38];
+
+  const state = {
+    diorama: 0,
+    theta: 0.48,
+    phi: 1.04,
+    radius: 4.55,
+    velTheta: 0,
+    morphScale: 1.0,
+    morphT0: 0,
+    morphActive: false,
+    paused: false
+  };
+
+  let rafId = null;
+  let needsRender = true;
+  let lastTime = 0;
+  let activeFps = false;
+  let onFpsChange = null;
+
+  // Self-Healing WebGL Context Recovery
+  canvas.addEventListener('webglcontextlost', (ev) => {
+    ev.preventDefault();
+    contextLost = true;
+    if (rafId !== null) {
+      cancelAnimationFrame(rafId);
+      rafId = null;
+    }
+    if (activeFps) {
+      activeFps = false;
+      if (onFpsChange) onFpsChange(false);
+    }
+  }, false);
+
+  canvas.addEventListener('webglcontextrestored', () => {
+    try {
+      initGpuResources();
+      contextLost = false;
+      requestRender();
+    } catch (e) {}
+  }, false);
+
+  function requestRender() {
+    if (state.paused || contextLost) return;
+    needsRender = true;
+    if (rafId === null) {
+      lastTime = performance.now();
+      rafId = requestAnimationFrame(loop);
+      if (!activeFps) {
+        activeFps = true;
+        if (onFpsChange) onFpsChange(true);
+      }
+    }
+  }
+
+  function resizeViewport() {
+    const dpr = Math.min(window.devicePixelRatio || 1, gmRuntime.eco ? 1 : 2);
+    const rect = canvas.getBoundingClientRect();
+    const w = Math.max(1, Math.round(rect.width * dpr));
+    const h = Math.max(1, Math.round(rect.height * dpr));
+    if (canvas.width !== w || canvas.height !== h) {
+      canvas.width = w;
+      canvas.height = h;
+      requestRender();
+    }
+  }
+
+  function drawItem(mesh, matId, tx, ty, tz, ry, rz, s, isRefl) {
+    gl.bindBuffer(gl.ARRAY_BUFFER, mesh.vboPos);
+    gl.enableVertexAttribArray(loc.aPos);
+    gl.vertexAttribPointer(loc.aPos, 3, gl.FLOAT, false, 0, 0);
+    gl.bindBuffer(gl.ARRAY_BUFFER, mesh.vboNorm);
+    gl.enableVertexAttribArray(loc.aNorm);
+    gl.vertexAttribPointer(loc.aNorm, 3, gl.FLOAT, false, 0, 0);
+    gl.bindBuffer(gl.ARRAY_BUFFER, mesh.vboUv);
+    gl.enableVertexAttribArray(loc.aUv);
+    gl.vertexAttribPointer(loc.aUv, 2, gl.FLOAT, false, 0, 0);
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, mesh.ibo);
+
+    const sc = s * state.morphScale;
+    const py = ty * state.morphScale;
+    if (isRefl) {
+      mat4ComposeTRS(mModel, tx * state.morphScale, -py, tz * state.morphScale, ry, -rz, sc, -sc, sc);
+    } else {
+      mat4ComposeTRS(mModel, tx * state.morphScale, py, tz * state.morphScale, ry, rz, sc, sc, sc);
+    }
+    gl.uniformMatrix4fv(loc.uModel, false, mModel);
+    gl.uniform1i(loc.uMat, matId);
+    gl.drawElements(gl.TRIANGLES, mesh.count, gl.UNSIGNED_SHORT, 0);
+  }
+
+  function drawDioramaObjects(d, isRefl) {
+    if (d === 0) {
+      // 0: CHESS (Gold King + Cross + Onyx Queen)
+      drawItem(m.chessKing, 1, -0.42, 0.0, 0.18, 0, 0, 1.05, isRefl);
+      drawItem(m.kingCross, 1, -0.42, 0.0, 0.18, 0, 0, 1.05, isRefl);
+      drawItem(m.chessQueen, 2, 0.52, 0.0, -0.25, 0, 0, 1.02, isRefl);
+    } else if (d === 1) {
+      // 1: BILLIARDS & 3-CUSHION (Cue Ball, Red & Gold Carom Balls + Tapered Cue)
+      drawItem(m.ball, 1, -0.58, 0.0, 0.28, 0, 0, 1.0, isRefl);
+      drawItem(m.ball, 3,  0.18, 0.0, -0.32, 0, 0, 1.0, isRefl);
+      drawItem(m.ball, 2,  0.66, 0.0, 0.24, 0, 0, 1.0, isRefl);
+      drawItem(m.cueStick, 5, -0.25, 0.48, 0.55, 0.65, -1.38, 1.0, isRefl);
+    } else if (d === 2) {
+      // 2: TAVLA (Stacked Ivory & Crimson Checkers + Pair of 3D Dice)
+      drawItem(m.checker, 1, -0.72, 0.00, 0.35, 0, 0, 1.1, isRefl);
+      drawItem(m.checker, 1, -0.72, 0.13, 0.35, 0, 0, 1.1, isRefl);
+      drawItem(m.checker, 1, -0.72, 0.26, 0.35, 0, 0, 1.1, isRefl);
+      drawItem(m.checker, 3,  0.68, 0.00, -0.32, 0, 0, 1.1, isRefl);
+      drawItem(m.checker, 3,  0.68, 0.13, -0.32, 0, 0, 1.1, isRefl);
+      drawItem(m.dieCube, 1, -0.05, 0.02, -0.10, 0.45, 0.0, 0.95, isRefl);
+      drawItem(m.dieCube, 3,  0.42, 0.16,  0.40, 1.05, 0.32, 0.95, isRefl);
+    } else if (d === 3) {
+      // 3: GO / BADUK (Tactical Hane-Cross of Clamshell & Slate Stones)
+      drawItem(m.goStone, 2, -0.45, 0.0, -0.42, 0, 0, 1.15, isRefl);
+      drawItem(m.goStone, 2,  0.38, 0.0,  0.38, 0, 0, 1.15, isRefl);
+      drawItem(m.goStone, 2, -0.45, 0.0,  0.38, 0, 0, 1.15, isRefl);
+      drawItem(m.goStone, 1,  0.38, 0.0, -0.42, 0, 0, 1.15, isRefl);
+      drawItem(m.goStone, 1,  0.00, 0.0,  0.00, 0, 0, 1.15, isRefl);
+    } else if (d === 4) {
+      // 4: OLYMPIC CURLING (Ailsa Craig Speckled Granite Stone + Red Handle on Button)
+      drawItem(m.curlStone, 4, -0.12, 0.0, 0.08, 0.4, 0, 1.28, isRefl);
+      drawItem(m.curlHandle, 3, -0.12, 0.0, 0.08, 0.4, 0, 1.28, isRefl);
+    } else if (d === 5) {
+      // 5: QUORIDOR LABYRINTH (Gold & Onyx Pawns + Intersecting Architectural Walls)
+      drawItem(m.quoPawn, 1, -0.32, 0.0,  0.45, 0, 0, 1.05, isRefl);
+      drawItem(m.quoPawn, 2,  0.38, 0.0, -0.52, 0, 0, 1.05, isRefl);
+      drawItem(m.quoWall, 1, -0.15, 0.0, -0.02, 0, 0, 0.98, isRefl);
+      drawItem(m.quoWall, 2,  0.78, 0.0,  0.22, Math.PI * 0.5, 0, 0.98, isRefl);
+    } else {
+      // 6: PLATINUM GRANDMASTER TROPHY CHALICE
+      drawItem(m.trophyCup, 6, 0.0, 0.0, 0.0, 0, 0, 1.06, isRefl);
+      drawItem(m.trophyStar, 1, 0.0, 0.0, 0.0, 0, 0, 1.06, isRefl);
+    }
+  }
+
+  function render() {
+    if (contextLost || !prog || !m) return;
+    const w = canvas.width, h = canvas.height;
+    gl.viewport(0, 0, w, h);
+    const acc = ACCENTS[state.diorama] || ACCENTS[0];
+    gl.clearColor(0.028 + acc[0] * 0.024, 0.038 + acc[1] * 0.024, 0.068 + acc[2] * 0.028, 1.0);
+    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    gl.enable(gl.DEPTH_TEST);
+    gl.depthMask(true);
+    gl.disable(gl.BLEND);
+
+    const aspect = w / Math.max(1, h);
+    // Hor+ Aspect-Aware Camera Auto-Framing (Phone Portrait, Phone Landscape, Tablet & Desktop Dock)
+    const horPlusScale = aspect < 1.05 ? Math.min(1.38, 1.02 / Math.max(0.52, Math.sqrt(aspect))) : 1.0;
+    const effRadius = state.radius * horPlusScale;
+    // On wide horizontal stages (aspect >= 1.45), offset target slightly left so 3D pedestal shines in right open half!
+    const targetX = aspect >= 1.45 ? -0.52 : 0.0;
+    mat4Perspective(mProj, 0.62, aspect, 0.2, 32.0);
+    const sp = Math.sin(state.phi), cp = Math.cos(state.phi);
+    const eye = [targetX + effRadius * sp * Math.sin(state.theta), 0.35 + effRadius * cp, effRadius * sp * Math.cos(state.theta)];
+    mat4LookAt(mView, eye, [targetX, 0.36, 0], [0, 1, 0]);
+    mat4Multiply(mVP, mProj, mView);
+
+    gl.useProgram(prog);
+    gl.uniformMatrix4fv(loc.uVP, false, mVP);
+    gl.uniform3fv(loc.uCamPos, eye);
+    gl.uniform1i(loc.uDiorama, state.diorama);
+    gl.uniform3fv(loc.uAccent, acc);
+
+    // 1. Opaque Pedestal Base
+    gl.uniform1f(loc.uReflection, 0.0);
+    gl.uniform1f(loc.uReflStrength, 0.0);
+    const savedMorph = state.morphScale;
+    state.morphScale = 1.0;
+    drawItem(m.plinth, 0, 0, 0, 0, 0, 0, 1.0, false);
+    state.morphScale = savedMorph;
+
+    // 2. Planar Mirror Reflection Pass across Y = 0.0 (exact ray-clipped to R = 1.92)
+    const reflStr = REFL_STRENGTHS[state.diorama] !== undefined ? REFL_STRENGTHS[state.diorama] : 0.25;
+    if (reflStr > 0.02) {
+      gl.uniform1f(loc.uReflection, 1.0);
+      gl.uniform1f(loc.uReflStrength, reflStr);
+      gl.disable(gl.DEPTH_TEST);
+      gl.depthMask(false);
+      gl.enable(gl.BLEND);
+      gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+      gl.enable(gl.CULL_FACE);
+      gl.frontFace(gl.CW);
+      drawDioramaObjects(state.diorama, true);
+      gl.frontFace(gl.CCW);
+      gl.disable(gl.CULL_FACE);
+      gl.disable(gl.BLEND);
+      gl.depthMask(true);
+      gl.enable(gl.DEPTH_TEST);
+    }
+
+    // 3. Primary 3D Diorama Objects Pass (occludes reflections naturally!)
+    gl.uniform1f(loc.uReflection, 0.0);
+    drawDioramaObjects(state.diorama, false);
+  }
+
+  function loop(now) {
+    rafId = null;
+    if (state.paused || contextLost) return;
+    const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) * 0.001));
+    lastTime = now;
+    let keepAlive = false;
+
+    if (state.morphActive) {
+      const u = Math.min(1, (now - state.morphT0) / 380);
+      state.morphScale = u < 1 ? (1 - Math.pow(1 - u, 3) * Math.cos(u * Math.PI * 1.5)) : 1.0;
+      state.theta += dt * 0.85;
+      if (u >= 1) { state.morphScale = 1.0; state.morphActive = false; }
+      else keepAlive = true;
+    }
+
+    if (Math.abs(state.velTheta) > 0.0003) {
+      state.theta += state.velTheta;
+      state.velTheta *= Math.pow(0.90, dt * 60);
+      keepAlive = true;
+    } else {
+      state.velTheta = 0;
+    }
+
+    if (needsRender || keepAlive) {
+      needsRender = false;
+      render();
+    }
+
+    if (keepAlive || needsRender) {
+      rafId = requestAnimationFrame(loop);
+    } else if (activeFps) {
+      activeFps = false;
+      if (onFpsChange) onFpsChange(false);
+    }
+  }
+
+  return {
+    supported: true,
+    state,
+    selectDiorama(idx, spinIfSame) {
+      if (state.diorama === idx) {
+        if (spinIfSame) state.velTheta = 0.045;
+        requestRender();
+        return;
+      }
+      state.diorama = idx;
+      state.morphScale = 0.15;
+      state.morphT0 = performance.now();
+      state.morphActive = true;
+      state.velTheta = 0.032;
+      requestRender();
+    },
+    setPaused(p) {
+      state.paused = !!p;
+      if (p && rafId !== null) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+        if (activeFps) { activeFps = false; if (onFpsChange) onFpsChange(false); }
+      } else if (!p) {
+        requestRender();
+      }
+    },
+    setOnFpsChange(fn) { onFpsChange = fn; },
+    requestRender,
+    resizeViewport
+  };
+}
+
+// Grandmaster Suite Mobile-First v4.0 (Telefon ➔ Tablet ➔ Masaüstü) Orchestrator:
+// Thumb-Zone Bottom Dock, Touch Swipe-to-Dismiss Bottom Sheets, Landscape Phone Split-Deck,
+// Tablet/Desktop 50%/50% Dual-Table Split-View Studio, WakeLock, Wheel Zoom & Pro Keyboard Shortcuts
+function createLauncherAudio() {
+  let ctx = null;
+  let outputBus = null;
+  let studioAudioHidden = false;
+  function stopAudio() {
+    if (!ctx) return;
+    outputBus?.disconnect();
+    ctx.close?.().catch(() => {});
+    ctx = null;
+    outputBus = null;
+    reverbNode = null;
+    wetGain = null;
+  }
+  function pauseBackgroundAudio() {
+    if (document.hidden || studioAudioHidden) stopAudio();
+  }
+  document.addEventListener('visibilitychange', pauseBackgroundAudio);
+  window.addEventListener('message', event => {
+    if (event.source === window.parent && event.data?.type === 'gm_visibility') {
+      studioAudioHidden = event.data.visible === false || Boolean(event.data.hidden);
+      pauseBackgroundAudio();
+    }
+  });
+  let reverbNode = null;
+  let wetGain = null;
+  let muted = false;
+
+  function buildMuseumImpulse(ac) {
+    const sr = ac.sampleRate || 44100;
+    const len = Math.floor(sr * 0.27);
+    const buf = ac.createBuffer(2, len, sr);
+    const left = buf.getChannelData(0), right = buf.getChannelData(1);
+    const firstReflection = Math.floor(sr * .018), secondReflection = Math.floor(sr * .041);
+    for (let i = 0; i < len; i++) {
+      const envelope = Math.pow(1 - i / len, 2.65);
+      const early = i === firstReflection || i === secondReflection ? .35 : 0;
+      left[i] = ((Math.random() * 2 - 1) * .48 + early) * envelope;
+      right[i] = ((Math.random() * 2 - 1) * .48 + early) * envelope;
+    }
+    return buf;
+  }
+
+  function ensureAc() {
+    if (document.hidden || studioAudioHidden) return false;
+    if (muted || (typeof document !== 'undefined' && document.hidden)) return null;
+    try {
+      if (!ctx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        ctx = new AC();
+        outputBus = ctx.createDynamicsCompressor();
+        outputBus.threshold.value = -12;
+        outputBus.knee.value = 6;
+        outputBus.ratio.value = 8;
+        outputBus.attack.value = 0.003;
+        outputBus.release.value = 0.10;
+        gmRuntime.connectAudioOutput(ctx, outputBus);
+      }
+      if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+      if (!reverbNode && ctx) {
+        try {
+          reverbNode = ctx.createConvolver();
+          reverbNode.buffer = buildMuseumImpulse(ctx);
+          wetGain = ctx.createGain();
+          wetGain.gain.value = 0.12;
+          reverbNode.connect(wetGain);
+          wetGain.connect(outputBus);
+        } catch (e2) {
+          reverbNode = null;
+        }
+      }
+      return ctx;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function routeOut(ac, node) {
+    node.connect(outputBus);
+    if (reverbNode) {
+      try { node.connect(reverbNode); } catch (e) {}
+    }
+  }
+
+  function vibrate(ms) {
+    if (!gmRuntime.haptics()) return;
+    try {
+      if (!muted && typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
+        navigator.vibrate(ms);
+      }
+    } catch (e) {}
+  }
+
+  return {
+    get muted() { return muted; },
+    setMuted(m) { muted = !!m; if (muted) stopAudio(); },
+    unlock: ensureAc,
+    vibrate,
+
+    playSelect(idx) {
+      vibrate(8);
+      const ac = ensureAc();
+      if (!ac) return;
+      const scale = [440, 493.88, 523.25, 587.33, 659.25, 783.99, 880.0];
+      const f = scale[idx % scale.length];
+      const now = ac.currentTime;
+      const osc = ac.createOscillator();
+      const g = ac.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(f, now);
+      osc.frequency.exponentialRampToValueAtTime(f * 1.25, now + 0.09);
+      g.gain.setValueAtTime(0.11, now);
+      g.gain.exponentialRampToValueAtTime(0.0008, now + 0.13);
+      osc.connect(g);
+      routeOut(ac, g);
+      osc.start(now);
+      osc.stop(now + 0.14);
+    },
+
+    playLaunchChord() {
+      vibrate([12, 20, 24]);
+      const ac = ensureAc();
+      if (!ac) return;
+      const now = ac.currentTime;
+      const notes = [440, 554.37, 659.25, 880];
+      for (let i = 0; i < notes.length; i++) {
+        const t = now + i * 0.042;
+        const osc = ac.createOscillator();
+        const g = ac.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(notes[i], t);
+        g.gain.setValueAtTime(0.085, t);
+        g.gain.exponentialRampToValueAtTime(0.0008, t + 0.30);
+        osc.connect(g);
+        routeOut(ac, g);
+        osc.start(t);
+        osc.stop(t + 0.32);
+      }
+    },
+
+    playTrophyFanfare() {
+      vibrate([10, 25, 15, 30]);
+      const ac = ensureAc();
+      if (!ac) return;
+      const now = ac.currentTime;
+      const notes = [523.25, 659.25, 783.99, 1046.5];
+      for (let i = 0; i < notes.length; i++) {
+        const t = now + i * 0.055;
+        const osc = ac.createOscillator();
+        const g = ac.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(notes[i], t);
+        g.gain.setValueAtTime(0.09, t);
+        g.gain.exponentialRampToValueAtTime(0.0008, t + 0.36);
+        osc.connect(g);
+        routeOut(ac, g);
+        osc.start(t);
+        osc.stop(t + 0.38);
+      }
+    }
+  };
+}
+
+function initGrandmasterHubApp(CLEAN_INITIAL_HTML) {
+  function safeGet(k, def) {
+    try { if (window.localStorage) { const v = window.localStorage.getItem(k); return v !== null ? v : def; } } catch (e) {}
+    return def;
+  }
+  function safeSet(k, v) {
+    try { if (window.localStorage) window.localStorage.setItem(k, String(v)); } catch (e) {}
+  }
+
+  const audio = createLauncherAudio();
+  audio.setMuted(safeGet('hub_mute', '0') === '1');
+
+  const heroCanvas = document.getElementById('heroCanvas');
+  const showcase = createLauncherShowcaseWebGL(heroCanvas);
+
+  // Screen WakeLock controller (keeps mobile/tablet screen awake during active Studio play)
+  let wakeLockSentinel = null;
+  async function setStudioWakeLock(enable) {
+    try {
+      if (!navigator.wakeLock) return;
+      if (enable && !wakeLockSentinel && !document.hidden) {
+        wakeLockSentinel = await navigator.wakeLock.request('screen');
+        wakeLockSentinel.addEventListener('release', () => { wakeLockSentinel = null; });
+      } else if (!enable && wakeLockSentinel) {
+        await wakeLockSentinel.release();
+        wakeLockSentinel = null;
+      }
+    } catch (e) {
+      wakeLockSentinel = null;
+    }
+  }
+
+  // 6 Laboratories Metadata, Live localStorage Readers, Academy Counts & Quick Presets
+  const LABS = [
+    {
+      id: 'chess',
+      idx: 0,
+      icon: '♟️',
+      title: '3B Satranç & Analiz Laboratuvarı',
+      shortTitle: 'Satranç',
+      file: 'satranc-3d-grandmaster.html',
+      sizeKb: '359 KiB',
+      academyTotal: 12,
+      category: 'strategy',
+      catLabel: 'Saf Strateji',
+      accent: '#eab308',
+      soft: 'rgba(234,179,8,0.22)',
+      engineTag: 'Chess960 · PeSTO Engine 2.0 · 12 Mat Akademisi',
+      desc: 'Ayna yansımalı 3B Staunton taşlar, FIDE Chess960 (Fischer Random), rakip tehdit X-Ray oku, canlı 3B tahta editörü ve 12 aşamalı Mat Akademisi.',
+      radar: [0.98, 0.25, 0.15, 0.88, 0.35, 0.90],
+      readStatus() {
+        const vr = safeGet('gm_variant', 'std') === '960' ? 'Chess960 · ' : '';
+        const m = safeGet('gm_mode', 'ai') === '2p' ? '2 Kişi' : (['', 'Çırak', 'Kulüp', 'Usta', 'Büyükusta'][parseInt(safeGet('gm_level', '3'), 10) || 3]);
+        const tm = ({ none: 'Süresiz', bullet: '1+0 Bullet', blitz: '3+2 Blitz', rapid: '10+0 Rapid' })[safeGet('gm_time', 'blitz')] || '3+2 Blitz';
+        const th = ['Oniks & Altın', 'Ceviz & Akçaağaç', 'İtalyan Mermeri', 'Safir Kristal'][parseInt(safeGet('gm_theme', '0'), 10) || 0];
+        return `${vr}${tm} · ${m} · ${th}`;
+      },
+      presets: [
+        { label: '⚡ 3+2 Blitz', kv: { gm_variant: 'std', gm_mode: 'ai', gm_time: 'blitz', gm_level: '3' } },
+        { label: '🎲 Chess960 Fischer', kv: { gm_variant: '960', gm_mode: 'ai', gm_time: 'blitz', gm_level: '3' } },
+        { label: '🧠 Büyükusta Analiz', kv: { gm_mode: 'ai', gm_time: 'none', gm_level: '4' } },
+        { label: '💎 Safir Kristal', kv: { gm_theme: '3' } }
+      ]
+    },
+    {
+      id: 'pool',
+      idx: 1,
+      icon: '🎱',
+      title: '3B Bilardo & 3-Bant Karambol',
+      shortTitle: 'Bilardo',
+      file: 'bilardo-3d-grandmaster.html',
+      sizeKb: '247 KiB',
+      academyTotal: 10,
+      category: 'physics',
+      catLabel: 'Fizik & Spor',
+      accent: '#10b981',
+      soft: 'rgba(16,185,129,0.22)',
+      engineTag: '240Hz Massé/Kleps · RC Elmas · 10 Akademi',
+      desc: '8-Top, 3-Bant Karambol ve 9-Top; 4°/16°/30° Massé ıstaka eğimi, RC Elmas Sistemi formülü, canlı X-Ray falso eğrisi ve 10 aşamalı Artistik Akademi.',
+      radar: [0.58, 1.00, 0.30, 0.72, 0.98, 0.45],
+      readStatus() {
+        const gm = ({ '8ball': '8-Top Amerikan', '3cushion': '3-Bant Karambol', '9ball': '9-Top Turnuva' })[safeGet('pl_gmode', '8ball')] || '8-Top';
+        const lv = safeGet('pl_opp', 'ai') === '2p' ? '2 Kişi' : (['', 'Çırak', 'Kulüp', 'Usta', 'Büyükusta'][parseInt(safeGet('pl_lvl', '3'), 10) || 3]);
+        return `${gm} · ${lv}`;
+      },
+      presets: [
+        { label: '🔴 3-Bant Karambol', kv: { pl_gmode: '3cushion', pl_opp: 'ai', pl_lvl: '3', pl_thm: '1' } },
+        { label: '🎱 8-Top Amerikan', kv: { pl_gmode: '8ball', pl_opp: 'ai', pl_lvl: '3', pl_thm: '0' } },
+        { label: '🟡 9-Top Turnuva', kv: { pl_gmode: '9ball', pl_opp: 'ai', pl_lvl: '4' } }
+      ]
+    },
+    {
+      id: 'backgammon',
+      idx: 2,
+      icon: '🎲',
+      title: '3B Tavla & Olasılık Laboratuvarı',
+      shortTitle: 'Tavla',
+      file: 'tavla-3d-grandmaster.html',
+      sizeKb: '223 KiB',
+      academyTotal: 10,
+      category: 'prob',
+      catLabel: 'Olasılık & Strateji',
+      accent: '#f59e0b',
+      soft: 'rgba(245,158,11,0.22)',
+      engineTag: '21-Zar Expectiminimax · Janowski Vido · 10 Akademi',
+      desc: '1–24 altın kakmalı 3B katlanır kasa, parabolik pul uçuşu, deri fincan zar akustik fiziği, Janowski %21.5 Vido Analizörü ve 10 aşamalı Tavla Akademisi.',
+      radar: [0.76, 0.42, 1.00, 0.68, 0.30, 0.86],
+      readStatus() {
+        const pts = safeGet('bg_pts', '3') + ' Puan Seri';
+        const lv = safeGet('bg_opp', 'ai') === '2p' ? '2 Kişi' : (['', 'Çırak', 'Kulüp', 'Usta', 'Büyükusta'][parseInt(safeGet('bg_lvl', '4'), 10) || 4]);
+        const th = ['Ceviz & Sedef', 'Oniks & Kehribar', 'Ege Zeytin', 'Safir & Gümüş'][parseInt(safeGet('bg_thm', '0'), 10) || 0];
+        return `${pts} · ${lv} · ${th}`;
+      },
+      presets: [
+        { label: '🎲 5 Puan Marslı', kv: { bg_pts: '5', bg_opp: 'ai', bg_lvl: '4' } },
+        { label: '⚡ Hızlı Tek El', kv: { bg_pts: '1', bg_opp: 'ai', bg_lvl: '3' } },
+        { label: '🖤 Oniks & Kehribar', kv: { bg_thm: '1' } }
+      ]
+    },
+    {
+      id: 'go',
+      idx: 3,
+      icon: '⚫',
+      title: '3B Go (Baduk) & Alan Laboratuvarı',
+      shortTitle: 'Go (Baduk)',
+      file: 'go-3d-grandmaster.html',
+      sizeKb: '230 KiB',
+      academyTotal: 10,
+      category: 'strategy',
+      catLabel: 'Saf Strateji',
+      accent: '#eab308',
+      soft: 'rgba(234,179,8,0.22)',
+      engineTag: 'RAVE PUCT-MCTS · 2.5× Büyüteç · 10 Tsumego',
+      desc: 'Shoji gölgeli Kaya Goban ve Tatami zemin, 19×19 için 2.5× optik büyüteç merceği, X-Ray nefes rozetleri, Nihon Ki-in handikap ve 10 Tsumego Akademisi.',
+      radar: [0.92, 0.22, 0.64, 1.00, 0.40, 0.94],
+      readStatus() {
+        const sz = safeGet('go_sz', '9');
+        const hc = parseInt(safeGet('go_hc', '0'), 10) || 0;
+        const lv = safeGet('go_opp', 'ai') === '2p' ? '2 Kişi' : (['', '8 Kyu', '3 Kyu', '1 Dan', '4 Dan'][parseInt(safeGet('go_lvl', '3'), 10) || 3]);
+        return `${sz}×${sz} Goban${hc >= 2 ? ' (H' + hc + ')' : ''} · ${lv}`;
+      },
+      presets: [
+        { label: '⚫ 9×9 Hızlı', kv: { go_sz: '9', go_hc: '0', go_opp: 'ai', go_lvl: '3' } },
+        { label: '⚫ 13×13 Dengeli', kv: { go_sz: '13', go_hc: '0', go_opp: 'ai', go_lvl: '3' } },
+        { label: '🏯 19×19 Klasik', kv: { go_sz: '19', go_hc: '0', go_opp: 'ai', go_lvl: '4' } }
+      ]
+    },
+    {
+      id: 'curling',
+      idx: 4,
+      icon: '🥌',
+      title: '3B Olimpik Curling & Buz Laboratuvarı',
+      shortTitle: 'Curling',
+      file: 'curling-3d-grandmaster.html',
+      sizeKb: '201 KiB',
+      academyTotal: 10,
+      category: 'physics',
+      catLabel: 'Fizik & Spor',
+      accent: '#38bdf8',
+      soft: 'rgba(56,189,248,0.22)',
+      engineTag: 'Karışık Çiftler · Lazer Kumpas · 10 Skip Akademisi',
+      desc: 'Ayna yansımalı olimpik buz, 3B lazer mesafe kumpası (cm), WCF Karışık Çiftler + Power Play modu, ağır çekim çarpışma tekrarı ve 10 Skip Akademisi.',
+      radar: [0.68, 0.96, 0.45, 0.84, 0.96, 0.72],
+      readStatus() {
+        const md = safeGet('cu_gmode', 'std') === 'md' ? 'Karışık Çiftler' : (safeGet('cu_ends', '3') + ' End (' + safeGet('cu_rocks', '8') + ' Taş)');
+        const lv = safeGet('cu_opp', 'ai') === '2p' ? '2 Kişi' : (['', 'Çırak', 'Kulüp', 'Usta Skip', 'Şampiyon'][parseInt(safeGet('cu_lvl', '3'), 10) || 3]);
+        return `${md} · ${lv}`;
+      },
+      presets: [
+        { label: '🥌 3 End Olimpik', kv: { cu_gmode: 'std', cu_ends: '3', cu_rocks: '8', cu_opp: 'ai', cu_lvl: '3' } },
+        { label: '👫 Karışık Çiftler', kv: { cu_gmode: 'md', cu_opp: 'ai', cu_lvl: '3' } },
+        { label: '🌌 Aurora Buzulu', kv: { cu_thm: '1' } }
+      ]
+    },
+    {
+      id: 'quoridor',
+      idx: 5,
+      icon: '🏛️',
+      title: '3B Quoridor & En Kısa Yol Labirenti',
+      shortTitle: 'Quoridor',
+      file: 'quoridor-3d-grandmaster.html',
+      sizeKb: '221 KiB',
+      academyTotal: 10,
+      category: 'strategy',
+      catLabel: 'Saf Strateji',
+      accent: '#a78bfa',
+      soft: 'rgba(167,139,250,0.22)',
+      engineTag: '4 Kişilik Kaos · Çift Yönlü BFS · 10 Akademi',
+      desc: 'A–I / 1–9 kakmalı ayna yansımalı labirent, hassas D-Pad duvar nişangahı, resmi 4 Kişilik Kaos modu, BFS en kısa yol lazerleri ve 10 Labirent Akademisi.',
+      radar: [0.90, 0.28, 0.20, 0.92, 0.48, 1.00],
+      readStatus() {
+        const oppRaw = safeGet('qu_opp', 'ai');
+        const clk = ({ none: 'Süresiz', '1+0': '1+0 Bullet', '3+2': '3+2 Blitz', '5+0': '5+0 Rapid' })[safeGet('qu_clk', 'none')] || 'Süresiz';
+        const lv = oppRaw === '2p' ? '2 Kişi' : (oppRaw === '4p' ? '4 Kişi Masa' : (oppRaw === '4ai' ? '4 Kişi Kaos AI' : (['', 'Çırak', 'Kulüp', 'Usta Mimar', 'Büyükusta'][parseInt(safeGet('qu_lvl', '3'), 10) || 3])));
+        return `${clk} · ${lv}`;
+      },
+      presets: [
+        { label: '🏛️ Büyükusta Mimar', kv: { qu_opp: 'ai', qu_lvl: '4', qu_clk: 'none' } },
+        { label: '👥 4 Kişilik Kaos', kv: { qu_opp: '4ai', qu_lvl: '3', qu_clk: 'none' } },
+        { label: '🔥 3+2 Blitz Yarış', kv: { qu_opp: 'ai', qu_lvl: '3', qu_clk: '3+2' } }
+      ]
+    }
+  ];
+
+  const TOTAL_SUITE_ACADEMY = LABS.reduce((acc, l) => acc + l.academyTotal, 0); // 62 Stages
+
+  function loadHubStats() {
+    try {
+      const raw = safeGet('gm_hub_stats_v1', '');
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object') {
+          return {
+            favs: parsed.favs || {},
+            plays: parsed.plays || {},
+            playedToday: parsed.playedToday || {},
+            dayKey: parsed.dayKey || ''
+          };
+        }
+      }
+    } catch (e) {}
+    return { favs: {}, plays: {}, playedToday: {}, dayKey: '' };
+  }
+  function saveHubStats() {
+    try { safeSet('gm_hub_stats_v1', JSON.stringify(hubStats)); } catch (e) {}
+  }
+
+  let hubStats = loadHubStats();
+  const todayKey = new Date().toISOString().slice(0, 10);
+  if (hubStats.dayKey !== todayKey) {
+    hubStats.dayKey = todayKey;
+    hubStats.playedToday = {};
+    saveHubStats();
+  }
+
+  // ===================== UNIFIED CAREER PASSPORT (`gm_career_v2`) & TROPHY CABINET =====================
+  function normalizeGameCareer(rawRec) {
+    const r = (rawRec && typeof rawRec === 'object') ? rawRec : {};
+    const puzzles = Array.isArray(r.puzzlesSolved) ? Array.from(new Set(r.puzzlesSolved.map(String))) : [];
+    const badges = Array.isArray(r.badges) ? Array.from(new Set(r.badges.filter(Boolean).map(String))) : [];
+    return {
+      elo: typeof r.elo === 'number' && isFinite(r.elo) ? Math.round(r.elo) : 1500,
+      matches: Math.max(0, r.matches | 0),
+      wins: Math.max(0, r.wins | 0),
+      bestAcc: typeof r.bestAcc === 'number' ? r.bestAcc : 0,
+      bestPr: typeof r.bestPr === 'number' ? r.bestPr : 99.0,
+      highRun3C: r.highRun3C | 0,
+      marsWins: r.marsWins | 0,
+      puzzlesSolved: puzzles,
+      recordedResults: Array.isArray(r.recordedResults) ? r.recordedResults.slice() : [],
+      badges: badges
+    };
+  }
+
+  function loadUnifiedCareer() {
+    let root = {};
+    try {
+      const raw = safeGet('gm_career_v2', '');
+      if (raw) root = JSON.parse(raw) || {};
+    } catch (e) {
+      root = {};
+    }
+    const out = {};
+    for (let i = 0; i < LABS.length; i++) {
+      const id = LABS[i].id;
+      out[id] = normalizeGameCareer(root[id]);
+    }
+    return out;
+  }
+
+  let careerMap = loadUnifiedCareer();
+
+  function getRankTier(avgElo, totalSolved) {
+    if (avgElo >= 1800 || totalSolved >= 62) return { title: 'Platin Süper Büyükusta', badge: '💎 GM+' };
+    if (avgElo >= 1700 || totalSolved >= 45) return { title: 'Büyükusta (GM)', badge: '🏆 GM' };
+    if (avgElo >= 1620 || totalSolved >= 28) return { title: 'Uluslararası Usta (IM)', badge: '👑 IM' };
+    if (avgElo >= 1550 || totalSolved >= 14) return { title: 'Ulusal Usta (NM)', badge: '🏅 NM' };
+    if (avgElo >= 1510 || totalSolved >= 4)  return { title: 'Kulüp Ustası', badge: '⚔️ CM' };
+    return { title: 'Stüdyo Aday Ustası', badge: '🌱 Aday' };
+  }
+
+  const TROPHY_CATALOG = [
+    { id: 'suite_explorer', icon: '🧭', title: 'Koleksiyon Kaşifi', game: 'Koleksiyon', check: (s) => s.labsPlayedCount >= 3, desc: 'En az 3 farklı 3B laboratuvarı deneyimle.' },
+    { id: 'suite_hexathlon', icon: '🔥', title: '6\'lı Günlük Seri', game: 'Koleksiyon', check: (s) => s.dailyDoneCount >= 6, desc: 'Aynı gün içinde 6 oyunun tamamında oturum aç.' },
+    { id: 'suite_academy_15', icon: '🎓', title: 'Akademi Ustası', game: 'Koleksiyon', check: (s) => s.totalSolved >= 15, desc: 'Koleksiyon genelinde 15 Akademi görevini çöz.' },
+    { id: 'suite_academy_62', icon: '🏛️', title: 'Platin Akademi Dekanı', game: 'Koleksiyon', check: (s) => s.totalSolved >= 62, desc: '62 Akademi dersinin tamamını kusursuz tamamla.' },
+    { id: 'suite_gm_1600', icon: '👑', title: '1600+ Büyükusta Pasaportu', game: 'Koleksiyon', check: (s) => s.avgElo >= 1600, desc: 'Genel Koleksiyon ELO ortalamasını 1600+ seviyesine çıkar.' },
+    { id: 'chess_tactician', icon: '⚡', title: 'Taktik Avcısı', game: 'Satranç', badgeOf: 'chess', check: (s) => s.c.chess.puzzlesSolved.length >= 1, desc: 'Satranç Akademisinde ilk taktik/mat kombinasyonunu çöz.' },
+    { id: 'chess_960_pioneer', icon: '🎲', title: 'Fischer 960 Öncüsü', game: 'Satranç', badgeOf: 'chess', desc: 'Resmi FIDE Chess960 (Fischer Random) maçını kazan.' },
+    { id: 'chess_master_victor', icon: '♟️', title: 'Usta Matçısı', game: 'Satranç', badgeOf: 'chess', desc: 'Usta veya Büyükusta satranç motorunu mağlup et.' },
+    { id: 'chess_academy_gm', icon: '👑', title: 'Satranç Akademi GM', game: 'Satranç', badgeOf: 'chess', check: (s) => s.c.chess.puzzlesSolved.length >= 12, desc: '12 aşamalı Satranç Mat Akademisini bitir.' },
+    { id: 'ilk_karambol', icon: '🔴', title: 'İlk Karambol', game: 'Bilardo', badgeOf: 'pool', desc: '3-Bant Karambol masasında ilk sayını üret.' },
+    { id: 'masse_ustasi', icon: '🌀', title: 'Massé & Falso Ustası', game: 'Bilardo', badgeOf: 'pool', desc: 'Artistik Massé (kavisli ıstaka) vuruşuyla hedefi çöz.' },
+    { id: 'seri_5', icon: '🎱', title: '5\'li Seri Istaka', game: 'Bilardo', badgeOf: 'pool', desc: 'Bilardoda kesintisiz 5 sayı serisine ulaş.' },
+    { id: 'bilardo_akademi_10', icon: '🎯', title: 'Artistik Bilardo Mezunu', game: 'Bilardo', badgeOf: 'pool', check: (s) => s.c.pool.puzzlesSolved.length >= 10, desc: '10 aşamalı Bilardo & 3-Bant Akademisini tamamla.' },
+    { id: 'mars_ustasi', icon: '🎲', title: 'Mars Ustası', game: 'Tavla', badgeOf: 'backgammon', check: (s) => s.c.backgammon.marsWins >= 1, desc: 'Rakibi Mars veya Katmerli Mars ile mağlup et.' },
+    { id: 'vido_deha', icon: '📐', title: 'Janowski Vido Dehası', game: 'Tavla', badgeOf: 'backgammon', desc: 'Vido küpü kararlarında matematiksel ustalık göster.' },
+    { id: 'kusursuz_pr', icon: '💎', title: 'Kusursuz PR (<3.0)', game: 'Tavla', badgeOf: 'backgammon', check: (s) => s.c.backgammon.matches > 0 && s.c.backgammon.bestPr <= 3.0, desc: 'USBGF Hata Puanını (PR) 3.0 altına indir.' },
+    { id: 'tavla_akademi_10', icon: '🏅', title: 'Tavla Akademi Mezunu', game: 'Tavla', badgeOf: 'backgammon', check: (s) => s.c.backgammon.puzzlesSolved.length >= 10, desc: '10 aşamalı Tavla & Vido Akademisini tamamla.' },
+    { id: 'go_first_tesuji', icon: '⚫', title: 'İlk Tesuji', game: 'Go', badgeOf: 'go', check: (s) => s.c.go.puzzlesSolved.length >= 1, desc: 'Go Tsumego Akademisinde ilk yaşam-ölüm problemini çöz.' },
+    { id: 'go_19x19_master', icon: '🏯', title: '19×19 Goban Hakimi', game: 'Go', badgeOf: 'go', desc: 'Tam boy 19×19 Goban üzerinde zafer kazan.' },
+    { id: 'go_dan_victor', icon: '🥋', title: 'Dan Seviyesi Zaferi', game: 'Go', badgeOf: 'go', desc: '1 Dan veya 4 Dan PUCT-MCTS motorunu mağlup et.' },
+    { id: 'go_tsumego_master', icon: '📜', title: 'Tsumego Büyükustası', game: 'Go', badgeOf: 'go', check: (s) => s.c.go.puzzlesSolved.length >= 10, desc: '10 aşamalı Tsumego & Tesuji Akademisini bitir.' },
+    { id: 'Olimpik Buz Ustası', icon: '🥌', title: 'Olimpik Buz Ustası', game: 'Curling', badgeOf: 'curling', check: (s) => s.c.curling.puzzlesSolved.length >= 10, desc: '10 aşamalı Olimpik Skip Akademisini tamamla.' },
+    { id: 'curling_victor', icon: '🥇', title: 'Olimpik Skip Zaferi', game: 'Curling', check: (s) => s.c.curling.wins >= 1, desc: 'Olimpik Curling maçında rakip takımı mağlup et.' },
+    { id: 'Labirent Büyükustası', icon: '🏛️', title: 'Labirent Büyükustası', game: 'Quoridor', badgeOf: 'quoridor', check: (s) => s.c.quoridor.puzzlesSolved.length >= 10, desc: '10 aşamalı Quoridor Labirent Akademisini tamamla.' },
+    { id: 'quoridor_victor', icon: '🧭', title: 'Büyükusta Mimar Zaferi', game: 'Quoridor', check: (s) => s.c.quoridor.wins >= 1, desc: 'Quoridor labirentinde en kısa yol zaferine ulaş.' }
+  ];
+
+  function computeCareerSummary() {
+    careerMap = loadUnifiedCareer();
+    let eloSum = 0;
+    let totalSolved = 0;
+    let totalMatches = 0;
+    let totalWins = 0;
+    let labsPlayedCount = 0;
+    let dailyDoneCount = 0;
+
+    for (let i = 0; i < LABS.length; i++) {
+      const lab = LABS[i];
+      const rec = careerMap[lab.id];
+      eloSum += rec.elo;
+      totalSolved += Math.min(lab.academyTotal, rec.puzzlesSolved.length);
+      totalMatches += rec.matches;
+      totalWins += rec.wins;
+      if ((hubStats.plays[lab.id] || 0) > 0 || rec.matches > 0 || rec.puzzlesSolved.length > 0) {
+        labsPlayedCount++;
+      }
+      if (hubStats.playedToday[lab.id]) dailyDoneCount++;
+    }
+
+    const avgElo = Math.round(eloSum / LABS.length);
+    const rank = getRankTier(avgElo, totalSolved);
+
+    const stateSnap = {
+      c: careerMap,
+      avgElo,
+      totalSolved,
+      totalMatches,
+      totalWins,
+      labsPlayedCount,
+      dailyDoneCount
+    };
+
+    const knownBadgeIds = new Set();
+    const trophies = TROPHY_CATALOG.map((t) => {
+      if (t.badgeOf) knownBadgeIds.add(t.id);
+      const hasBadge = t.badgeOf ? (careerMap[t.badgeOf].badges.indexOf(t.id) >= 0) : false;
+      const byCheck = t.check ? !!t.check(stateSnap) : false;
+      return {
+        id: t.id,
+        icon: t.icon,
+        title: t.title,
+        game: t.game,
+        desc: t.desc,
+        unlocked: hasBadge || byCheck
+      };
+    });
+
+    for (let i = 0; i < LABS.length; i++) {
+      const lab = LABS[i];
+      const bList = careerMap[lab.id].badges;
+      for (let b = 0; b < bList.length; b++) {
+        const bid = bList[b];
+        if (!knownBadgeIds.has(bid) && !trophies.some(x => x.id === bid)) {
+          trophies.push({
+            id: bid,
+            icon: lab.icon,
+            title: bid,
+            game: lab.shortTitle,
+            desc: `${lab.shortTitle} laboratuvarında kazanılan özel başarı rozeti.`,
+            unlocked: true
+          });
+        }
+      }
+    }
+
+    const unlockedCount = trophies.filter(t => t.unlocked).length;
+    return {
+      avgElo,
+      rank,
+      totalSolved,
+      totalAcademy: TOTAL_SUITE_ACADEMY,
+      totalMatches,
+      totalWins,
+      trophies,
+      unlockedCount
+    };
+  }
+
+  let selectedIdx = parseInt(safeGet('hub_sel', '0'), 10) || 0;
+  if (selectedIdx < 0 || selectedIdx >= LABS.length) selectedIdx = 0;
+  let activeFilter = 'all';
+
+  // Multi-Table Live Studio State (Up to 3 simultaneous live WebGL iframes + Tablet/Desktop Split-View!)
+  const MAX_LIVE_TABLES = 3;
+  const openTables = []; // [{ id, lab, iframe, isSleeping }]
+  let activeTableId = null;
+  let secondaryTableId = null;
+  let splitStudioMode = false;
+
+  // DOM References
+  const el = {
+    crestBtn: document.getElementById('crestBtn'),
+    gpuBadge: document.getElementById('gpuBadge'),
+    btnMute: document.getElementById('btnMute'),
+    btnOpenCareer: document.getElementById('btnOpenCareer'),
+    btnOpenRadar: document.getElementById('btnOpenRadar'),
+    btnOpenGlobal: document.getElementById('btnOpenGlobal'),
+    btnOpenInstall: document.getElementById('btnOpenInstall'),
+    careerRibbon: document.getElementById('careerRibbon'),
+    ribEloTxt: document.getElementById('ribEloTxt'),
+    ribRankTxt: document.getElementById('ribRankTxt'),
+    ribAcadTxt: document.getElementById('ribAcadTxt'),
+    ribTrophyTxt: document.getElementById('ribTrophyTxt'),
+    spotIcon: document.getElementById('spotIcon'),
+    spotCat: document.getElementById('spotCat'),
+    spotTitle: document.getElementById('spotTitle'),
+    spotStatus: document.getElementById('spotStatus'),
+    spotEngine: document.getElementById('spotEngine'),
+    btnSpotStudio: document.getElementById('btnSpotStudio'),
+    btnSpotDirect: document.getElementById('btnSpotDirect'),
+    filterBar: document.getElementById('filterBar'),
+    btnResumeStudio: document.getElementById('btnResumeStudio'),
+    cardsScroll: document.getElementById('cardsScroll'),
+    cardsGrid: document.getElementById('cardsGrid'),
+    deskInlineRadar: document.getElementById('deskInlineRadar'),
+    deskRadarTitle: document.getElementById('deskRadarTitle'),
+    mobileDock: document.getElementById('mobileDock'),
+    dockHome: document.getElementById('dockHome'),
+    dockCareer: document.getElementById('dockCareer'),
+    dockTrophyBadge: document.getElementById('dockTrophyBadge'),
+    dockRadar: document.getElementById('dockRadar'),
+    dockGlobal: document.getElementById('dockGlobal'),
+    dockStudioOrInstall: document.getElementById('dockStudioOrInstall'),
+    dockStudioIco: document.getElementById('dockStudioIco'),
+    dockStudioLbl: document.getElementById('dockStudioLbl'),
+    studioOverlay: document.getElementById('studioOverlay'),
+    studioTabs: document.getElementById('studioTabs'),
+    studioFrames: document.getElementById('studioFrames'),
+    btnStudioBack: document.getElementById('btnStudioBack'),
+    btnStudioSplit: document.getElementById('btnStudioSplit'),
+    btnStudioDirect: document.getElementById('btnStudioDirect'),
+    radarCanvas: document.getElementById('radarCanvas'),
+    radarLabTitle: document.getElementById('radarLabTitle'),
+    marathonBarFill: document.getElementById('marathonBarFill'),
+    marathonTxt: document.getElementById('marathonTxt'),
+    marathonChips: document.getElementById('marathonChips'),
+    totalPlaysTxt: document.getElementById('totalPlaysTxt'),
+    modalCareer: document.getElementById('modalCareer'),
+    carAvgElo: document.getElementById('carAvgElo'),
+    carRankBadge: document.getElementById('carRankBadge'),
+    carAcadSummary: document.getElementById('carAcadSummary'),
+    carAcadFill: document.getElementById('carAcadFill'),
+    carMatchSummary: document.getElementById('carMatchSummary'),
+    carPerGameGrid: document.getElementById('carPerGameGrid'),
+    carTrophyCount: document.getElementById('carTrophyCount'),
+    carTrophyGrid: document.getElementById('carTrophyGrid'),
+    careerJsonBox: document.getElementById('careerJsonBox'),
+    modalRadar: document.getElementById('modalRadar'),
+    modalGlobal: document.getElementById('modalGlobal'),
+    modalInstall: document.getElementById('modalInstall'),
+    toast: document.getElementById('toastMsg')
+  };
+
+  let toastTimer = null;
+  function showToast(msg) {
+    el.toast.textContent = msg;
+    el.toast.classList.add('visible');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.toast.classList.remove('visible'), 2600);
+  }
+
+  if (showcase.supported) {
+    showcase.setOnFpsChange((active) => {
+      el.gpuBadge.textContent = active ? '60 FPS Vitrin' : 'GPU %0 Uyku';
+      el.gpuBadge.classList.toggle('active-fps', active);
+    });
+  }
+
+  // Hero 3D Drag-to-Spin + Desktop Optical Wheel Zoom
+  let draggingHero = false;
+  let lastHeroX = 0;
+  heroCanvas.addEventListener('pointerdown', (ev) => {
+    audio.unlock();
+    draggingHero = true;
+    lastHeroX = ev.clientX;
+    try { heroCanvas.setPointerCapture(ev.pointerId); } catch (e) {}
+  });
+  heroCanvas.addEventListener('pointermove', (ev) => {
+    if (!draggingHero || !showcase.supported) return;
+    const dx = ev.clientX - lastHeroX;
+    lastHeroX = ev.clientX;
+    showcase.state.theta += dx * 0.011;
+    showcase.state.velTheta = dx * 0.005;
+    showcase.requestRender();
+  });
+  function stopHeroDrag() { draggingHero = false; }
+  heroCanvas.addEventListener('pointerup', stopHeroDrag);
+  heroCanvas.addEventListener('pointercancel', stopHeroDrag);
+
+  heroCanvas.addEventListener('wheel', (ev) => {
+    if (!showcase.supported) return;
+    ev.preventDefault();
+    showcase.state.radius = Math.max(3.45, Math.min(6.1, showcase.state.radius + ev.deltaY * 0.0025));
+    showcase.requestRender();
+  }, { passive: false });
+
+  // ResizeObserver keeps WebGL aspect crisp across Phone Portrait, Phone Landscape, Tablet & Desktop Dock!
+  if (typeof ResizeObserver !== 'undefined' && heroCanvas.parentElement) {
+    const ro = new ResizeObserver(() => {
+      if (showcase.supported) showcase.resizeViewport();
+      drawInlineDesktopRadar();
+    });
+    ro.observe(heroCanvas.parentElement);
+  }
+
+  // Tapping the Royal Crest previews the 7th 3D Platinum Championship Chalice
+  if (el.crestBtn) {
+    el.crestBtn.addEventListener('click', () => {
+      audio.playTrophyFanfare();
+      if (showcase.supported) showcase.selectDiorama(6, true);
+      const sum = computeCareerSummary();
+      el.spotIcon.textContent = '🏆';
+      el.spotCat.textContent = `${sum.rank.badge} · ${sum.unlockedCount}/${sum.trophies.length} Kupa`;
+      el.spotTitle.textContent = 'Platin Büyükusta Kariyer Vitrini';
+      el.spotStatus.textContent = `Genel Reyting: ${sum.avgElo} ELO · ${sum.totalSolved}/${sum.totalAcademy} Akademi Çözüldü`;
+      el.spotEngine.textContent = `${sum.rank.title} · Sıfır Bağımlılık Koleksiyon Pasaportu`;
+    });
+  }
+
+  function syncDockActiveState() {
+    if (!el.mobileDock) return;
+    const careerOpen = el.modalCareer.classList.contains('open');
+    const radarOpen = el.modalRadar.classList.contains('open');
+    const globalOpen = el.modalGlobal.classList.contains('open');
+    const installOpen = el.modalInstall.classList.contains('open');
+    const anyModal = careerOpen || radarOpen || globalOpen || installOpen;
+
+    el.dockHome.classList.toggle('active', !anyModal);
+    el.dockCareer.classList.toggle('active', careerOpen);
+    el.dockRadar.classList.toggle('active', radarOpen);
+    el.dockGlobal.classList.toggle('active', globalOpen);
+    el.dockStudioOrInstall.classList.toggle('active', installOpen);
+
+    if (openTables.length > 0) {
+      el.dockStudioIco.textContent = '🟢';
+      el.dockStudioLbl.textContent = `Masalar (${openTables.length})`;
+      el.dockStudioOrInstall.classList.add('live-tables');
+    } else {
+      el.dockStudioIco.textContent = '📲';
+      el.dockStudioLbl.textContent = 'Kurulum';
+      el.dockStudioOrInstall.classList.remove('live-tables');
+    }
+  }
+
+  function updateCareerRibbonAndModal() {
+    const sum = computeCareerSummary();
+    if (el.ribEloTxt) el.ribEloTxt.textContent = `${sum.avgElo} ELO`;
+    if (el.ribRankTxt) el.ribRankTxt.textContent = sum.rank.badge;
+    if (el.ribAcadTxt) el.ribAcadTxt.textContent = `🎯 ${sum.totalSolved}/${sum.totalAcademy}`;
+    if (el.ribTrophyTxt) el.ribTrophyTxt.textContent = `🏆 ${sum.unlockedCount}/${sum.trophies.length}`;
+    if (el.dockTrophyBadge) el.dockTrophyBadge.textContent = String(sum.unlockedCount);
+
+    if (!el.modalCareer) return;
+    el.carAvgElo.textContent = `${sum.avgElo} ELO`;
+    el.carRankBadge.textContent = `${sum.rank.badge} · ${sum.rank.title}`;
+    const acadPct = Math.round((sum.totalSolved / sum.totalAcademy) * 100);
+    el.carAcadSummary.textContent = `Büyükusta Akademi İlerlemesi: ${sum.totalSolved} / ${sum.totalAcademy} Görev (%${acadPct})`;
+    el.carAcadFill.style.width = acadPct + '%';
+    const winPct = sum.totalMatches > 0 ? Math.round((sum.totalWins / sum.totalMatches) * 100) : 0;
+    el.carMatchSummary.textContent = `Kayıtlı Maç: ${sum.totalMatches} · Galibiyet: ${sum.totalWins}` + (sum.totalMatches > 0 ? ` (%${winPct})` : '');
+
+    el.carPerGameGrid.textContent = '';
+    for (let i = 0; i < LABS.length; i++) {
+      const lab = LABS[i];
+      const rec = careerMap[lab.id];
+      const solved = Math.min(lab.academyTotal, rec.puzzlesSolved.length);
+      const cell = document.createElement('button');
+      cell.type = 'button';
+      cell.className = 'car-game-cell';
+      cell.style.setProperty('--cell-accent', lab.accent);
+
+      const top = document.createElement('div');
+      top.className = 'car-game-top';
+      const nm = document.createElement('span');
+      nm.textContent = `${lab.icon} ${lab.shortTitle}`;
+      const elBadge = document.createElement('strong');
+      elBadge.style.color = lab.accent;
+      elBadge.textContent = `${rec.elo}`;
+      top.appendChild(nm);
+      top.appendChild(elBadge);
+
+      const sub = document.createElement('div');
+      sub.className = 'car-game-sub';
+      sub.textContent = `🎯 ${solved}/${lab.academyTotal} Akademi · ${rec.wins}G/${rec.matches}M`;
+
+      cell.appendChild(top);
+      cell.appendChild(sub);
+      cell.addEventListener('click', () => {
+        closeModal(el.modalCareer);
+        selectLab(lab.idx, false);
+        launchLab(lab, 'studio', false);
+      });
+      el.carPerGameGrid.appendChild(cell);
+    }
+
+    el.carTrophyCount.textContent = `Platin Kupa & Rozet Dolabı (${sum.unlockedCount} / ${sum.trophies.length} Açıldı)`;
+    el.carTrophyGrid.textContent = '';
+    for (let i = 0; i < sum.trophies.length; i++) {
+      const tr = sum.trophies[i];
+      const item = document.createElement('div');
+      item.className = 'trophy-chip' + (tr.unlocked ? ' unlocked' : ' locked');
+
+      const head = document.createElement('div');
+      head.className = 'trophy-head';
+      const ico = document.createElement('span');
+      ico.className = 'trophy-ico';
+      ico.textContent = tr.unlocked ? tr.icon : '🔒';
+      const ttl = document.createElement('span');
+      ttl.className = 'trophy-ttl';
+      ttl.textContent = tr.title;
+      head.appendChild(ico);
+      head.appendChild(ttl);
+
+      const dsc = document.createElement('div');
+      dsc.className = 'trophy-dsc';
+      dsc.textContent = `[${tr.game}] ${tr.desc}`;
+
+      item.appendChild(head);
+      item.appendChild(dsc);
+      el.carTrophyGrid.appendChild(item);
+    }
+  }
+
+  function selectLab(idx, playTone) {
+    selectedIdx = idx;
+    safeSet('hub_sel', idx);
+    const lab = LABS[idx];
+    const rec = careerMap[lab.id] || normalizeGameCareer(null);
+    const solved = Math.min(lab.academyTotal, rec.puzzlesSolved.length);
+
+    document.documentElement.style.setProperty('--accent', lab.accent);
+    document.documentElement.style.setProperty('--accent-soft', lab.soft);
+
+    el.spotIcon.textContent = lab.icon;
+    el.spotCat.textContent = `${lab.catLabel} · ${lab.sizeKb} · ${rec.elo} ELO`;
+    el.spotTitle.textContent = lab.title;
+    el.spotStatus.textContent = `${lab.readStatus()} · 🎯 ${solved}/${lab.academyTotal} Akademi`;
+    el.spotEngine.textContent = lab.engineTag;
+    el.btnSpotDirect.setAttribute('href', './' + lab.file);
+
+    if (showcase.supported) showcase.selectDiorama(idx, !!playTone);
+    if (playTone) audio.playSelect(idx);
+
+    document.querySelectorAll('.lab-card').forEach((card) => {
+      card.classList.toggle('selected', parseInt(card.getAttribute('data-idx'), 10) === idx);
+    });
+    if (el.modalRadar.classList.contains('open')) drawRadarChart();
+    drawInlineDesktopRadar();
+  }
+
+  function recordLabLaunch(lab) {
+    hubStats.plays[lab.id] = (hubStats.plays[lab.id] || 0) + 1;
+    hubStats.playedToday[lab.id] = true;
+    saveHubStats();
+    updateMarathonUI();
+    updateCareerRibbonAndModal();
+  }
+
+  function applyPresetAndLaunch(lab, kv, mode) {
+    if (kv) {
+      const keys = Object.keys(kv);
+      for (let i = 0; i < keys.length; i++) safeSet(keys[i], kv[keys[i]]);
+    }
+    selectLab(lab.idx, false);
+    renderCardsGrid();
+    launchLab(lab, mode || 'studio', kv !== null);
+  }
+
+  // ===================== MULTI-TABLE STUDIO + TABLET/DESKTOP 50%/50% SPLIT-VIEW =====================
+  function isSplitViewEffective() {
+    return splitStudioMode && openTables.length >= 2 && window.innerWidth >= 768;
+  }
+
+  function ensureSecondaryTable() {
+    if (openTables.length < 2) {
+      secondaryTableId = null;
+      return;
+    }
+    if (!secondaryTableId || secondaryTableId === activeTableId || !openTables.some(t => t.id === secondaryTableId)) {
+      const candidate = openTables.find(t => t.id !== activeTableId);
+      secondaryTableId = candidate ? candidate.id : null;
+    }
+  }
+
+  function broadcastStudioVisibility() {
+    const studioOpen = el.studioOverlay.classList.contains('open');
+    const pageVis = typeof document === 'undefined' ? true : !document.hidden;
+    const splitNow = isSplitViewEffective();
+    if (splitNow) ensureSecondaryTable();
+
+    for (let i = 0; i < openTables.length; i++) {
+      const t = openTables[i];
+      const isShown = (t.id === activeTableId) || (splitNow && t.id === secondaryTableId);
+      const isVis = studioOpen && pageVis && isShown;
+      t.isSleeping = !isVis;
+      try {
+        if (t.iframe && t.iframe.contentWindow) {
+          t.iframe.contentWindow.postMessage({ type: 'gm_visibility', visible: isVis }, '*');
+        }
+      } catch (e) {}
+    }
+  }
+
+  document.addEventListener('visibilitychange', () => {
+    broadcastStudioVisibility();
+    if (document.hidden) setStudioWakeLock(false);
+    else if (el.studioOverlay.classList.contains('open')) setStudioWakeLock(true);
+  });
+
+  window.addEventListener('message', (ev) => {
+    const d = ev && ev.data;
+    if (!d || typeof d !== 'object') return;
+    if (d.type === 'gm_telemetry' && d.game && d.career) {
+      if (!openTables.some(t => t.id === d.game && t.iframe.contentWindow === ev.source)) return;
+      // Local-file browsers can allocate a separate storage area to each HTML document.
+      if (location.protocol === 'file:') {
+        try {
+          const merged = loadUnifiedCareer();
+          merged[d.game] = validatePassport({[d.game]:d.career}).career[d.game];
+          window.localStorage.setItem('gm_career_v2', JSON.stringify(merged));
+        } catch { showToast('Masadaki kariyer stüdyoya aktarılamadı.'); }
+      }
+      const prevUnlocked = computeCareerSummary().unlockedCount;
+      careerMap = loadUnifiedCareer();
+      const nextSum = computeCareerSummary();
+      updateCareerRibbonAndModal();
+      renderCardsGrid();
+      if (LABS[selectedIdx]) selectLab(selectedIdx, false);
+      if (nextSum.unlockedCount > prevUnlocked) {
+        audio.playTrophyFanfare();
+        showToast(`🏆 Yeni Platin Kupa Açıldı! (${nextSum.unlockedCount}/${nextSum.trophies.length})`);
+      }
+    }
+  });
+
+  window.addEventListener('storage', (ev) => {
+    if (!ev || !ev.key || ev.key === 'gm_career_v2' || ev.key === 'gm_hub_stats_v1') {
+      hubStats = loadHubStats();
+      careerMap = loadUnifiedCareer();
+      updateCareerRibbonAndModal();
+      renderCardsGrid();
+      selectLab(selectedIdx, false);
+    }
+  });
+
+  function launchLab(lab, mode, forceReloadIfOpen) {
+    audio.playLaunchChord();
+    recordLabLaunch(lab);
+
+    if (window.location.protocol === 'data:') {
+      showToast('data: URL modunda oyunları kendi .html dosyalarından doğrudan açabilirsiniz.');
+      return;
+    }
+
+    if (mode === 'direct') {
+      window.location.href = './' + lab.file;
+      return;
+    }
+
+    let entry = openTables.find(t => t.id === lab.id);
+    if (entry && forceReloadIfOpen) {
+      entry.iframe.src = './' + lab.file;
+    } else if (!entry) {
+      if (openTables.length >= MAX_LIVE_TABLES) {
+        const victim = openTables.shift();
+        try {
+          if (victim.iframe && victim.iframe.contentWindow) {
+            victim.iframe.contentWindow.postMessage({ type: 'gm_visibility', visible: false }, '*');
+          }
+          victim.iframe.src = 'about:blank';
+          victim.iframe.remove();
+        } catch (e) {}
+      }
+      const ifr = document.createElement('iframe');
+      ifr.className = 'studio-iframe';
+      ifr.setAttribute('allow', 'autoplay; fullscreen');
+      ifr.src = './' + lab.file;
+      ifr.addEventListener('load', () => {
+        broadcastStudioVisibility();
+      });
+      el.studioFrames.appendChild(ifr);
+      entry = { id: lab.id, lab, iframe: ifr, isSleeping: false };
+      openTables.push(entry);
+    }
+
+    if (activeTableId && activeTableId !== lab.id) {
+      secondaryTableId = activeTableId;
+    }
+    activeTableId = lab.id;
+    if (showcase.supported) showcase.setPaused(true);
+    closeAllModals();
+    el.studioOverlay.classList.add('open');
+    setStudioWakeLock(true);
+    syncStudioUI();
+  }
+
+  function closeStudioTable(labId) {
+    const idx = openTables.findIndex(t => t.id === labId);
+    if (idx < 0) return;
+    const [removed] = openTables.splice(idx, 1);
+    try {
+      if (removed.iframe && removed.iframe.contentWindow) {
+        removed.iframe.contentWindow.postMessage({ type: 'gm_visibility', visible: false }, '*');
+      }
+      removed.iframe.src = 'about:blank';
+      removed.iframe.remove();
+    } catch (e) {}
+
+    if (openTables.length === 0) {
+      activeTableId = null;
+      secondaryTableId = null;
+      splitStudioMode = false;
+      exitStudioToLobby();
+    } else {
+      if (activeTableId === labId) {
+        activeTableId = openTables[openTables.length - 1].id;
+      }
+      if (openTables.length < 2) splitStudioMode = false;
+      ensureSecondaryTable();
+      syncStudioUI();
+    }
+  }
+
+  function exitStudioToLobby() {
+    el.studioOverlay.classList.remove('open');
+    setStudioWakeLock(false);
+    broadcastStudioVisibility();
+    if (showcase.supported) showcase.setPaused(false);
+    updateCareerRibbonAndModal();
+    selectLab(selectedIdx, false);
+    renderCardsGrid();
+    syncResumePill();
+    syncDockActiveState();
+  }
+
+  function syncResumePill() {
+    if (openTables.length > 0) {
+      el.btnResumeStudio.style.display = 'inline-flex';
+      el.btnResumeStudio.textContent = `🟢 Açık Masalar (${openTables.length})`;
+    } else {
+      el.btnResumeStudio.style.display = 'none';
+    }
+    syncDockActiveState();
+  }
+
+  function syncStudioUI() {
+    const canSplit = openTables.length >= 2 && window.innerWidth >= 768;
+    if (el.btnStudioSplit) {
+      el.btnStudioSplit.style.display = canSplit ? 'inline-flex' : 'none';
+      const splitNow = isSplitViewEffective();
+      el.btnStudioSplit.classList.toggle('active', splitNow);
+      el.btnStudioSplit.textContent = splitNow ? '⊡ Tek Masa' : '⊞ Yan Yana';
+    }
+
+    const splitNow = isSplitViewEffective();
+    if (splitNow) ensureSecondaryTable();
+    el.studioFrames.classList.toggle('split-two', splitNow);
+
+    broadcastStudioVisibility();
+    el.studioTabs.textContent = '';
+
+    for (let i = 0; i < openTables.length; i++) {
+      const t = openTables[i];
+      const isPrimary = t.id === activeTableId;
+      const isSecondary = splitNow && t.id === secondaryTableId;
+      const isShown = isPrimary || isSecondary;
+
+      t.iframe.style.display = isShown ? 'block' : 'none';
+      t.iframe.style.order = isPrimary ? '1' : '2';
+      t.iframe.classList.toggle('split-primary', splitNow && isPrimary);
+      t.iframe.classList.toggle('split-secondary', splitNow && isSecondary);
+
+      if (isPrimary) {
+        el.btnStudioDirect.setAttribute('href', './' + t.lab.file);
+      }
+
+      const tab = document.createElement('div');
+      tab.className = 'st-tab' + (isPrimary ? ' active' : (isSecondary ? ' secondary-active' : ''));
+
+      const lbl = document.createElement('button');
+      lbl.type = 'button';
+      lbl.className = 'st-tab-btn';
+      lbl.textContent = isShown ? `${t.lab.icon} ${t.lab.shortTitle}` : `${t.lab.icon} ${t.lab.shortTitle} 💤`;
+      lbl.title = isShown ? 'Aktif Masa' : 'Arka Plan Uyku Modunda (Saat & Ses Duraklatıldı)';
+      lbl.addEventListener('click', () => {
+        if (splitNow && t.id !== activeTableId) {
+          secondaryTableId = activeTableId;
+          activeTableId = t.id;
+        } else {
+          activeTableId = t.id;
+        }
+        syncStudioUI();
+      });
+
+      const cls = document.createElement('button');
+      cls.type = 'button';
+      cls.className = 'st-tab-close';
+      cls.textContent = '✕';
+      cls.title = 'Masayı Kapat';
+      cls.addEventListener('click', (ev) => {
+        ev.stopPropagation();
+        closeStudioTable(t.id);
+      });
+
+      tab.appendChild(lbl);
+      tab.appendChild(cls);
+      el.studioTabs.appendChild(tab);
+    }
+    syncResumePill();
+  }
+
+  if (el.btnStudioSplit) {
+    el.btnStudioSplit.addEventListener('click', () => {
+      if (openTables.length < 2 || window.innerWidth < 768) return;
+      splitStudioMode = !splitStudioMode;
+      ensureSecondaryTable();
+      syncStudioUI();
+      showToast(splitStudioMode ? '⊞ Yan Yana Çift Masa Aktif!' : 'Tek Masa Görünümüne Dönüldü');
+    });
+  }
+
+  el.btnSpotStudio.addEventListener('click', () => launchLab(LABS[selectedIdx], 'studio', false));
+  el.btnSpotDirect.addEventListener('click', () => recordLabLaunch(LABS[selectedIdx]));
+  el.btnStudioBack.addEventListener('click', exitStudioToLobby);
+  el.btnResumeStudio.addEventListener('click', () => {
+    if (openTables.length > 0) {
+      if (!activeTableId) activeTableId = openTables[openTables.length - 1].id;
+      if (showcase.supported) showcase.setPaused(true);
+      el.studioOverlay.classList.add('open');
+      setStudioWakeLock(true);
+      syncStudioUI();
+    }
+  });
+
+  // ===================== RENDER 6 LUXURY LAB CARDS =====================
+  const hasFinePointer = typeof window.matchMedia === 'function' && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  function renderCardsGrid() {
+    careerMap = loadUnifiedCareer();
+    el.cardsGrid.textContent = '';
+    const filtered = LABS.filter((lab) => {
+      if (activeFilter === 'all') return true;
+      if (activeFilter === 'fav') return !!hubStats.favs[lab.id];
+      return lab.category === activeFilter;
+    });
+
+    if (filtered.length === 0) {
+      const emp = document.createElement('div');
+      emp.className = 'empty-filter';
+      emp.textContent = 'Henüz favori işaretlenmiş bir laboratuvar yok (kartlardaki ★ simgesine dokunun).';
+      el.cardsGrid.appendChild(emp);
+      return;
+    }
+
+    for (let i = 0; i < filtered.length; i++) {
+      const lab = filtered[i];
+      const isFav = !!hubStats.favs[lab.id];
+      const plays = hubStats.plays[lab.id] || 0;
+      const isLiveOpen = openTables.some(t => t.id === lab.id);
+      const rec = careerMap[lab.id] || normalizeGameCareer(null);
+      const solved = Math.min(lab.academyTotal, rec.puzzlesSolved.length);
+
+      const card = document.createElement('article');
+      card.className = 'lab-card' + (lab.idx === selectedIdx ? ' selected' : '');
+      card.setAttribute('data-idx', String(lab.idx));
+      card.style.setProperty('--card-accent', lab.accent);
+
+      card.addEventListener('click', () => selectLab(lab.idx, true));
+      if (hasFinePointer) {
+        card.addEventListener('mouseenter', () => {
+          if (window.innerWidth >= 1120 && selectedIdx !== lab.idx && !draggingHero) {
+            selectLab(lab.idx, false);
+          }
+        });
+      }
+
+      const head = document.createElement('div');
+      head.className = 'card-head';
+
+      const titleWrap = document.createElement('div');
+      titleWrap.className = 'card-title-wrap';
+
+      const ico = document.createElement('div');
+      ico.className = 'card-ico';
+      ico.textContent = lab.icon;
+
+      const tCol = document.createElement('div');
+      tCol.className = 'card-tcol';
+
+      const h3 = document.createElement('h3');
+      h3.className = 'card-title';
+      h3.textContent = lab.title;
+
+      const meta = document.createElement('div');
+      meta.className = 'card-meta';
+      meta.textContent = `${lab.catLabel} · ${lab.sizeKb} · 🏅 ${rec.elo} ELO · 🎯 ${solved}/${lab.academyTotal}` + (plays > 0 ? ` · ${plays} Oturum` : '') + (isLiveOpen ? ' · 🟢 Açık' : '');
+
+      tCol.appendChild(h3);
+      tCol.appendChild(meta);
+      titleWrap.appendChild(ico);
+      titleWrap.appendChild(tCol);
+
+      const favBtn = document.createElement('button');
+      favBtn.type = 'button';
+      favBtn.className = 'fav-btn' + (isFav ? ' on' : '');
+      favBtn.textContent = isFav ? '★' : '☆';
+      favBtn.title = 'Favorilere Ekle';
+      favBtn.addEventListener('click', (ev) => {
+        ev.stopPropagation();
+        hubStats.favs[lab.id] = !hubStats.favs[lab.id];
+        saveHubStats();
+        renderCardsGrid();
+      });
+
+      head.appendChild(titleWrap);
+      head.appendChild(favBtn);
+
+      const desc = document.createElement('p');
+      desc.className = 'card-desc';
+      desc.textContent = lab.desc;
+
+      const statusRow = document.createElement('div');
+      statusRow.className = 'card-status';
+      statusRow.textContent = '⚙️ ' + lab.readStatus();
+
+      const presetRow = document.createElement('div');
+      presetRow.className = 'preset-row';
+      for (let p = 0; p < lab.presets.length; p++) {
+        const pr = lab.presets[p];
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        chip.className = 'preset-chip';
+        chip.textContent = pr.label;
+        chip.addEventListener('click', (ev) => {
+          ev.stopPropagation();
+          applyPresetAndLaunch(lab, pr.kv, 'studio');
+        });
+        presetRow.appendChild(chip);
+      }
+
+      const actRow = document.createElement('div');
+      actRow.className = 'card-actions';
+
+      const btnPlay = document.createElement('button');
+      btnPlay.type = 'button';
+      btnPlay.className = 'card-play-btn';
+      btnPlay.textContent = isLiveOpen ? '🟢 Masaya Dön' : '▶ Stüdyoda Başlat';
+      btnPlay.addEventListener('click', (ev) => {
+        ev.stopPropagation();
+        selectLab(lab.idx, false);
+        launchLab(lab, 'studio', false);
+      });
+
+      const linkDirect = document.createElement('a');
+      linkDirect.className = 'card-direct-link';
+      linkDirect.href = './' + lab.file;
+      linkDirect.textContent = '↗ Tam Sayfa';
+      linkDirect.addEventListener('click', (ev) => {
+        ev.stopPropagation();
+        recordLabLaunch(lab);
+      });
+
+      actRow.appendChild(btnPlay);
+      actRow.appendChild(linkDirect);
+
+      card.appendChild(head);
+      card.appendChild(desc);
+      card.appendChild(statusRow);
+      card.appendChild(presetRow);
+      card.appendChild(actRow);
+      el.cardsGrid.appendChild(card);
+    }
+  }
+
+  el.filterBar.querySelectorAll('[data-filter]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeFilter = btn.getAttribute('data-filter');
+      el.filterBar.querySelectorAll('[data-filter]').forEach(b => b.classList.toggle('active', b === btn));
+      renderCardsGrid();
+    });
+  });
+
+  // ===================== 6-AXIS COGNITIVE & PHYSICS RADAR (MODAL + DESKTOP DOCK) =====================
+  function paintRadarToCanvas(c, lab) {
+    if (!c) return;
+    const rect = c.getBoundingClientRect();
+    if (rect.width < 20 || rect.height < 20) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, gmRuntime.eco ? 1 : 2);
+    c.width = Math.round(rect.width * dpr);
+    c.height = Math.round(rect.height * dpr);
+    const ctx = c.getContext('2d');
+    const w = c.width, h = c.height;
+    ctx.clearRect(0, 0, w, h);
+
+    const cx = w * 0.5, cy = h * 0.51;
+    const maxR = Math.min(w, h) * 0.31;
+    const labels = ['Ağaç Arama', 'Vektör Fizik', 'Olasılık', 'Alan Sezgisi', 'Hassas Kontrol', 'Graf & Ekonomi'];
+
+    for (let ring = 1; ring <= 3; ring++) {
+      const rr = (ring / 3) * maxR;
+      ctx.beginPath();
+      for (let i = 0; i < 6; i++) {
+        const a = -Math.PI * 0.5 + (i * Math.PI * 2) / 6;
+        const x = cx + Math.cos(a) * rr, y = cy + Math.sin(a) * rr;
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.closePath();
+      ctx.strokeStyle = 'rgba(255,255,255,0.12)';
+      ctx.lineWidth = 1 * dpr;
+      ctx.stroke();
+    }
+
+    ctx.font = `700 ${9.5 * dpr}px -apple-system, BlinkMacSystemFont, sans-serif`;
+    ctx.fillStyle = '#cbd5e1';
+    ctx.textBaseline = 'middle';
+    for (let i = 0; i < 6; i++) {
+      const a = -Math.PI * 0.5 + (i * Math.PI * 2) / 6;
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.lineTo(cx + Math.cos(a) * maxR, cy + Math.sin(a) * maxR);
+      ctx.strokeStyle = 'rgba(255,255,255,0.10)';
+      ctx.stroke();
+
+      ctx.textAlign = (i === 0 || i === 3) ? 'center' : (i < 3 ? 'left' : 'right');
+      const pad = (i === 0 || i === 3) ? (13 * dpr) : (8 * dpr);
+      const lx = cx + Math.cos(a) * (maxR + pad);
+      const ly = cy + Math.sin(a) * (maxR + pad);
+      ctx.fillText(labels[i], lx, ly);
+    }
+
+    ctx.beginPath();
+    for (let i = 0; i < 6; i++) {
+      const a = -Math.PI * 0.5 + (i * Math.PI * 2) / 6;
+      const rr = lab.radar[i] * maxR;
+      const x = cx + Math.cos(a) * rr, y = cy + Math.sin(a) * rr;
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.closePath();
+    ctx.fillStyle = lab.soft;
+    ctx.fill();
+    ctx.strokeStyle = lab.accent;
+    ctx.lineWidth = 2.2 * dpr;
+    ctx.stroke();
+  }
+
+  function drawRadarChart() {
+    const lab = LABS[selectedIdx];
+    if (el.radarLabTitle) el.radarLabTitle.textContent = `${lab.icon} ${lab.shortTitle} · Bilimsel Disiplin Profili`;
+    paintRadarToCanvas(el.radarCanvas, lab);
+  }
+
+  function drawInlineDesktopRadar() {
+    if (!el.deskInlineRadar || window.innerWidth < 1120) return;
+    const lab = LABS[selectedIdx];
+    if (el.deskRadarTitle) el.deskRadarTitle.textContent = `${lab.icon} ${lab.shortTitle} · 6 Eksen Disiplin Radarı`;
+    paintRadarToCanvas(el.deskInlineRadar, lab);
+  }
+
+  function updateMarathonUI() {
+    let doneCount = 0;
+    let totalPlays = 0;
+    el.marathonChips.textContent = '';
+
+    for (let i = 0; i < LABS.length; i++) {
+      const lab = LABS[i];
+      const done = !!hubStats.playedToday[lab.id];
+      if (done) doneCount++;
+      totalPlays += (hubStats.plays[lab.id] || 0);
+
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'mar-chip' + (done ? ' done' : '');
+      b.textContent = `${done ? '✓' : '○'} ${lab.icon} ${lab.shortTitle}`;
+      b.addEventListener('click', () => {
+        closeModal(el.modalRadar);
+        launchLab(lab, 'studio', false);
+      });
+      el.marathonChips.appendChild(b);
+    }
+
+    const pct = Math.round((doneCount / LABS.length) * 100);
+    el.marathonBarFill.style.width = pct + '%';
+    el.marathonTxt.textContent = `Günlük 6'lı Büyükusta Serisi: ${doneCount}/6 Tamamlandı (%${pct})`;
+    el.totalPlaysTxt.textContent = `Toplam Laboratuvar Oturumu: ${totalPlays}`;
+  }
+
+  // ===================== GLOBAL MASTER CONSOLE =====================
+  function syncGlobalLevelAll(lvlStr) {
+    safeSet('gm_level', lvlStr);
+    safeSet('pl_lvl', lvlStr);
+    safeSet('bg_lvl', lvlStr);
+    safeSet('go_lvl', lvlStr);
+    safeSet('cu_lvl', lvlStr);
+    safeSet('qu_lvl', lvlStr);
+    selectLab(selectedIdx, false);
+    renderCardsGrid();
+    const names = ['', 'Çırak', 'Kulüp', 'Usta', 'Büyükusta'];
+    showToast(`6 Oyunun Tamamı "${names[parseInt(lvlStr, 10)]}" Seviyesine Senkronlandı!`);
+  }
+
+  function syncGlobalOpponentAll(modeStr) {
+    safeSet('gm_mode', modeStr);
+    safeSet('pl_opp', modeStr);
+    safeSet('bg_opp', modeStr);
+    safeSet('go_opp', modeStr);
+    safeSet('cu_opp', modeStr);
+    safeSet('qu_opp', modeStr);
+    selectLab(selectedIdx, false);
+    renderCardsGrid();
+    showToast(modeStr === '2p' ? 'Tüm Oyunlarda 2 Kişilik Karşılıklı Masa Modu Aktif!' : 'Tüm Oyunlarda Yapay Zeka Modu Aktif!');
+  }
+
+  function syncGlobalAudioAll(muteVal) {
+    safeSet('gm_muted', muteVal);
+    safeSet('pl_mute', muteVal);
+    safeSet('bg_mute', muteVal);
+    safeSet('go_mute', muteVal);
+    safeSet('cu_mute', muteVal);
+    safeSet('qu_mute', muteVal);
+    safeSet('hub_mute', muteVal);
+    audio.setMuted(muteVal === '1');
+    syncMuteBtn();
+    showToast(muteVal === '1' ? 'Tüm Koleksiyonda Ses Kapatıldı' : 'Tüm Koleksiyonda 3B Uzamsal Ses Açıldı');
+  }
+
+  document.querySelectorAll('[data-global-lvl]').forEach((b) => {
+    b.addEventListener('click', () => syncGlobalLevelAll(b.getAttribute('data-global-lvl')));
+  });
+  document.querySelectorAll('[data-global-opp]').forEach((b) => {
+    b.addEventListener('click', () => syncGlobalOpponentAll(b.getAttribute('data-global-opp')));
+  });
+  document.querySelectorAll('[data-global-mute]').forEach((b) => {
+    b.addEventListener('click', () => syncGlobalAudioAll(b.getAttribute('data-global-mute')));
+  });
+
+  // ===================== MODALS, SWIPE-DOWN BOTTOM SHEETS & DOCK =====================
+  const ALL_MODALS = [el.modalCareer, el.modalRadar, el.modalGlobal, el.modalInstall];
+
+  function closeAllModals() {
+    for (let i = 0; i < ALL_MODALS.length; i++) {
+      if (ALL_MODALS[i]) {
+        ALL_MODALS[i].classList.remove('open');
+        const mc = ALL_MODALS[i].querySelector('.modal-card');
+        if (mc) mc.style.transform = '';
+      }
+    }
+    syncDockActiveState();
+  }
+
+  function openModal(m) {
+    closeAllModals();
+    m.classList.add('open');
+    const mc = m.querySelector('.modal-card');
+    if (mc) mc.style.transform = '';
+    syncDockActiveState();
+  }
+
+  function closeModal(m) {
+    if (!m) return;
+    m.classList.remove('open');
+    const mc = m.querySelector('.modal-card');
+    if (mc) mc.style.transform = '';
+    syncDockActiveState();
+  }
+
+  document.querySelectorAll('[data-close-modal]').forEach(b => b.addEventListener('click', () => closeModal(b.closest('.modal-backdrop'))));
+  document.querySelectorAll('.modal-backdrop').forEach(bd => bd.addEventListener('click', (ev) => { if (ev.target === bd) closeModal(bd); }));
+
+  // Native-Feel Touch Swipe-Down-to-Dismiss on Mobile Bottom Sheets (< 768px)
+  document.querySelectorAll('.modal-card').forEach((card) => {
+    const grabZone = card.querySelector('.sheet-drag-zone');
+    if (!grabZone) return;
+    let draggingSheet = false;
+    let startY = 0;
+    let curDy = 0;
+
+    grabZone.addEventListener('pointerdown', (ev) => {
+      if (window.innerWidth >= 768) return;
+      if (ev.target.closest('button')) return;
+      draggingSheet = true;
+      startY = ev.clientY;
+      curDy = 0;
+      card.style.transition = 'none';
+      try { grabZone.setPointerCapture(ev.pointerId); } catch (e) {}
+    });
+
+    grabZone.addEventListener('pointermove', (ev) => {
+      if (!draggingSheet) return;
+      curDy = Math.max(0, ev.clientY - startY);
+      card.style.transform = `translateY(${curDy}px)`;
+    });
+
+    function finishSheetDrag() {
+      if (!draggingSheet) return;
+      draggingSheet = false;
+      card.style.transition = 'transform 0.22s cubic-bezier(0.22, 1, 0.36, 1)';
+      if (curDy > 68) {
+        audio.vibrate(8);
+        closeModal(card.closest('.modal-backdrop'));
+      } else {
+        card.style.transform = '';
+      }
+      curDy = 0;
+    }
+
+    grabZone.addEventListener('pointerup', finishSheetDrag);
+    grabZone.addEventListener('pointercancel', finishSheetDrag);
+  });
+
+  function syncMuteBtn() { el.btnMute.textContent = audio.muted ? '🔇' : '🔊'; }
+  syncMuteBtn();
+  function toggleHubMute() {
+    audio.setMuted(!audio.muted);
+    safeSet('hub_mute', audio.muted ? '1' : '0');
+    syncMuteBtn();
+    showToast(audio.muted ? 'Lobi Sesleri Kapatıldı' : 'Lobi Akustiği Açık');
+  }
+  el.btnMute.addEventListener('click', toggleHubMute);
+
+  function openCareerPassportModal() {
+    audio.playTrophyFanfare();
+    updateCareerRibbonAndModal();
+    if (showcase.supported) showcase.selectDiorama(6, false);
+    openModal(el.modalCareer);
+  }
+  function openRadarModal() {
+    updateMarathonUI();
+    openModal(el.modalRadar);
+    setTimeout(drawRadarChart, 30);
+  }
+
+  if (el.btnOpenCareer) el.btnOpenCareer.addEventListener('click', openCareerPassportModal);
+  if (el.careerRibbon) el.careerRibbon.addEventListener('click', openCareerPassportModal);
+  if (el.btnOpenRadar) el.btnOpenRadar.addEventListener('click', openRadarModal);
+  if (el.btnOpenGlobal) el.btnOpenGlobal.addEventListener('click', () => openModal(el.modalGlobal));
+  if (el.btnOpenInstall) el.btnOpenInstall.addEventListener('click', () => openModal(el.modalInstall));
+
+  // Mobile Bottom Thumb-Zone Dock Actions
+  if (el.dockHome) {
+    el.dockHome.addEventListener('click', () => {
+      closeAllModals();
+      if (el.cardsScroll) el.cardsScroll.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+  if (el.dockCareer) el.dockCareer.addEventListener('click', () => {
+    if (el.modalCareer.classList.contains('open')) closeAllModals(); else openCareerPassportModal();
+  });
+  if (el.dockRadar) el.dockRadar.addEventListener('click', () => {
+    if (el.modalRadar.classList.contains('open')) closeAllModals(); else openRadarModal();
+  });
+  if (el.dockGlobal) el.dockGlobal.addEventListener('click', () => {
+    if (el.modalGlobal.classList.contains('open')) closeAllModals(); else openModal(el.modalGlobal);
+  });
+  if (el.dockStudioOrInstall) {
+    el.dockStudioOrInstall.addEventListener('click', () => {
+      if (openTables.length > 0) {
+        closeAllModals();
+        if (!activeTableId) activeTableId = openTables[openTables.length - 1].id;
+        if (showcase.supported) showcase.setPaused(true);
+        el.studioOverlay.classList.add('open');
+        setStudioWakeLock(true);
+        syncStudioUI();
+      } else if (el.modalInstall.classList.contains('open')) {
+        closeAllModals();
+      } else {
+        openModal(el.modalInstall);
+      }
+    });
+  }
+
+  // Desktop Pro Keyboard Shortcuts (1-6, Enter, K, R, G, M, S, Escape)
+  window.addEventListener('keydown', (ev) => {
+    const tag = (ev.target && ev.target.tagName) ? ev.target.tagName.toUpperCase() : '';
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+    if (ev.metaKey || ev.ctrlKey || ev.altKey) return;
+
+    const studioOpen = el.studioOverlay.classList.contains('open');
+    const anyModalOpen = ALL_MODALS.some(m => m && m.classList.contains('open'));
+
+    if (ev.key === 'Escape') {
+      if (anyModalOpen) { closeAllModals(); ev.preventDefault(); }
+      else if (studioOpen) { exitStudioToLobby(); ev.preventDefault(); }
+      return;
+    }
+
+    if (studioOpen) {
+      if ((ev.key === 's' || ev.key === 'S') && openTables.length >= 2 && window.innerWidth >= 768) {
+        el.btnStudioSplit.click();
+        ev.preventDefault();
+      }
+      return;
+    }
+
+    if (ev.key >= '1' && ev.key <= '6') {
+      selectLab(parseInt(ev.key, 10) - 1, true);
+      ev.preventDefault();
+    } else if (ev.key === 'Enter' && !anyModalOpen) {
+      launchLab(LABS[selectedIdx], 'studio', false);
+      ev.preventDefault();
+    } else if (ev.key === 'k' || ev.key === 'K') {
+      if (el.modalCareer.classList.contains('open')) closeAllModals(); else openCareerPassportModal();
+      ev.preventDefault();
+    } else if (ev.key === 'r' || ev.key === 'R') {
+      if (el.modalRadar.classList.contains('open')) closeAllModals(); else openRadarModal();
+      ev.preventDefault();
+    } else if (ev.key === 'g' || ev.key === 'G') {
+      if (el.modalGlobal.classList.contains('open')) closeAllModals(); else openModal(el.modalGlobal);
+      ev.preventDefault();
+    } else if (ev.key === 'm' || ev.key === 'M') {
+      toggleHubMute();
+      ev.preventDefault();
+    }
+  });
+
+  // Career Passport JSON Backup Export / Import
+  const btnExportCareer = document.getElementById('btnExportCareer');
+  const btnImportCareer = document.getElementById('btnImportCareer');
+  if (btnExportCareer) {
+    btnExportCareer.addEventListener('click', () => {
+      const payload = JSON.stringify({
+        version: 'gm_passport_v3',
+        exportedAt: new Date().toISOString(),
+        career: loadUnifiedCareer(),
+        hub: hubStats
+      });
+      el.careerJsonBox.style.display = 'block';
+      el.careerJsonBox.readOnly = false;
+      el.careerJsonBox.value = payload;
+      const url = URL.createObjectURL(new Blob([payload], {type:'application/json'}));
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'grandmaster-kariyer.json';
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    });
+  }
+
+  function validatePassport(parsed) {
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) throw Error('JSON');
+    const wrapped = Object.hasOwn(parsed, 'version') || Object.hasOwn(parsed, 'career');
+    if (wrapped && !['gm_passport_v2','gm_passport_v3'].includes(parsed.version)) throw Error('Sürüm');
+    const source = wrapped ? parsed.career : parsed;
+    const career = loadUnifiedCareer();
+    let count = 0;
+    for (const {id} of LABS) {
+      if (!Object.hasOwn(source, id)) continue;
+      const r = source[id];
+      if (!r || typeof r !== 'object' || !Number.isFinite(r.elo) || r.elo < 0) throw Error(id);
+      for (const key of ['matches','wins','marsWins','highRun3C']) {
+        if (key in r && (!Number.isSafeInteger(r[key]) || r[key] < 0)) throw Error(key);
+      }
+      if (r.wins > r.matches || r.bestAcc < 0 || r.bestAcc > 100 || r.bestPr < 0) throw Error(id);
+      for (const key of ['bestPr','bestAcc']) if (key in r && !Number.isFinite(r[key])) throw Error(key);
+      for (const key of ['badges','puzzlesSolved','recordedResults']) {
+        if (key in r && !(Array.isArray(r[key]) && r[key].every(item => typeof item === 'string'))) throw Error(key);
+      }
+      career[id] = normalizeGameCareer(r);
+      count++;
+    }
+    if (!count || (wrapped && count !== LABS.length)) throw Error('Eksik kayıt');
+    const hub = parsed.hub;
+    if (hub !== undefined) {
+      if (!hub || typeof hub.dayKey !== 'string') throw Error('Stüdyo');
+      for (const key of ['favs','plays','playedToday']) {
+        const map = hub[key];
+        if (!map || typeof map !== 'object' || Array.isArray(map)) throw Error(key);
+        for (const [id,value] of Object.entries(map)) {
+          if (!LABS.some(lab => lab.id === id) || (key === 'plays' ? !Number.isSafeInteger(value) || value < 0 : typeof value !== 'boolean')) throw Error(key);
+        }
+      }
+      if (hub.dayKey !== todayKey) { hub.dayKey = todayKey; hub.playedToday = {}; }
+    }
+    return {career, hub};
+  }
+  document.getElementById('careerFile').addEventListener('change', async event => {
+    const input = event.target;
+    const file = input.files[0];
+    if (!file) return;
+    try {
+      el.careerJsonBox.value = await file.text();
+      el.careerJsonBox.style.display = 'block';
+      btnImportCareer.click();
+    } catch { showToast('Dosya okunamadı.'); }
+    input.value = '';
+  });
+  if (btnImportCareer) {
+    btnImportCareer.addEventListener('click', async () => {
+      if (el.careerJsonBox.style.display === 'none' || !el.careerJsonBox.value.trim()) {
+        el.careerJsonBox.style.display = 'block';
+        el.careerJsonBox.readOnly = false;
+        el.careerJsonBox.placeholder = 'Yedeklediğiniz Kariyer JSON metnini buraya yapıştırıp tekrar Yükle düğmesine dokunun\u2026';
+        el.careerJsonBox.focus();
+        showToast('Yedek JSON metnini kutuya yapıştırın.');
+        return;
+      }
+      try {
+        const parsed = JSON.parse(el.careerJsonBox.value.trim());
+        await gmRuntime.careerLock(() => {
+          const {career, hub} = validatePassport(parsed);
+          const store = window.localStorage;
+          const careerKey = 'gm_career_v2', hubKey = 'gm_hub_stats_v1';
+          const previous = store.getItem(careerKey);
+          store.setItem(careerKey, JSON.stringify(career));
+          try { if (hub) store.setItem(hubKey, JSON.stringify(hub)); }
+          catch (err) {
+            if (previous === null) store.removeItem(careerKey);
+            else store.setItem(careerKey, previous);
+            throw err;
+          }
+          if (hub) hubStats = loadHubStats();
+        });
+        careerMap = loadUnifiedCareer();
+        updateCareerRibbonAndModal();
+        renderCardsGrid();
+        selectLab(selectedIdx, false);
+        audio.playTrophyFanfare();
+        showToast('Kariyer Pasaportu başarıyla yüklendi!');
+      } catch (e) {
+        showToast('JSON okunamadı, lütfen kontrol edin.');
+      }
+    });
+  }
+
+  // Offline Download & Base64 Export for index.html
+  function utf8ToB64(str) {
+    const bytes = new TextEncoder().encode(str);
+    let bin = '';
+    const step = 0x8000;
+    for (let i = 0; i < bytes.length; i += step) {
+      bin += String.fromCharCode.apply(null, bytes.subarray(i, i + step));
+    }
+    return btoa(bin);
+  }
+
+  document.getElementById('btnDownloadHub').addEventListener('click', () => {
+    try {
+      const a = document.createElement('a');
+      a.download = 'index.html';
+      const blob = new Blob([CLEAN_INITIAL_HTML], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      a.href = url; document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      setTimeout(() => { try { URL.revokeObjectURL(url); } catch (e) {} }, 3000);
+      showToast('index.html (Ana Başlatıcı v4.0) indiriliyor!');
+    } catch (e) {
+      showToast('İndirme engellendi.');
+    }
+  });
+
+  document.getElementById('btnCopyHubB64').addEventListener('click', () => {
+    const b64 = 'data:text/html;charset=utf-8;base64,' + utf8ToB64(CLEAN_INITIAL_HTML);
+    const box = document.getElementById('hubBase64Preview');
+    box.style.display = 'block';
+    box.value = b64;
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(b64)
+          .then(() => showToast('Başlatıcı Base64 URL kopyalandı!'))
+          .catch(() => showToast('Base64 URL metin kutusuna aktarıldı.'));
+      }
+    } catch (e) {}
+  });
+
+  window.addEventListener('resize', () => {
+    if (showcase.supported) showcase.resizeViewport();
+    if (el.modalRadar.classList.contains('open')) drawRadarChart();
+    drawInlineDesktopRadar();
+    if (el.studioOverlay.classList.contains('open')) syncStudioUI();
+  });
+
+  if (showcase.supported) showcase.resizeViewport();
+  updateCareerRibbonAndModal();
+  renderCardsGrid();
+  selectLab(selectedIdx, false);
+  updateMarathonUI();
+  drawInlineDesktopRadar();
+  syncDockActiveState();
+}
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () { initGrandmasterHubApp(CLEAN_INITIAL_HTML); });
+  } else {
+    initGrandmasterHubApp(CLEAN_INITIAL_HTML);
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,3587 @@
+{
+  "fixtureHash": "cfec60072f6599c2dab8c3065dd6a4c121e14a3f149ad6f63cfd1d6450c13731",
+  "games": {
+    "satranc": {
+      "before": 12,
+      "after": 12,
+      "pass": true,
+      "reference": [
+        {
+          "id": "satranc-1",
+          "split": "development",
+          "move": "g2g7",
+          "ok": true,
+          "ms": 1.6672089999999997
+        },
+        {
+          "id": "satranc-2",
+          "split": "development",
+          "move": "b2b7",
+          "ok": true,
+          "ms": 0.40841700000000003
+        },
+        {
+          "id": "satranc-3",
+          "split": "development",
+          "move": "g7g2",
+          "ok": true,
+          "ms": 0.2701659999999997
+        },
+        {
+          "id": "satranc-4",
+          "split": "development",
+          "move": "b7b2",
+          "ok": true,
+          "ms": 0.24187500000000028
+        },
+        {
+          "id": "satranc-5",
+          "split": "development",
+          "move": "g4g7",
+          "ok": true,
+          "ms": 0.19704199999999972
+        },
+        {
+          "id": "satranc-6",
+          "split": "development",
+          "move": "b4b7",
+          "ok": true,
+          "ms": 0.17716700000000074
+        },
+        {
+          "id": "satranc-7",
+          "split": "development",
+          "move": "g5g2",
+          "ok": true,
+          "ms": 0.1648750000000021
+        },
+        {
+          "id": "satranc-8",
+          "split": "development",
+          "move": "b5b2",
+          "ok": true,
+          "ms": 0.17350000000000065
+        },
+        {
+          "id": "satranc-9",
+          "split": "development",
+          "move": "c7g7",
+          "ok": true,
+          "ms": 0.17383299999999835
+        },
+        {
+          "id": "satranc-10",
+          "split": "development",
+          "move": "f7b7",
+          "ok": true,
+          "ms": 0.17299999999999827
+        },
+        {
+          "id": "satranc-11",
+          "split": "development",
+          "move": "c2g2",
+          "ok": true,
+          "ms": 0.12383300000000119
+        },
+        {
+          "id": "satranc-12",
+          "split": "development",
+          "move": "f2b2",
+          "ok": true,
+          "ms": 0.13291699999999906
+        },
+        {
+          "id": "satranc-13",
+          "split": "acceptance",
+          "move": "e7g7",
+          "ok": true,
+          "ms": 0.17416700000000063
+        },
+        {
+          "id": "satranc-14",
+          "split": "acceptance",
+          "move": "d7b7",
+          "ok": true,
+          "ms": 0.15304199999999923
+        },
+        {
+          "id": "satranc-15",
+          "split": "acceptance",
+          "move": "e2g2",
+          "ok": true,
+          "ms": 1.6896249999999995
+        },
+        {
+          "id": "satranc-16",
+          "split": "acceptance",
+          "move": "d2b2",
+          "ok": true,
+          "ms": 0.143459
+        },
+        {
+          "id": "satranc-17",
+          "split": "acceptance",
+          "move": "g5g7",
+          "ok": true,
+          "ms": 0.09704200000000185
+        },
+        {
+          "id": "satranc-18",
+          "split": "acceptance",
+          "move": "b5b7",
+          "ok": true,
+          "ms": 0.10158299999999798
+        },
+        {
+          "id": "satranc-19",
+          "split": "acceptance",
+          "move": "g4g2",
+          "ok": true,
+          "ms": 0.11779200000000145
+        },
+        {
+          "id": "satranc-20",
+          "split": "acceptance",
+          "move": "b4b2",
+          "ok": true,
+          "ms": 0.10895800000000122
+        },
+        {
+          "id": "satranc-21",
+          "split": "acceptance",
+          "move": "d7g7",
+          "ok": true,
+          "ms": 0.12220800000000054
+        },
+        {
+          "id": "satranc-22",
+          "split": "acceptance",
+          "move": "e7b7",
+          "ok": true,
+          "ms": 0.11220800000000253
+        },
+        {
+          "id": "satranc-23",
+          "split": "acceptance",
+          "move": "d2g2",
+          "ok": true,
+          "ms": 0.12470800000000182
+        },
+        {
+          "id": "satranc-24",
+          "split": "acceptance",
+          "move": "e2b2",
+          "ok": true,
+          "ms": 0.1152910000000027
+        }
+      ],
+      "candidate": [
+        {
+          "id": "satranc-1",
+          "split": "development",
+          "move": "g2g7",
+          "ok": true,
+          "ms": 1.5758749999999964
+        },
+        {
+          "id": "satranc-2",
+          "split": "development",
+          "move": "b2b7",
+          "ok": true,
+          "ms": 1.6241249999999994
+        },
+        {
+          "id": "satranc-3",
+          "split": "development",
+          "move": "g7g2",
+          "ok": true,
+          "ms": 0.35633299999999934
+        },
+        {
+          "id": "satranc-4",
+          "split": "development",
+          "move": "b7b2",
+          "ok": true,
+          "ms": 0.2419580000000039
+        },
+        {
+          "id": "satranc-5",
+          "split": "development",
+          "move": "g4g7",
+          "ok": true,
+          "ms": 0.18254199999999798
+        },
+        {
+          "id": "satranc-6",
+          "split": "development",
+          "move": "b4b7",
+          "ok": true,
+          "ms": 0.16545900000000557
+        },
+        {
+          "id": "satranc-7",
+          "split": "development",
+          "move": "g5g2",
+          "ok": true,
+          "ms": 0.15745799999999832
+        },
+        {
+          "id": "satranc-8",
+          "split": "development",
+          "move": "b5b2",
+          "ok": true,
+          "ms": 0.16766599999999698
+        },
+        {
+          "id": "satranc-9",
+          "split": "development",
+          "move": "c7g7",
+          "ok": true,
+          "ms": 0.15862500000000068
+        },
+        {
+          "id": "satranc-10",
+          "split": "development",
+          "move": "f7b7",
+          "ok": true,
+          "ms": 0.16870899999999978
+        },
+        {
+          "id": "satranc-11",
+          "split": "development",
+          "move": "c2g2",
+          "ok": true,
+          "ms": 0.11583300000000207
+        },
+        {
+          "id": "satranc-12",
+          "split": "development",
+          "move": "f2b2",
+          "ok": true,
+          "ms": 0.12829199999999474
+        },
+        {
+          "id": "satranc-13",
+          "split": "acceptance",
+          "move": "e7g7",
+          "ok": true,
+          "ms": 0.16345800000000565
+        },
+        {
+          "id": "satranc-14",
+          "split": "acceptance",
+          "move": "d7b7",
+          "ok": true,
+          "ms": 0.13412499999999739
+        },
+        {
+          "id": "satranc-15",
+          "split": "acceptance",
+          "move": "e2g2",
+          "ok": true,
+          "ms": 0.12737500000000068
+        },
+        {
+          "id": "satranc-16",
+          "split": "acceptance",
+          "move": "d2b2",
+          "ok": true,
+          "ms": 0.1283329999999978
+        },
+        {
+          "id": "satranc-17",
+          "split": "acceptance",
+          "move": "g5g7",
+          "ok": true,
+          "ms": 0.15016700000000327
+        },
+        {
+          "id": "satranc-18",
+          "split": "acceptance",
+          "move": "b5b7",
+          "ok": true,
+          "ms": 1.3902500000000018
+        },
+        {
+          "id": "satranc-19",
+          "split": "acceptance",
+          "move": "g4g2",
+          "ok": true,
+          "ms": 0.12537499999999824
+        },
+        {
+          "id": "satranc-20",
+          "split": "acceptance",
+          "move": "b4b2",
+          "ok": true,
+          "ms": 0.09037499999999454
+        },
+        {
+          "id": "satranc-21",
+          "split": "acceptance",
+          "move": "d7g7",
+          "ok": true,
+          "ms": 0.1297920000000019
+        },
+        {
+          "id": "satranc-22",
+          "split": "acceptance",
+          "move": "e7b7",
+          "ok": true,
+          "ms": 0.12025000000000574
+        },
+        {
+          "id": "satranc-23",
+          "split": "acceptance",
+          "move": "d2g2",
+          "ok": true,
+          "ms": 0.11154200000000003
+        },
+        {
+          "id": "satranc-24",
+          "split": "acceptance",
+          "move": "e2b2",
+          "ok": true,
+          "ms": 0.12729200000000418
+        }
+      ]
+    },
+    "go": {
+      "before": 24,
+      "after": 24,
+      "pass": true,
+      "reference": [
+        {
+          "id": "go-1",
+          "split": "development",
+          "move": 21,
+          "ok": true,
+          "ms": 27.836999999999996
+        },
+        {
+          "id": "go-2",
+          "split": "development",
+          "move": 48,
+          "ok": true,
+          "ms": 24.037416000000007
+        },
+        {
+          "id": "go-3",
+          "split": "development",
+          "move": 175,
+          "ok": true,
+          "ms": 17.919916
+        },
+        {
+          "id": "go-4",
+          "split": "development",
+          "move": 41,
+          "ok": true,
+          "ms": 21.016207999999992
+        },
+        {
+          "id": "go-5",
+          "split": "development",
+          "move": 86,
+          "ok": true,
+          "ms": 20.856833999999992
+        },
+        {
+          "id": "go-6",
+          "split": "development",
+          "move": 194,
+          "ok": true,
+          "ms": 15.772207999999978
+        },
+        {
+          "id": "go-7",
+          "split": "development",
+          "move": 32,
+          "ok": true,
+          "ms": 25.501542
+        },
+        {
+          "id": "go-8",
+          "split": "development",
+          "move": 68,
+          "ok": true,
+          "ms": 19.35820799999999
+        },
+        {
+          "id": "go-9",
+          "split": "development",
+          "move": 256,
+          "ok": true,
+          "ms": 19.125417
+        },
+        {
+          "id": "go-10",
+          "split": "development",
+          "move": 30,
+          "ok": true,
+          "ms": 20.764499999999998
+        },
+        {
+          "id": "go-11",
+          "split": "development",
+          "move": 46,
+          "ok": true,
+          "ms": 19.94766599999997
+        },
+        {
+          "id": "go-12",
+          "split": "development",
+          "move": 136,
+          "ok": true,
+          "ms": 18.062208999999996
+        },
+        {
+          "id": "go-13",
+          "split": "acceptance",
+          "move": 32,
+          "ok": true,
+          "ms": 27.017916000000014
+        },
+        {
+          "id": "go-14",
+          "split": "acceptance",
+          "move": 30,
+          "ok": true,
+          "ms": 19.959749999999985
+        },
+        {
+          "id": "go-15",
+          "split": "acceptance",
+          "move": 109,
+          "ok": true,
+          "ms": 16.02049999999997
+        },
+        {
+          "id": "go-16",
+          "split": "acceptance",
+          "move": 24,
+          "ok": true,
+          "ms": 22.827125000000024
+        },
+        {
+          "id": "go-17",
+          "split": "acceptance",
+          "move": 62,
+          "ok": true,
+          "ms": 19.124124999999992
+        },
+        {
+          "id": "go-18",
+          "split": "acceptance",
+          "move": 90,
+          "ok": true,
+          "ms": 26.17254200000002
+        },
+        {
+          "id": "go-19",
+          "split": "acceptance",
+          "move": 21,
+          "ok": true,
+          "ms": 18.422875000000033
+        },
+        {
+          "id": "go-20",
+          "split": "acceptance",
+          "move": 43,
+          "ok": true,
+          "ms": 18.969250000000045
+        },
+        {
+          "id": "go-21",
+          "split": "acceptance",
+          "move": 143,
+          "ok": true,
+          "ms": 13.983333000000016
+        },
+        {
+          "id": "go-22",
+          "split": "acceptance",
+          "move": 51,
+          "ok": true,
+          "ms": 21.639583000000016
+        },
+        {
+          "id": "go-23",
+          "split": "acceptance",
+          "move": 58,
+          "ok": true,
+          "ms": 18.145167000000015
+        },
+        {
+          "id": "go-24",
+          "split": "acceptance",
+          "move": 42,
+          "ok": true,
+          "ms": 15.708666999999991
+        },
+        {
+          "id": "fork-0",
+          "split": "development",
+          "move": 21,
+          "ok": true,
+          "ms": 22.49425000000008
+        },
+        {
+          "id": "fork-1",
+          "split": "acceptance",
+          "move": 30,
+          "ok": true,
+          "ms": 24.19704200000001
+        },
+        {
+          "id": "fork-2",
+          "split": "development",
+          "move": 43,
+          "ok": true,
+          "ms": 52.625166000000036
+        },
+        {
+          "id": "fork-3",
+          "split": "acceptance",
+          "move": 30,
+          "ok": true,
+          "ms": 28.686959
+        },
+        {
+          "id": "fork-4",
+          "split": "development",
+          "move": 43,
+          "ok": true,
+          "ms": 23.477540999999974
+        },
+        {
+          "id": "fork-5",
+          "split": "acceptance",
+          "move": 62,
+          "ok": true,
+          "ms": 19.47316699999999
+        },
+        {
+          "id": "fork-6",
+          "split": "development",
+          "move": 39,
+          "ok": true,
+          "ms": 25.258625000000052
+        },
+        {
+          "id": "fork-7",
+          "split": "acceptance",
+          "move": 56,
+          "ok": true,
+          "ms": 16.853124999999977
+        },
+        {
+          "id": "fork-8",
+          "split": "development",
+          "move": 81,
+          "ok": true,
+          "ms": 16.311417000000006
+        },
+        {
+          "id": "fork-9",
+          "split": "acceptance",
+          "move": 48,
+          "ok": true,
+          "ms": 20.245292000000063
+        },
+        {
+          "id": "fork-10",
+          "split": "development",
+          "move": 69,
+          "ok": true,
+          "ms": 19.37516699999992
+        },
+        {
+          "id": "fork-11",
+          "split": "acceptance",
+          "move": 100,
+          "ok": true,
+          "ms": 16.311874999999986
+        },
+        {
+          "id": "rescue-0",
+          "split": "development",
+          "move": 22,
+          "ok": true,
+          "ms": 19.84629199999995
+        },
+        {
+          "id": "rescue-1",
+          "split": "acceptance",
+          "move": 31,
+          "ok": true,
+          "ms": 17.631541999999968
+        },
+        {
+          "id": "rescue-2",
+          "split": "development",
+          "move": 42,
+          "ok": true,
+          "ms": 16.026749999999993
+        },
+        {
+          "id": "rescue-3",
+          "split": "acceptance",
+          "move": 32,
+          "ok": true,
+          "ms": 26.511040999999977
+        },
+        {
+          "id": "rescue-4",
+          "split": "development",
+          "move": 43,
+          "ok": true,
+          "ms": 18.157625000000053
+        },
+        {
+          "id": "rescue-5",
+          "split": "acceptance",
+          "move": 62,
+          "ok": true,
+          "ms": 16.314959000000044
+        },
+        {
+          "id": "rescue-6",
+          "split": "development",
+          "move": 40,
+          "ok": true,
+          "ms": 20.36891700000001
+        },
+        {
+          "id": "rescue-7",
+          "split": "acceptance",
+          "move": 57,
+          "ok": true,
+          "ms": 22.307957999999985
+        },
+        {
+          "id": "rescue-8",
+          "split": "development",
+          "move": 80,
+          "ok": true,
+          "ms": 14.303375000000074
+        },
+        {
+          "id": "rescue-9",
+          "split": "acceptance",
+          "move": 50,
+          "ok": true,
+          "ms": 18.557416999999987
+        },
+        {
+          "id": "rescue-10",
+          "split": "development",
+          "move": 69,
+          "ok": true,
+          "ms": 17.55470899999989
+        },
+        {
+          "id": "rescue-11",
+          "split": "acceptance",
+          "move": 100,
+          "ok": true,
+          "ms": 15.250958000000082
+        }
+      ],
+      "candidate": [
+        {
+          "id": "go-1",
+          "split": "development",
+          "move": 21,
+          "ok": true,
+          "ms": 28.962332999999944
+        },
+        {
+          "id": "go-2",
+          "split": "development",
+          "move": 48,
+          "ok": true,
+          "ms": 20.12525000000005
+        },
+        {
+          "id": "go-3",
+          "split": "development",
+          "move": 175,
+          "ok": true,
+          "ms": 15.652749999999969
+        },
+        {
+          "id": "go-4",
+          "split": "development",
+          "move": 41,
+          "ok": true,
+          "ms": 20.952833000000055
+        },
+        {
+          "id": "go-5",
+          "split": "development",
+          "move": 86,
+          "ok": true,
+          "ms": 23.73612500000013
+        },
+        {
+          "id": "go-6",
+          "split": "development",
+          "move": 194,
+          "ok": true,
+          "ms": 16.785333000000037
+        },
+        {
+          "id": "go-7",
+          "split": "development",
+          "move": 32,
+          "ok": true,
+          "ms": 20.787874999999985
+        },
+        {
+          "id": "go-8",
+          "split": "development",
+          "move": 68,
+          "ok": true,
+          "ms": 18.295624999999973
+        },
+        {
+          "id": "go-9",
+          "split": "development",
+          "move": 256,
+          "ok": true,
+          "ms": 18.617666999999983
+        },
+        {
+          "id": "go-10",
+          "split": "development",
+          "move": 30,
+          "ok": true,
+          "ms": 18.808207999999922
+        },
+        {
+          "id": "go-11",
+          "split": "development",
+          "move": 46,
+          "ok": true,
+          "ms": 17.460000000000036
+        },
+        {
+          "id": "go-12",
+          "split": "development",
+          "move": 136,
+          "ok": true,
+          "ms": 14.167292000000089
+        },
+        {
+          "id": "go-13",
+          "split": "acceptance",
+          "move": 32,
+          "ok": true,
+          "ms": 21.683959000000186
+        },
+        {
+          "id": "go-14",
+          "split": "acceptance",
+          "move": 30,
+          "ok": true,
+          "ms": 17.55583300000012
+        },
+        {
+          "id": "go-15",
+          "split": "acceptance",
+          "move": 109,
+          "ok": true,
+          "ms": 15.213917000000038
+        },
+        {
+          "id": "go-16",
+          "split": "acceptance",
+          "move": 24,
+          "ok": true,
+          "ms": 21.261416999999938
+        },
+        {
+          "id": "go-17",
+          "split": "acceptance",
+          "move": 62,
+          "ok": true,
+          "ms": 18.074499999999944
+        },
+        {
+          "id": "go-18",
+          "split": "acceptance",
+          "move": 90,
+          "ok": true,
+          "ms": 21.596666999999798
+        },
+        {
+          "id": "go-19",
+          "split": "acceptance",
+          "move": 21,
+          "ok": true,
+          "ms": 20.457833000000164
+        },
+        {
+          "id": "go-20",
+          "split": "acceptance",
+          "move": 43,
+          "ok": true,
+          "ms": 18.374249999999847
+        },
+        {
+          "id": "go-21",
+          "split": "acceptance",
+          "move": 143,
+          "ok": true,
+          "ms": 16.2337500000001
+        },
+        {
+          "id": "go-22",
+          "split": "acceptance",
+          "move": 51,
+          "ok": true,
+          "ms": 23.11829200000011
+        },
+        {
+          "id": "go-23",
+          "split": "acceptance",
+          "move": 58,
+          "ok": true,
+          "ms": 16.225208000000066
+        },
+        {
+          "id": "go-24",
+          "split": "acceptance",
+          "move": 42,
+          "ok": true,
+          "ms": 15.748125000000073
+        },
+        {
+          "id": "fork-0",
+          "split": "development",
+          "move": 21,
+          "ok": true,
+          "ms": 20.324082999999973
+        },
+        {
+          "id": "fork-1",
+          "split": "acceptance",
+          "move": 30,
+          "ok": true,
+          "ms": 19.91800000000012
+        },
+        {
+          "id": "fork-2",
+          "split": "development",
+          "move": 43,
+          "ok": true,
+          "ms": 15.05837500000007
+        },
+        {
+          "id": "fork-3",
+          "split": "acceptance",
+          "move": 30,
+          "ok": true,
+          "ms": 20.07312499999989
+        },
+        {
+          "id": "fork-4",
+          "split": "development",
+          "move": 43,
+          "ok": true,
+          "ms": 17.724083000000064
+        },
+        {
+          "id": "fork-5",
+          "split": "acceptance",
+          "move": 62,
+          "ok": true,
+          "ms": 16.860834000000068
+        },
+        {
+          "id": "fork-6",
+          "split": "development",
+          "move": 39,
+          "ok": true,
+          "ms": 27.407416999999896
+        },
+        {
+          "id": "fork-7",
+          "split": "acceptance",
+          "move": 56,
+          "ok": true,
+          "ms": 18.135334000000057
+        },
+        {
+          "id": "fork-8",
+          "split": "development",
+          "move": 81,
+          "ok": true,
+          "ms": 16.280917000000045
+        },
+        {
+          "id": "fork-9",
+          "split": "acceptance",
+          "move": 48,
+          "ok": true,
+          "ms": 21.39695900000015
+        },
+        {
+          "id": "fork-10",
+          "split": "development",
+          "move": 69,
+          "ok": true,
+          "ms": 20.499708000000055
+        },
+        {
+          "id": "fork-11",
+          "split": "acceptance",
+          "move": 100,
+          "ok": true,
+          "ms": 14.74237499999981
+        },
+        {
+          "id": "rescue-0",
+          "split": "development",
+          "move": 22,
+          "ok": true,
+          "ms": 19.446124999999938
+        },
+        {
+          "id": "rescue-1",
+          "split": "acceptance",
+          "move": 31,
+          "ok": true,
+          "ms": 16.45987500000001
+        },
+        {
+          "id": "rescue-2",
+          "split": "development",
+          "move": 42,
+          "ok": true,
+          "ms": 16.591499999999996
+        },
+        {
+          "id": "rescue-3",
+          "split": "acceptance",
+          "move": 32,
+          "ok": true,
+          "ms": 19.540500000000065
+        },
+        {
+          "id": "rescue-4",
+          "split": "development",
+          "move": 43,
+          "ok": true,
+          "ms": 17.004875000000084
+        },
+        {
+          "id": "rescue-5",
+          "split": "acceptance",
+          "move": 62,
+          "ok": true,
+          "ms": 15.152874999999995
+        },
+        {
+          "id": "rescue-6",
+          "split": "development",
+          "move": 40,
+          "ok": true,
+          "ms": 19.524625000000015
+        },
+        {
+          "id": "rescue-7",
+          "split": "acceptance",
+          "move": 57,
+          "ok": true,
+          "ms": 23.701624999999922
+        },
+        {
+          "id": "rescue-8",
+          "split": "development",
+          "move": 80,
+          "ok": true,
+          "ms": 15.714666999999963
+        },
+        {
+          "id": "rescue-9",
+          "split": "acceptance",
+          "move": 50,
+          "ok": true,
+          "ms": 20.302458000000115
+        },
+        {
+          "id": "rescue-10",
+          "split": "development",
+          "move": 69,
+          "ok": true,
+          "ms": 18.49304200000006
+        },
+        {
+          "id": "rescue-11",
+          "split": "acceptance",
+          "move": 100,
+          "ok": true,
+          "ms": 19.35137500000019
+        }
+      ]
+    },
+    "tavla": {
+      "before": 12,
+      "after": 12,
+      "pass": true,
+      "reference": [
+        {
+          "id": "tavla-1",
+          "split": "development",
+          "move": "1/Dış(2)",
+          "ok": true,
+          "ms": 0.4459999999999127
+        },
+        {
+          "id": "tavla-2",
+          "split": "development",
+          "move": "2/Dış(2)",
+          "ok": true,
+          "ms": 0.02279199999998127
+        },
+        {
+          "id": "tavla-3",
+          "split": "development",
+          "move": "3/Dış(2)",
+          "ok": true,
+          "ms": 0.02079199999980119
+        },
+        {
+          "id": "tavla-4",
+          "split": "development",
+          "move": "4/Dış(2)",
+          "ok": true,
+          "ms": 0.01979099999994105
+        },
+        {
+          "id": "tavla-5",
+          "split": "development",
+          "move": "5/Dış(2)",
+          "ok": true,
+          "ms": 0.01608299999998053
+        },
+        {
+          "id": "tavla-6",
+          "split": "development",
+          "move": "6/Dış(2)",
+          "ok": true,
+          "ms": 0.016916000000037457
+        },
+        {
+          "id": "tavla-7",
+          "split": "development",
+          "move": "1/Dış 2/Dış",
+          "ok": true,
+          "ms": 0.09820800000011332
+        },
+        {
+          "id": "tavla-8",
+          "split": "development",
+          "move": "2/Dış 3/Dış",
+          "ok": true,
+          "ms": 0.03491600000006656
+        },
+        {
+          "id": "tavla-9",
+          "split": "development",
+          "move": "3/Dış 4/Dış",
+          "ok": true,
+          "ms": 0.02591700000016317
+        },
+        {
+          "id": "tavla-10",
+          "split": "development",
+          "move": "4/Dış 5/Dış",
+          "ok": true,
+          "ms": 0.0284999999998945
+        },
+        {
+          "id": "tavla-11",
+          "split": "development",
+          "move": "5/Dış 6/Dış",
+          "ok": true,
+          "ms": 0.021707999999989624
+        },
+        {
+          "id": "tavla-12",
+          "split": "development",
+          "move": "6/Dış 1/Dış",
+          "ok": true,
+          "ms": 0.0204999999998563
+        },
+        {
+          "id": "tavla-13",
+          "split": "acceptance",
+          "move": "1/Dış 3/Dış",
+          "ok": true,
+          "ms": 0.018082999999933236
+        },
+        {
+          "id": "tavla-14",
+          "split": "acceptance",
+          "move": "2/Dış 4/Dış",
+          "ok": true,
+          "ms": 0.02733400000010988
+        },
+        {
+          "id": "tavla-15",
+          "split": "acceptance",
+          "move": "3/Dış 5/Dış",
+          "ok": true,
+          "ms": 0.02062500000010914
+        },
+        {
+          "id": "tavla-16",
+          "split": "acceptance",
+          "move": "4/Dış 6/Dış",
+          "ok": true,
+          "ms": 0.015290999999933774
+        },
+        {
+          "id": "tavla-17",
+          "split": "acceptance",
+          "move": "5/Dış 1/Dış",
+          "ok": true,
+          "ms": 0.013832999999976892
+        },
+        {
+          "id": "tavla-18",
+          "split": "acceptance",
+          "move": "6/Dış 2/Dış",
+          "ok": true,
+          "ms": 0.02483299999994415
+        },
+        {
+          "id": "tavla-19",
+          "split": "acceptance",
+          "move": "1/Dış 4/Dış",
+          "ok": true,
+          "ms": 0.013916999999992186
+        },
+        {
+          "id": "tavla-20",
+          "split": "acceptance",
+          "move": "2/Dış 5/Dış",
+          "ok": true,
+          "ms": 0.023667000000159533
+        },
+        {
+          "id": "tavla-21",
+          "split": "acceptance",
+          "move": "3/Dış 6/Dış",
+          "ok": true,
+          "ms": 0.01933299999996052
+        },
+        {
+          "id": "tavla-22",
+          "split": "acceptance",
+          "move": "4/Dış 1/Dış",
+          "ok": true,
+          "ms": 0.014167000000043117
+        },
+        {
+          "id": "tavla-23",
+          "split": "acceptance",
+          "move": "5/Dış 2/Dış",
+          "ok": true,
+          "ms": 0.013874999999870852
+        },
+        {
+          "id": "tavla-24",
+          "split": "acceptance",
+          "move": "6/Dış 3/Dış",
+          "ok": true,
+          "ms": 0.013999999999896318
+        }
+      ],
+      "candidate": [
+        {
+          "id": "tavla-1",
+          "split": "development",
+          "move": "1/Dış(2)",
+          "ok": true,
+          "ms": 0.48345800000015515
+        },
+        {
+          "id": "tavla-2",
+          "split": "development",
+          "move": "2/Dış(2)",
+          "ok": true,
+          "ms": 0.020999999999958163
+        },
+        {
+          "id": "tavla-3",
+          "split": "development",
+          "move": "3/Dış(2)",
+          "ok": true,
+          "ms": 0.022917000000006738
+        },
+        {
+          "id": "tavla-4",
+          "split": "development",
+          "move": "4/Dış(2)",
+          "ok": true,
+          "ms": 0.018582999999807726
+        },
+        {
+          "id": "tavla-5",
+          "split": "development",
+          "move": "5/Dış(2)",
+          "ok": true,
+          "ms": 0.013874999999870852
+        },
+        {
+          "id": "tavla-6",
+          "split": "development",
+          "move": "6/Dış(2)",
+          "ok": true,
+          "ms": 0.011915999999928317
+        },
+        {
+          "id": "tavla-7",
+          "split": "development",
+          "move": "1/Dış 2/Dış",
+          "ok": true,
+          "ms": 0.07795899999996436
+        },
+        {
+          "id": "tavla-8",
+          "split": "development",
+          "move": "2/Dış 3/Dış",
+          "ok": true,
+          "ms": 0.033875000000080036
+        },
+        {
+          "id": "tavla-9",
+          "split": "development",
+          "move": "3/Dış 4/Dış",
+          "ok": true,
+          "ms": 0.024875000000065484
+        },
+        {
+          "id": "tavla-10",
+          "split": "development",
+          "move": "4/Dış 5/Dış",
+          "ok": true,
+          "ms": 0.027166000000079293
+        },
+        {
+          "id": "tavla-11",
+          "split": "development",
+          "move": "5/Dış 6/Dış",
+          "ok": true,
+          "ms": 0.02020900000002257
+        },
+        {
+          "id": "tavla-12",
+          "split": "development",
+          "move": "6/Dış 1/Dış",
+          "ok": true,
+          "ms": 0.020874999999932697
+        },
+        {
+          "id": "tavla-13",
+          "split": "acceptance",
+          "move": "1/Dış 3/Dış",
+          "ok": true,
+          "ms": 0.020458999999846128
+        },
+        {
+          "id": "tavla-14",
+          "split": "acceptance",
+          "move": "2/Dış 4/Dış",
+          "ok": true,
+          "ms": 0.030375000000049113
+        },
+        {
+          "id": "tavla-15",
+          "split": "acceptance",
+          "move": "3/Dış 5/Dış",
+          "ok": true,
+          "ms": 0.01933299999996052
+        },
+        {
+          "id": "tavla-16",
+          "split": "acceptance",
+          "move": "4/Dış 6/Dış",
+          "ok": true,
+          "ms": 0.015249999999923602
+        },
+        {
+          "id": "tavla-17",
+          "split": "acceptance",
+          "move": "5/Dış 1/Dış",
+          "ok": true,
+          "ms": 0.014374999999972715
+        },
+        {
+          "id": "tavla-18",
+          "split": "acceptance",
+          "move": "6/Dış 2/Dış",
+          "ok": true,
+          "ms": 0.01929100000006656
+        },
+        {
+          "id": "tavla-19",
+          "split": "acceptance",
+          "move": "1/Dış 4/Dış",
+          "ok": true,
+          "ms": 0.014124999999921783
+        },
+        {
+          "id": "tavla-20",
+          "split": "acceptance",
+          "move": "2/Dış 5/Dış",
+          "ok": true,
+          "ms": 0.0185830000000351
+        },
+        {
+          "id": "tavla-21",
+          "split": "acceptance",
+          "move": "3/Dış 6/Dış",
+          "ok": true,
+          "ms": 0.015917000000172266
+        },
+        {
+          "id": "tavla-22",
+          "split": "acceptance",
+          "move": "4/Dış 1/Dış",
+          "ok": true,
+          "ms": 0.016125000000101863
+        },
+        {
+          "id": "tavla-23",
+          "split": "acceptance",
+          "move": "5/Dış 2/Dış",
+          "ok": true,
+          "ms": 0.014374999999972715
+        },
+        {
+          "id": "tavla-24",
+          "split": "acceptance",
+          "move": "6/Dış 3/Dış",
+          "ok": true,
+          "ms": 0.013958000000002357
+        }
+      ]
+    },
+    "quoridor": {
+      "before": 12,
+      "after": 12,
+      "pass": true,
+      "reference": [
+        {
+          "id": "quoridor-1",
+          "split": "development",
+          "move": "b9",
+          "ok": true,
+          "ms": 0.48329100000000835
+        },
+        {
+          "id": "quoridor-2",
+          "split": "development",
+          "move": "b9",
+          "ok": true,
+          "ms": 0.09675000000015643
+        },
+        {
+          "id": "quoridor-3",
+          "split": "development",
+          "move": "c9",
+          "ok": true,
+          "ms": 0.05787499999996726
+        },
+        {
+          "id": "quoridor-4",
+          "split": "development",
+          "move": "c9",
+          "ok": true,
+          "ms": 0.08962499999984175
+        },
+        {
+          "id": "quoridor-5",
+          "split": "development",
+          "move": "e9",
+          "ok": true,
+          "ms": 0.05354200000010678
+        },
+        {
+          "id": "quoridor-6",
+          "split": "development",
+          "move": "f9",
+          "ok": true,
+          "ms": 0.10225000000014006
+        },
+        {
+          "id": "quoridor-7",
+          "split": "development",
+          "move": "f9",
+          "ok": true,
+          "ms": 0.05108299999983501
+        },
+        {
+          "id": "quoridor-8",
+          "split": "development",
+          "move": "h9",
+          "ok": true,
+          "ms": 0.0835420000000795
+        },
+        {
+          "id": "quoridor-9",
+          "split": "development",
+          "move": "a9",
+          "ok": true,
+          "ms": 0.050208999999995285
+        },
+        {
+          "id": "quoridor-10",
+          "split": "development",
+          "move": "a9",
+          "ok": true,
+          "ms": 0.01262500000007094
+        },
+        {
+          "id": "quoridor-11",
+          "split": "development",
+          "move": "c9",
+          "ok": true,
+          "ms": 0.00829199999998309
+        },
+        {
+          "id": "quoridor-12",
+          "split": "development",
+          "move": "d9",
+          "ok": true,
+          "ms": 0.00787499999978536
+        },
+        {
+          "id": "quoridor-13",
+          "split": "acceptance",
+          "move": "d9",
+          "ok": true,
+          "ms": 0.006832999999915046
+        },
+        {
+          "id": "quoridor-14",
+          "split": "acceptance",
+          "move": "f9",
+          "ok": true,
+          "ms": 0.006250000000136424
+        },
+        {
+          "id": "quoridor-15",
+          "split": "acceptance",
+          "move": "g9",
+          "ok": true,
+          "ms": 0.007790999999997439
+        },
+        {
+          "id": "quoridor-16",
+          "split": "acceptance",
+          "move": "g9",
+          "ok": true,
+          "ms": 0.005999999999858119
+        },
+        {
+          "id": "quoridor-17",
+          "split": "acceptance",
+          "move": "a9",
+          "ok": true,
+          "ms": 0.005583999999998923
+        },
+        {
+          "id": "quoridor-18",
+          "split": "acceptance",
+          "move": "b9",
+          "ok": true,
+          "ms": 0.005166999999801192
+        },
+        {
+          "id": "quoridor-19",
+          "split": "acceptance",
+          "move": "b9",
+          "ok": true,
+          "ms": 0.0062499999999090505
+        },
+        {
+          "id": "quoridor-20",
+          "split": "acceptance",
+          "move": "d9",
+          "ok": true,
+          "ms": 0.005125000000134605
+        },
+        {
+          "id": "quoridor-21",
+          "split": "acceptance",
+          "move": "e9",
+          "ok": true,
+          "ms": 0.0050420000000030996
+        },
+        {
+          "id": "quoridor-22",
+          "split": "acceptance",
+          "move": "e9",
+          "ok": true,
+          "ms": 0.005542000000104963
+        },
+        {
+          "id": "quoridor-23",
+          "split": "acceptance",
+          "move": "g9",
+          "ok": true,
+          "ms": 0.008166999999957625
+        },
+        {
+          "id": "quoridor-24",
+          "split": "acceptance",
+          "move": "h9",
+          "ok": true,
+          "ms": 0.010583999999880689
+        }
+      ],
+      "candidate": [
+        {
+          "id": "quoridor-1",
+          "split": "development",
+          "move": "b9",
+          "ok": true,
+          "ms": 0.45195799999987685
+        },
+        {
+          "id": "quoridor-2",
+          "split": "development",
+          "move": "b9",
+          "ok": true,
+          "ms": 0.09287500000004911
+        },
+        {
+          "id": "quoridor-3",
+          "split": "development",
+          "move": "c9",
+          "ok": true,
+          "ms": 0.057084000000031665
+        },
+        {
+          "id": "quoridor-4",
+          "split": "development",
+          "move": "c9",
+          "ok": true,
+          "ms": 0.08941699999991215
+        },
+        {
+          "id": "quoridor-5",
+          "split": "development",
+          "move": "e9",
+          "ok": true,
+          "ms": 0.05333399999994981
+        },
+        {
+          "id": "quoridor-6",
+          "split": "development",
+          "move": "f9",
+          "ok": true,
+          "ms": 0.10187500000006366
+        },
+        {
+          "id": "quoridor-7",
+          "split": "development",
+          "move": "f9",
+          "ok": true,
+          "ms": 0.05037500000003092
+        },
+        {
+          "id": "quoridor-8",
+          "split": "development",
+          "move": "h9",
+          "ok": true,
+          "ms": 0.08349999999995816
+        },
+        {
+          "id": "quoridor-9",
+          "split": "development",
+          "move": "a9",
+          "ok": true,
+          "ms": 0.05037500000003092
+        },
+        {
+          "id": "quoridor-10",
+          "split": "development",
+          "move": "a9",
+          "ok": true,
+          "ms": 0.00937500000009095
+        },
+        {
+          "id": "quoridor-11",
+          "split": "development",
+          "move": "c9",
+          "ok": true,
+          "ms": 0.007665999999971973
+        },
+        {
+          "id": "quoridor-12",
+          "split": "development",
+          "move": "d9",
+          "ok": true,
+          "ms": 0.007124999999859938
+        },
+        {
+          "id": "quoridor-13",
+          "split": "acceptance",
+          "move": "d9",
+          "ok": true,
+          "ms": 0.006957999999940512
+        },
+        {
+          "id": "quoridor-14",
+          "split": "acceptance",
+          "move": "f9",
+          "ok": true,
+          "ms": 0.0049579999999878055
+        },
+        {
+          "id": "quoridor-15",
+          "split": "acceptance",
+          "move": "g9",
+          "ok": true,
+          "ms": 0.005374999999958163
+        },
+        {
+          "id": "quoridor-16",
+          "split": "acceptance",
+          "move": "g9",
+          "ok": true,
+          "ms": 0.0055410000002211746
+        },
+        {
+          "id": "quoridor-17",
+          "split": "acceptance",
+          "move": "a9",
+          "ok": true,
+          "ms": 0.01625000000012733
+        },
+        {
+          "id": "quoridor-18",
+          "split": "acceptance",
+          "move": "b9",
+          "ok": true,
+          "ms": 0.0050409999998919375
+        },
+        {
+          "id": "quoridor-19",
+          "split": "acceptance",
+          "move": "b9",
+          "ok": true,
+          "ms": 0.006125000000110958
+        },
+        {
+          "id": "quoridor-20",
+          "split": "acceptance",
+          "move": "d9",
+          "ok": true,
+          "ms": 0.00508399999989706
+        },
+        {
+          "id": "quoridor-21",
+          "split": "acceptance",
+          "move": "e9",
+          "ok": true,
+          "ms": 0.005167000000028565
+        },
+        {
+          "id": "quoridor-22",
+          "split": "acceptance",
+          "move": "e9",
+          "ok": true,
+          "ms": 0.005417000000079497
+        },
+        {
+          "id": "quoridor-23",
+          "split": "acceptance",
+          "move": "g9",
+          "ok": true,
+          "ms": 0.008915999999999258
+        },
+        {
+          "id": "quoridor-24",
+          "split": "acceptance",
+          "move": "h9",
+          "ok": true,
+          "ms": 0.010708000000022366
+        }
+      ]
+    },
+    "bilardo": {
+      "before": 12,
+      "after": 12,
+      "pass": true,
+      "reference": [
+        {
+          "id": "bilardo-1",
+          "split": "development",
+          "move": {
+            "angle": 0.09974039756788726,
+            "power": 0.88,
+            "spinX": 0,
+            "spinY": 0,
+            "elevationDeg": 4,
+            "targetId": 1,
+            "pocketIdx": 2,
+            "cutDeg": 66,
+            "clearDirect": true,
+            "score": 614.2152062589814,
+            "winProb": 0.6901537187564154
+          },
+          "ok": true,
+          "ms": 26.224958000000015
+        },
+        {
+          "id": "bilardo-2",
+          "split": "development",
+          "move": {
+            "angle": -0.08361371986304042,
+            "power": 0.88,
+            "spinX": 0,
+            "spinY": 0.65,
+            "elevationDeg": 4,
+            "targetId": 1,
+            "pocketIdx": 5,
+            "cutDeg": 55,
+            "clearDirect": true,
+            "score": 606.3830165366612,
+            "winProb": 0.6845592975261866
+          },
+          "ok": true,
+          "ms": 10.37516699999992
+        },
+        {
+          "id": "bilardo-3",
+          "split": "development",
+          "move": {
+            "angle": 0.41262180732591414,
+            "power": 0.524149189848742,
+            "spinX": 0,
+            "spinY": -0.75,
+            "elevationDeg": 4,
+            "targetId": 1,
+            "pocketIdx": 5,
+            "cutDeg": 5,
+            "clearDirect": true,
+            "score": 647.9438925387789,
+            "winProb": 0.7142456375276992
+          },
+          "ok": true,
+          "ms": 9.030332999999928
+        },
+        {
+          "id": "bilardo-4",
+          "split": "development",
+          "move": {
+            "angle": 0.19726576715952432,
+            "power": 0.6,
+            "spinX": 0,
+            "spinY": 0.1,
+            "elevationDeg": 4,
+            "targetId": 1,
+            "pocketIdx": -1,
+            "cutDeg": 0,
+            "clearDirect": false,
+            "score": 621.9561134427255,
+            "winProb": 0.6956829381733755
+          },
+          "ok": true,
+          "ms": 21.573249999999916
+        },
+        {
+          "id": "bilardo-5",
+          "split": "development",
+          "move": {
+            "angle": 0.06294524109426702,
+            "power": 0.6,
+            "spinX": 0,
+            "spinY": 0.1,
+            "elevationDeg": 4,
+            "targetId": 1,
+            "pocketIdx": -1,
+            "cutDeg": 0,
+            "clearDirect": false,
+            "score": 650.0864325014527,
+            "winProb": 0.7157760232153234
+          },
+          "ok": true,
+          "ms": 9.99737499999992
+        },
+        {
+          "id": "bilardo-6",
+          "split": "development",
+          "move": {
+            "angle": 0.2257204575643054,
+            "power": 0.6013987880529861,
+            "spinX": 0,
+            "spinY": -0.75,
+            "elevationDeg": 4,
+            "targetId": 1,
+            "pocketIdx": 5,
+            "cutDeg": 27,
+            "clearDirect": true,
+            "score": 656.7222914373548,
+            "winProb": 0.7205159224552534
+          },
+          "ok": true,
+          "ms": 8.607457999999951
+        },
+        {
+          "id": "bilardo-7",
+          "split": "development",
+          "move": {
+            "angle": 0.0475043396416741,
+            "power": 0.88,
+            "spinX": 0,
+            "spinY": 0.65,
+            "elevationDeg": 4,
+            "targetId": 1,
+            "pocketIdx": 5,
+            "cutDeg": 61,
+            "clearDirect": true,
+            "score": 627.3520094894296,
+            "winProb": 0.6995371496353069
+          },
+          "ok": false,
+          "ms": 9.536625000000186
+        },
+        {
+          "id": "bilardo-8",
+          "split": "development",
+          "move": {
+            "angle": -0.36150189402060173,
+            "power": 0.5048899550065524,
+            "spinX": 0,
+            "spinY": -0.75,
+            "elevationDeg": 4,
+            "targetId": 1,
+            "pocketIdx": 2,
+            "cutDeg": 18,
+            "clearDirect": true,
+            "score": 652.2502315432893,
+            "winProb": 0.7173215939594924
+          },
+          "ok": true,
+          "ms": 6.022500000000036
+        },
+        {
+          "id": "bilardo-9",
+          "split": "development",
+          "move": {
+            "angle": 0.3119997280804724,
+            "power": 0.6294336343663183,
+            "spinX": 0,
+            "spinY": 0.65,
+            "elevationDeg": 4,
+            "targetId": 1,
+            "pocketIdx": 5,
+            "cutDeg": 20,
+            "clearDirect": true,
+            "score": 629.2275048068219,
+            "winProb": 0.70087678914773
+          },
+          "ok": true,
+          "ms": 9.394332999999733
+        },
+        {
+          "id": "bilardo-10",
+          "split": "development",
+          "move": {
+            "angle": -0.23634636330157197,
+            "power": 0.5676605374839461,
+            "spinX": 0,
+            "spinY": 0,
+            "elevationDeg": 4,
+            "targetId": 1,
+            "pocketIdx": 2,
+            "cutDeg": 45,
+            "clearDirect": true,
+            "score": 625.3735753705614,
+            "winProb": 0.6981239824075439
+          },
+          "ok": true,
+          "ms": 6.815542000000278
+        },
+        {
+          "id": "bilardo-11",
+          "split": "development",
+          "move": {
+            "angle": -0.6651467414796771,
+            "power": 0.5660178696369216,
+            "spinX": 0,
+            "spinY": 0,
+            "elevationDeg": 4,
+            "targetId": 1,
+            "pocketIdx": 2,
+            "cutDeg": 14,
+            "clearDirect": true,
+            "score": 635.4243761701119,
+            "winProb": 0.7053031258357942
+          },
+          "ok": true,
+          "ms": 5.990542000000005
+        },
+        {
+          "id": "bilardo-12",
+          "split": "development",
+          "move": {
+            "angle": -0.19954256483034644,
+            "power": 0.5708694509990886,
+            "spinX": 0,
+            "spinY": 0.65,
+            "elevationDeg": 4,
+            "targetId": 1,
+            "pocketIdx": 2,
+            "cutDeg": 29,
+            "clearDirect": true,
+            "score": 633.7137509097673,
+            "winProb": 0.7040812506498338
+          },
+          "ok": true,
+          "ms": 9.6215830000001
+        },
+        {
+          "id": "bilardo-13",
+          "split": "acceptance",
+          "move": {
+            "angle": -0.09872362592866751,
+            "power": 0.6195467808737827,
+            "spinX": 0,
+            "spinY": 0,
+            "elevationDeg": 4,
+            "targetId": 1,
+            "pocketIdx": 2,
+            "cutDeg": 18,
+            "clearDirect": true,
+            "score": 639.2733372513297,
+            "winProb": 0.7080523837509498
+          },
+          "ok": true,
+          "ms": 8.857084000000214
+        },
+        {
+          "id": "bilardo-14",
+          "split": "acceptance",
+          "move": {
+            "angle": 0.28210281882840615,
+            "power": 0.58,
+            "spinX": 0,
+            "spinY": 0.15,
+            "elevationDeg": 4,
+            "targetId": 1,
+            "pocketIdx": -1,
+            "cutDeg": 0,
+            "clearDirect": false,
+            "score": 636.2536349324183,
+            "winProb": 0.705895453523156
+          },
+          "ok": true,
+          "ms": 6.426500000000033
+        },
+        {
+          "id": "bilardo-15",
+          "split": "acceptance",
+          "move": {
+            "angle": -0.26305504184672657,
+            "power": 0.42293191665423546,
+            "spinX": 0,
+            "spinY": 0.65,
+            "elevationDeg": 4,
+            "targetId": 1,
+            "pocketIdx": 2,
+            "cutDeg": 12,
+            "clearDirect": true,
+            "score": 662.4580123750115,
+            "winProb": 0.7246128659821511
+          },
+          "ok": true,
+          "ms": 6.600040999999692
+        },
+        {
+          "id": "bilardo-16",
+          "split": "acceptance",
+          "move": {
+            "angle": 0.007376640527514913,
+            "power": 0.7749190688219417,
+            "spinX": 0,
+            "spinY": 0,
+            "elevationDeg": 4,
+            "targetId": 1,
+            "pocketIdx": 2,
+            "cutDeg": 42,
+            "clearDirect": true,
+            "score": 594.8421450797753,
+            "winProb": 0.48
+          },
+          "ok": true,
+          "ms": 8.883542000000034
+        },
+        {
+          "id": "bilardo-17",
+          "split": "acceptance",
+          "move": {
+            "angle": -0.14236390273358754,
+            "power": 0.5106270296195974,
+            "spinX": 0,
+            "spinY": -0.75,
+            "elevationDeg": 4,
+            "targetId": 1,
+            "pocketIdx": 2,
+            "cutDeg": 21,
+            "clearDirect": true,
+            "score": 628.5463952758496,
+            "winProb": 0.7003902823398926
+          },
+          "ok": true,
+          "ms": 6.978084000000308
+        },
+        {
+          "id": "bilardo-18",
+          "split": "acceptance",
+          "move": {
+            "angle": 0.29817892729992473,
+            "power": 0.6777561886350311,
+            "spinX": 0,
+            "spinY": -0.75,
+            "elevationDeg": 4,
+            "targetId": 1,
+            "pocketIdx": 5,
+            "cutDeg": 43,
+            "clearDirect": true,
+            "score": 637.3071291030918,
+            "winProb": 0.7066479493593514
+          },
+          "ok": true,
+          "ms": 6.592083999999886
+        },
+        {
+          "id": "bilardo-19",
+          "split": "acceptance",
+          "move": {
+            "angle": -0.16969180617780596,
+            "power": 0.6,
+            "spinX": 0,
+            "spinY": 0.1,
+            "elevationDeg": 4,
+            "targetId": 1,
+            "pocketIdx": -1,
+            "cutDeg": 0,
+            "clearDirect": false,
+            "score": 632.9173426065288,
+            "winProb": 0.703512387576092
+          },
+          "ok": true,
+          "ms": 6.228250000000116
+        },
+        {
+          "id": "bilardo-20",
+          "split": "acceptance",
+          "move": {
+            "angle": 0.08429893490375151,
+            "power": 0.88,
+            "spinX": 0,
+            "spinY": -0.75,
+            "elevationDeg": 4,
+            "targetId": 1,
+            "pocketIdx": 5,
+            "cutDeg": 58,
+            "clearDirect": true,
+            "score": 638.7496852310674,
+            "winProb": 0.7076783465936196
+          },
+          "ok": true,
+          "ms": 9.234457999999904
+        },
+        {
+          "id": "bilardo-21",
+          "split": "acceptance",
+          "move": {
+            "angle": 0.07869543301177863,
+            "power": 0.6,
+            "spinX": 0,
+            "spinY": 0.1,
+            "elevationDeg": 4,
+            "targetId": 1,
+            "pocketIdx": -1,
+            "cutDeg": 0,
+            "clearDirect": false,
+            "score": 673.5942132262031,
+            "winProb": 0.7325672951615737
+          },
+          "ok": true,
+          "ms": 9.155749999999898
+        },
+        {
+          "id": "bilardo-22",
+          "split": "acceptance",
+          "move": {
+            "angle": 0.47935641481617697,
+            "power": 0.4254730844897351,
+            "spinX": 0,
+            "spinY": 0,
+            "elevationDeg": 4,
+            "targetId": 1,
+            "pocketIdx": 5,
+            "cutDeg": 1,
+            "clearDirect": true,
+            "score": 624.6070210370924,
+            "winProb": 0.6975764435979231
+          },
+          "ok": true,
+          "ms": 6.635999999999967
+        },
+        {
+          "id": "bilardo-23",
+          "split": "acceptance",
+          "move": {
+            "angle": -0.3663155754725315,
+            "power": 0.624979866128589,
+            "spinX": 0,
+            "spinY": 0,
+            "elevationDeg": 4,
+            "targetId": 1,
+            "pocketIdx": 2,
+            "cutDeg": 16,
+            "clearDirect": true,
+            "score": 641.5588794609422,
+            "winProb": 0.709684913900673
+          },
+          "ok": true,
+          "ms": 6.491417000000183
+        },
+        {
+          "id": "bilardo-24",
+          "split": "acceptance",
+          "move": {
+            "angle": 0.14900500387150192,
+            "power": 0.6,
+            "spinX": 0,
+            "spinY": 0.1,
+            "elevationDeg": 4,
+            "targetId": 1,
+            "pocketIdx": -1,
+            "cutDeg": 0,
+            "clearDirect": false,
+            "score": 643.8425852644573,
+            "winProb": 0.7113161323317553
+          },
+          "ok": true,
+          "ms": 8.542832999999973
+        }
+      ],
+      "candidate": [
+        {
+          "id": "bilardo-1",
+          "split": "development",
+          "move": {
+            "cutCos": 0.9795247631932541,
+            "angle": 0.04299363488121509,
+            "power": 0.76,
+            "spinX": 0,
+            "spinY": 0,
+            "elevationDeg": 4,
+            "targetId": 1,
+            "pocketIdx": 0,
+            "clearDirect": false,
+            "score": 627.0537346075183,
+            "winProb": 0.6993240961482274
+          },
+          "ok": true,
+          "ms": 35.04549999999972
+        },
+        {
+          "id": "bilardo-2",
+          "split": "development",
+          "move": {
+            "cutCos": 0.9940069799149496,
+            "angle": -0.03392044873228358,
+            "power": 0.76,
+            "spinX": 0,
+            "spinY": 0,
+            "elevationDeg": 4,
+            "targetId": 1,
+            "pocketIdx": 0,
+            "clearDirect": false,
+            "score": 618.0801451051308,
+            "winProb": 0.6929143893608077
+          },
+          "ok": true,
+          "ms": 15.114584000000377
+        },
+        {
+          "id": "bilardo-3",
+          "split": "development",
+          "move": {
+            "angle": 0.41262180732591414,
+            "power": 0.524149189848742,
+            "spinX": 0,
+            "spinY": -0.75,
+            "elevationDeg": 4,
+            "targetId": 1,
+            "pocketIdx": 5,
+            "cutDeg": 5,
+            "clearDirect": true,
+            "score": 647.9438925387789,
+            "winProb": 0.7142456375276992
+          },
+          "ok": true,
+          "ms": 10.36608299999989
+        },
+        {
+          "id": "bilardo-4",
+          "split": "development",
+          "move": {
+            "cutCos": 0.5640477257860328,
+            "angle": 0.29589433000727283,
+            "power": 0.76,
+            "spinX": 0,
+            "spinY": 0,
+            "elevationDeg": 4,
+            "targetId": 1,
+            "pocketIdx": 2,
+            "clearDirect": false,
+            "score": 636.8481832091919,
+            "winProb": 0.7063201308637086
+          },
+          "ok": true,
+          "ms": 11.666291000000001
+        },
+        {
+          "id": "bilardo-5",
+          "split": "development",
+          "move": {
+            "angle": 0.06294524109426702,
+            "power": 0.6,
+            "spinX": 0,
+            "spinY": 0.1,
+            "elevationDeg": 4,
+            "targetId": 1,
+            "pocketIdx": -1,
+            "cutDeg": 0,
+            "clearDirect": false,
+            "score": 650.0864325014527,
+            "winProb": 0.7157760232153234
+          },
+          "ok": true,
+          "ms": 15.90520800000013
+        },
+        {
+          "id": "bilardo-6",
+          "split": "development",
+          "move": {
+            "angle": 0.2257204575643054,
+            "power": 0.6013987880529861,
+            "spinX": 0,
+            "spinY": -0.75,
+            "elevationDeg": 4,
+            "targetId": 1,
+            "pocketIdx": 5,
+            "cutDeg": 27,
+            "clearDirect": true,
+            "score": 656.7222914373548,
+            "winProb": 0.7205159224552534
+          },
+          "ok": true,
+          "ms": 13.191415999999663
+        },
+        {
+          "id": "bilardo-7",
+          "split": "development",
+          "move": {
+            "angle": 0.0475043396416741,
+            "power": 0.88,
+            "spinX": 0,
+            "spinY": 0.65,
+            "elevationDeg": 4,
+            "targetId": 1,
+            "pocketIdx": 5,
+            "cutDeg": 61,
+            "clearDirect": true,
+            "score": 627.3520094894296,
+            "winProb": 0.6995371496353069
+          },
+          "ok": false,
+          "ms": 14.05820900000026
+        },
+        {
+          "id": "bilardo-8",
+          "split": "development",
+          "move": {
+            "angle": -0.36150189402060173,
+            "power": 0.92,
+            "spinX": 0,
+            "spinY": 0,
+            "elevationDeg": 4,
+            "targetId": 1,
+            "pocketIdx": 2,
+            "cutDeg": 18,
+            "clearDirect": true,
+            "score": 661.3876721439866,
+            "winProb": 0.7238483372457047
+          },
+          "ok": true,
+          "ms": 9.200917000000118
+        },
+        {
+          "id": "bilardo-9",
+          "split": "development",
+          "move": {
+            "cutCos": 0.5934523880408265,
+            "angle": 0.2815772676480574,
+            "power": 0.76,
+            "spinX": 0,
+            "spinY": 0,
+            "elevationDeg": 4,
+            "targetId": 1,
+            "pocketIdx": 2,
+            "clearDirect": false,
+            "score": 652.3032514746723,
+            "winProb": 0.7173594653390517
+          },
+          "ok": true,
+          "ms": 13.979792000000089
+        },
+        {
+          "id": "bilardo-10",
+          "split": "development",
+          "move": {
+            "angle": -0.23634636330157197,
+            "power": 0.5676605374839461,
+            "spinX": 0,
+            "spinY": 0,
+            "elevationDeg": 4,
+            "targetId": 1,
+            "pocketIdx": 2,
+            "cutDeg": 45,
+            "clearDirect": true,
+            "score": 625.3735753705614,
+            "winProb": 0.6981239824075439
+          },
+          "ok": true,
+          "ms": 10.116625000000113
+        },
+        {
+          "id": "bilardo-11",
+          "split": "development",
+          "move": {
+            "angle": -0.6571467414796771,
+            "power": 0.72,
+            "spinX": 0,
+            "spinY": 0,
+            "elevationDeg": 4,
+            "targetId": 1,
+            "pocketIdx": 2,
+            "cutDeg": 14,
+            "clearDirect": true,
+            "score": 653.2612044087434,
+            "winProb": 0.7180437174348168
+          },
+          "ok": true,
+          "ms": 9.46679099999983
+        },
+        {
+          "id": "bilardo-12",
+          "split": "development",
+          "move": {
+            "angle": -0.19954256483034644,
+            "power": 0.5708694509990886,
+            "spinX": 0,
+            "spinY": 0.65,
+            "elevationDeg": 4,
+            "targetId": 1,
+            "pocketIdx": 2,
+            "cutDeg": 29,
+            "clearDirect": true,
+            "score": 633.7137509097673,
+            "winProb": 0.7040812506498338
+          },
+          "ok": true,
+          "ms": 13.988500000000386
+        },
+        {
+          "id": "bilardo-13",
+          "split": "acceptance",
+          "move": {
+            "angle": -0.1067236259286675,
+            "power": 0.92,
+            "spinX": 0,
+            "spinY": 0,
+            "elevationDeg": 4,
+            "targetId": 1,
+            "pocketIdx": 2,
+            "cutDeg": 18,
+            "clearDirect": true,
+            "score": 642.1180807404922,
+            "winProb": 0.710084343386066
+          },
+          "ok": true,
+          "ms": 12.980999999999767
+        },
+        {
+          "id": "bilardo-14",
+          "split": "acceptance",
+          "move": {
+            "cutCos": 0.4796040581012298,
+            "angle": 0.3476274907529317,
+            "power": 0.76,
+            "spinX": 0,
+            "spinY": 0,
+            "elevationDeg": 4,
+            "targetId": 1,
+            "pocketIdx": 2,
+            "clearDirect": false,
+            "score": 694.8263855350606,
+            "winProb": 0.7477331325250434
+          },
+          "ok": true,
+          "ms": 9.141708000000108
+        },
+        {
+          "id": "bilardo-15",
+          "split": "acceptance",
+          "move": {
+            "angle": -0.26305504184672657,
+            "power": 0.42293191665423546,
+            "spinX": 0,
+            "spinY": 0.65,
+            "elevationDeg": 4,
+            "targetId": 1,
+            "pocketIdx": 2,
+            "cutDeg": 12,
+            "clearDirect": true,
+            "score": 662.4580123750115,
+            "winProb": 0.7246128659821511
+          },
+          "ok": true,
+          "ms": 9.636458999999832
+        },
+        {
+          "id": "bilardo-16",
+          "split": "acceptance",
+          "move": {
+            "angle": 0.007376640527514913,
+            "power": 0.7749190688219417,
+            "spinX": 0,
+            "spinY": 0,
+            "elevationDeg": 4,
+            "targetId": 1,
+            "pocketIdx": 2,
+            "cutDeg": 42,
+            "clearDirect": true,
+            "score": 594.8421450797753,
+            "winProb": 0.48
+          },
+          "ok": true,
+          "ms": 13.461374999999862
+        },
+        {
+          "id": "bilardo-17",
+          "split": "acceptance",
+          "move": {
+            "angle": -0.14236390273358754,
+            "power": 0.92,
+            "spinX": 0,
+            "spinY": 0,
+            "elevationDeg": 4,
+            "targetId": 1,
+            "pocketIdx": 2,
+            "cutDeg": 21,
+            "clearDirect": true,
+            "score": 654.8696511971316,
+            "winProb": 0.7191926079979511
+          },
+          "ok": true,
+          "ms": 10.130542000000332
+        },
+        {
+          "id": "bilardo-18",
+          "split": "acceptance",
+          "move": {
+            "angle": 0.29817892729992473,
+            "power": 0.6777561886350311,
+            "spinX": 0,
+            "spinY": -0.75,
+            "elevationDeg": 4,
+            "targetId": 1,
+            "pocketIdx": 5,
+            "cutDeg": 43,
+            "clearDirect": true,
+            "score": 637.3071291030918,
+            "winProb": 0.7066479493593514
+          },
+          "ok": true,
+          "ms": 9.791791000000103
+        },
+        {
+          "id": "bilardo-19",
+          "split": "acceptance",
+          "move": {
+            "cutCos": 0.9984474331669135,
+            "angle": -0.17247396903797085,
+            "power": 0.76,
+            "spinX": 0,
+            "spinY": 0,
+            "elevationDeg": 4,
+            "targetId": 1,
+            "pocketIdx": 0,
+            "clearDirect": false,
+            "score": 649.5261826296601,
+            "winProb": 0.7153758447354716
+          },
+          "ok": true,
+          "ms": 9.534624999999778
+        },
+        {
+          "id": "bilardo-20",
+          "split": "acceptance",
+          "move": {
+            "angle": 0.08429893490375151,
+            "power": 0.88,
+            "spinX": 0,
+            "spinY": -0.75,
+            "elevationDeg": 4,
+            "targetId": 1,
+            "pocketIdx": 5,
+            "cutDeg": 58,
+            "clearDirect": true,
+            "score": 638.7496852310674,
+            "winProb": 0.7076783465936196
+          },
+          "ok": true,
+          "ms": 13.418916000000081
+        },
+        {
+          "id": "bilardo-21",
+          "split": "acceptance",
+          "move": {
+            "angle": 0.07869543301177863,
+            "power": 0.6,
+            "spinX": 0,
+            "spinY": 0.1,
+            "elevationDeg": 4,
+            "targetId": 1,
+            "pocketIdx": -1,
+            "cutDeg": 0,
+            "clearDirect": false,
+            "score": 673.5942132262031,
+            "winProb": 0.7325672951615737
+          },
+          "ok": true,
+          "ms": 15.358749999999873
+        },
+        {
+          "id": "bilardo-22",
+          "split": "acceptance",
+          "move": {
+            "cutCos": 0.5935094892922776,
+            "angle": 0.35270827705527485,
+            "power": 0.76,
+            "spinX": 0,
+            "spinY": 0,
+            "elevationDeg": 4,
+            "targetId": 1,
+            "pocketIdx": 2,
+            "clearDirect": false,
+            "score": 654.5669106739451,
+            "winProb": 0.7189763647671037
+          },
+          "ok": true,
+          "ms": 9.939458000000286
+        },
+        {
+          "id": "bilardo-23",
+          "split": "acceptance",
+          "move": {
+            "cutCos": 0.5356744543588438,
+            "angle": -0.33986181662284876,
+            "power": 0.76,
+            "spinX": 0,
+            "spinY": 0,
+            "elevationDeg": 4,
+            "targetId": 1,
+            "pocketIdx": 5,
+            "clearDirect": false,
+            "score": 666.0852974840423,
+            "winProb": 0.7272037839171731
+          },
+          "ok": true,
+          "ms": 10.917332999999871
+        },
+        {
+          "id": "bilardo-24",
+          "split": "acceptance",
+          "move": {
+            "angle": 0.14900500387150192,
+            "power": 0.6,
+            "spinX": 0,
+            "spinY": 0.1,
+            "elevationDeg": 4,
+            "targetId": 1,
+            "pocketIdx": -1,
+            "cutDeg": 0,
+            "clearDirect": false,
+            "score": 643.8425852644573,
+            "winProb": 0.7113161323317553
+          },
+          "ok": true,
+          "ms": 14.395915999999943
+        }
+      ]
+    },
+    "curling": {
+      "before": 18,
+      "after": 18,
+      "pass": true,
+      "reference": [
+        {
+          "id": "curling-1",
+          "split": "development",
+          "move": {
+            "aimX": 0.145,
+            "weight": 0.93,
+            "curlSign": 1,
+            "shotType": "Merkezden vur-çıkar",
+            "expectedScore": 1.8170738494971883
+          },
+          "ok": true,
+          "ms": 11.965834000000086
+        },
+        {
+          "id": "curling-2",
+          "split": "development",
+          "move": {
+            "aimX": -0.683,
+            "weight": 0.93,
+            "curlSign": -1,
+            "shotType": "Merkezden vur-çıkar",
+            "expectedScore": 1.6406779297485627
+          },
+          "ok": true,
+          "ms": 7.783625000000029
+        },
+        {
+          "id": "curling-3",
+          "split": "development",
+          "move": {
+            "aimX": 0.40800000000000003,
+            "weight": 0.93,
+            "curlSign": 1,
+            "shotType": "Merkezden vur-çıkar",
+            "expectedScore": 1.8024459335176624
+          },
+          "ok": true,
+          "ms": 7.7832909999997355
+        },
+        {
+          "id": "curling-4",
+          "split": "development",
+          "move": {
+            "aimX": 0.12,
+            "weight": 0.5,
+            "curlSign": -1,
+            "shotType": "Draw (Kıvrımlı Yerleştirme)",
+            "expectedScore": 1.8978710773607954
+          },
+          "ok": true,
+          "ms": 7.76195800000005
+        },
+        {
+          "id": "curling-5",
+          "split": "development",
+          "move": {
+            "aimX": 0.12,
+            "weight": 0.5,
+            "curlSign": 1,
+            "shotType": "Draw (Merkez Yerleştirme)",
+            "expectedScore": 1.9270348507142332
+          },
+          "ok": true,
+          "ms": 8.17687500000011
+        },
+        {
+          "id": "curling-6",
+          "split": "development",
+          "move": {
+            "aimX": 0.155,
+            "weight": 0.93,
+            "curlSign": 1,
+            "shotType": "Merkezden vur-çıkar",
+            "expectedScore": 1.8493067147307811
+          },
+          "ok": true,
+          "ms": 7.796249999999873
+        },
+        {
+          "id": "curling-7",
+          "split": "development",
+          "move": {
+            "aimX": 0.663,
+            "weight": 0.93,
+            "curlSign": 1,
+            "shotType": "Merkezden vur-çıkar",
+            "expectedScore": 1.6476827855405614
+          },
+          "ok": true,
+          "ms": 7.511124999999993
+        },
+        {
+          "id": "curling-8",
+          "split": "development",
+          "move": {
+            "aimX": 0.12,
+            "weight": 0.5,
+            "curlSign": -1,
+            "shotType": "Draw (Kıvrımlı Yerleştirme)",
+            "expectedScore": 1.9265312135938695
+          },
+          "ok": true,
+          "ms": 7.6283330000001115
+        },
+        {
+          "id": "curling-9",
+          "split": "development",
+          "move": {
+            "aimX": -0.12,
+            "weight": 0.5,
+            "curlSign": -1,
+            "shotType": "Draw (Kıvrımlı Yerleştirme)",
+            "expectedScore": 1.8557960141517764
+          },
+          "ok": true,
+          "ms": 7.494791999999961
+        },
+        {
+          "id": "curling-10",
+          "split": "development",
+          "move": {
+            "aimX": 0.12,
+            "weight": 0.5,
+            "curlSign": -1,
+            "shotType": "Draw (Kıvrımlı Yerleştirme)",
+            "expectedScore": 1.8820295177737454
+          },
+          "ok": true,
+          "ms": 7.52054199999975
+        },
+        {
+          "id": "curling-11",
+          "split": "development",
+          "move": {
+            "aimX": -0.028999999999999998,
+            "weight": 0.93,
+            "curlSign": -1,
+            "shotType": "Merkezden vur-çıkar",
+            "expectedScore": 1.9633139921168252
+          },
+          "ok": true,
+          "ms": 7.63675000000012
+        },
+        {
+          "id": "curling-12",
+          "split": "development",
+          "move": {
+            "aimX": -0.12,
+            "weight": 0.5,
+            "curlSign": -1,
+            "shotType": "Draw (Kıvrımlı Yerleştirme)",
+            "expectedScore": 1.7576164068759144
+          },
+          "ok": true,
+          "ms": 7.628666000000067
+        },
+        {
+          "id": "curling-13",
+          "split": "acceptance",
+          "move": {
+            "aimX": 0.12,
+            "weight": 0.5,
+            "curlSign": -1,
+            "shotType": "Draw (Kıvrımlı Yerleştirme)",
+            "expectedScore": 1.8591075732168523
+          },
+          "ok": true,
+          "ms": 7.612666999999874
+        },
+        {
+          "id": "curling-14",
+          "split": "acceptance",
+          "move": {
+            "aimX": -0.134,
+            "weight": 0.93,
+            "curlSign": -1,
+            "shotType": "Merkezden vur-çıkar",
+            "expectedScore": 1.8506534523831768
+          },
+          "ok": true,
+          "ms": 7.486374999999953
+        },
+        {
+          "id": "curling-15",
+          "split": "acceptance",
+          "move": {
+            "aimX": -0.44600000000000006,
+            "weight": 0.93,
+            "curlSign": -1,
+            "shotType": "Merkezden vur-çıkar",
+            "expectedScore": 1.7894480295347888
+          },
+          "ok": true,
+          "ms": 7.501333000000159
+        },
+        {
+          "id": "curling-16",
+          "split": "acceptance",
+          "move": {
+            "aimX": -0.101,
+            "weight": 0.93,
+            "curlSign": -1,
+            "shotType": "Merkezden vur-çıkar",
+            "expectedScore": 1.7205229833728792
+          },
+          "ok": true,
+          "ms": 7.447624999999789
+        },
+        {
+          "id": "curling-17",
+          "split": "acceptance",
+          "move": {
+            "aimX": 0.40800000000000003,
+            "weight": 0.93,
+            "curlSign": 1,
+            "shotType": "Merkezden vur-çıkar",
+            "expectedScore": 1.7666299153884883
+          },
+          "ok": true,
+          "ms": 7.4638340000001335
+        },
+        {
+          "id": "curling-18",
+          "split": "acceptance",
+          "move": {
+            "aimX": -0.666,
+            "weight": 0.93,
+            "curlSign": -1,
+            "shotType": "Merkezden vur-çıkar",
+            "expectedScore": 1.869784906992954
+          },
+          "ok": true,
+          "ms": 7.5372919999999795
+        },
+        {
+          "id": "curling-19",
+          "split": "acceptance",
+          "move": {
+            "aimX": 0.12,
+            "weight": 0.5,
+            "curlSign": -1,
+            "shotType": "Draw (Kıvrımlı Yerleştirme)",
+            "expectedScore": 1.908379411789333
+          },
+          "ok": true,
+          "ms": 7.60916700000007
+        },
+        {
+          "id": "curling-20",
+          "split": "acceptance",
+          "move": {
+            "aimX": 0.12,
+            "weight": 0.5,
+            "curlSign": 1,
+            "shotType": "Draw (Merkez Yerleştirme)",
+            "expectedScore": 1.790090664709615
+          },
+          "ok": true,
+          "ms": 7.472209000000021
+        },
+        {
+          "id": "curling-21",
+          "split": "acceptance",
+          "move": {
+            "aimX": -0.12,
+            "weight": 0.5,
+            "curlSign": -1,
+            "shotType": "Draw (Kıvrımlı Yerleştirme)",
+            "expectedScore": 1.754728068203422
+          },
+          "ok": true,
+          "ms": 7.5304159999996045
+        },
+        {
+          "id": "curling-22",
+          "split": "acceptance",
+          "move": {
+            "aimX": 0.40900000000000003,
+            "weight": 0.93,
+            "curlSign": 1,
+            "shotType": "Merkezden vur-çıkar",
+            "expectedScore": 1.786800929085076
+          },
+          "ok": true,
+          "ms": 7.651542000000063
+        },
+        {
+          "id": "curling-23",
+          "split": "acceptance",
+          "move": {
+            "aimX": 0.617,
+            "weight": 0.93,
+            "curlSign": 1,
+            "shotType": "Merkezden vur-çıkar",
+            "expectedScore": 1.6659525655208371
+          },
+          "ok": true,
+          "ms": 7.601208000000042
+        },
+        {
+          "id": "curling-24",
+          "split": "acceptance",
+          "move": {
+            "aimX": 0.07700000000000001,
+            "weight": 0.93,
+            "curlSign": -1,
+            "shotType": "Merkezden vur-çıkar",
+            "expectedScore": 1.9396904218763538
+          },
+          "ok": true,
+          "ms": 7.615582999999788
+        },
+        {
+          "id": "takeout-0",
+          "split": "development",
+          "move": {
+            "aimX": 0.007000000000000006,
+            "weight": 0.93,
+            "curlSign": -1,
+            "shotType": "Merkezden vur-çıkar",
+            "expectedScore": 1.8944312033724429
+          },
+          "ok": true,
+          "ms": 7.562667000000147
+        },
+        {
+          "id": "takeout-1",
+          "split": "acceptance",
+          "move": {
+            "aimX": 0.023000000000000007,
+            "weight": 0.93,
+            "curlSign": -1,
+            "shotType": "Merkezden vur-çıkar",
+            "expectedScore": 1.8940688630156197
+          },
+          "ok": true,
+          "ms": 7.431916999999885
+        },
+        {
+          "id": "takeout-2",
+          "split": "development",
+          "move": {
+            "aimX": 0.04000000000000001,
+            "weight": 0.93,
+            "curlSign": -1,
+            "shotType": "Merkezden vur-çıkar",
+            "expectedScore": 1.8930762600449624
+          },
+          "ok": true,
+          "ms": 7.648208000000068
+        },
+        {
+          "id": "takeout-3",
+          "split": "acceptance",
+          "move": {
+            "aimX": 0.05700000000000001,
+            "weight": 0.93,
+            "curlSign": -1,
+            "shotType": "Merkezden vur-çıkar",
+            "expectedScore": 1.8914898440460566
+          },
+          "ok": true,
+          "ms": 7.450416000000132
+        },
+        {
+          "id": "takeout-4",
+          "split": "development",
+          "move": {
+            "aimX": 0.07400000000000001,
+            "weight": 0.93,
+            "curlSign": -1,
+            "shotType": "Merkezden vur-çıkar",
+            "expectedScore": 1.8893387622224975
+          },
+          "ok": true,
+          "ms": 7.414416000000074
+        },
+        {
+          "id": "takeout-5",
+          "split": "acceptance",
+          "move": {
+            "aimX": 0.09100000000000001,
+            "weight": 0.93,
+            "curlSign": -1,
+            "shotType": "Merkezden vur-çıkar",
+            "expectedScore": 1.8866549403581163
+          },
+          "ok": true,
+          "ms": 7.7371250000001055
+        },
+        {
+          "id": "takeout-6",
+          "split": "development",
+          "move": {
+            "aimX": -0.09100000000000001,
+            "weight": 0.93,
+            "curlSign": 1,
+            "shotType": "Merkezden vur-çıkar",
+            "expectedScore": 1.8866549403581163
+          },
+          "ok": true,
+          "ms": 7.763292000000092
+        },
+        {
+          "id": "takeout-7",
+          "split": "acceptance",
+          "move": {
+            "aimX": -0.07400000000000001,
+            "weight": 0.93,
+            "curlSign": 1,
+            "shotType": "Merkezden vur-çıkar",
+            "expectedScore": 1.8893387622224975
+          },
+          "ok": true,
+          "ms": 7.976584000000003
+        },
+        {
+          "id": "takeout-8",
+          "split": "development",
+          "move": {
+            "aimX": -0.05700000000000001,
+            "weight": 0.93,
+            "curlSign": 1,
+            "shotType": "Merkezden vur-çıkar",
+            "expectedScore": 1.8914898440460566
+          },
+          "ok": true,
+          "ms": 8.006458000000293
+        },
+        {
+          "id": "takeout-9",
+          "split": "acceptance",
+          "move": {
+            "aimX": -0.04000000000000001,
+            "weight": 0.93,
+            "curlSign": 1,
+            "shotType": "Merkezden vur-çıkar",
+            "expectedScore": 1.8930762600449624
+          },
+          "ok": true,
+          "ms": 7.505875000000287
+        },
+        {
+          "id": "takeout-10",
+          "split": "development",
+          "move": {
+            "aimX": -0.023000000000000007,
+            "weight": 0.93,
+            "curlSign": 1,
+            "shotType": "Merkezden vur-çıkar",
+            "expectedScore": 1.8940688630156197
+          },
+          "ok": true,
+          "ms": 7.6244580000002316
+        },
+        {
+          "id": "takeout-11",
+          "split": "acceptance",
+          "move": {
+            "aimX": -0.007000000000000006,
+            "weight": 0.93,
+            "curlSign": 1,
+            "shotType": "Merkezden vur-çıkar",
+            "expectedScore": 1.8944312033724429
+          },
+          "ok": true,
+          "ms": 7.5525000000002365
+        }
+      ],
+      "candidate": [
+        {
+          "id": "curling-1",
+          "split": "development",
+          "move": {
+            "aimX": 0.145,
+            "weight": 0.93,
+            "curlSign": 1,
+            "shotType": "Merkezden vur-çıkar",
+            "expectedScore": 1.8170738494971883
+          },
+          "ok": true,
+          "ms": 12.58233300000029
+        },
+        {
+          "id": "curling-2",
+          "split": "development",
+          "move": {
+            "aimX": -0.683,
+            "weight": 0.93,
+            "curlSign": -1,
+            "shotType": "Merkezden vur-çıkar",
+            "expectedScore": 1.6406779297485627
+          },
+          "ok": true,
+          "ms": 8.210833999999977
+        },
+        {
+          "id": "curling-3",
+          "split": "development",
+          "move": {
+            "aimX": 0.40800000000000003,
+            "weight": 0.93,
+            "curlSign": 1,
+            "shotType": "Merkezden vur-çıkar",
+            "expectedScore": 1.8024459335176624
+          },
+          "ok": true,
+          "ms": 8.027916000000005
+        },
+        {
+          "id": "curling-4",
+          "split": "development",
+          "move": {
+            "aimX": 0.12,
+            "weight": 0.5,
+            "curlSign": -1,
+            "shotType": "Draw (Kıvrımlı Yerleştirme)",
+            "expectedScore": 1.8978710773607954
+          },
+          "ok": true,
+          "ms": 7.612708999999995
+        },
+        {
+          "id": "curling-5",
+          "split": "development",
+          "move": {
+            "aimX": 0.12,
+            "weight": 0.5,
+            "curlSign": 1,
+            "shotType": "Draw (Merkez Yerleştirme)",
+            "expectedScore": 1.9270348507142332
+          },
+          "ok": true,
+          "ms": 7.605125000000044
+        },
+        {
+          "id": "curling-6",
+          "split": "development",
+          "move": {
+            "aimX": 0.155,
+            "weight": 0.93,
+            "curlSign": 1,
+            "shotType": "Merkezden vur-çıkar",
+            "expectedScore": 1.8493067147307811
+          },
+          "ok": true,
+          "ms": 7.535333000000264
+        },
+        {
+          "id": "curling-7",
+          "split": "development",
+          "move": {
+            "aimX": 0.663,
+            "weight": 0.93,
+            "curlSign": 1,
+            "shotType": "Merkezden vur-çıkar",
+            "expectedScore": 1.6476827855405614
+          },
+          "ok": true,
+          "ms": 7.639541999999892
+        },
+        {
+          "id": "curling-8",
+          "split": "development",
+          "move": {
+            "aimX": 0.12,
+            "weight": 0.5,
+            "curlSign": -1,
+            "shotType": "Draw (Kıvrımlı Yerleştirme)",
+            "expectedScore": 1.9265312135938695
+          },
+          "ok": true,
+          "ms": 7.502250000000004
+        },
+        {
+          "id": "curling-9",
+          "split": "development",
+          "move": {
+            "aimX": -0.12,
+            "weight": 0.5,
+            "curlSign": -1,
+            "shotType": "Draw (Kıvrımlı Yerleştirme)",
+            "expectedScore": 1.8557960141517764
+          },
+          "ok": true,
+          "ms": 7.537166999999954
+        },
+        {
+          "id": "curling-10",
+          "split": "development",
+          "move": {
+            "aimX": 0.12,
+            "weight": 0.5,
+            "curlSign": -1,
+            "shotType": "Draw (Kıvrımlı Yerleştirme)",
+            "expectedScore": 1.8820295177737454
+          },
+          "ok": true,
+          "ms": 7.5904169999998885
+        },
+        {
+          "id": "curling-11",
+          "split": "development",
+          "move": {
+            "aimX": -0.028999999999999998,
+            "weight": 0.93,
+            "curlSign": -1,
+            "shotType": "Merkezden vur-çıkar",
+            "expectedScore": 1.9633139921168252
+          },
+          "ok": true,
+          "ms": 7.448709000000235
+        },
+        {
+          "id": "curling-12",
+          "split": "development",
+          "move": {
+            "aimX": -0.12,
+            "weight": 0.5,
+            "curlSign": -1,
+            "shotType": "Draw (Kıvrımlı Yerleştirme)",
+            "expectedScore": 1.7576164068759144
+          },
+          "ok": true,
+          "ms": 7.510041000000001
+        },
+        {
+          "id": "curling-13",
+          "split": "acceptance",
+          "move": {
+            "aimX": 0.12,
+            "weight": 0.5,
+            "curlSign": -1,
+            "shotType": "Draw (Kıvrımlı Yerleştirme)",
+            "expectedScore": 1.8591075732168523
+          },
+          "ok": true,
+          "ms": 7.579333000000133
+        },
+        {
+          "id": "curling-14",
+          "split": "acceptance",
+          "move": {
+            "aimX": -0.134,
+            "weight": 0.93,
+            "curlSign": -1,
+            "shotType": "Merkezden vur-çıkar",
+            "expectedScore": 1.8506534523831768
+          },
+          "ok": true,
+          "ms": 7.510041999999885
+        },
+        {
+          "id": "curling-15",
+          "split": "acceptance",
+          "move": {
+            "aimX": -0.44600000000000006,
+            "weight": 0.93,
+            "curlSign": -1,
+            "shotType": "Merkezden vur-çıkar",
+            "expectedScore": 1.7894480295347888
+          },
+          "ok": true,
+          "ms": 7.5632080000000315
+        },
+        {
+          "id": "curling-16",
+          "split": "acceptance",
+          "move": {
+            "aimX": -0.101,
+            "weight": 0.93,
+            "curlSign": -1,
+            "shotType": "Merkezden vur-çıkar",
+            "expectedScore": 1.7205229833728792
+          },
+          "ok": true,
+          "ms": 7.360999999999876
+        },
+        {
+          "id": "curling-17",
+          "split": "acceptance",
+          "move": {
+            "aimX": 0.40800000000000003,
+            "weight": 0.93,
+            "curlSign": 1,
+            "shotType": "Merkezden vur-çıkar",
+            "expectedScore": 1.7666299153884883
+          },
+          "ok": true,
+          "ms": 7.483708000000206
+        },
+        {
+          "id": "curling-18",
+          "split": "acceptance",
+          "move": {
+            "aimX": -0.666,
+            "weight": 0.93,
+            "curlSign": -1,
+            "shotType": "Merkezden vur-çıkar",
+            "expectedScore": 1.869784906992954
+          },
+          "ok": true,
+          "ms": 7.527583999999933
+        },
+        {
+          "id": "curling-19",
+          "split": "acceptance",
+          "move": {
+            "aimX": 0.12,
+            "weight": 0.5,
+            "curlSign": -1,
+            "shotType": "Draw (Kıvrımlı Yerleştirme)",
+            "expectedScore": 1.908379411789333
+          },
+          "ok": true,
+          "ms": 7.459792000000107
+        },
+        {
+          "id": "curling-20",
+          "split": "acceptance",
+          "move": {
+            "aimX": 0.12,
+            "weight": 0.5,
+            "curlSign": 1,
+            "shotType": "Draw (Merkez Yerleştirme)",
+            "expectedScore": 1.790090664709615
+          },
+          "ok": true,
+          "ms": 7.525916000000052
+        },
+        {
+          "id": "curling-21",
+          "split": "acceptance",
+          "move": {
+            "aimX": -0.12,
+            "weight": 0.5,
+            "curlSign": -1,
+            "shotType": "Draw (Kıvrımlı Yerleştirme)",
+            "expectedScore": 1.754728068203422
+          },
+          "ok": true,
+          "ms": 7.58829199999991
+        },
+        {
+          "id": "curling-22",
+          "split": "acceptance",
+          "move": {
+            "aimX": 0.40900000000000003,
+            "weight": 0.93,
+            "curlSign": 1,
+            "shotType": "Merkezden vur-çıkar",
+            "expectedScore": 1.786800929085076
+          },
+          "ok": true,
+          "ms": 7.4742089999999735
+        },
+        {
+          "id": "curling-23",
+          "split": "acceptance",
+          "move": {
+            "aimX": 0.617,
+            "weight": 0.93,
+            "curlSign": 1,
+            "shotType": "Merkezden vur-çıkar",
+            "expectedScore": 1.6659525655208371
+          },
+          "ok": true,
+          "ms": 7.61075000000028
+        },
+        {
+          "id": "curling-24",
+          "split": "acceptance",
+          "move": {
+            "aimX": 0.07700000000000001,
+            "weight": 0.93,
+            "curlSign": -1,
+            "shotType": "Merkezden vur-çıkar",
+            "expectedScore": 1.9396904218763538
+          },
+          "ok": true,
+          "ms": 7.817209000000275
+        },
+        {
+          "id": "takeout-0",
+          "split": "development",
+          "move": {
+            "aimX": 0.007000000000000006,
+            "weight": 0.93,
+            "curlSign": -1,
+            "shotType": "Merkezden vur-çıkar",
+            "expectedScore": 1.8944312033724429
+          },
+          "ok": true,
+          "ms": 7.539250000000266
+        },
+        {
+          "id": "takeout-1",
+          "split": "acceptance",
+          "move": {
+            "aimX": 0.023000000000000007,
+            "weight": 0.93,
+            "curlSign": -1,
+            "shotType": "Merkezden vur-çıkar",
+            "expectedScore": 1.8940688630156197
+          },
+          "ok": true,
+          "ms": 7.511666999999761
+        },
+        {
+          "id": "takeout-2",
+          "split": "development",
+          "move": {
+            "aimX": 0.04000000000000001,
+            "weight": 0.93,
+            "curlSign": -1,
+            "shotType": "Merkezden vur-çıkar",
+            "expectedScore": 1.8930762600449624
+          },
+          "ok": true,
+          "ms": 7.45770900000025
+        },
+        {
+          "id": "takeout-3",
+          "split": "acceptance",
+          "move": {
+            "aimX": 0.05700000000000001,
+            "weight": 0.93,
+            "curlSign": -1,
+            "shotType": "Merkezden vur-çıkar",
+            "expectedScore": 1.8914898440460566
+          },
+          "ok": true,
+          "ms": 7.410167000000001
+        },
+        {
+          "id": "takeout-4",
+          "split": "development",
+          "move": {
+            "aimX": 0.07400000000000001,
+            "weight": 0.93,
+            "curlSign": -1,
+            "shotType": "Merkezden vur-çıkar",
+            "expectedScore": 1.8893387622224975
+          },
+          "ok": true,
+          "ms": 7.478458000000046
+        },
+        {
+          "id": "takeout-5",
+          "split": "acceptance",
+          "move": {
+            "aimX": 0.09100000000000001,
+            "weight": 0.93,
+            "curlSign": -1,
+            "shotType": "Merkezden vur-çıkar",
+            "expectedScore": 1.8866549403581163
+          },
+          "ok": true,
+          "ms": 7.410083000000213
+        },
+        {
+          "id": "takeout-6",
+          "split": "development",
+          "move": {
+            "aimX": -0.09100000000000001,
+            "weight": 0.93,
+            "curlSign": 1,
+            "shotType": "Merkezden vur-çıkar",
+            "expectedScore": 1.8866549403581163
+          },
+          "ok": true,
+          "ms": 7.834915999999794
+        },
+        {
+          "id": "takeout-7",
+          "split": "acceptance",
+          "move": {
+            "aimX": -0.07400000000000001,
+            "weight": 0.93,
+            "curlSign": 1,
+            "shotType": "Merkezden vur-çıkar",
+            "expectedScore": 1.8893387622224975
+          },
+          "ok": true,
+          "ms": 7.714917000000241
+        },
+        {
+          "id": "takeout-8",
+          "split": "development",
+          "move": {
+            "aimX": -0.05700000000000001,
+            "weight": 0.93,
+            "curlSign": 1,
+            "shotType": "Merkezden vur-çıkar",
+            "expectedScore": 1.8914898440460566
+          },
+          "ok": true,
+          "ms": 7.763292000000092
+        },
+        {
+          "id": "takeout-9",
+          "split": "acceptance",
+          "move": {
+            "aimX": -0.04000000000000001,
+            "weight": 0.93,
+            "curlSign": 1,
+            "shotType": "Merkezden vur-çıkar",
+            "expectedScore": 1.8930762600449624
+          },
+          "ok": true,
+          "ms": 8.122875000000022
+        },
+        {
+          "id": "takeout-10",
+          "split": "development",
+          "move": {
+            "aimX": -0.023000000000000007,
+            "weight": 0.93,
+            "curlSign": 1,
+            "shotType": "Merkezden vur-çıkar",
+            "expectedScore": 1.8940688630156197
+          },
+          "ok": true,
+          "ms": 7.840082999999595
+        },
+        {
+          "id": "takeout-11",
+          "split": "acceptance",
+          "move": {
+            "aimX": -0.007000000000000006,
+            "weight": 0.93,
+            "curlSign": 1,
+            "shotType": "Merkezden vur-çıkar",
+            "expectedScore": 1.8944312033724429
+          },
+          "ok": true,
+          "ms": 7.669292000000041
+        }
+      ]
+    }
+  }
+}

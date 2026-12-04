@@ -62,7 +62,7 @@ async function main() {
       assert.equal(digest(fs.readFileSync(path.join(reference,file))),hash,file);
     }
     const legacy = reference;
-    for (const file of ['engines.js','audio.cjs','billiards.cjs','backgammon.cjs','go.cjs','matches.js','recovery.js']) await run(file,file,{GM_REFERENCE:legacy});
+    for (const file of ['engines.js','audio.cjs','billiards.cjs','backgammon.cjs','go.cjs','matches.js','full-games.js','recovery.js']) await run(file,file,{GM_REFERENCE:legacy});
     await run('Fixed-budget Academy comparison','strength.js',{GM_REFERENCE:legacy,GM_REFERENCE_LABEL:'c8ba447',REPORT_DIR:destination});
     await run('Frozen tactical positions','positions.js',{GM_REFERENCE:reference,REPORT_DIR:destination});
     await run('New tactical positions','positions.js',{GM_REFERENCE:reference,REPORT_DIR:destination},['--premium']);

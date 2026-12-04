@@ -229,6 +229,17 @@ async function trial(browser,file,width,height,iteration) {
         await page.locator('#academyList button').first().click();
         await page.locator('#retryLesson').waitFor();
         await page.screenshot({path:prefix+'-decision.png'});
+        // Exercise a complete keyboard lesson with enlarged text and reduced motion.
+        // Keep this outside the latency sample and use the same settings on both builds.
+        if (width === 390) {
+          await page.emulateMedia({reducedMotion:'reduce'});
+          await page.evaluate(() => {
+            const elements = Array.from(document.querySelectorAll('body *')).filter(el=>el instanceof HTMLElement && Array.from(el.childNodes).some(n=>n.nodeType===Node.TEXT_NODE && n.textContent.trim()));
+            const sizes = elements.map(el=>parseFloat(getComputedStyle(el).fontSize));
+            elements.forEach((el,i)=>el.style.fontSize = (sizes[i]*2)+'px');
+          });
+          await page.screenshot({path:prefix+'-text-200.png'});
+        }
         const lessonOpening = width===390 ? await playFirstLesson(page,game) : null;
         await page.locator('#retryLesson').click();
         if(lessonOpening) await page.waitForFunction(text=>document.querySelector('#xaiHeadline').textContent===text,lessonOpening);

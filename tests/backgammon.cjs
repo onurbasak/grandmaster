@@ -85,3 +85,45 @@ for (const side of [eng.WHITE, eng.BLACK]) {
  assert.deepEqual(new Set((side===eng.WHITE?map.hitRollsB:map.hitRollsW)[target]),rolls);
  assert.equal((side===eng.WHITE?map.hitRiskB:map.hitRiskW)[target],count);
 }
+
+// Separate white-perspective rules oracle. Enumerate both orders and all four
+// copies of a double, including moves enabled by a previous entry or capture.
+function referenceTurns(state, a, b) {
+  const key = board => [board.barW,board.barB,board.offW,...board.pts].join('/');
+  const ends = [];
+  function walk(board, dice, used) {
+    const die = dice[0];
+    const sources = board.barW ? [25] : Array.from({length:24},(_,i)=>i+1).filter(i=>board.pts[i]>0);
+    let moved = false;
+    for (const from of sources) {
+      if (!die) break;
+      const to = from - die;
+      if (to > 0 && board.pts[to] < -1) continue;
+      if (to <= 0 && (sources.some(p=>p>6) || (to<0 && sources.some(p=>p>from)))) continue;
+      const next = {...board,pts:Array.from(board.pts)};
+      if (from===25) next.barW--; else next.pts[from]--;
+      if (to<=0) next.offW++;
+      else {
+        if (next.pts[to]===-1) {next.pts[to]=0;next.barB++;}
+        next.pts[to]++;
+      }
+      walk(next,dice.slice(1),used.concat(die));
+      moved = true;
+    }
+    if (!moved) ends.push({used,key:key(board)});
+  }
+  for (const dice of a===b ? [[a,a,a,a]] : [[a,b],[b,a]]) walk(state,dice,[]);
+  const length = Math.max(...ends.map(row=>row.used.length));
+  let legal = ends.filter(row=>row.used.length===length && length>0);
+  if (length===1 && legal.some(row=>row.used[0]===Math.max(a,b))) legal=legal.filter(row=>row.used[0]===Math.max(a,b));
+  return {length,keys:new Set(legal.map(row=>row.key)),key};
+}
+for (const board of [initial,eng.createCustomState({barW:2,pts:{2:13,23:-1,24:-2,11:-12}}),
+    eng.createCustomState({pts:{1:2,3:2,5:3,6:2,20:-15},offW:6})]) {
+  for (let a=1;a<=6;a++) for (let b=1;b<=6;b++) {
+    const ref=referenceTurns(board,a,b), turns=eng.generateLegalTurnSequences(board,eng.WHITE,a,b);
+    assert.equal(turns.maxDiceUsable,ref.length);
+    assert.deepEqual(new Set(turns.uniqueSequences.map(row=>ref.key(row.endState))),ref.keys);
+  }
+}
+console.log('Independent opening, bar and bear-off oracle matched all 108 ordered rolls.');

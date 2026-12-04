@@ -1,0 +1,104 @@
+{
+  "version": "candidate",
+  "time": "2026-12-04T10:51:56.299Z",
+  "node": "v26.14.0",
+  "platform": "darwin",
+  "architecture": "arm64",
+  "seed": "3201",
+  "hashes": {
+    "bilardo-3d-grandmaster.html": "d6cd0aeb4ea4141ffc9dff9cbff0852035e0d87e3ef1b374288659c2d27d2289",
+    "curling-3d-grandmaster.html": "a795e923462941567f5f3d87aed89424b457ba5b836cc350ede8da7dc1a5a05a",
+    "go-3d-grandmaster.html": "1f2b73ab8982a2a4146493193edb8c0286696a53757905d3b52a8b9eddba6401",
+    "index.html": "69f5a4a6232b14cfa922ec178de3bb7caa435ec99d8023091a23ccb06cb4d422",
+    "quoridor-3d-grandmaster.html": "835630bc802d6818ca7ce65dbb88eea7b644ac0bca17f87bb3348a9f5b787f83",
+    "satranc-3d-grandmaster.html": "a66e4f5ef9ba0360eebf1c831b59041eaaf9daf3e662a28c48d2687f10fe86a8",
+    "tavla-3d-grandmaster.html": "9112e7543b776e8541ad688503ba5b36d1c4b8dc7b1cbcdd721e1270796a3899"
+  },
+  "checks": [
+    {
+      "name": "engines.js",
+      "status": "passed",
+      "output": "chess fixtures passed\ngo fixtures passed\nbackgammon fixtures passed\nquoridor fixtures passed\ncurling fixtures passed\nChess projection and picking: 64/64 square centers in each orientation."
+    },
+    {
+      "name": "audio.cjs",
+      "status": "passed",
+      "output": "satranc 9 effects passed\ngo 5 effects passed\ntavla 5 effects passed\nbilardo 5 effects passed\ncurling 4 effects passed\nquoridor 5 effects passed\nindex 3 effects passed"
+    },
+    {
+      "name": "billiards.cjs",
+      "status": "passed",
+      "output": "Standalone JS, unique/referenced IDs, three rack types, X-Ray, RC and shot physics passed.\nBoth overview cameras contain all four rail corners at nine canvas aspect ratios.\nPower tap, cancelled pull, secondary finger, half-power shot, keyboard aim, fire and modal guards passed.\nstraight first-contact error / table length = 0\ncut first-contact error / table length = 0\nspin first-contact error / table length = 0\nthree cushions first-contact error / table length = 0\nGeometric contact error (table units), object angle error (degrees): 0 0.0090482829182012 0\nGeometric contact error (table units), object angle error (degrees): 0.1 0.012753738189628418 2.120613402268969\nGeometric contact error (table units), object angle error (degrees): -0.1 0.012753738189628418 2.120613402268969\nSilent unlock, four distinct contact buffers, short decays, no looping sources and mute passed."
+    },
+    {
+      "name": "backgammon.cjs",
+      "status": "passed",
+      "output": "All 72 opening dice/side combinations and offline HTML references passed.\nApp startup, seating, take/redouble/drop, score, double activation, dice cancellation, checker selection/move/undo, turn handoff and Academy passed (mock graphics/audio).\nRestart cancels pending roll; AI retains its turn after a take.\nAll case corners visible at 8 aspect ratios in 3 camera presets.\nIndependent opening, bar and bear-off oracle matched all 108 ordered rolls."
+    },
+    {
+      "name": "go.cjs",
+      "status": "passed",
+      "output": "Standalone script and DOM IDs OK. 611 board intersections mapped; 3 camera presets at 8 aspect ratios fit. Touch corners, loupe, release target, nudge, occupied point, repeat tap, pinch, cancel, off-board release, history SGF, import, undo, pass/scoring and Tsumego passed (mock render/audio/DOM)."
+    },
+    {
+      "name": "matches.js",
+      "status": "passed",
+      "output": "satranc app checkpoint and resume passed\ngo app checkpoint and resume passed\nquoridor app checkpoint and resume passed\ntavla app checkpoint and resume passed\nbilardo app checkpoint and resume passed\ncurling app checkpoint and resume passed\nbilardo live application physics callback at 30, 60, 144 and 360 Hz passed\ncurling live application physics callback at 30, 60, 144 and 360 Hz passed"
+    },
+    {
+      "name": "full-games.js",
+      "status": "passed",
+      "output": "chess repetition · 426\ngo two passes · 89\nbackgammon bear-off · 99\n goal · 81\n goal · 31\npool nine ball · 5\ncurling 2–3 · 5 ends"
+    },
+    {
+      "name": "recovery.js",
+      "status": "passed",
+      "output": "Resume, shot boundary, quota, concurrent saves, duplicate awards, legacy and malformed passports, mixed release rejection and offline cache fixtures passed."
+    },
+    {
+      "name": "Fixed-budget Academy comparison",
+      "status": "passed",
+      "output": "c8ba447 satranc 3/3\nc8ba447 go 1/3\nc8ba447 tavla 3/3\nc8ba447 quoridor 3/3\nc8ba447 bilardo 2/3\nc8ba447 curling 2/3\ncandidate satranc 3/3\ncandidate go 1/3\ncandidate tavla 3/3\ncandidate quoridor 3/3\ncandidate bilardo 2/3\ncandidate curling 2/3"
+    },
+    {
+      "name": "Frozen tactical positions",
+      "status": "passed",
+      "output": "satranc 12 → 12  / 12 PASS\ngo 24 → 24  / 24 PASS\ntavla 12 → 12  / 12 PASS\nquoridor 12 → 12  / 12 PASS\nbilardo 12 → 12  / 12 PASS\ncurling 18 → 18  / 18 PASS"
+    },
+    {
+      "name": "New tactical positions",
+      "status": "passed",
+      "output": "satranc 30 → 43  / 44 PASS\ngo 25 → 36  / 36 PASS\ntavla 6 → 24  / 24 PASS\nquoridor 20 → 24  / 24 PASS\nbilardo 34 → 35  / 36 PASS\ncurling 20 → 24  / 24 PASS"
+    },
+    {
+      "name": "reference chromium · 42 viewports × 5 runs",
+      "status": "unavailable",
+      "output": "Browser unavailable: Error: browserType.launch: Target page, context or browser has been closed"
+    },
+    {
+      "name": "candidate chromium · 42 viewports × 5 runs",
+      "status": "unavailable",
+      "output": "Browser unavailable: Error: browserType.launch: Target page, context or browser has been closed"
+    },
+    {
+      "name": "reference webkit · 42 viewports × 5 runs",
+      "status": "unavailable",
+      "output": "Browser unavailable: Error: browserType.launch: Executable doesn't exist at /Users/obasak/Library/Caches/ms-playwright/webkit-2227/pw_run.sh"
+    },
+    {
+      "name": "candidate webkit · 42 viewports × 5 runs",
+      "status": "unavailable",
+      "output": "Browser unavailable: Error: browserType.launch: Executable doesn't exist at /Users/obasak/Library/Caches/ms-playwright/webkit-2227/pw_run.sh"
+    },
+    {
+      "name": "Chromium HTTP, offline and recovery",
+      "status": "unavailable",
+      "output": "Checking seven standalone documents\n[OK] HTML and script audit index.html\n[OK] HTML and script audit satranc-3d-grandmaster.html\n[OK] HTML and script audit bilardo-3d-grandmaster.html\n[OK] HTML and script audit tavla-3d-grandmaster.html\n[OK] HTML and script audit go-3d-grandmaster.html\n[OK] HTML and script audit curling-3d-grandmaster.html\n[OK] HTML and script audit quoridor-3d-grandmaster.html\nError: listen EPERM: operation not permitted 127.0.0.1\n    at Server.setupListenHandle [as _listen2] (node:net:2369:21)\n    at listenInCluster (node:net:2500:12)\n    at node:net:2729:7\n    at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {\n  code: 'EPERM',\n  errno: -1,\n  syscall: 'listen',\n  address: '127.0.0.1'\n}"
+    }
+  ],
+  "physicalDevice": "unmeasured",
+  "performance": {
+    "chromium": "unmeasured",
+    "webkit": "unmeasured"
+  }
+}
