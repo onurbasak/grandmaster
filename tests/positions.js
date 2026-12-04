@@ -7,15 +7,21 @@ const premium = process.argv.includes('--premium');
 const fixturePath = require.resolve(premium ? './fixtures/premium/positions.json' : './fixtures/positions.json');
 const positions = require(fixturePath);
 
-function engine(root, game) {
+function engine(root, game, clock = performance) {
   const html = fs.readFileSync(path.join(root, game + '-3d-grandmaster.html'), 'utf8');
   const factory = /function (create\w+EngineModule)\(/.exec(html);
   const body = html.slice(factory.index, html.indexOf('\nfunction ', factory.index + 1));
-  return new Function(body + '\nreturn ' + factory[1] + '()')();
+  return new Function('performance', body + '\nreturn ' + factory[1] + '()')(clock);
 }
 
 const probes = {
   satranc(e, p, think) {
+    if (p.budgetProbe) {
+      const result = think(() => e.createSearcher().searchSync({startFen:p.fen, maxDepth:4,timeMs:1,allowNoise:false}));
+      const board = e.createBoard();
+      board.loadFEN(p.fen);
+      return [result.bestUci, !!board.parseMoveString(result.bestUci) && result.depth === 0];
+    }
     const result = think(() => e.createSearcher().searchSync({startFen:p.fen, uciHistory:[], maxDepth:4, timeMs:180, allowBook:false, allowNoise:false}));
     const board = e.createBoard();
     board.loadFEN(p.fen);
@@ -80,7 +86,9 @@ for(const [game, rows] of Object.entries(positions)){
     versions[version]=rows.map((p,i)=>{
       let seed=3201+i,ms;
       Math.random=()=>((seed=(Math.imul(1664525,seed)+1013904223)>>>0)/4294967296);
-      const [move,ok]=probes[game](e,p,fn=>{
+      let clock = 0;
+      const subject = p.budgetProbe ? engine(root, game, {now:()=>++clock * 10}) : e;
+      const [move,ok]=probes[game](subject,p,fn=>{
         const start=performance.now(), result=fn();
         ms=performance.now()-start;
         return result;
