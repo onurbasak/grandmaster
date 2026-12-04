@@ -1,15 +1,15 @@
 {
   "version": "candidate",
-  "time": "2026-12-04T16:09:57.784Z",
+  "time": "2026-12-04T21:31:54.391Z",
   "node": "v26.14.0",
   "platform": "darwin",
   "architecture": "arm64",
   "seed": "3201",
   "hashes": {
-    "bilardo-3d-grandmaster.html": "d6cd0aeb4ea4141ffc9dff9cbff0852035e0d87e3ef1b374288659c2d27d2289",
+    "bilardo-3d-grandmaster.html": "62e2e694d3f637d8a505c43c85b8ba6fcb5462c0ee5ffc92d6aef88526a76ca7",
     "curling-3d-grandmaster.html": "a795e923462941567f5f3d87aed89424b457ba5b836cc350ede8da7dc1a5a05a",
     "go-3d-grandmaster.html": "64284e9b0fc104d0c66f88f299538d2034db2142b1db81175064b906f5a18caf",
-    "index.html": "f336bdfdce428fa60c5e5141de1217cce0800a5cdd87e175ed3257508ffcecfb",
+    "index.html": "4274f0e2172258eced5c6af5d589874d6e37789e6b328fc1f267f3bf1f8a4b6f",
     "quoridor-3d-grandmaster.html": "835630bc802d6818ca7ce65dbb88eea7b644ac0bca17f87bb3348a9f5b787f83",
     "satranc-3d-grandmaster.html": "70ab7df9b357ec20fd63cf65ac6c189667243d1d600407ea61246dbfaae6263d",
     "tavla-3d-grandmaster.html": "9112e7543b776e8541ad688503ba5b36d1c4b8dc7b1cbcdd721e1270796a3899"
